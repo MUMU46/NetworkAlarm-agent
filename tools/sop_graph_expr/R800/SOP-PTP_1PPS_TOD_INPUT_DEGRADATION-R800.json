@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PTP_1PPS_TOD_INPUT_DEGRADATION-R800",
+ "generated_at": "2026-09-13 17:12:56",
+ "units": {
+  "4-A": {
+   "hash": "5507165d09056118",
+   "actions": [
+    "1. 进入查看 **PTP_1PPS_TOD_INPUT_DEGRADATION** 告警，确认产生该告警的机盘、网元等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "a0c8add319cd39fd",
+   "actions": [
+    "1. 检查外部时间源是否存在故障。若存在，则更换外部时间源；更换后若告警仍未消除，➔步骤3。若不存在，➔步骤3。"
+   ]
+  }
+ }
+}

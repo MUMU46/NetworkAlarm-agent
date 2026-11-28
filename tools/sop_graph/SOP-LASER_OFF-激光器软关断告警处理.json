@@ -1,0 +1,95 @@
+{
+ "meta": {
+  "sop_id": "SOP-LASER_OFF-激光器软关断告警处理",
+  "alarms": [
+   "LASER_OFF"
+  ],
+  "title": "激光器软关断",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.94(源 PDF p248)",
+  "flow_pages": [
+   "LASER_OFF-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 LASER_OFF 告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "核查关断命令并下达激光器「开」",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】查看告警机盘执行的激光器关断命令**是否为正常需求**。",
+    "2. 如果不是，进入告警机盘的**控制命令界面，下达激光器「开」命令**。"
+   ],
+   "criteria": [
+    "命令下发后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "命令下发后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "关断命令为正常需求（维护关断）",
+     "to": [
+      "END_NOP"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "下发激光器「开」命令后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 3]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、激光器控制命令状态与下发结果"
+  ]
+ },
+ "verification": [
+  "【网管】LASER_OFF 告警已消除。",
+  "【网管】激光器恢复发光，业务恢复正常。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 1,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 4,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

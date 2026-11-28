@@ -1,0 +1,219 @@
+{
+ "meta": {
+  "sop_id": "SOP-电源风扇温度处理",
+  "alarms": [],
+  "title": "",
+  "severity": "未标注",
+  "severity_raw": "",
+  "source": "各环境类告警笔记（6.11/6.38-40/6.60/6.99/6.222-234/6.256-259/6.262/6.276/6.306-308 等）",
+  "flow_pages": [
+   "公共-外部供电检查",
+   "公共-环境温度/制冷检查",
+   "公共-门限/电平检查",
+   "公共-风扇健康检查",
+   "电源/风扇/温度排查-分类定位与分发",
+   "电源/风扇/温度排查-总入口",
+   "电源/风扇/温度排查-环境告警收集与降噪"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】确认现象：电源类告警 / 风扇告警 / 温度类告警（含激光器温度 TCT 族）。\n2. 【网管】确认范围：**单盘、整框（子框）、还是网元级**；是否多告警并发（如 FANALM + 多个温度告警 → 优先风扇根因）。",
+  "routing": [
+   [
+    "现象",
+    "判定",
+    "去向"
+   ],
+   [
+    "**电源/供电类**（POWERALM 族/DCVOL*/POWER_*/PWR_*/BAK_5V_FAIL/PDP_LIGHTNING_FAIL/SHUT_DOWN_48V）",
+    "电源类",
+    "→ **步骤 4-C** 分发"
+   ],
+   [
+    "**风扇类**（FANALM/FanSpeedAdd/READ_ENVIRONMENT_TEMP_FAIL）",
+    "风扇类",
+    "→ **步骤 4-D** 分发"
+   ],
+   [
+    "**温度类**（TEMP_*/CASETEMP_HIGH/CARD_TCT/DEV_TEMP_HIGH/LASER_TCT/PUMP_TCT）",
+    "温度类",
+    "→ **步骤 4-E** 分发"
+   ]
+  ],
+  "record": [],
+  "routing_opts": [
+   {
+    "cond": "电源/供电类（POWERALM 族/DCVOL*/POWER_*/PWR_*/BAK_5V_FAIL/PDP_LIGHTNING_FAIL/SHUT_DOWN_48V）",
+    "to": "4-C"
+   },
+   {
+    "cond": "风扇类（FANALM/FanSpeedAdd/READ_ENVIRONMENT_TEMP_FAIL） / 风扇类",
+    "to": "4-D"
+   },
+   {
+    "cond": "温度类（TEMP_*/CASETEMP_HIGH/CARD_TCT/DEV_TEMP_HIGH/LASER_TCT/PUMP_TCT） / 温度类",
+    "to": "4-E"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "确认范围",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[运维补充]",
+   "escalate": false,
+   "actions": [
+    "确认告警影响的范围（单盘/整框/网元级）与并发组合。"
+   ],
+   "criteria": [],
+   "branches": [
+    {
+     "if": "电源类",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "风扇类",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "温度类",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "环境告警收集与降噪",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 各笔记联动]",
+   "escalate": false,
+   "actions": [
+    "1. 按网元/机盘归类环境告警。",
+    "2. 判断是否存在**断电风险告警**（POWERALARM_M/S·BAK_5V_FAIL）：有 → **最高优先**直接转电源类对应告警页。",
+    "3. 判断是否存在 **FANALM**（多个温度告警的前置根因，优先处理）。",
+    "4. 判断是否存在**门限设置类嫌疑**（新开局/割接后首次上报多为设置问题）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "电源类分发",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": false,
+   "source": "[原文 6.X]",
+   "escalate": false,
+   "actions": [
+    "按告警进入对应独立 SOP/流程页（14 页）：",
+    "供电电压越限：`DCVOLDOWN/DCVOLOVER-主流程`（门限 41/56→外部供电）、`POWER_HIGH_48V/POWER_LOW_48V-主流程`（门限→外部供电→开关电→换盘）",
+    "电源盘故障：`BAK_5V_FAIL-主流程`（插拔→换电源盘）、`POWERALARM_M/S-主流程`（外部输入+PDP 连接→换主/备电源盘）",
+    "盘内电压：`POWERALM-主流程`（直接换盘）、`POWERALM1V2/1V8/2V5/3V3-主流程`（查输入电压→换盘）、`POWER_MODULE_INPUT_FAIL-主流程`（直接换盘）、`POWER_LACK-主流程`（查外部供电→换盘）",
+    "功耗容量：`POWER_EXC_THR/POWER_FULL_ALM-主流程`（未上电电源盘上电→未用业务盘下电）",
+    "防雷：`POWER_LIGHTNING_FAIL-主流程`（电平→换电源盘）、`PDP_LIGHTNING_FAIL-主流程`（电平→告警灯→断电换防雷模块·高危）",
+    "配置：`PWR_BOARD_CFG_MISMATCH-主流程`（按《硬件描述》核对）、`PWR_BOARD_CURRENT_IMBALANCE-主流程`（端子→电源线同源等长→功耗对比）",
+    "关电：`SHUT_DOWN_48V-主流程`（优先处理 POWER_LOW/HIGH_48V→查开关电配置→48V 开启）"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "风扇类分发",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": false,
+   "source": "[原文 6.60/6.61/6.262]",
+   "escalate": false,
+   "actions": [
+    "`FANALM-主流程`：查告警电平（低改高）→重新插好风扇单元→更换风扇单元→售后。",
+    "`FanSpeedAdd-主流程`：**无需处理**（约 20s 自动消失）。",
+    "`READ_ENVIRONMENT_TEMP_FAIL-主流程`：定位所监测风扇→更换风扇。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "温度类分发",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": false,
+   "source": "[原文 6.X]",
+   "escalate": false,
+   "actions": [
+    "设备/机壳/盘温：`TEMP_ABNORMAL-主流程`（Tmax 定位异常盘→机房制冷→换盘）、`CASETEMP_HIGH/CARD_TCT-主流程`（假面板→风扇档位→FANALM→机房空调→换盘）、`DEV_TEMP_HIGH-主流程`（5 原因分段）",
+    "激光器温度：`TEMP_HIGH/TEMP_LOW-主流程`（激光器温度上下限→FANALM→机房温度→换盘）、`LASER_TCT-主流程`（风扇+环境→软件复位→换光模块/拔插·夜间报备→换盘）、`PUMP_TCT-主流程`（机房温度→FANALM→换盘）"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  },
+  {
+   "id": "4-F",
+   "title": "处理后回检",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": null,
+   "escalate": false,
+   "actions": [
+    "回检：环境告警消除、单盘/电源盘状态恢复正常。",
+    "仍存在 → **第 7 节升级兜底**。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 各告警末步]`",
+  "handoff": [
+   "站点机房条件（空调/供电制式/PDP）、告警清单与并发组合",
+   "已执行的排查步骤及结果（门限核对值/外部供电实测值/风扇与防尘网状态/换件记录）"
+  ]
+ },
+ "verification": [
+  "【网管】环境告警（电源/风扇/温度）已消除。",
+  "【网管】关联告警同步消除（如 FANALM 消除后温度告警回落、SHUT_DOWN_48V 消除）。",
+  "【网管】单盘/电源盘/风扇状态恢复正常，功耗/温度读数回正常区间。",
+  "`[运维补充]` 持续观察 15~30 分钟（温度回落有滞后），确认无复发。"
+ ],
+ "side_paths": "### 5.1 公共-环境温度/制冷检查（env_temp）`[原文 各温度告警步骤]`被 11 个告警复用。核心：查机房空调/制冷设备是否正常工作；**单盘高温可排除机房环境因素**（CASETEMP_HIGH 原文提示）；环境温度异常则改善（制冷设备维修/散热）。- **流程图对应**：`公共-环境温度/制冷检查`（page_pub_env_temp）。### 5.2 公共-风扇健康检查（env_fan）`[原文 6.60/6.40 等]`被 9 个告警复用。核心：查 FANALM 并处理；风扇控制模式\"慢速\"改\"全速/智能控制\"；防尘网积灰清洁（手试出风温度/顺畅度）；子框假面板插全。- **流程图对应**：`公共-风扇健康检查`（page_pub_env_fan）。### 5.3 公共-外部供电检查（env_pwr）`[原文 6.38/6.224 等]`被 7 个告警复用。核心：查外部供电（-48V）电压是否过高/过低并调整；查 PDP 与电源盘连接；输入端子连接紧固、开关打开。- **流程图对应**：`公共-外部供电检查`（page_pub_env_pwr）。### 5.4 公共-门限/电平检查（env_thr）`[原文 6.38/6.60/6.226 等]`被 6 个告警复用。核心：查告警门限/电平设置并修正——直流电压过低/过高门限（通常 41/56）、电源盘防雷模块失效电平（高改低，注意与 PDP 防雷电平区分）、风扇告警电平（低改高）、激光器温度上/下限。CCU 与 EMU 盘配置路径不同（原文已给路径，见各告警 SOP）。- **流程图对应**：`公共-门限/电平检查`（page_pub_env_thr）。",
+ "stats": {
+  "steps": 6,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 3,
+  "appendix_lines": 21,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

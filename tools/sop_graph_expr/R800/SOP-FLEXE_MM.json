@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-FLEXE_MM",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "8f50efcd2ad09ee4",
+   "actions": [
+    "1. 进入查看FLEXE_MM告警，确认该告警对应的**网元、机盘**及**定位信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "370b576761b303c8",
+   "actions": [
+    "1. 在网管上分别检查本端和对端同一FlexE Group组的“phy索引”及未装载instance数量，确认两端是否一致。若不一致，需修改phy索引值或未装载instance数量，使两端保持一致。以下图为例：本端FlexE Group组1包含3个成员接口，各成员接口的phy索引值分别为1、2、3，那么对端同一FlexE Group组中也应包含对接的3个成员接口，且对接成员接口的“phy索引”也应设置为1、2、3。"
+   ]
+  }
+ }
+}

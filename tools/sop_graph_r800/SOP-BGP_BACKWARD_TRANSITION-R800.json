@@ -1,0 +1,210 @@
+{
+ "meta": {
+  "sop_id": "SOP-BGP_BACKWARD_TRANSITION-R800",
+  "alarms": [
+   "BGP_BACKWARD_TRANSITION"
+  ],
+  "title": "BGP PEER状态丢失",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "4.14(源 PDF p70)",
+  "flow_pages": [
+   "R800-BGP_BACKWARD_TRANSITION-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 BGP_BACKWARD_TRANSITION 告警，确定产生该告警的网元、机盘和定位信息。 `[运维补充]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查是否收到错误的报文",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 检查是否收到错误的报文。 是：发送正确的报文。操作后，若告警仍然存在，➔步骤2。 否：➔步骤2。"
+   ],
+   "criteria": [
+    "是否收到错误的报文"
+   ],
+   "branches": [
+    {
+     "if": "是否收到错误的报文",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "发送正确的报文。操作后，若告警仍然存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查TCP端口179是否被禁用",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 检查TCP端口179是否被禁用。 是：取消TCP端口179的禁用。操作后，若告警仍然存在，➔步骤3。 否：➔步骤3。"
+   ],
+   "criteria": [
+    "TCP端口179是否被禁用"
+   ],
+   "branches": [
+    {
+     "if": "TCP端口179是否被禁用",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "取消TCP端口179的禁用。操作后，若告警仍然存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查是否有对端路由",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 检查是否有对端路由。 是：➔步骤4。 否：重新连接对端路由。操作后，若告警仍然存在，➔步骤4。"
+   ],
+   "criteria": [
+    "是否有对端路由"
+   ],
+   "branches": [
+    {
+     "if": "是否有对端路由",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "是",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "重新连接对端路由。操作后，若告警仍然存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "检查路由端口状态是否正常",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 检查路由端口状态是否正常。 是：➔步骤5。 否：设置路由端口状态为正常。操作后，若告警仍然存在，➔步骤5。"
+   ],
+   "criteria": [
+    "路由端口状态是否正常"
+   ],
+   "branches": [
+    {
+     "if": "路由端口状态是否正常",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "是",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "设置路由端口状态为正常。操作后，若告警仍然存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、BGP_BACKWARD_TRANSITION 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】BGP_BACKWARD_TRANSITION 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 4,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 12,
+  "appendix_lines": 9,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

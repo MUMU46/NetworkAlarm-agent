@@ -1,0 +1,255 @@
+{
+ "meta": {
+  "sop_id": "SOP-BRIDGE-桥接",
+  "alarms": [
+   "BRIDGE"
+  ],
+  "title": "桥接",
+  "severity": "次要",
+  "severity_raw": "次要",
+  "source": "3.13(源 PDF p95)",
+  "flow_pages": [
+   "FW-BRIDGE-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看BRIDGE告警，确认产生告警的网元、单盘等信息。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "通过网管系统查看BRIDGE告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 通过网管系统查看BRIDGE告警，确认产生告警的网元、单盘等信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "查看主/备用通道是否存在其他告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 查看主/备用通道是否存在其他告警，如LOS、RS_LOF、RS_SD等告警。如果有，参照LOS、RS_LOF、RS_SD排除以上告警，BRIDGE若告警仍存在，➔ 步骤3。"
+   ],
+   "criteria": [
+    "主/备用通道是否存在其他告警"
+   ],
+   "branches": [
+    {
+     "if": "主/备用通道是否存在其他告警",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "存在上述告警",
+     "to": [],
+     "to_sop": [
+      "LOS",
+      "RS_LOF",
+      "RS_SD"
+     ]
+    },
+    {
+     "if": "处理后本告警已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "处理后本告警仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "查看该告警机盘是否伴随有提示告警",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 查看该告警机盘是否伴随有提示告警。如LOCK_MAIN、LOCK_BAK等。如果有，确认执行的命令操作是否为正常需要。 正常需要：无需处理控制命令产生的告警。 非正常需要：参照LOCK_MAIN、LOCK_BAK等的告警处理方法，取消相应的控制命令。若告警仍存在，➔步骤4。"
+   ],
+   "criteria": [
+    "是否属于原文所述的正常/预期场景"
+   ],
+   "branches": [
+    {
+     "if": "是否属于原文所述的正常/预期场景",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "属于原文所述正常场景（见操作内容）",
+     "to": [
+      "END_NOP"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "非预期场景但告警已消除/消失",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "非预期场景且告警仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "按LOCK_MAIN等处理",
+     "to": [],
+     "to_sop": [
+      "LOCK_MAIN",
+      "LOCK_BAK"
+     ]
+    },
+    {
+     "if": "处理后本告警已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "处理后本告警仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "查看是否伴随有SWTR告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 查看是否伴随有SWTR告警，该告警表明倒换状态为等待恢复状态，经过等待恢复时间后，查看告警是否消失。"
+   ],
+   "criteria": [
+    "是否属于原文所述的正常/预期场景"
+   ],
+   "branches": [
+    {
+     "if": "是否属于原文所述的正常/预期场景",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "属于原文所述正常场景（见操作内容）",
+     "to": [
+      "END_NOP"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "非预期场景但告警已消除/消失",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "非预期场景且告警仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 若告警仍存在，联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、单盘/槽位、线路号、BRIDGE 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】BRIDGE 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 4,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 18,
+  "appendix_lines": 7,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

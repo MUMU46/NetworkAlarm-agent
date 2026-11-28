@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PTP_SLAVE_PORT_SWITCH-R800",
+ "generated_at": "2026-09-13 17:12:56",
+ "units": {
+  "4-A": {
+   "hash": "992b0c7f42c37047",
+   "actions": [
+    "1. 进入查看 PTP_SLAVE_PORT_SWITCH 告警，确认产生该告警的机盘、网元等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "946f9d45d00c3369",
+   "actions": [
+    "1. 检查SLAVE端口的同步源状态，确认其处于正常状态。若完成操作后告警仍未消除，➔步骤3。"
+   ]
+  }
+ }
+}

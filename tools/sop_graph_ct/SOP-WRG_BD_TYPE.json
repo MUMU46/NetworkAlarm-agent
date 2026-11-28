@@ -1,0 +1,128 @@
+{
+ "meta": {
+  "sop_id": "SOP-WRG_BD_TYPE",
+  "alarms": [
+   "WRG_BD_TYPE"
+  ],
+  "title": "手册未给中文名",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "(源 PDF p442)",
+  "flow_pages": [
+   "CT-WRG_BD_TYPE-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 WRG_BD_TYPE 告警，确定产生该告警的网元、机盘和定位信息。 `[运维补充]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看WRG_BD_TYPE告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看WRG_BD_TYPE告警，确定该告警机盘所在的网元、机盘和定位信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查实际插入机盘和网管预配置机盘盘类型是否配置正确",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 检查实际插入机盘和网管预配置机盘盘类型是否配置正确。 若为实际插入机盘盘类型错误，将当前槽位的机盘更换为网管或命令行预配置的机盘类型即可。 若为网管或命令行预配置的机盘盘类型错误，删除该机盘相关业务后执行槽位更新命令。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 若告警仍存在，联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、WRG_BD_TYPE 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】WRG_BD_TYPE 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 7,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

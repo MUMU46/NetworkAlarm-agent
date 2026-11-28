@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-FLEXE_CCM",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "f87d877992c320fc",
+   "actions": [
+    "1. 核对本端 FlexE Client 配置的 PHY 及对应时隙与对端是否一致。 若不一致：调整 FlexE Client 占用的 PHY 及对应时隙配置，确保两端一致。若告警仍未消除，➔步骤2。 若一致：➔步骤2。"
+   ]
+  },
+  "4-B": {
+   "hash": "10a1d9abf5b15f45",
+   "actions": [
+    "1. 检查FlexE Group配置模式是否为动态配置模式。 若不是：将FlexE Group配置模式修改为动态配置模式。修改后若告警仍然存在，➔步骤 3。 若是：➔步骤3。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,169 @@
+{
+ "meta": {
+  "sop_id": "SOP-BACKUP_DOWN-备用失效",
+  "alarms": [
+   "BACKUP_DOWN"
+  ],
+  "title": "备用失效",
+  "severity": "主要",
+  "severity_raw": "主要",
+  "source": "3.8(源 PDF p91)",
+  "flow_pages": [
+   "FW-BACKUP_DOWN-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 BACKUP_DOWN 告警，确定产生该告警的网元、单盘和定位信息。 `[运维补充]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "通过网管查看BACKUP_DOWN告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 通过网管查看BACKUP_DOWN告警，确定产生该告警的网元、单盘等信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "重新插拔备用ACU盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 重新插拔备用ACU盘，若告警仍存在，➔步骤3。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "重新插拔备用ACU盘，若告警仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换ACU盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 更换ACU盘。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 若告警仍存在，联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、单盘/槽位、线路号、BACKUP_DOWN 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】BACKUP_DOWN 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

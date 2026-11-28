@@ -1,0 +1,279 @@
+{
+ "meta": {
+  "sop_id": "SOP-TEMP_TCT-R800",
+  "alarms": [
+   "TEMP_TCT"
+  ],
+  "title": "机盘温度过限告警",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "4.231(源 PDF p339)",
+  "flow_pages": [
+   "R800-TEMP_TCT-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 TEMP_TCT 告警，确定产生该告警的网元、机盘和定位信息。 `[运维补充]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "查询温度上限设置和单盘目前工作温度",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 查询温度上限设置和单盘目前工作温度，判断告警是否误报。 是：无需处理。 否：将温度告警上报值设为合理值。若告警仍存在，➔步骤2。"
+   ],
+   "criteria": [
+    "是否属于原文所述的正常/预期场景"
+   ],
+   "branches": [
+    {
+     "if": "是否属于原文所述的正常/预期场景",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "属于原文所述正常场景（见操作内容）",
+     "to": [
+      "END_NOP"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "非预期且处置后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "处置后未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "查看风扇单元是否出现故障",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 查看风扇单元是否出现故障，是否存在FANALAM告警。 是：参照FANALAM消除该告警后，若告警仍存在，➔步骤3。 否：➔步骤3。"
+   ],
+   "criteria": [
+    "风扇单元是否出现故障"
+   ],
+   "branches": [
+    {
+     "if": "风扇单元是否出现故障",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "是：参照FANALAM消除该告警后，若告警仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查防尘网上积累的灰尘是否过多而导致散热不及时",
+   "position": [
+    "下站"
+   ],
+   "risk": false,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 检查防尘网上积累的灰尘是否过多而导致散热不及时。 是：清洁防尘网。若告警仍存在，➔步骤4。 否：➔步骤4。"
+   ],
+   "criteria": [
+    "防尘网上积累的灰尘是否过多而导致散热不及时"
+   ],
+   "branches": [
+    {
+     "if": "防尘网上积累的灰尘是否过多而导致散热不及时",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "（清洁防尘网后仍存在）",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "检查设备工作环境温度是否正常",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 检查设备工作环境温度是否正常。 是：➔步骤5。 否：检查制冷设备是否故障，确保设备工作在适合温度。若告警仍存在， ➔步骤5。"
+   ],
+   "criteria": [
+    "设备工作环境温度是否正常"
+   ],
+   "branches": [
+    {
+     "if": "设备工作环境温度是否正常",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "不正常（检查制冷设备是否故障，确保设备工作在适合温度后仍存在）",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "是",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "检查单盘温度测量芯片是否损坏",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤5]",
+   "escalate": false,
+   "actions": [
+    "1. 检查单盘温度测量芯片是否损坏，若损坏，更换故障的单盘。若告警仍存在， ➔步骤6。"
+   ],
+   "criteria": [
+    "单盘温度测量芯片是否损坏"
+   ],
+   "branches": [
+    {
+     "if": "单盘温度测量芯片是否损坏",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "若告警仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、TEMP_TCT 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】TEMP_TCT 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 5,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 19,
+  "appendix_lines": 7,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

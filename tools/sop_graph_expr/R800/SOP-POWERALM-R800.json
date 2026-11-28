@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-POWERALM-R800",
+ "generated_at": "2026-09-13 17:12:56",
+ "units": {
+  "4-A": {
+   "hash": "a0854d0c469e8bc7",
+   "actions": [
+    "1. 进入网管，查看POWERALM告警，**确认**产生该告警的**网元、机盘及定位信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "d7fe4ed4b482a329",
+   "actions": [
+    "1. 执行**更换告警机盘**操作。"
+   ]
+  }
+ }
+}

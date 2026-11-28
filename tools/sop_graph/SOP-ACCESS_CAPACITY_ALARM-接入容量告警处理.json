@@ -1,0 +1,157 @@
+{
+ "meta": {
+  "sop_id": "SOP-ACCESS_CAPACITY_ALARM-接入容量告警处理",
+  "alarms": [
+   "ACCESS_CAPACITY_ALARM"
+  ],
+  "title": "接入容量告警",
+  "severity": "紧急",
+  "severity_raw": "原文未标注（按影响建议紧急）",
+  "source": "6.1（源 PDF p143）",
+  "flow_pages": [
+   "ACCESS_CAPACITY_ALARM-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "进入网管查看 ACCESS_CAPACITY_ALARM 告警，确认产生该告警的网元。`[原文 步骤1]`",
+  "routing": [
+   [
+    "分支",
+    "判断",
+    "去向"
+   ],
+   [
+    "交叉盘数量不足",
+    "当前可用交叉盘数量 < 该子框 M 值",
+    "→ 步骤 4-1（增加交叉盘）"
+   ],
+   [
+    "交叉盘损坏",
+    "数量够但部分盘故障",
+    "→ 步骤 4-2（更换交叉盘）"
+   ]
+  ],
+  "record": [
+   "记录告警网元（子框型号）、当前交叉盘数量（主/备）",
+   "记录伴随告警（[[XC_ABSENT]]、交叉盘故障类告警）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "交叉盘数量不足 / 当前可用交叉盘数量 < 该子框 M 值",
+    "to": "4-1"
+   },
+   {
+    "cond": "交叉盘损坏 / 数量够但部分盘故障",
+    "to": "4-2"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "增加交叉盘数量",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "根据告警网元系统所需的最少交叉数量（M 值），增加告警单盘所在子框的交叉盘数量。"
+   ],
+   "criteria": [
+    "数量达到 M 值后告警消除 → 结束；仍存在 → 步骤 4-2。"
+   ],
+   "branches": [
+    {
+     "if": "数量达到 M 值后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "更换交叉盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "如果告警仍存在，依次更换告警单盘所在子框的交叉盘（排除损坏盘）。"
+   ],
+   "criteria": [
+    "更换后告警消除 → 结束；仍存在 → 步骤 4-3。"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-3"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-3",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 步骤4]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "增加/更换交叉盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 步骤4]`",
+  "handoff": [
+   "网元名/ID（子框型号）、当前交叉盘数量与状态",
+   "增加/更换交叉盘记录、伴随告警清单"
+  ]
+ },
+ "verification": [
+  "【网管】ACCESS_CAPACITY_ALARM 告警已消除。",
+  "【网管】子框交叉盘数量 ≥ M 值（主用交叉盘就绪）。",
+  "【网管】全框业务恢复（告警消失后业务恢复）`[原文]`。",
+  "【网管】持续观察 15~30 分钟无复发 `[运维补充]`。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 4,
+  "appendix_lines": 12,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

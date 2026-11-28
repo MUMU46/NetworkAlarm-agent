@@ -1,0 +1,235 @@
+{
+ "meta": {
+  "sop_id": "SOP-MTN_CS_RF",
+  "alarms": [
+   "MTN_CS_RF"
+  ],
+  "title": "手册未给中文名",
+  "severity": "次要",
+  "severity_raw": "次要",
+  "source": "(源 PDF p270)",
+  "flow_pages": [
+   "CT-MTN_CS_RF-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 MTN_CS_RF 告警，确定产生该告警的网元、机盘和定位信息。 `[运维补充]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看MTN_CS_RF告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看MTN_CS_RF告警，确定该告警机盘所在的网元、机盘和定位信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查客户侧发向光纤是否插入",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 检查客户侧发向光纤是否插入，若为否，请插入发向光纤。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查远端客户端设备是否有RLOS、OTRX_ABSENT、…",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 若告警仍存在，检查远端客户端设备是否有RLOS、OTRX_ABSENT、 LINK_LOS或LINK_DOWN告警。若有，请参考对应告警处理步骤清除上述告警。"
+   ],
+   "criteria": [
+    "该步执行后回检告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后回检告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "存在上述告警",
+     "to": [],
+     "to_sop": [
+      "RLOS",
+      "OTRX_ABSENT",
+      "LINK_LOS"
+     ]
+    },
+    {
+     "if": "处理后本告警已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "处理后本告警仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 若告警仍存在，更换告警机盘。"
+   ],
+   "criteria": [
+    "该步执行后回检告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后回检告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "action": "执行【更换告警机盘】后回检（仍存在 → 进入**第 7 节 升级兜底**）",
+     "to": [],
+     "to_sop": [],
+     "fallback": [
+      "END_ESCALATE"
+     ]
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 若告警仍存在，请联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、MTN_CS_RF 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】MTN_CS_RF 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 4,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 15,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

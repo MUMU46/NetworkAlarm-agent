@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PTP_HARDWARE_FAULT",
+ "generated_at": "2026-09-13 17:12:33",
+ "units": {
+  "4-A": {
+   "hash": "44319b9e9ea4369d",
+   "actions": [
+    "1. 进入网管，查看 PTP_HARDWARE_FAULT 告警，**确认产生告警的机盘、网元等信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "bf77621629a01ef8",
+   "actions": [
+    "1. **更换告警机盘**。更换完成后，若告警**仍存在**，➔**步骤3**。"
+   ]
+  }
+ }
+}

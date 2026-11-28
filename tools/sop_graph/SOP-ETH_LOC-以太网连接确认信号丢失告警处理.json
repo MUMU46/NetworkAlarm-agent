@@ -1,0 +1,172 @@
+{
+ "meta": {
+  "sop_id": "SOP-ETH_LOC-以太网连接确认信号丢失告警处理",
+  "alarms": [
+   "ETH_LOC"
+  ],
+  "title": "以太网连接确认信号丢失",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.50(源 PDF p194)",
+  "flow_pages": [
+   "ETH_LOC-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 ETH_LOC 告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "伴随告警检查",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "查看该告警机盘是否存在 [[ETH_MMG]]、[[ETH_RDI]]、[[ETH_UNM]]、[[ETH_UNP]] 等告警；如果存在，**清除此类告警**（按各自处理流程，ETH_MMG/UNM/UNP 在合并页、ETH_RDI 独立页）。"
+   ],
+   "criteria": [
+    "伴随告警清除后本告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "伴随告警清除后本告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "对端 CCM 发送使能核对",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "查看告警线路的**对端 CCM 帧是否发送使能**；如果不使能，**设置其为使能**【网管】。"
+   ],
+   "criteria": [
+    "使能后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "使能后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "带宽占用检查",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "检查**带宽占用情况**；如果已满，**进行扩容或消除非法发送大数据量的根源**，查看告警是否消除。"
+   ],
+   "criteria": [
+    "带宽措施后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "带宽措施后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "带宽处理后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 5]`",
+  "handoff": [
+   "网元名/ID、告警机盘/线路、伴随告警清单与处理记录",
+   "CCM 使能核对结果、带宽占用情况与措施"
+  ]
+ },
+ "verification": [
+  "【网管】ETH_LOC 告警已消除（CCM 心跳恢复）。",
+  "`[运维补充]` 伴随告警一并确认消除。",
+  "【网管】OAM 功能恢复正常，通道业务正常。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

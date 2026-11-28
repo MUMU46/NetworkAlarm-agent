@@ -1,0 +1,133 @@
+{
+ "meta": {
+  "sop_id": "SOP-BOARD_MECH_ELEC_ABNOR-机盘机电管理异常告警处理",
+  "alarms": [
+   "BOARD_MECH_ELEC_ABNOR"
+  ],
+  "title": "机盘机电管理异常",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "6.17(源 PDF p162)",
+  "flow_pages": [
+   "BOARD_MECH_ELEC_ABNOR-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 BOARD_MECH_ELEC_ABNOR 告警。\n2. 确定产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查物理槽位插盘情况",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 【下站】检查告警机盘所在的**物理槽位是否插盘**。",
+    "2. 若没有插盘：【网管】**删除网管机盘配置**，或【下站】在物理槽位**插入对应机盘**。"
+   ],
+   "criteria": [
+    "配置与物理插盘一致后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "配置与物理插盘一致后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【下站】**更换告警机盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "换盘后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "换盘后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换告警机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 4]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、线路号定位信息",
+   "已执行处理：删配置/插盘、换盘情况（备件型号、处理后现象）",
+   "告警截图、配置记录"
+  ]
+ },
+ "verification": [
+  "【网管】BOARD_MECH_ELEC_ABNOR 告警已消除。",
+  "`[运维补充]` 机盘功率/电压/电流状态恢复上报。",
+  "【网管】机盘状态上报正常、硬复位功能可用。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。机电管理异常处理链即插盘核对 → 换盘。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 12,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

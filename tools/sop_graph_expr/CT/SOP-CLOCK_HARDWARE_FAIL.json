@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-CLOCK_HARDWARE_FAIL",
+ "generated_at": "2026-09-13 17:12:24",
+ "units": {
+  "4-A": {
+   "hash": "c8c9d70fbb0a0592",
+   "actions": [
+    "1. **更换机盘**。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-BFD_REMOTE_DOWN",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "7939b3c427e52c8d",
+   "actions": [
+    "1. 进入网管查看BFD_REMOTE_DOWN告警，确认产生该告警的网元、机盘和 lsp_name等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "0756046694e5b82c",
+   "actions": [
+    "1. 按照**告警处理步骤**执行相关处理，**清除对端站点的故障**，随后确认本端的 **BFD_REMOTE_DOWN** 告警**应已消除**。"
+   ]
+  }
+ }
+}

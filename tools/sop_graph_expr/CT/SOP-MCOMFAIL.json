@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-MCOMFAIL",
+ "generated_at": "2026-09-13 17:12:29",
+ "units": {
+  "4-A": {
+   "hash": "a290b0b2a9aa667b",
+   "actions": [
+    "1. 进入查看MCOMFAIL告警，确认产生该告警的网块。"
+   ]
+  },
+  "4-B": {
+   "hash": "0763cd2427ccd59e",
+   "actions": [
+    "1. 参见**处理告警网块**中 Ma 与 Mb 网元之间的**通信中断故障**。"
+   ]
+  }
+ }
+}

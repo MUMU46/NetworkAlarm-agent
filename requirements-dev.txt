@@ -1,0 +1,4 @@
+# CI/开发依赖 (测试用 stdlib unittest 零依赖; ruff 仅 lint; esprima 校验页面内联 JS)
+pytest>=7
+ruff>=0.4
+esprima>=4

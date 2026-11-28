@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PTP_1PPS_TOD_INPUT_DEGRADATION",
+ "generated_at": "2026-09-13 17:12:33",
+ "units": {
+  "4-A": {
+   "hash": "5507165d09056118",
+   "actions": [
+    "1. 进入网管查看PTP_1PPS_TOD_INPUT_DEGRADATION告警，**确认**产生告警的**机盘、网元等信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "a0c8add319cd39fd",
+   "actions": [
+    "1. 检查外部时间源是否发生故障。若是，则更换外部时间源。操作完成后，若告警仍然存在，➔步骤3。若否，➔步骤3。"
+   ]
+  }
+ }
+}

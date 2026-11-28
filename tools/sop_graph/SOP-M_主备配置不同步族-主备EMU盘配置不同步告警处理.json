@@ -1,0 +1,275 @@
+{
+ "meta": {
+  "sop_id": "SOP-M_主备配置不同步族-主备EMU盘配置不同步告警处理",
+  "alarms": [
+   "M_BADDRDIF",
+   "M_BAREADIF",
+   "M_BCFGRDIF",
+   "M_BCROSDIF",
+   "M_BCTRDIF",
+   "M_BDCCIRDIF",
+   "M_BDCCSFDIF",
+   "M_BFENBDIF",
+   "M_BMCFRDIF",
+   "M_BSTRURDIF",
+   "M_BSWITCHDIF_N",
+   "M_SADDRDIF",
+   "M_SAREADIF",
+   "M_SCFGRDIF",
+   "M_SCROSDIF",
+   "M_SCTRDIF",
+   "M_SDCCDIF",
+   "M_SDCCIRDIF",
+   "M_SDCCSFDIF",
+   "M_SFENBDIF",
+   "M_SMCFRDIF",
+   "M_SSTRURDIF"
+  ],
+  "title": "主备配置不同步告警（主备 EMU 盘）",
+  "severity": "紧急",
+  "severity_raw": "B 类（M_B*DIF）紧急；S 类（M_S*DIF）提示；M_BSWITCHDIF_N 提示",
+  "source": "6.112 ~ 6.133（源 PDF p267~285）",
+  "flow_pages": [
+   "单盘脱管/通信异常排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "通过网管查看告警，确定产生该告警的机盘（主用/备用 EMU 盘）与对应配置项。`[原文 步骤1]`",
+  "routing": [
+   [
+    "分支",
+    "判断",
+    "去向"
+   ],
+   [
+    "主备 EMU 盘**软件版本不一致**",
+    "网管查看主备版本不同",
+    "→ 步骤 4-1"
+   ],
+   [
+    "版本一致 / 版本升级后仍存在",
+    "进入故障盘排查",
+    "→ 步骤 4-2"
+   ]
+  ],
+  "record": [
+   "记录告警机盘（主/备）、配置项名称",
+   "`[运维补充]` 记录是否有主备盘通信类伴随告警（如 [[COMFAIL]]）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "主备 EMU 盘软件版本不一致 / 网管查看主备版本不同",
+    "to": "4-1"
+   },
+   {
+    "cond": "版本一致 / 版本升级后仍存在 / 进入故障盘排查",
+    "to": "4-2"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "核对主备 EMU 盘软件版本",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤1]",
+   "escalate": false,
+   "actions": [
+    "查看主、备 EMU 盘软件版本，对比是否一致。"
+   ],
+   "criteria": [
+    "版本一致 → 步骤 4-2；不一致 → 通过软件升级使主、备 EMU 盘版本一致，升级后回检（第 6 节）。"
+   ],
+   "branches": [
+    {
+     "if": "版本一致",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "不一致",
+     "action": "通过软件升级使主、备 EMU 盘版本一致，升级后回检（第 6 节）",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "插拔主用或备用 EMU 盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "插拔主用或备用 EMU 盘，使盘重新加载并触发配置重新同步。"
+   ],
+   "criteria": [
+    "告警消除 → 结束；仍存在 → 步骤 4-3。"
+   ],
+   "branches": [
+    {
+     "if": "告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-3"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-3",
+   "title": "更换主用 EMU 盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "更换主用 EMU 盘（同型号同软件版本）。"
+   ],
+   "criteria": [
+    "告警消除 → 结束；仍存在 → 步骤 4-4。"
+   ],
+   "branches": [
+    {
+     "if": "告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-4"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-4",
+   "title": "更换备用 EMU 盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤4]",
+   "escalate": false,
+   "actions": [
+    "更换备用 EMU 盘（同型号同软件版本）。"
+   ],
+   "criteria": [
+    "告警消除 → 结束；仍存在 → 步骤 4-5。"
+   ],
+   "branches": [
+    {
+     "if": "告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-5"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-1'",
+   "title": "M_BSWITCHDIF_N（开关配置）专用",
+   "position": [],
+   "risk": false,
+   "source": "[原文 6.122 步骤1]",
+   "escalate": false,
+   "actions": [
+    "查看主备 EMU 盘的**开关设置**是否一致；若不一致，采用基于 SN 的远程配置方法将主、备 EMU 盘开关设置为一致。"
+   ],
+   "criteria": [
+    "设置一致后告警消除 → 结束；仍存在 → 步骤 4-2（从插拔开始）。"
+   ],
+   "branches": [
+    {
+     "if": "设置一致后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-5",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 步骤5]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "5 步链执行完毕后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 步骤5]`",
+  "handoff": [
+   "网元名/ID、告警机盘（主/备 EMU）、告警代码与配置项",
+   "主备 EMU 盘软件版本、插拔/更换记录"
+  ]
+ },
+ "verification": [
+  "【网管】对应配置项告警已消除。",
+  "【网管】`[运维补充]` 若曾产生 B 类告警，确认其对应的机盘级 S 类告警也已消除（B 类由 S 类持续 5 分钟衍生）。",
+  "【网管】主备 EMU 盘状态正常（主备同步完成）。",
+  "【网管】持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 本族为设备内主备管理同步问题，无线路/多波旁路维度。",
+ "stats": {
+  "steps": 6,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 10,
+  "appendix_lines": 33,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "meta": {
+  "sop_id": "SOP-NTPCLOCK_LIMIT-网元网管时差越限告警处理",
+  "alarms": [
+   "NTPCLOCK_LIMIT"
+  ],
+  "title": "网元时间和网管时间差值越限",
+  "severity": "次要",
+  "severity_raw": "次要",
+  "source": "6.159(源 PDF p320)",
+  "flow_pages": [
+   "NTPCLOCK_LIMIT-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】查看 NTPCLOCK_LIMIT 告警，确定产生该告警的网元。`[运维补充, 原文步骤 1 直接进入操作]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入自动校时并设置参数",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 1-2]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】在网管主菜单中选择**「配置」→「校时」→「自动校时」**，进入「自动校时」界面。",
+    "2. 在「自动校时」界面中**勾选需校时的网元**，单击「校时」，在弹出的**「添加自动校时参数」对话框中设置校时时间**。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "完成校时",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【网管】单击**「确定」**，完成自动校时。"
+   ],
+   "criteria": [
+    "校时后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "校时后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "完成自动校时后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[运维补充, 原文无显式售后步骤]`",
+  "handoff": [
+   "网元名/ID、校时前后时间差、自动校时执行记录"
+  ]
+ },
+ "verification": [
+  "【网管】NTPCLOCK_LIMIT 告警已消除。",
+  "【网管】网元时间与网管时间一致。",
+  "`[运维补充]` 持续观察无复发（时差未再次越限）。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 3,
+  "appendix_lines": 12,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

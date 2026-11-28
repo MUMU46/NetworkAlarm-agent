@@ -1,0 +1,183 @@
+{
+ "meta": {
+  "sop_id": "SOP-APS_MISMATCH-R800",
+  "alarms": [
+   "APS_MISMATCH"
+  ],
+  "title": "APS失配告警",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "4.3(源 PDF p52)",
+  "flow_pages": [
+   "R800-APS_MISMATCH-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看APS_MISMATCH告警，确认产生该告警的网元和定位信息。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看APS_MISMATCH告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看APS_MISMATCH告警，确认产生该告警的网元和定位信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查告警线路的保护配置是否正确",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 检查告警线路的保护配置是否正确。 是：➔步骤3。 否：参照《配置指南》，更改为正确配置后重新下载至设备。若告警仍存在，➔步骤3。"
+   ],
+   "criteria": [
+    "告警线路的保护配置是否正确"
+   ],
+   "branches": [
+    {
+     "if": "告警线路的保护配置是否正确",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "不正确（参照《配置指南》，更改为正确配置后重新下载至设备后仍存在）",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "是",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查本端与对端间的光纤、电缆连接是否正确",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 检查本端与对端间的光纤、电缆连接是否正确。 是：➔步骤4。 否：重新连接光纤、电缆，确认连接无误。若告警仍存在，➔步骤4。"
+   ],
+   "criteria": [
+    "本端与对端间的光纤、电缆连接是否正确"
+   ],
+   "branches": [
+    {
+     "if": "本端与对端间的光纤、电缆连接是否正确",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "不正确（重新连接光纤、电缆，确认连接无误后仍存在）",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "是",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、APS_MISMATCH 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】APS_MISMATCH 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 11,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

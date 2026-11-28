@@ -1,0 +1,89 @@
+{
+ "meta": {
+  "sop_id": "SOP-MICROSWITCH_OFFLINE-微动开关拉手离位告警处理",
+  "alarms": [
+   "MICROSWITCH_OFFLINE"
+  ],
+  "title": "微动开关拉手离位",
+  "severity": "次要",
+  "severity_raw": "次要",
+  "source": "6.144(源 PDF p294)",
+  "flow_pages": [
+   "MICROSWITCH_OFFLINE-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管查看告警，确定产生该告警的**网元和机盘**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查并扣紧机盘扳键",
+   "position": [
+    "下站"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 【下站】检查告警机盘的**扳键是否被打开**。",
+    "2. 是：**扣紧机盘的上下扳键**。",
+    "3. 否：进入第 7 节升级兜底。`[原文 3]`"
+   ],
+   "criteria": [
+    "扣紧扳键后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "扣紧扳键后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "扳键未打开（微动开关异常嫌疑）或扣紧后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 3]`",
+  "handoff": [
+   "网元名/ID、告警机盘、扳键检查结果"
+  ]
+ },
+ "verification": [
+  "【网管】MICROSWITCH_OFFLINE 告警已消除。",
+  "【网管】告警消失且不复发；主备切换功能无异常。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 1,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 3,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

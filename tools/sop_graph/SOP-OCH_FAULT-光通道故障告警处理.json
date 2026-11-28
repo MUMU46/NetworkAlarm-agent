@@ -1,0 +1,134 @@
+{
+ "meta": {
+  "sop_id": "SOP-OCH_FAULT-光通道故障告警处理",
+  "alarms": [
+   "OCH_FAULT"
+  ],
+  "title": "光通道故障",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.162(源 PDF p322)",
+  "flow_pages": [
+   "OCH_FAULT-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看告警，确定产生该告警的**机盘**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "查询主/备 OTU 盘相关告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】查询与告警机盘相连的**主、备用 OTU 盘**是否有相关告警产生。",
+    "2. 如果有，参考相应告警处理方法**排除 OTU 盘故障**（如 OTU_LOF/LOS 等按对应 SOP 处理）。"
+   ],
+   "criteria": [
+    "OTU 盘告警处理后本告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "OTU 盘告警处理后本告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "1. 【下站】确认告警机盘故障。",
+    "2. 【下站】**更换该盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "换盘后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "换盘后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换告警机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 4]`",
+  "handoff": [
+   "网元名/ID、告警机盘、相连主/备 OTU 盘信息",
+   "已执行处理：OTU 盘告警处理、换盘情况",
+   "告警截图、性能记录"
+  ]
+ },
+ "verification": [
+  "【网管】OCH_FAULT 告警已消除。",
+  "`[运维补充]` 主/备 OTU 盘伴随告警一并确认消除。",
+  "【网管】告警通道承载业务恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

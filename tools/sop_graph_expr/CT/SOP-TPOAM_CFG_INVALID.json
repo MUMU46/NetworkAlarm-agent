@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-TPOAM_CFG_INVALID",
+ "generated_at": "2026-09-13 17:12:42",
+ "units": {
+  "4-A": {
+   "hash": "6e344318a7b45561",
+   "actions": [
+    "1. 进入网管查看 TPOAM_CFG_INVALID 告警，确认产生该告警的机盘。"
+   ]
+  },
+  "4-B": {
+   "hash": "1d88b83a6af853c2",
+   "actions": [
+    "1. 检查该盘是否存在 OAM_CFG_EXC 告警。**若存在**，删除该机盘上超出规格的 OAM 配置，或更换大容量业务盘；**若不存在**，转至步骤 3。"
+   ]
+  }
+ }
+}

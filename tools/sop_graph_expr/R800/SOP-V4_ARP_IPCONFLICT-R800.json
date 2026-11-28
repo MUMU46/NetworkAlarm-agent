@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-V4_ARP_IPCONFLICT-R800",
+ "generated_at": "2026-09-13 17:13:00",
+ "units": {
+  "4-A": {
+   "hash": "ec99624e58a66c70",
+   "actions": [
+    "1. 进入网管，查看 **V4_ARP_IPCONFLICT** 告警，确认产生告警的 **网元、机盘和端口** 等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "ec44bbb98072205d",
+   "actions": [
+    "1. 对存在冲突的IP地址进行修改, 可在本端接口或对端接口上执行此操作。"
+   ]
+  }
+ }
+}

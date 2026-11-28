@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-OUTSIDE_PTP_OFFSET_OVERFLOW-R800",
+ "generated_at": "2026-09-13 17:12:56",
+ "units": {
+  "4-A": {
+   "hash": "fff3baa986d47b0e",
+   "actions": [
+    "1. 进入，查看 OUTSIDE_PTP_OFFSET_OVERFLOW 告警，确认产生该告警的网元。"
+   ]
+  },
+  "4-B": {
+   "hash": "668cc8649f53fac2",
+   "actions": [
+    "1. 检查PTP端口的光纤是否等长。 若等长：➔步骤3。 若不等长：将PTP端口的光纤调整为等长。操作完成后，若告警仍然存在，➔步骤3。"
+   ]
+  }
+ }
+}

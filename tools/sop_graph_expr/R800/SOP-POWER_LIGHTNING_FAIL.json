@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-POWER_LIGHTNING_FAIL",
+ "generated_at": "2026-09-13 17:12:56",
+ "units": {
+  "4-A": {
+   "hash": "e0237e99f2c35649",
+   "actions": [
+    "1. 进入网管查看 POWER_LIGHTNING_FAIL 告警，确认触发该告警的网元、机盘及定位信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "a812c01e309ef5d5",
+   "actions": [
+    "1. 执行**电源盘更换**。完成操作后，若告警仍未消除，➔**步骤3**。"
+   ]
+  }
+ }
+}

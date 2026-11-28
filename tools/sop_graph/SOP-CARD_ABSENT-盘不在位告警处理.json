@@ -1,0 +1,199 @@
+{
+ "meta": {
+  "sop_id": "SOP-CARD_ABSENT-盘不在位告警处理",
+  "alarms": [
+   "CARD_ABSENT"
+  ],
+  "title": "盘不在位告警",
+  "severity": "未标注",
+  "severity_raw": "",
+  "source": "6.19（源 PDF p164）",
+  "flow_pages": [
+   "CARD_ABSENT-主流程",
+   "单盘脱管/通信异常排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管查告警，确定产生该告警的**机盘**。\n2. 检查对应**槽位是否插入了相应机盘**。",
+  "routing": [
+   [
+    "现象",
+    "判定",
+    "去向"
+   ],
+   [
+    "**未插入**相应机盘",
+    "Devcfg 配置未插盘",
+    "→ **步骤 4-A**（插入相应机盘）"
+   ],
+   [
+    "**已插入**相应机盘",
+    "插放不正确/接触不良",
+    "→ **步骤 4-B**（检查插放并拔插）"
+   ]
+  ],
+  "record": [],
+  "routing_opts": [
+   {
+    "cond": "未插入相应机盘 / Devcfg 配置未插盘",
+    "to": "4-A"
+   },
+   {
+    "cond": "已插入相应机盘 / 插放不正确/接触不良",
+    "to": "4-B"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "插入相应机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": false,
+   "source": "[原文 1-a]",
+   "escalate": false,
+   "actions": [
+    "在对应槽位插入相应机盘。"
+   ],
+   "criteria": [
+    "插入后告警是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "插入后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查插放并拔插机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 1-b]",
+   "escalate": false,
+   "actions": [
+    "检查机盘是否正确插放，**重新拔插机盘**。"
+   ],
+   "criteria": [
+    "拔插后告警是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "拔插后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "更换告警机盘（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "换盘后告警是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "换盘后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 3]`",
+  "handoff": [
+   "网元名/机盘槽位、Devcfg 配置对照结果",
+   "已执行的排查步骤及结果（插盘/拔插/换盘）",
+   "是否伴随其他盘不在位现象"
+  ]
+ },
+ "verification": [
+  "【网管】CARD_ABSENT 告警已消除。",
+  "【网管】告警单盘可正常工作、可下发配置。",
+  "【网管】单盘通信恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟，确认无复发。"
+ ],
+ "side_paths": "**不适用**。`[原文]` 原文无附录/旁路场景。`[运维补充]` 若多盘同时不在位，优先怀疑子框/背板或 CCU（转 `SOP-COMFAIL-机盘通信中断告警处理` 的 CCU 环节）。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

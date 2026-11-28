@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-GID_MISMATCH",
+ "generated_at": "2026-09-13 17:12:24",
+ "units": {
+  "4-A": {
+   "hash": "4e9af7669968269d",
+   "actions": [
+    "1. 确认产生该告警的机盘所处的**物理槽位**，对告警机盘执行**拔插**操作。"
+   ]
+  }
+ }
+}

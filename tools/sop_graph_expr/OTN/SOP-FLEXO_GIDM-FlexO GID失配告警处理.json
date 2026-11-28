@@ -1,0 +1,21 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-FLEXO_GIDM-FlexO GID失配告警处理",
+ "generated_at": "2026-09-13 17:12:11",
+ "units": {
+  "4-1": {
+   "hash": "ae80fe979f8bb3f3",
+   "actions": [
+    "检查本端发送的 FlexO GID 值与接收的 FlexO GID 值是否**一致**；若**不一致**，则修改 FlexO GID 值，使两端的 FlexO GID 值保持一致。",
+    "- 查看**接收** FlexO GID 值的操作入口：进入网元管理器，在「设备树」中选择**单盘**，在「操作树」中单击「高级」→「单盘状态」，打开「单盘状态」选项卡；选择「FlexO_Group 状态」选项卡，查看「接收 GroupId」。",
+    "- 设置**发送** FlexO GID 值的操作入口：进入网元管理器，在「设备树」中选择**网元**，在「操作树」中单击「业务管理」→「FlexO Group」，打开「FlexO Group」选项卡，设置「GId」。"
+   ]
+  },
+  "4-2": {
+   "hash": "262a78806205efff",
+   "actions": [
+    "若告警仍然存在，联系烽火通信售后维护工程师处理（参见第 7 节）。"
+   ]
+  }
+ }
+}

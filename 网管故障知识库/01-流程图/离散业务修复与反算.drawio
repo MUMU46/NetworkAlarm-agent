@@ -1,0 +1,964 @@
+<mxfile host="app.diagrams.net" agent="nms-kb-build" version="29.6.1" pages="8">
+  <diagram id="pg-main" name="主流程：离散业务与仿真修复失败处理">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="2526" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="主流程：离散业务与仿真修复失败处理" id="main-t">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="60" y="40" width="760" height="26" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="来源：本库第 7 主题，依据 9 份网管侧技术工单（2025-01 ~ 2025-12）提炼（割接/破坏插点/换盘重连纤/删除连纤重连后的离散业务与仿真修复、反算）。步骤来源标 [工单实证]；紫色双线框为子流程，Ctrl+单击跳转；黄色底红粗边为高危操作。" id="main-nt">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#666666;" vertex="1" parent="1">
+            <mxGeometry x="60" y="76" width="900" height="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="开始：离散业务或仿真修复失败" id="main-s">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="635" y="106" width="210" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="修复场景是割接、破坏插点、换盘后重连纤，还是删除连纤重连" id="main-dscene">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="615" y="286" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="【子流程：拓扑与内连纤校验】" id="main-sp_topo" link="data:page/id,pg-sub_topo">
+          <mxCell style="shape=process;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="625" y="646" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="保护方式或拓扑是否发生变化（如 OMSP 改为 OLP）" id="main-dprot">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="615" y="826" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="当前网管版本是否支持该场景" id="main-dsup">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="615" y="1006" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="按人工确认结论删除割接网元线路侧端口存量业务（如 i_txa/i_txb/i_rxa/i_rxb 端口），再重新执行离散业务反算（规避方案）" id="main-awork" risk_level="high" risk="删除在网存量业务将中断对应电路，需人工逐条确认影响面后执行（工单 JS20250321312844 实证）">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#b85450;strokeWidth=3;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="455" y="1186" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="规避操作后反算是否成功" id="main-dwork">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="445" y="1366" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="转人工或转研发（产品能力限制，附场景与版本信息）" id="main-aman">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="455" y="1546" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="是否存在残留（OMS / RS / MS）" id="main-dres">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="785" y="1186" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="【子流程：残留电路与缓存清理】" id="main-sp_res" link="data:page/id,pg-sub_res">
+          <mxCell style="shape=process;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="795" y="1366" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="【子流程：仿真修复与反算执行】" id="main-sp_sim" link="data:page/id,pg-sub_sim">
+          <mxCell style="shape=process;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="795" y="1546" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="修复结果是否全部成功" id="main-dfail">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="615" y="1726" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="记录失败波道规律，转版本与补丁处理（人工确认）" id="main-acase">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="625" y="1906" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="【子流程：版本与补丁处理（人工确认）】" id="main-sp_ver" link="data:page/id,pg-sub_ver">
+          <mxCell style="shape=process;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="625" y="2086" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障已解决（离散业务与仿真修复完成）" id="main-ok">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="795" y="2266" width="230" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障未解决（建议人工介入）" id="main-bad">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="445" y="2266" width="250" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="割接场景（记录割接范围与保护方式变化）" id="main-a_cutover">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="455" y="466" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="破坏插点场景（记录插点位置与涉及网元）" id="main-a_insert">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="795" y="466" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="换盘后重连纤场景（记录换盘与连纤变更）" id="main-a_board">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="115" y="466" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="删除连纤重连场景（记录删除与重建范围）" id="main-a_relink">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="1135" y="466" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="main-e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-s" target="main-dscene">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-sp_topo" target="main-dprot">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e2" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-dprot" target="main-dsup">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="745" y="975" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e3" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-dprot" target="main-dres">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="885" y="975" /><mxPoint x="885" y="1145" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e4" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-dsup" target="main-dres">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="975" y="1155" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-aman" target="main-bad">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="505" y="1655" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e6" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-dres" target="main-sp_res">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="915" y="1335" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e7" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-dres" target="main-sp_sim">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1045" y="1335" /><mxPoint x="1045" y="1505" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e8" value="残留清理完成后进入修复" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-sp_res" target="main-sp_sim">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="965" y="1475" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-sp_sim" target="main-dfail">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="745" y="1655" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e10" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-dfail" target="main-ok">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="875" y="1875" /><mxPoint x="875" y="2225" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e11" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-dfail" target="main-acase">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="805" y="1865" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-acase" target="main-sp_ver">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e13" value="升级后解决" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-sp_ver" target="main-ok">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="685" y="2235" /><mxPoint x="915" y="2235" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e14" value="升级后仍未解决" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-sp_ver" target="main-bad">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="795" y="2185" /><mxPoint x="635" y="2185" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e15" value="割接" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-dscene" target="main-a_cutover">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="575" y="445" /><mxPoint x="725" y="445" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e16" value="破坏插点" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-dscene" target="main-a_insert">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="905" y="445" /><mxPoint x="755" y="445" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e17" value="换盘后重连纤" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-dscene" target="main-a_board">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="385" y="345" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e18" value="删除连纤重连" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-dscene" target="main-a_relink">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1095" y="365" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-a_cutover" target="main-sp_topo">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="685" y="575" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-a_insert" target="main-sp_topo">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="725" y="575" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-a_board" target="main-sp_topo">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="385" y="685" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-a_relink" target="main-sp_topo">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1095" y="695" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e23" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-dsup" target="main-awork">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="575" y="1165" /><mxPoint x="725" y="1165" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-awork" target="main-dwork">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e25" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-dwork" target="main-ok">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="735" y="1515" /><mxPoint x="735" y="1705" /><mxPoint x="965" y="1705" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="main-e26" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-dwork" target="main-aman">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="635" y="1505" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="pg-sub_topo" name="子流程：拓扑与内连纤校验">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1806" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="子流程：拓扑与内连纤校验" id="sub_topo-t">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="60" y="40" width="760" height="26" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="来源：工单 JS20250109309273（盘内连纤数据缺失导致无法寻路 → 恢复盘内连纤 + 搜索静态光层路径后重建成功）。" id="sub_topo-nt">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#666666;" vertex="1" parent="1">
+            <mxGeometry x="60" y="76" width="900" height="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="开始：拓扑与内连纤校验" id="sub_topo-s">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="495" y="106" width="210" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="检查盘内连纤数据是否完整（网管拓扑与现网一致性）" id="sub_topo-a1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="286" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="盘内连纤数据是否完整" id="sub_topo-d1">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="475" y="466" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="恢复盘内连纤（按规划补做盘内连纤）" id="sub_topo-a2" risk_level="high" risk="涉及现场物理连纤，需人工二次确认">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#b85450;strokeWidth=3;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="485" y="646" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="执行拓扑刷新 / 网元同步" id="sub_topo-a3">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="826" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="搜索静态光层路径" id="sub_topo-a4">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="1006" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="能否搜索到静态路径并寻路成功" id="sub_topo-d2">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="475" y="1186" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="重新创建或修复业务并回检" id="sub_topo-a5">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="315" y="1366" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="转人工（附缺失的连纤位置与拓扑比对结果）" id="sub_topo-a6">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="655" y="1366" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障已解决（连纤恢复后寻路正常）" id="sub_topo-ok">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="315" y="1546" width="230" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障未解决（建议人工介入）" id="sub_topo-bad">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="645" y="1546" width="250" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="sub_topo-e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_topo-s" target="sub_topo-a1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_topo-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_topo-a1" target="sub_topo-d1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_topo-e2" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_topo-d1" target="sub_topo-a2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="605" y="615" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_topo-e3" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_topo-d1" target="sub_topo-a4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="735" y="615" /><mxPoint x="735" y="965" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_topo-e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_topo-a2" target="sub_topo-a3">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_topo-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_topo-a3" target="sub_topo-a4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="655" y="935" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_topo-e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_topo-a4" target="sub_topo-d2">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_topo-e7" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_topo-d2" target="sub_topo-a5">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="435" y="1345" /><mxPoint x="585" y="1345" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_topo-e8" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_topo-d2" target="sub_topo-a6">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="765" y="1345" /><mxPoint x="615" y="1345" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_topo-e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_topo-a5" target="sub_topo-ok">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_topo-e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_topo-a6" target="sub_topo-bad">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="pg-sub_res" name="子流程：残留电路与缓存清理">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="2166" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="子流程：残留电路与缓存清理" id="sub_res-t">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="60" y="40" width="760" height="26" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="来源：工单 JS20251013324900（端口残留 RS 电路）、JS20251224328291（残留 OMS 导致 OCH 搜不出）。本节步骤为该工单实证操作方法，标 [工单实证]，执行前需按现场版本确认参数与菜单可用性。" id="sub_res-nt">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#666666;" vertex="1" parent="1">
+            <mxGeometry x="60" y="76" width="900" height="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="开始：残留电路与缓存清理" id="sub_res-s">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="495" y="106" width="210" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="打开网管控制台（Ctrl+Shift+F12），在 unm2000settings 中新增 DeleteSdhRSAndMSEnable=true 并 Apply" id="sub_res-a1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="286" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="按现场实际业务 ID 查询残留业务" id="sub_res-a2">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="466" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="是否存在残留 RS / MS / OMS 业务" id="sub_res-d1">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="475" y="646" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="右键删除残留 RS / MS 业务" id="sub_res-a3" risk_level="high" risk="删除残留电路会影响相关业务，需人工二次确认">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#b85450;strokeWidth=3;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="485" y="826" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="在 unm2000settings 中删除 DeleteSdhRSAndMSEnable 参数并 Apply（恢复默认）" id="sub_res-a4">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="1006" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="删除对应 ODUK 业务" id="sub_res-a5" risk_level="high" risk="删除业务将中断相关电路，需人工二次确认">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#b85450;strokeWidth=3;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="485" y="1186" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="按顺序执行刷新（刷新工具 / reload）后重新反算" id="sub_res-a6">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="1366" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="残留是否已消除、修复是否成功" id="sub_res-d2">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="475" y="1546" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="转人工或转研发（附残留业务 ID、参数操作记录与截图）" id="sub_res-a7">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="315" y="1726" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障已解决（残留清理后修复成功）" id="sub_res-ok">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="655" y="1726" width="230" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障未解决（建议人工介入）" id="sub_res-bad">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="475" y="1906" width="250" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="sub_res-e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_res-s" target="sub_res-a1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_res-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_res-a1" target="sub_res-a2">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_res-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_res-a2" target="sub_res-d1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_res-e3" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_res-d1" target="sub_res-a3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="605" y="795" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_res-e4" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_res-d1" target="sub_res-a6">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="735" y="795" /><mxPoint x="735" y="1325" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_res-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_res-a3" target="sub_res-a4">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_res-e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_res-a4" target="sub_res-a5">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_res-e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_res-a5" target="sub_res-a6">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="655" y="1295" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_res-e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_res-a6" target="sub_res-d2">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_res-e9" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_res-d2" target="sub_res-ok">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="765" y="1705" /><mxPoint x="615" y="1705" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_res-e10" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_res-d2" target="sub_res-a7">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="435" y="1705" /><mxPoint x="585" y="1705" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_res-e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_res-a7" target="sub_res-bad">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="605" y="1835" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="pg-sub_sim" name="子流程：仿真修复与反算执行">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1806" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="子流程：仿真修复与反算执行" id="sub_sim-t">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="60" y="40" width="760" height="26" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="来源：工单 JS20250911323484（全环 16 波道中 8 个修复不了，呈 CE 成功 / CO 失败规律）、JS20250916323742（离散业务修复 OCH 正常、ODUK 失败）。" id="sub_sim-nt">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#666666;" vertex="1" parent="1">
+            <mxGeometry x="60" y="76" width="900" height="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="开始：仿真修复与反算执行" id="sub_sim-s">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="495" y="106" width="210" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="确定修复范围（全环 / 指定波道 / 指定网元）" id="sub_sim-a1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="286" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="执行离散业务反算（仿真修复）" id="sub_sim-a2">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="466" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="反算是否成功" id="sub_sim-d1">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="475" y="646" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="是否仅部分波道修复失败" id="sub_sim-d2">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="475" y="826" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="记录失败波道规律（如 CE1 成功、CO1 失败交替出现）" id="sub_sim-a3">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="1006" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="【子流程：修复失败分流】" id="sub_sim-sp_fail" link="data:page/id,pg-sub_fail">
+          <mxCell style="shape=process;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="1186" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="【子流程：ODUK / 电层修复失败】" id="sub_sim-sp_oduk" link="data:page/id,pg-sub_oduk">
+          <mxCell style="shape=process;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="1366" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障已解决（修复完成）" id="sub_sim-ok">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="655" y="1546" width="230" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障未解决（建议人工介入）" id="sub_sim-bad">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="305" y="1546" width="250" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="sub_sim-e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_sim-s" target="sub_sim-a1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_sim-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_sim-a1" target="sub_sim-a2">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_sim-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_sim-a2" target="sub_sim-d1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_sim-e3" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_sim-d1" target="sub_sim-d2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="605" y="795" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_sim-e4" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_sim-d1" target="sub_sim-sp_fail">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="745" y="795" /><mxPoint x="745" y="1145" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_sim-e5" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_sim-d2" target="sub_sim-a3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="605" y="975" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_sim-e6" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_sim-d2" target="sub_sim-ok">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="665" y="985" /><mxPoint x="465" y="985" /><mxPoint x="465" y="1505" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_sim-e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_sim-a3" target="sub_sim-sp_fail">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="655" y="1115" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_sim-e8" value="OCH 正常、ODUK 失败" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_sim-sp_fail" target="sub_sim-sp_oduk">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="605" y="1295" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_sim-e9" value="处置后修复成功" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_sim-sp_fail" target="sub_sim-ok">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="775" y="1295" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_sim-e10" value="处置后修复成功" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_sim-sp_oduk" target="sub_sim-ok">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="765" y="1475" /><mxPoint x="765" y="1515" /><mxPoint x="825" y="1515" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_sim-e11" value="处置后仍失败" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_sim-sp_oduk" target="sub_sim-bad">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="655" y="1495" /><mxPoint x="725" y="1495" /><mxPoint x="725" y="1515" /><mxPoint x="435" y="1515" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="pg-sub_fail" name="子流程：修复失败分流（搜索为空 / 超时 / 规律性失败）">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1806" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="子流程：修复失败分流" id="sub_fail-t">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="60" y="40" width="760" height="26" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="来源：工单 JS20250624319060（离散修复搜索结果弹窗为空，BOLP_E_OTN/BOLP_W_OTN 单盘端口协议变更）、JS20250911323484（反算搜索超时、割接场景未全覆盖）、JS20250808321765（算路超时）。" id="sub_fail-nt">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#666666;" vertex="1" parent="1">
+            <mxGeometry x="60" y="76" width="900" height="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="开始：修复失败分流" id="sub_fail-s">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="495" y="106" width="210" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="失败现象是搜索结果为空、反算搜索超时，还是部分波道规律性失败" id="sub_fail-d0">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="475" y="286" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="【子流程：算路超时与单站交叉拼接】" id="sub_fail-sp_route" link="data:page/id,pg-sub_route">
+          <mxCell style="shape=process;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="825" y="466" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="检查单盘端口协议是否变更（如 BOLP_E_OTN / BOLP_W_OTN）" id="sub_fail-ae1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="145" y="466" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="是否存在单盘端口协议变更" id="sub_fail-de">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="305" y="646" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="发起版本/补丁影响评估（由版本管理或研发确认适用补丁与加载方式）" id="sub_fail-ae2">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="315" y="826" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="按人工确认结论执行补丁加载与刷新" id="sub_fail-ae3" risk_level="high" risk="补丁加载属版本变更，须按人工确认结论执行并留回退预案">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#b85450;strokeWidth=3;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="315" y="1006" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="补丁加载后重新反算是否成功" id="sub_fail-dret">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="305" y="1186" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="检查割接场景是否被当前版本覆盖" id="sub_fail-at1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="655" y="646" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="当前版本是否覆盖该割接场景" id="sub_fail-dt">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="645" y="826" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="缩小修复范围分批执行反算" id="sub_fail-at2">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="655" y="1006" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="分批反算是否成功" id="sub_fail-dt2">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="645" y="1186" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="记录规律性失败波道（如 CE 成功 / CO 失败交替）" id="sub_fail-ap1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="466" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="提交研发做版本与场景优化（附波道规律；版本与补丁由研发确认）" id="sub_fail-ap2">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="655" y="1366" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障已解决（修复完成）" id="sub_fail-ok">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="315" y="1366" width="230" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障未解决（建议人工介入）" id="sub_fail-bad">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="475" y="1546" width="250" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="sub_fail-e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-s" target="sub_fail-d0">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e1" value="搜索结果为空" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-d0" target="sub_fail-ae1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="415" y="315" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e2" value="部分波道规律性失败" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-d0" target="sub_fail-ap1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-ae1" target="sub_fail-de">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="435" y="575" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e4" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-de" target="sub_fail-ae2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="435" y="795" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e5" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-de" target="sub_fail-bad">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="575" y="795" /><mxPoint x="575" y="1505" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-ae3" target="sub_fail-dret">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e7" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-dret" target="sub_fail-ok">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="375" y="1335" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e8" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-dret" target="sub_fail-bad">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="565" y="1335" /><mxPoint x="565" y="1495" /><mxPoint x="525" y="1495" /><mxPoint x="525" y="1515" /><mxPoint x="605" y="1515" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-at1" target="sub_fail-dt">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e10" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-dt" target="sub_fail-at2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="775" y="975" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e11" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-dt" target="sub_fail-ap2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="915" y="975" /><mxPoint x="915" y="1325" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-at2" target="sub_fail-dt2">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e13" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-dt2" target="sub_fail-ok">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="585" y="1215" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e14" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-dt2" target="sub_fail-ap2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="775" y="1335" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-ap1" target="sub_fail-ap2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="625" y="575" /><mxPoint x="625" y="1315" /><mxPoint x="825" y="1315" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-ap2" target="sub_fail-bad">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="665" y="1475" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-ae2" target="sub_fail-ae3">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e18" value="反算搜索超时" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-d0" target="sub_fail-sp_route">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="785" y="365" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_fail-e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_fail-sp_route" target="sub_fail-at1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="775" y="575" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="pg-sub_oduk" name="子流程：ODUK / 电层修复失败">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1626" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="子流程：ODUK / 电层修复失败" id="sub_oduk-t">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="60" y="40" width="760" height="26" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="来源：工单 JS20250916323742（破坏插点网元未配置电层路径，配置交叉后离散 ODUK 修复成功）。" id="sub_oduk-nt">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#666666;" vertex="1" parent="1">
+            <mxGeometry x="60" y="76" width="900" height="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="开始：ODUK / 电层修复失败" id="sub_oduk-s">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="495" y="106" width="210" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="确认 OCH 修复是否正常、ODUK 修复是否失败" id="sub_oduk-a1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="286" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="破坏插点或修复涉及网元是否已配置电层路径" id="sub_oduk-d1">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="475" y="466" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="在对应网元配置交叉（在光交叉单盘建好 OCH，再建 ODUK）" id="sub_oduk-a2" risk_level="high" risk="交叉配置影响在网业务，需人工二次确认">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#b85450;strokeWidth=3;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="485" y="646" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="重新修复 ODUK 是否成功" id="sub_oduk-d2">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="475" y="826" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="检查光交叉单盘 OCH / ODUK 与约束端口是否完整" id="sub_oduk-a3">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="315" y="1006" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="转人工（附网元、单盘、端口与交叉配置信息）" id="sub_oduk-a4">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="1186" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障已解决（ODUK 修复成功）" id="sub_oduk-ok">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="655" y="1006" width="230" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障未解决（建议人工介入）" id="sub_oduk-bad">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="475" y="1366" width="250" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="sub_oduk-e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_oduk-s" target="sub_oduk-a1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_oduk-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_oduk-a1" target="sub_oduk-d1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_oduk-e2" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_oduk-d1" target="sub_oduk-a2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="605" y="615" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_oduk-e3" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_oduk-d1" target="sub_oduk-a3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="665" y="625" /><mxPoint x="375" y="625" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_oduk-e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_oduk-a2" target="sub_oduk-d2">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_oduk-e5" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_oduk-d2" target="sub_oduk-ok">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="765" y="985" /><mxPoint x="615" y="985" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_oduk-e6" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_oduk-d2" target="sub_oduk-a3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="435" y="985" /><mxPoint x="585" y="985" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_oduk-e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_oduk-a3" target="sub_oduk-a4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="605" y="1115" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_oduk-e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_oduk-a4" target="sub_oduk-bad">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="pg-sub_route" name="子流程：算路超时与单站交叉拼接">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1806" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="子流程：算路超时与单站交叉拼接" id="sub_route-t">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="60" y="40" width="760" height="26" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="来源：工单 JS20250808321765（创建 10GE-LAN 业务中间经过 4 段 OCH，计算路由超过 10 分钟并报错；现网以单站交叉拼接方式创建业务）。" id="sub_route-nt">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#666666;" vertex="1" parent="1">
+            <mxGeometry x="60" y="76" width="900" height="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="开始：算路超时与单站交叉拼接" id="sub_route-s">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="495" y="106" width="210" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="确认计算路由是否超时或报错（如超过 10 分钟无结果）" id="sub_route-a1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="286" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="计算路由是否超时或报错" id="sub_route-d1">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="475" y="466" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="增加寻路约束后重新计算路由" id="sub_route-a2">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="646" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="重算是否成功" id="sub_route-d2">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="475" y="826" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="采用单站交叉拼接方式创建或修复业务" id="sub_route-a3" risk_level="high" risk="逐站下发交叉会影响在网业务，需人工二次确认">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#b85450;strokeWidth=3;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="485" y="1006" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="单站交叉拼接后业务是否正常" id="sub_route-d3">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="475" y="1186" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="转研发（界面电层寻路方案优化；版本与补丁由研发确认）" id="sub_route-a4">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="315" y="1366" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障已解决（业务创建 / 修复完成）" id="sub_route-ok">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="655" y="1366" width="230" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障未解决（建议人工介入）" id="sub_route-bad">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="475" y="1546" width="250" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="sub_route-e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_route-s" target="sub_route-a1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_route-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_route-a1" target="sub_route-d1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_route-e2" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_route-d1" target="sub_route-a2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="605" y="615" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_route-e3" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_route-d1" target="sub_route-a3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="745" y="615" /><mxPoint x="745" y="965" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_route-e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_route-a2" target="sub_route-d2">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_route-e5" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_route-d2" target="sub_route-ok">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="745" y="975" /><mxPoint x="745" y="1325" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_route-e6" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_route-d2" target="sub_route-a3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="655" y="975" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_route-e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_route-a3" target="sub_route-d3">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_route-e8" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_route-d3" target="sub_route-ok">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="765" y="1345" /><mxPoint x="615" y="1345" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_route-e9" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_route-d3" target="sub_route-a4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="435" y="1345" /><mxPoint x="585" y="1345" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_route-e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_route-a4" target="sub_route-bad">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="605" y="1475" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="pg-sub_ver" name="子流程：版本与补丁处理（人工确认）">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1626" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="子流程：版本与补丁处理（人工确认）" id="sub_ver-t">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="60" y="40" width="760" height="26" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="来源：9 份工单中多单的正式方案为版本/补丁类。按库内约定，本页不固化具体版本号、补丁号与案例号——一律先向研发/版本管理确认结论（是否为已知缺陷、适用版本与补丁、可否加载），再按人工确认结论执行。" id="sub_ver-nt">
+          <mxCell style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#666666;" vertex="1" parent="1">
+            <mxGeometry x="60" y="76" width="900" height="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="开始：版本与补丁处理（人工确认）" id="sub_ver-s">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="495" y="106" width="210" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="汇总现象与根因，向研发确认是否为已知缺陷及其处理结论" id="sub_ver-a1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="286" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="研发是否确认属于已知缺陷并给出处理结论（版本/补丁）" id="sub_ver-d1">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="475" y="466" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="按人工确认结论执行版本升级或补丁加载" id="sub_ver-a2" risk_level="high" risk="版本/补丁变更影响网管全局，需人工二次确认与回退预案">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#b85450;strokeWidth=3;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="485" y="646" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="按人工确认结论处置后，重新执行反算与修复并验证" id="sub_ver-a3">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="485" y="826" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="处置后是否解决" id="sub_ver-d2">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="475" y="1006" width="250" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="向研发提单（附现象与复现步骤，版本/补丁信息由研发确认）" id="sub_ver-a4">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="315" y="1186" width="230" height="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障已解决（升级后修复正常）" id="sub_ver-ok">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="655" y="1186" width="230" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="故障未解决（建议人工介入）" id="sub_ver-bad">
+          <mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="475" y="1366" width="250" height="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="sub_ver-e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_ver-s" target="sub_ver-a1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_ver-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_ver-a1" target="sub_ver-d1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_ver-e2" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_ver-d1" target="sub_ver-a2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="605" y="615" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_ver-e3" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_ver-d1" target="sub_ver-a4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="665" y="625" /><mxPoint x="375" y="625" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_ver-e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_ver-a2" target="sub_ver-a3">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_ver-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_ver-a3" target="sub_ver-d2">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_ver-e6" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_ver-d2" target="sub_ver-ok">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="765" y="1165" /><mxPoint x="615" y="1165" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_ver-e7" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_ver-d2" target="sub_ver-a4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="435" y="1165" /><mxPoint x="585" y="1165" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sub_ver-e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sub_ver-a4" target="sub_ver-bad">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="605" y="1295" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,146 @@
+{
+ "meta": {
+  "sop_id": "SOP-AU_AIS-管理单元告警指示处理",
+  "alarms": [
+   "AU_AIS"
+  ],
+  "title": "管理单元告警指示",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "6.5(源 PDF p148)",
+  "flow_pages": [
+   "AU_AIS-客户侧排查",
+   "AU_AIS-环回定位",
+   "AU_AIS-线路盘排查"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】查看 AU_AIS 告警，确认网元、机盘和定位信息，确认**检测点**（支路盘 Client 口还是线路盘 VSDH 端口）与业务流向。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "客户侧排查",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": false,
+   "source": "[原文 1]",
+   "escalate": false,
+   "actions": [
+    "- **适用**：客户侧（支路盘 Client 口）上报。",
+    "客户侧上报一定是**输入信号中包含 AU_AIS 信号或仪表插入了 AU_AIS**：检查客户侧设备输入信号中是否包含 AU_AIS 信号，**对客户端设备进行处理或取消仪表下插的 AIS**。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "逆流查高层告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "- **适用**：线路盘 VSDH 端口上报。",
+    "【网管】逆着业务流向，查找上游机盘对应 **RS 层、MS 层、AU 层是否存在高级别告警**：[[RLOS]]、[[RS_LOF]]、[[MS_AIS]]、[[AU_LOP]]、RS_EXC、[[MS_EXC]]、[[RS_SD]]、[[MS_SD]] 等，**按相关告警的处理步骤优先处理这些告警**（其中 7 个已有独立流程页可跳转；**RS_EXC 暂无独立流程页**，节点内承载处理，见告警原文）。"
+   ],
+   "criteria": [],
+   "branches": [
+    {
+     "if": "伴随告警处理后本告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "环回定位故障站点",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 3-4]",
+   "escalate": false,
+   "actions": [
+    "1. 逆着业务流找到**首个上报 AU_AIS 的机盘**，用环回方式判断本端还是上游故障：**用尾纤环回本端机盘光口信号**（环回时应注意光口接收功率在正常范围内），观察 AU_AIS 是否消失：",
+    "- **未消失** → 本端设备线路盘故障：更换光模块（如该盘支持可插拔光模块）或更换本端线路盘。",
+    "- **消失** → 排除本端故障，转上游定位。",
+    "2. **重复环回法定位产生站点**：对上游站点线路盘进行环回（同样注意收光功率），观察告警是否消失：",
+    "- **消失** → 排除该上游站点故障（含其客户侧设备）。",
+    "- **未消失** → 判断为该站点线路盘故障：更换光模块（如支持可插拔）或更换线路盘。"
+   ],
+   "criteria": [
+    "环回点告警消失情况"
+   ],
+   "branches": [
+    {
+     "if": "环回点告警消失情况",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "定位并换件后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "环回定位+换件后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[运维补充, 原文步骤 4 换件为末步]`",
+  "handoff": [
+   "网元名/ID、检测点（Client 口/VSDH 端口）、业务流上游站点链",
+   "高层告警排查结果、各站环回点与告警消失情况、换件情况（备件型号）"
+  ]
+ },
+ "verification": [
+  "【网管】AU_AIS 告警已消除。",
+  "`[运维补充]` 对端 HP_RDI 回告一并确认消除。",
+  "【网管】VC4 通道业务恢复。",
+  "`[运维补充]` 环回已拆除、链路复原，持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 5,
+  "appendix_lines": 16,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-FLEXE_GIDM",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "e23fc6f2e654fbb1",
+   "actions": [
+    "1. 登录查询 **FLEXE_GIDM 告警**，确认上报该告警的**网元、机盘及定位信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "af1d49a251b57185",
+   "actions": [
+    "1. 在网管上**分别检查本端和对端网元对接的FlexE物理接口的“Group Num开销配置”是否一致**。若不一致，**请修改为一致**。以下图为例，本端接口flexe-50g 0/1/0/4的“Group Num开销配置”为1，那么与flexe-50g 0/1/0/4对接的对端网元的FlexE物理接口，其“Group Num开销配置”也应设置为1。"
+   ]
+  }
+ }
+}

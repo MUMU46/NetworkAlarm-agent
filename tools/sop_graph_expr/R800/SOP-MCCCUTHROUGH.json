@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-MCCCUTHROUGH",
+ "generated_at": "2026-09-13 17:12:56",
+ "units": {
+  "4-A": {
+   "hash": "0c10a4d8b356f25c",
+   "actions": [
+    "1. 通过查询 MCCCUTHROUGH 告警，**确认**触发该告警的网元、单盘及接口等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "89173f63b4226832",
+   "actions": [
+    "1. 开启应用层的MCC接收通道。操作完成后，若告警依然存在，➔步骤3。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-MAC_FLAPPING-R800",
+ "generated_at": "2026-09-13 17:12:56",
+ "units": {
+  "4-A": {
+   "hash": "ca7280bc2f3bc3e7",
+   "actions": [
+    "1. 依据**漂移日志**分析查看产生漂移的**原因**，可能是**成环**或**遭到攻击**。"
+   ]
+  }
+ }
+}

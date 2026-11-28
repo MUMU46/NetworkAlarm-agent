@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-RING_OAM_RDI_W_E",
+ "generated_at": "2026-09-13 17:12:33",
+ "units": {
+  "4-A": {
+   "hash": "641f026fee542240",
+   "actions": [
+    "1. 进入, 查看产生 **RING_OAM_RDI_W/E** 告警的网元及环信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "c51739286996c19d",
+   "actions": [
+    "1. 检查对端站点是否出现 **RING_OAM_LOC_W/E** 告警。若是，参考 **RING_OAM_LOC_W/E** 告警处理；若告警仍存在，➔**步骤3**。若否，➔**步骤3**。"
+   ]
+  }
+ }
+}

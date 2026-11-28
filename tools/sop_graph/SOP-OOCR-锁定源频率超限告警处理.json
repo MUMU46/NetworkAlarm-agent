@@ -1,0 +1,172 @@
+{
+ "meta": {
+  "sop_id": "SOP-OOCR-锁定源频率超限告警处理",
+  "alarms": [
+   "OOCR"
+  ],
+  "title": "锁定源频率超过锁定范围",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.169(源 PDF p336)",
+  "flow_pages": [
+   "OOCR-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管系统查看 OOCR 告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查网管外部时钟源配置",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【网管】检查网管配置，**确认配置的外部时钟源相关参数正确**。"
+   ],
+   "criteria": [
+    "配置正确且告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "配置正确且告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查外时钟源频率并处理",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【网管+下站】检查产生告警的时钟盘的**外时钟源频率是否正常**；异常则**更换外时钟源或调整外时钟源频率**。"
+   ],
+   "criteria": [
+    "频率恢复正常且告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "频率恢复正常且告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "【下站】**更换告警机盘**（时钟盘时钟模块故障场景；备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "更换后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换告警机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 5]`",
+  "handoff": [
+   "网元名/ID、告警机盘（时钟盘）槽位、外部时钟源配置参数",
+   "配置核查/频率测量结果、更换外时钟源/换盘情况（备件型号、处理后现象）"
+  ]
+ },
+ "verification": [
+  "【网管】OOCR 告警已消除。",
+  "`[运维补充]` 伴随的 REF_SWITCH 一并确认消除。",
+  "【网管】时钟盘恢复锁定状态（脱离保持状态）。",
+  "`[运维补充]` 无丢包/误码类衍生告警，持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 14,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

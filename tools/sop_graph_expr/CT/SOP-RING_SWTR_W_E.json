@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-RING_SWTR_W_E",
+ "generated_at": "2026-09-13 17:12:33",
+ "units": {
+  "4-A": {
+   "hash": "86c0a3ff9c882a20",
+   "actions": [
+    "1. 恢复时间超时之后，告警将自动清除，无需进行任何处理。"
+   ]
+  }
+ }
+}

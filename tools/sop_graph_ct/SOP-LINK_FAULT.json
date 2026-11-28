@@ -1,0 +1,191 @@
+{
+ "meta": {
+  "sop_id": "SOP-LINK_FAULT",
+  "alarms": [
+   "LINK_FAULT"
+  ],
+  "title": "EFM链路故障告警",
+  "severity": "主要",
+  "severity_raw": "主要",
+  "source": "(源 PDF p217)",
+  "flow_pages": [
+   "CT-LINK_FAULT-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 LINK_FAULT 告警，确定产生该告警的网元、机盘和定位信息。 `[运维补充]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "在网管上检查对端网元是否存在相关光模块或机盘告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 在网管上检查对端网元是否存在相关光模块或机盘告警。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "优先清除光模块和机盘的告警后",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 若存在，优先清除光模块和机盘的告警后，查看本告警是否清除。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查光纤或电缆是否存在故障",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 若告警未清除，检查光纤或电缆是否存在故障。更换故障的光纤或电缆后， 查看告警是否清除。 u 排查对端端口是否故障。 1) 在网管上查看对端端口是否存在EFM_LOS或LINK_LOS告警。 2) 若存在，优先清除这些告警后，查看本告警是否清除。 u 若告警仍存在，联系烽火通信售后维护工程师。"
+   ],
+   "criteria": [
+    "该步执行后回检告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后回检告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "存在上述告警",
+     "to": [],
+     "to_sop": [
+      "EFM_LOS",
+      "LINK_LOS"
+     ]
+    },
+    {
+     "if": "处理后本告警已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "处理后本告警仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 联系**烽火通信售后维护工程师**。 `[运维补充]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、LINK_FAULT 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】LINK_FAULT 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 12,
+  "appendix_lines": 7,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

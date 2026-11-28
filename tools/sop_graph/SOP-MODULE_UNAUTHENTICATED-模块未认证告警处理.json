@@ -1,0 +1,89 @@
+{
+ "meta": {
+  "sop_id": "SOP-MODULE_UNAUTHENTICATED-模块未认证告警处理",
+  "alarms": [
+   "MODULE_UNAUTHENTICATED"
+  ],
+  "title": "模块未认证",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "6.150(源 PDF p300)",
+  "flow_pages": [
+   "MODULE_UNAUTHENTICATED-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管查看告警，确定产生该告警的**机盘和光模块**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "更换为烽火认证光模块",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 【下站】检查告警的光模块是否为**烽火认证**的光模块。",
+    "2. 否：将告警的光模块**更换为烽火认证的光模块**，**请勿使用第三方的光模块**。",
+    "3. 是：进入第 7 节升级兜底。`[原文 3]`"
+   ],
+   "criteria": [
+    "更换后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换认证模块后（或光模块本身已认证）告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 3]`",
+  "handoff": [
+   "网元名/ID、告警机盘、光模块型号/厂商、更换情况"
+  ]
+ },
+ "verification": [
+  "【网管】MODULE_UNAUTHENTICATED 告警已消除。",
+  "【网管】告警消失且不复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 1,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 3,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

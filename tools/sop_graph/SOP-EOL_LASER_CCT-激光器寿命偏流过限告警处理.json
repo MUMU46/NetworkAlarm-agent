@@ -1,0 +1,172 @@
+{
+ "meta": {
+  "sop_id": "SOP-EOL_LASER_CCT-激光器寿命偏流过限告警处理",
+  "alarms": [
+   "EOL",
+   "LASER_CCT"
+  ],
+  "title": "激光器寿命 / 激光器偏置电流过限",
+  "severity": "次要",
+  "severity_raw": "EOL 未标 / LASER_CCT 次要",
+  "source": "6.47(源 PDF p192) / 6.92(源 PDF p246)",
+  "flow_pages": [
+   "EOL/LASER_CCT-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 EOL / LASER_CCT 告警。\n2. 确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查站点环境温度",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【网管+下站】检查告警机盘所在站点**环境温度**是否正常。如果环境温度过高或过低，**改善设备运行环境**。",
+    "> 详见公共子流程 `公共-环境温度/制冷检查`。"
+   ],
+   "criteria": [
+    "环境改善后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "环境改善后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "插拔告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【下站】**插拔告警机盘**（重新插紧确认）。"
+   ],
+   "criteria": [
+    "插拔后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "插拔后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换光模块或更换机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "确认告警光模块或机盘故障。**若光模块支持插拔，则更换光模块；否则直接更换机盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "换件后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "换件后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "换光模块/换机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 5]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、环境温度、插拔/换件情况（备件型号）"
+  ]
+ },
+ "verification": [
+  "【网管】EOL / LASER_CCT 告警已消除。",
+  "【网管】激光器工作状态恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 12,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

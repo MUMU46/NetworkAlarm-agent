@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-OAM_CFG_EXC",
+ "generated_at": "2026-09-13 17:12:31",
+ "units": {
+  "4-A": {
+   "hash": "46ee695524ccfcdd",
+   "actions": [
+    "1. 进入查看 OAM_CFG_EXC 告警，**确认产生该告警的机盘**。"
+   ]
+  },
+  "4-B": {
+   "hash": "8f91a06c182c91a8",
+   "actions": [
+    "1. 删除该机盘上**超出规格**的OAM配置，或**更换**大容量业务盘。"
+   ]
+  }
+ }
+}

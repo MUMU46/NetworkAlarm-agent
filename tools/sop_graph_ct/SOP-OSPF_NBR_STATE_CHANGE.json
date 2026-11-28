@@ -1,0 +1,265 @@
+{
+ "meta": {
+  "sop_id": "SOP-OSPF_NBR_STATE_CHANGE",
+  "alarms": [
+   "OSPF_NBR_STATE_CHANGE"
+  ],
+  "title": "手册未给中文名",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "(源 PDF p300)",
+  "flow_pages": [
+   "CT-OSPF_NBR_STATE_CHANGE-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看OSPF_NBR_STATE_CHANGE告警，确认产生告警的网元、机盘、 线路和邻居ip等信息。 若是正常的拓扑调整上报该告警，则无需处理。 若发现告警网元与邻居网元出现网管监控不畅、同时MCC端口又上报该告警则按如下步骤处理。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看OSPF_NBR_STATE_CHANGE告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看OSPF_NBR_STATE_CHANGE告警，确认产生告警的网元、机盘、 线路和邻居ip等信息。 若是正常的拓扑调整上报该告警，则无需处理。 若发现告警网元与邻居网元出现网管监控不畅、同时MCC端口又上报该告警则按如下步骤处理。"
+   ],
+   "criteria": [
+    "是否属于原文所述的正常/预期场景"
+   ],
+   "branches": [
+    {
+     "if": "是否属于原文所述的正常/预期场景",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "属于原文所述正常场景（见操作内容）",
+     "to": [
+      "END_NOP"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "非预期且处置后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "处置后未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "通过网管或命令行方式",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 通过网管或命令行方式，在邻居端口状态监视中查看是否能检测到连接问题网元的端口。 是：将接口的物理状态设置为UP或者修改接口IP地址。操作后，若告警仍存在，➔步骤6。 否：➔步骤3。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "将接口的物理状态设置为UP或者修改接口IP地址。操作后，若告警仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "排查链路问题",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 排查链路问题，需要检查以下情况： 检查端口的状态，收发包的性能情况，收发光功率是否正常，有无出现 RLOS、LINK_LOS、FCS、CRC、激光器失效、激光器软关断等告警； 检查PTN设备的配置情况，接口的模式NNI，接口的模式MPLSTP控制字为 0x7ffa； 检查本端设备机盘和远端设备机盘的ACT灯是否正常闪烁。 解决该问题后，故障仍存在，➔步骤4。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "解决该问题后，故障仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "邻居的状态卡在2-way",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 若邻居的状态卡在2-way，则在采用网线互通的情况下，检查所有站点以太网的优先级，正常情况下，不应均设置为0。修改以太网优先级后，故障仍存在，➔ 步骤5。 在网管上修改以太网优先级：进入网元IP远程配置界面，找到对应的优先级选中框，勾选即为设置以太网优先级为1，不勾选即为设置以太网优先级为0。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "修改以太网优先级后，故障仍存在",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "检查是否MTU配置问题",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤5]",
+   "escalate": false,
+   "actions": [
+    "1. 检查是否MTU配置问题。 检查设备机盘端口的MTU设置（如CiTRANS 640的交叉盘MTU设置过小， 在网络规模过大的时候会出现MCC OSPF问题，建议修改该MTU 值为2000 下载，再修改为2048再下载）。 存在中间传输通道（如OTN或SDH）的情况下，检查并确认中间传输通道的MTU值。 检查是否出现鸳鸯纤（即1号站的1端口的TX接的2号站的2端口的RX，而1 号站的1端口的RX接的2号站的3端口的TX）。 解决上述问题后，故障仍存在，➔步骤6。"
+   ],
+   "criteria": [
+    "是否MTU配置问题"
+   ],
+   "branches": [
+    {
+     "if": "是否MTU配置问题",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "解决上述问题后，故障仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、OSPF_NBR_STATE_CHANGE 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】OSPF_NBR_STATE_CHANGE 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 5,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 17,
+  "appendix_lines": 9,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

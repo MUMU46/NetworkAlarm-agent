@@ -1,0 +1,155 @@
+{
+ "meta": {
+  "sop_id": "SOP-STM_CAPACITY_LOW-STM容量不足告警处理",
+  "alarms": [
+   "STM4_CAPACITY_LOW",
+   "STM16_CAPACITY_LOW",
+   "STM64_CAPACITY_LOW"
+  ],
+  "title": "STM-N 容量不足",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "6.287 / 6.288 / 6.289(源 PDF p496/p497/p498)",
+  "flow_pages": [
+   "STM容量不足-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看告警，确认产生该告警的**网元、机盘和定位信息**（及容量不足的速率档）。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "规划迁址",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "将对应速率（STM4/STM16/STM64）的 SDH/VSDH 接口，**规划到其他资源富裕的单盘上**。"
+   ],
+   "criteria": [
+    "迁址后告警是否消除（后续可正常新增接口）"
+   ],
+   "branches": [
+    {
+     "if": "迁址后告警是否消除（后续可正常新增接口）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "小速率端口增删释放碎片",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "查看单盘 **SDH 资源状态**，对部分小速率端口进行**增加、删除操作，通过人为释放碎片**的方式来满足大速率接口配置。",
+    "- **注意**：`[原文 注意]` **此操作存在风险，请谨慎使用**（影响所增删端口的存量业务 `[运维补充]`）。"
+   ],
+   "criteria": [],
+   "branches": [
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "单盘冷启动",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "进行**单盘冷启动，释放部分碎片**。",
+    "- **注意**：`[原文 注意]` **此操作存在风险，请谨慎使用**（冷启动期间该单盘业务中断 `[运维补充]`）。"
+   ],
+   "criteria": [],
+   "branches": [
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "单盘冷启动后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 5]`",
+  "handoff": [
+   "网元名/ID、告警机盘、目标接口速率、单盘 SDH 资源状态",
+   "迁址/端口增删/冷启动执行记录与结果"
+  ]
+ },
+ "verification": [
+  "【网管】对应 STM-N 容量不足告警已消除，可正常新增目标速率接口。",
+  "【网管】存量 SDH/VSDH 接口业务正常。",
+  "`[运维补充]` 冷启动/增删操作后确认单盘状态与业务恢复。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 7,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

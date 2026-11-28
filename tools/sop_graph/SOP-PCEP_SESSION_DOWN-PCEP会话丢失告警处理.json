@@ -1,0 +1,211 @@
+{
+ "meta": {
+  "sop_id": "SOP-PCEP_SESSION_DOWN-PCEP会话丢失告警处理",
+  "alarms": [
+   "PCEP_SESSION_DOWN"
+  ],
+  "title": "PCEP 会话状态丢失",
+  "severity": "主要",
+  "severity_raw": "主要",
+  "source": "6.204(源 PDF p391)",
+  "flow_pages": [
+   "PCEP_SESSION_DOWN-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】确认 PCEP 会话中断的 PCE 与 PCC 范围（单网元还是多网元，判断影响面）。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "网络连接检查",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": false,
+   "source": "[原文 1]",
+   "escalate": false,
+   "actions": [
+    "检查 **PCE 与 PCC 之间网络连接，确保设备网线连接正常**。"
+   ],
+   "criteria": [
+    "连接恢复后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "连接恢复后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "重启 PCE 服务器",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "**重启 PCE 服务器**，确保 PCE 服务器运行正常。"
+   ],
+   "criteria": [
+    "重启后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "重启后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "信令交互状态检查",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "检查 **PCE 与 PCC 之间的通讯状态，确保信令交互正常**。"
+   ],
+   "criteria": [
+    "信令恢复后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "信令恢复后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "PCE 进程检查",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "检查 **PCE 进程，确保工作状态正常**（异常则恢复进程 `[运维补充]`）。"
+   ],
+   "criteria": [
+    "进程正常后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "进程正常后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "PCE 进程检查后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 5]`",
+  "handoff": [
+   "PCE 服务器信息、受影响 PCC 清单、网络连接与重启记录、进程状态"
+  ]
+ },
+ "verification": [
+  "【网管】PCEP_SESSION_DOWN 告警已消除，会话重建。",
+  "【网管】PCE 与 PCC 通信恢复正常（可正常下发/计算业务）。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 4,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 12,
+  "appendix_lines": 12,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

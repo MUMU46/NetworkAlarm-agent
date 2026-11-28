@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-VP_MMG",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "afc1b6492fe4c7a8",
+   "actions": [
+    "1. 进入网管, 查看产生VP_MMG告警的机盘所在的网元、线路等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "170babcad3f1cf3c",
+   "actions": [
+    "1. 检查本端MEG配置是否与对端保持一致。 若一致：➔步骤3。 若不一致：依据工程规划，修改对应的MEG-ICC或MEG-UMC信息，确保本端MEG配置与对端一致。若修改后告警依然存在，➔步骤3。"
+   ]
+  }
+ }
+}

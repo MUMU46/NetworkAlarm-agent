@@ -1,0 +1,267 @@
+{
+ "meta": {
+  "sop_id": "SOP-PTP_CLOCK_UNLOCK",
+  "alarms": [
+   "PTP_CLOCK_UNLOCK"
+  ],
+  "title": "手册未给中文名",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "(源 PDF p319)",
+  "flow_pages": [
+   "CT-PTP_CLOCK_UNLOCK-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看PTP_CLOCK_UNLOCK告警，确认产生告警的机盘、网元等信息。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看PTP_CLOCK_UNLOCK告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看PTP_CLOCK_UNLOCK告警，确认产生告警的机盘、网元等信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "进入告警网元的网元管理器",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 进入告警网元的网元管理器，选择“高级”＞“状态命令行”＞“接口状态”， 检查端口工作状态是否正常。 是：➔步骤3。 否：检查端口配置或更换告警机盘。操作后，若告警仍存在，➔步骤3。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "不正常（检查端口配置或更换告警机盘后仍存在）",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "是",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查报文是否有丢失告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 检查报文是否有丢失告警，清除报文丢失告警。操作后，若告警仍存在，➔步骤4。"
+   ],
+   "criteria": [
+    "报文是否有丢失告警"
+   ],
+   "branches": [
+    {
+     "if": "报文是否有丢失告警",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "操作后，若告警仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "检查线路连接是否正常",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 检查线路连接是否正常。 是：➔步骤5。 否：更换故障的网线或光纤，操作后，若告警仍存在，➔步骤5。"
+   ],
+   "criteria": [
+    "线路连接是否正常"
+   ],
+   "branches": [
+    {
+     "if": "线路连接是否正常",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "action": "【网管】更换故障的网线或光纤，重新配置后回检（仍存在 → 步骤 4-E）",
+     "to": [],
+     "to_sop": [],
+     "fallback": [
+      "4-E"
+     ]
+    },
+    {
+     "if": "是",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "检查告警节点的频率锁定情况",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤5]",
+   "escalate": false,
+   "actions": [
+    "1. 检查告警节点的频率锁定情况，确认正常。操作后，若告警仍存在，➔步骤6。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "操作后，若告警仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、PTP_CLOCK_UNLOCK 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】PTP_CLOCK_UNLOCK 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 5,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 17,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

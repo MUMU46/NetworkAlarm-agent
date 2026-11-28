@@ -1,0 +1,157 @@
+{
+ "meta": {
+  "sop_id": "SOP-LINK_CRC_LIMIT-链路CRC越限",
+  "alarms": [
+   "LINK_CRC_LIMIT"
+  ],
+  "title": "链路CRC越限",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "6.100（源 PDF p252）",
+  "flow_pages": [
+   "LINK_CRC_LIMIT-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 LINK_CRC_LIMIT 告警。`[原文 步骤1]`\n2. 确定**产生该告警的网元、机盘和相关信息**（定位到具体机盘槽位）。`[原文 步骤1]`\n3. 确认告警为**当前持续告警**（排除历史告警），记录告警产生时间。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "清除网元性能观察 15 分钟回检",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】**清除当前网元性能**（重置性能计数，重新开始统计）。`[原文 步骤2]`",
+    "2. **观察 15 分钟**后，再查看网管是否还会上报 LINK_CRC_LIMIT 告警。`[原文 步骤2]`"
+   ],
+   "criteria": [
+    "观察 15 分钟后 LINK_CRC_LIMIT 是否仍上报。"
+   ],
+   "branches": [
+    {
+     "if": "观察 15 分钟后 LINK_CRC_LIMIT 是否仍上报",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "不再上报",
+     "to": [
+      "VERIFY"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍上报",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "拔插或更换单盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 【下站】对**出现告警的单盘**执行**拔插**（重新插拔，恢复单盘与背板的接触）。`[运维补充]` 拔插前做好防静电与业务中断授权；拔插后等待单盘重新启动稳定。",
+    "2. 【网管】回检 LINK_CRC_LIMIT 是否消除。若**拔插后告警仍存在**，则【下站】**更换出现告警的单盘**（用与在用型号一致的备件替换）。`[原文 步骤3]`"
+   ],
+   "criteria": [
+    "拔插或更换单盘后 LINK_CRC_LIMIT 是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "拔插或更换单盘后 LINK_CRC_LIMIT 是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "告警消除",
+     "to": [
+      "VERIFY"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "告警仍存在（拔插与更换均无效）",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "子框背板问题升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 步骤4]",
+   "escalate": true,
+   "actions": [
+    "判定为**子框背板可能存在问题**，联系**烽火通信售后维护工程师**处理。`[原文 步骤4]`"
+   ],
+   "criteria": [],
+   "branches": [
+    {
+     "if": "进入第 7 节升级与兜底，按交付清单提交信息",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "步骤 4-A、4-B 全部排查完毕，LINK_CRC_LIMIT 告警**仍存在**（拔插与更换单盘均无效）→ 判定**子框背板可能存在问题**，联系**烽火通信售后维护工程师**。`[原文 步骤4]`",
+  "handoff": [
+   "网元名/ID、机盘槽位、告警产生时间",
+   "是否近期有过开关电 / 插拔单盘操作（用于印证原因1）",
+   "已执行排查：清除性能观察 15 分钟结果、单盘拔插/更换情况及结果",
+   "怀疑子框背板问题的依据（换盘后告警仍存在）",
+   "相关性能 / 告警截图"
+  ]
+ },
+ "verification": [
+  "【网管】LINK_CRC_LIMIT 告警已消除（当前告警中无此条）。",
+  "`[运维补充]` 该告警原文无定义的伴随告警；若执行过程中曾出现并存的其他告警，一并确认消除。",
+  "【网管】查询产生告警的机盘业务性能（CRC 误码、丢包、性能事件）恢复正常。"
+ ],
+ "side_paths": "> **本告警不适用。** LINK_CRC_LIMIT 是背板侧高速数据链路 CRC 越限，根因限定在「单盘上电瞬态」或「单盘与背板连接/子框背板」，不涉及线路侧 OTN 误码、多波分波或光纤中断，原文无多波/线路故障分支，**不涉及附录 D 线路排查**。>> `[运维补充]` 若同一网元多机盘同时上报 LINK_CRC_LIMIT 且伴随其他层告警，应结合实际拓扑判断是否为子框背板公共故障（直接走步骤 4-C 升级售后）或转相关告警 SOP，不在本 SOP 内展开。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 7,
+  "appendix_lines": 15,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

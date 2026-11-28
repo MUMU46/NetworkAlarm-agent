@@ -1,0 +1,24 @@
+# 告警故障处理系统 systemd 服务模板
+# 安装: sudo cp deploy/sop-web.service /etc/systemd/system/sop-web.service
+#       sudo systemctl daemon-reload && sudo systemctl enable --now sop-web
+[Unit]
+Description=Alarm Fault Handling System (OTN/FonsWeaver SOP wizard)
+After=network.target
+
+[Service]
+Type=simple
+# 按实际部署路径修改; 工作目录必须是仓库根 (读 tools/sop_graph 数据)
+WorkingDirectory=/opt/drawio
+ExecStart=/usr/bin/python3 tools/sop_web.py --host 0.0.0.0 --port 8600 --no-open --token ${SOP_WEB_TOKEN}
+Environment=SOP_WEB_TOKEN=CHANGE_ME_STRONG_TOKEN
+# 环境变量配置 LLM (可选; 不配则自然语言输入走正则回退)
+# Environment=LLM_API_KEY=...
+# Environment=LLM_BASE_URL=http://127.0.0.1:1234
+# Environment=LLM_MODEL=gemma-4-e4b@q4_k_m
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,114 @@
+{
+ "meta": {
+  "sop_id": "SOP-FRAME_TYPE_MISMATCH-框类型不匹配告警处理",
+  "alarms": [
+   "FRAME_TYPE_MISMATCH"
+  ],
+  "title": "框类型不匹配",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.84（源 PDF p230）",
+  "flow_pages": [
+   "单盘脱管/通信异常排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "通过网管系统查看告警，确认产生该告警的网元、机盘和定位信息。`[原文 步骤1]`",
+  "routing": [
+   [
+    "分支",
+    "判断",
+    "去向"
+   ],
+   [
+    "机盘不适配",
+    "机盘型号与子框类型不匹配",
+    "→ 步骤 4-1（更换适配机盘）"
+   ]
+  ],
+  "record": [
+   "记录告警机盘、子框 SYS ID 与机盘支持 SYS ID",
+   "`[运维补充]` 记录该槽位业务（更换机盘影响）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "机盘不适配 / 机盘型号与子框类型不匹配",
+    "to": "4-1"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "更换为适配的机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "更换为子框类型适配的机盘。"
+   ],
+   "criteria": [
+    "更换后告警消除 → 结束；仍存在 → 步骤 4-2。"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 步骤3]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换适配机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 步骤3]`",
+  "handoff": [
+   "网元名/ID、告警机盘、子框 SYS ID 与机盘支持 SYS ID",
+   "换盘记录"
+  ]
+ },
+ "verification": [
+  "【网管】FRAME_TYPE_MISMATCH 告警已消除。",
+  "【网管】机盘支持 SYS ID 与子框一致。",
+  "【网管】该槽位业务恢复，持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 2,
+  "appendix_lines": 12,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-VP_LCK-R800",
+ "generated_at": "2026-09-13 17:13:03",
+ "units": {
+  "4-A": {
+   "hash": "3479f75aabd954ad",
+   "actions": [
+    "1. LCK帧用于MEP向相邻的客户层MEP主动通告其存在计划内的管理或诊断行为，因此本告警无需处理。"
+   ]
+  }
+ }
+}

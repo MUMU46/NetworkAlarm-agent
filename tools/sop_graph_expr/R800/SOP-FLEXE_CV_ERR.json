@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-FLEXE_CV_ERR",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "86af9008aaa015c8",
+   "actions": [
+    "1. 在网管中查看 FLEXE_CV_ERR 告警，确认该告警对应的**网元、机盘及定位信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "c3fe7502219d680d",
+   "actions": [
+    "1. 检查源网元与宿网元的 SAPI、DAPI 配置是否一致，如不一致，需将其修改为一致。配置规则如下： u 源网元的“CV SAPI”须与宿网元的“CV DAPI”保持一致； u 源网元的“CV DAPI”须与宿网元的“CV SAPI”保持一致。"
+   ]
+  }
+ }
+}

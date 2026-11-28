@@ -1,0 +1,89 @@
+{
+ "meta": {
+  "sop_id": "SOP-COMFAIL-单盘通信中断",
+  "alarms": [
+   "COMFAIL"
+  ],
+  "title": "单盘通信中断",
+  "severity": "未标注",
+  "severity_raw": "未标",
+  "source": "3.23(源 PDF p103)",
+  "flow_pages": [
+   "FW-COMFAIL-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 COMFAIL 告警，确定产生该告警的网元、单盘和定位信息。 `[运维补充]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看COMFAIL告警",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看COMFAIL告警，确定是单块机盘还是多块机盘上报此告警。 单块机盘上报此告警：重新拔插告警机盘，若告警仍存在，更换告警机盘。 多块机盘上报此告警：查看EMU盘工作是否正常，有无异常告警，机框是否故障。发现异常需更换EMU盘或机框。"
+   ],
+   "criteria": [
+    "该步执行后回检告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后回检告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "action": "执行【更换告警机盘】后回检（仍存在 → 进入**第 7 节 升级兜底**）",
+     "to": [],
+     "to_sop": [],
+     "fallback": [
+      "END_ESCALATE"
+     ]
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 若告警仍存在，联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、单盘/槽位、线路号、COMFAIL 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】COMFAIL 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 1,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 3,
+  "appendix_lines": 7,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

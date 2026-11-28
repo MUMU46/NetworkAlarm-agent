@@ -1,0 +1,3551 @@
+{
+ "SOP-AIS-告警指示信号": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 6
+    },
+    "cycles": 5,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-ALN_ERR-对齐错误过限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 5
+    },
+    "cycles": 2,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-APS_MISMATCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 6
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-AU_AIS-管理单元告警指示": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 14,
+    "terms": {
+     "END_OK": 11,
+     "END_ESCALATE": 3
+    },
+    "cycles": 8,
+    "states": 12
+   }
+  ]
+ },
+ "SOP-AU_LOP-管理单元指针丢失": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 15,
+    "terms": {
+     "END_OK": 12,
+     "END_ESCALATE": 3
+    },
+    "cycles": 0,
+    "states": 12
+   }
+  ]
+ },
+ "SOP-AU_NPJE_ALARM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-AU_PPJE_ALARM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-BACKUP_DOWN-备用失效": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-BACKUP_FAULT-备用故障": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 2,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-BCS-广播风暴抑制": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-BKIP_ERR-备用IP地址非法": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-BOARD_ERR-盘数据错误": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 5
+    },
+    "cycles": 1,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-BRIDGE-桥接": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 5,
+     "END_NOP": 2
+    },
+    "cycles": 5,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-BW_LIMIT-限速启动": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-CARD_ABSENT-盘不在位": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-CARD_SWITCH-盘主、备切换": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-CARD_TCT-盘温过高": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-CASETEMP": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-CC_FAIL-控制信道故障": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-CES_LOFS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 2
+    },
+    "cycles": 2,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-CFG_MISMATCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-CFG_MISMATH-配置失配": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-CFG_NOT_SAVE": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-COMEBRK-模块通信中断": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-COMFAIL-单盘通信中断": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 3,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-COMMUN_FAIL-通信错误": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-COM_ABN-通道异常告警": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-CONTEXT_PACKET_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-CPU_USE_PER_OVER": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 6
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-CRC_ERR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-DBL_FAIL-数据链路故障": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-DCCABORT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-DCCCUTTHROUGH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-DCCDISABLE": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-DCVOLDOWN-直流电压过低告警": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-DCVOLOVER-直流电压过高告警": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-DISK_EOL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-DISK_USE_PER_OVER": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-E1_AIS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-E1_CASMFL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-E1_CRC": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-E1_ES_LIMIT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-E1_FREQ_LIMIT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-E1_LOF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-E1_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-E1_RDI": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-E1_RMFAI": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-EYESAFE-眼保护告警": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-FAIL-单元盘故障（本盘": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 1,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-FANALAM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-FANALM-风扇告警": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-FCS_ERR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_ESCALATE": 3,
+     "END_OK": 6
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-FEC_C_SD": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 7
+    },
+    "cycles": 2,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-FEC_D_SD": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 7
+    },
+    "cycles": 2,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-FF_LOS-公平报文丢失": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-FORCE_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-GFP_CSF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 6
+    },
+    "cycles": 3,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-GFP_EXIM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_ESCALATE": 3,
+     "END_OK": 6
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-GFP_LFD": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_ESCALATE": 3,
+     "END_OK": 6
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-GFP_LOF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-GFP_OOF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-GFP_PTIM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_ESCALATE": 3,
+     "END_OK": 6
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-GFP_UPM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_ESCALATE": 3,
+     "END_OK": 6
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-HALF_DUPLEX-半双工工作告警": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-HP_AIS-高阶通道告警指示": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 7
+    },
+    "cycles": 7,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-HP_BBE_LIMIT-高阶通道背景块误码": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 2,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-HP_DEG-高阶通道信号劣化": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 7
+    },
+    "cycles": 2,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-HP_ES_LIMIT-高阶通道误码秒越限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 2,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-HP_EXC-高阶通道误码率越限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 8,
+     "END_ESCALATE": 1
+    },
+    "cycles": 5,
+    "states": 8
+   }
+  ]
+ },
+ "SOP-HP_NPJE_ALARM-高阶通道负指针调整过限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 6
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-HP_PLM_HP_SLM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-HP_PPJE_ALARM-高阶通道正指针调整过限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 6
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-HP_RDI-高阶通道远端缺陷指示": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 4,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-HP_SD-高阶通道信号劣化": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 2,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-HP_SES_LIMIT-高阶通道严重误码秒越限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 2,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-HP_SLM-高阶通道信号标签失配": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 8,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 8
+   }
+  ]
+ },
+ "SOP-HP_TIM-高阶通道踪迹标识失配": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 8,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 8
+   }
+  ]
+ },
+ "SOP-HP_TIU-高阶通道踪迹标识不稳定": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 7
+    },
+    "cycles": 3,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-HP_UNEQ-高阶通道未装载": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-IOP_HIGH-输入光功率过高": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-IOP_LOW-输入光功率过低": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 12,
+    "terms": {
+     "END_OK": 11,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 11
+   }
+  ]
+ },
+ "SOP-K1K2_MISMATCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-LASER_CCT-激光器偏流过限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-LASER_OFF-激光器强制关断": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-LASER_TCT-激光器温度过限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-LASER_TF-激光器发送失效-FW": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LCAS_CTRL_ERR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 5
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-LCAS_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 5
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-LDMANOFF-人为关断激光器": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LINK_LOS-连接信号丢失": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-LOCK_BAK-强制倒备用": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-LOCK_MAIN-锁定到主用": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LOF-帧丢失": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 2,
+     "END_OK": 4
+    },
+    "cycles": 2,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LOOP-设备环回": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-LOOPL-线路环回": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-LOOPL_L": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-LOOPL_T": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-LOOP_L": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-LOOP_T": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-LOS-信号丢失": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 2,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LP_AIS-低阶通道告警指示信号": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 7,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-LP_BBE_LIMIT-低阶通道背景块误码越限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 2,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-LP_DEG-低阶通道信号劣化": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 7
+    },
+    "cycles": 3,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-LP_ES_LIMIT-低阶通道误码秒越限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 8,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 8
+   }
+  ]
+ },
+ "SOP-LP_EXC-低阶通道误码率越限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 5,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-LP_LOP-低阶通道指针丢失": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-LP_PLM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-LP_RDI-低阶通道远端缺陷指示": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 3,
+     "END_OK": 3
+    },
+    "cycles": 4,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-LP_RFI-低阶通道远端接收故障": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-LP_SD": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 3,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-LP_SES_LIMIT-低阶通道严重误码秒越限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LP_SLM-低阶通道信号标签失配": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-LP_TIM-低阶通道踪迹标识失配": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-LP_UNEQ-低阶通道未装载": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LSYN_LOC-线路同步时钟丢失": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-LTI-定时输入丢失": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-MAC_REP-节点地址重复": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MANUAL_CONTROL-人工控制模式": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MANUAL_SWITCH-人工倒换": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-MEM_USE_PER_OVER": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 6
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-MIS_CON-光纤错联": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MON1～6": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-MS_AIS-复用段告警指示信号-FW": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 2,
+     "END_OK": 2
+    },
+    "cycles": 3,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-MS_BBE_LIMIT-复用段背景块误码": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 3,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-MS_CUR_LOCK-复用段当前状态锁定": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MS_DEG-复用段信号劣化": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 3,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-MS_ES_LIMIT-复用段误码秒越限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 3,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-MS_EXC-复用段误码率越限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 15,
+    "terms": {
+     "END_OK": 12,
+     "END_ESCALATE": 3
+    },
+    "cycles": 5,
+    "states": 11
+   }
+  ]
+ },
+ "SOP-MS_FORCE_SWITCH-复用段人工强制倒换": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MS_RDI-复用段远端缺陷指示": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 10,
+    "terms": {
+     "END_OK": 8,
+     "END_ESCALATE": 2
+    },
+    "cycles": 6,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-MS_SD-复用段信号劣化": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 14,
+    "terms": {
+     "END_OK": 12,
+     "END_ESCALATE": 2
+    },
+    "cycles": 5,
+    "states": 11
+   }
+  ]
+ },
+ "SOP-MS_SES_LIMIT_MS_ES_LIMIT_ MS_BBE_LIMIT_MS_UAS_LIMIT-复用段严重误码秒越限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 14,
+    "terms": {
+     "END_OK": 12,
+     "END_ESCALATE": 2
+    },
+    "cycles": 5,
+    "states": 11
+   }
+  ]
+ },
+ "SOP-MS_WORK_LOCK-复用段工作信道锁定": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-M_BADDRDIF-主备管理配置不同步": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-M_BAREADIF-主备扩展域配置不同步": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-M_BCFGRDIF-主备设备配置不同步": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-M_BCROSDIF-主、备交叉配置不同步": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-M_BCTRDIF-主、备外部端子配置不同步": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-M_BDCCDIF-主、备DCC配置不同步": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-M_BDCCIRDIF-主、备DCC中断配置不同步": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-M_BFENBDIF-主、备f使能配置不同步": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-M_BMCFRDIF-主、备MCF配置不同步": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-M_BSTRURDIF-主、备结构配置不同步": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-M_SDCCSFDIF-主、备DCC关断配置不同步": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-M_SWITCH-主、备管理盘切换告警": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-NBR_DOWN-邻居节点故障": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 3,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-NODE_OF-节点数越限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-NSCLK-系统时钟丢失": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-OOCR-锁定源频率超过锁定范围": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-OOF-帧失步": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 2
+    },
+    "cycles": 3,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-OOP_HIGH-输出光功率过高": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-OOP_LOW-输出光功率不足": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-OTRX_ABSENT-光模块不在位": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-PATTERN_LOSS-伪随机码码型失步": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-PBRS_ENABLE-伪随机码测试使能": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-PK_LOS-丢包率过限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 7
+    },
+    "cycles": 2,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-PLH_ERR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_ESCALATE": 3,
+     "END_OK": 6
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-PORT_MIRROR-端口镜像": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-POWERALM-电源故障告警": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-POWERALM1V2-电源故障告警": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 1,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-POWERALM1V3": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 1,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-POWERALM1V5": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 1,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-POWERALM1V8": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 1,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-POWER_LIGHTING_FAIL-电源盘防雷模块失效": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-POWER_MODULE_INPUT_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-PPHY_OFF-端口物理层关断": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-PPI_AIS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-PPI_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-PRIMARY_DOWN-主用失效": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-PROCESS_BLOCKING": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 1,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-PROT_DIF-保护配置不匹配": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-PUMP_SD-泵浦激光器劣化": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RCONTEXT_ACCESS_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 4,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-RCONTEXT_PACKET_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-RF-收无光": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2
+    },
+    "cycles": 2,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-RLOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-RPR_SWITCH_FS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RPR_SWITCH_MS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RPR_SWITCH_STEERING": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RPR_SWITCH_WRAPPING": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RS_BBE_LIMIT-再生段背景块误码": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 10,
+    "terms": {
+     "END_OK": 8,
+     "END_ESCALATE": 2
+    },
+    "cycles": 4,
+    "states": 9
+   }
+  ]
+ },
+ "SOP-RS_DEG-再生段信号劣化": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 2,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-RS_ES_LIMIT-再生段误码秒越限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 2,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-RS_EXC-再生段误码率越限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 2
+    },
+    "cycles": 2,
+    "states": 8
+   }
+  ]
+ },
+ "SOP-RS_LOC-再生段编码丢失": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-RS_LOF-再生段帧丢失": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-RS_OOF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-RS_SD-再生段信号劣化": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 2,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-RS_SES_LIMIT-再生段严重误码秒越限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 2
+    },
+    "cycles": 2,
+    "states": 8
+   }
+  ]
+ },
+ "SOP-RS_SF-再生段信号失效": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-RS_TIM-再生段踪迹标识失配": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 10,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 4
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-RS_TIU-再生段踪迹标识不稳定": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 2,
+     "END_OK": 3
+    },
+    "cycles": 1,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-RX_ERR-收坏包过限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-RX_FORCE_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RX_LOCK_MAIN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RX_LOOP_MDDLINE": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RX_MANUAL_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RX_P_TO_W": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RX_SWTR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-RX_SW_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-RX_W_TO_P": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-R_LIMIT-收流量门限告警": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-SCK_LOS_SCLK_LOS-系统时钟丢失": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-SES_LIMIT-严重误码秒越限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 2
+    },
+    "cycles": 2,
+    "states": 8
+   }
+  ]
+ },
+ "SOP-SET_ABN-配置异常告警": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-SHORT_ERR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-SHUT_DOWN_48V": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-SPBW_EMPTY-剩余带宽小于零": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-SWITCH_LOOP-交换机环回": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-SWR-倒收": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 2
+    },
+    "cycles": 2,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-SWTR-等待恢复": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-SW_FAIL-倒换失败": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 2,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-TEC_CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-TEL_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-TEMP_OVER-温度过高": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 6
+    },
+    "cycles": 1,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-TEMP_TCT-机盘温度过限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-TF-发送失效": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 13,
+    "terms": {
+     "END_OK": 11,
+     "END_ESCALATE": 2
+    },
+    "cycles": 1,
+    "states": 11
+   }
+  ]
+ },
+ "SOP-TOPO_DIF-拓扑不一致": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-TRAF_ONLOAD-业务加载": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-TU_AIS-支路单元告警指示": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 16,
+    "terms": {
+     "END_OK": 11,
+     "END_ESCALATE": 5
+    },
+    "cycles": 0,
+    "states": 11
+   }
+  ]
+ },
+ "SOP-TU_LOM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-TU_LOP-支路单元指针丢失": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 7,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-TU_NPJE_ALARM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-TU_PPJE_ALARM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-TX_ERR-发坏包过限": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-TX_LOOP_MDDHOST": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-T_LIMIT-发流量门限告警": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VCAT_LOA": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-VOLT_HIGH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VOLT_LOW": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-WAN_ELOOP": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-WAN_ILOOP": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-XC_ABSENT-交叉盘不在位": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-fDISABLE-小f禁止": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-fONLY-小f只读": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "_meta": {
+  "generated_at": "2026-08-29T19:08:24",
+  "sops": 235,
+  "seconds": 0.5,
+  "mode": "direct"
+ }
+}

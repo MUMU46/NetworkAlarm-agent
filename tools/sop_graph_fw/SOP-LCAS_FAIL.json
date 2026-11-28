@@ -1,0 +1,251 @@
+{
+ "meta": {
+  "sop_id": "SOP-LCAS_FAIL",
+  "alarms": [
+   "LCAS_FAIL"
+  ],
+  "title": "手册未给中文全称",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "7.52(源 PDF p110)",
+  "flow_pages": [
+   "FW-LCAS_FAIL-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】查看LCAS_FAIL告警，确认产生该告警的网元、VCG端口。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "查看LCAS_FAIL告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 查看LCAS_FAIL告警，确认产生该告警的网元、VCG端口。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查发送端是否使能LCAS协议",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 检查发送端是否使能LCAS协议，若未使能，请确认对端LCAS协议使能后，查看本告警是否消除。"
+   ],
+   "criteria": [
+    "该步执行后回检告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后回检告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查是否有线路误码",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 若告警未消除，检查是否有线路误码，排除线路问题后，查看本告警是否消除。"
+   ],
+   "criteria": [
+    "该步执行后回检告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后回检告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "则查看配置是否正确、是否有配置残留",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 若告警未消除，则查看配置是否正确、是否有配置残留，修正错误的配置后， 查看告警是否消除。"
+   ],
+   "criteria": [
+    "该步执行后回检告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后回检告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "先将两端的LCAS都去使能",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤5]",
+   "escalate": false,
+   "actions": [
+    "1. 若告警未消除，先将两端的LCAS都去使能，然后同时使能后，查看告警是否消除。"
+   ],
+   "criteria": [
+    "该步执行后回检告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后回检告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 如果告警仍存在，请联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、单盘/槽位、线路号、LCAS_FAIL 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】LCAS_FAIL 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 5,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 15,
+  "appendix_lines": 7,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "meta": {
+  "sop_id": "SOP-RS_LOC-再生段编码丢失",
+  "alarms": [
+   "RS_LOC"
+  ],
+  "title": "再生段编码丢失",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "3.150(源 PDF p231)",
+  "flow_pages": [
+   "FW-RS_LOC-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看RS_LOC告警，确认告警产生的网元、线路等信息。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看RS_LOC告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看RS_LOC告警，确认告警产生的网元、线路等信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "清除网元性能",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 清除网元性能，15分钟后查看告警是否消失。"
+   ],
+   "criteria": [
+    "该步执行后回检告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后回检告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查并排除光路故障",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 检查并排除光路故障。若告警仍存在，➔步骤4。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "若告警仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "清洁光纤连接器",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 清洁光纤连接器，并确保光纤连接器已插好。若告警仍存在，➔步骤5。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "若告警仍存在",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "检查激光器工作是否正常",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤5]",
+   "escalate": false,
+   "actions": [
+    "1. 检查激光器工作是否正常，更换故障光模块。若告警仍存在，➔步骤6。"
+   ],
+   "criteria": [
+    "激光器工作是否正常"
+   ],
+   "branches": [
+    {
+     "if": "激光器工作是否正常",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "若告警仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 若告警仍存在，联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、单盘/槽位、线路号、RS_LOC 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】RS_LOC 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 5,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 15,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

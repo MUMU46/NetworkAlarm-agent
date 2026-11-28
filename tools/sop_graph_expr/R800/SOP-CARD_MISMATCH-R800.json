@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-CARD_MISMATCH-R800",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "1c89fdab07c49895",
+   "actions": [
+    "1. 进入网管查询 **CARD_MISMATCH** 告警，确认上报该告警的机盘及其所在槽位。"
+   ]
+  },
+  "4-B": {
+   "hash": "158b0902fe1a16d0",
+   "actions": [
+    "1. 删除与插入机盘类型不匹配的配置。完成操作后，若告警依然存在，➔步骤3。"
+   ]
+  }
+ }
+}

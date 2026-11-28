@@ -1,0 +1,217 @@
+{
+ "meta": {
+  "sop_id": "SOP-POWER_HIGH_LOW_48V-单盘48V过欠压告警处理",
+  "alarms": [
+   "POWER_HIGH_48V",
+   "POWER_LOW_48V"
+  ],
+  "title": "单盘-48V过压/欠压告警",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.224/6.227（源 PDF p419/p422）",
+  "flow_pages": [
+   "POWER_HIGH_48V/POWER_LOW_48V-主流程",
+   "公共-外部供电检查",
+   "公共-门限/电平检查",
+   "电源/风扇/温度排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看POWER_HIGH_48V告警。\n2. 确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "查 48V 电压门限设置",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【网管】查看 CCU 盘「单盘配置」→「告警门限及告警电平配置块」→「直流电压过高/过低门限（第一/二路）」设置是否正确（过高通常 **56**、过低通常 **41**），不正确则修改。   > 详见公共子流程 `公共-门限/电平检查`。"
+   ],
+   "criteria": [
+    "门限设置是否正确"
+   ],
+   "branches": [
+    {
+     "if": "门限设置是否正确",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查外部供电电源电压",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【网管+下站】检查**外部供电电源电压**是否过高/过低；如果是，调整外部供电电压至符合要求（高危）。   > 详见公共子流程 `公共-外部供电检查`。"
+   ],
+   "criteria": [
+    "调整后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "调整后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "单盘开关电重启",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "【网管】在 CCU 控制命令中对告警槽位的单盘**下发开关电控制命令**（重启单盘电源监测）。"
+   ],
+   "criteria": [
+    "开关电后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "开关电后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 5]",
+   "escalate": false,
+   "actions": [
+    "【下站】**更换告警机盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "换盘后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "换盘后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 末步]`",
+  "handoff": [
+   "网元名/机盘槽位、门限设置值、外部供电实测值",
+   "已执行的排查步骤及结果（门限修正/外部供电/开关电/换盘结果）"
+  ]
+ },
+ "verification": [
+  "【网管】POWER_HIGH_48V告警已消除。",
+  "【网管】单盘 48V 电压恢复正常",
+  "【网管】相关单盘/电源盘/风扇状态恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟（温度类回落有滞后），确认无复发。"
+ ],
+ "side_paths": "**不适用**。`[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 4,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 12,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

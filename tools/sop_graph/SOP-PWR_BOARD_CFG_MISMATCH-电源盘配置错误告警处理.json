@@ -1,0 +1,95 @@
+{
+ "meta": {
+  "sop_id": "SOP-PWR_BOARD_CFG_MISMATCH-电源盘配置错误告警处理",
+  "alarms": [
+   "PWR_BOARD_CFG_MISMATCH"
+  ],
+  "title": "电源盘配置错误告警",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "6.259（源 PDF p447）",
+  "flow_pages": [
+   "PWR_BOARD_CFG_MISMATCH-主流程",
+   "公共-外部供电检查",
+   "公共-环境温度/制冷检查",
+   "公共-门限/电平检查",
+   "公共-风扇健康检查",
+   "电源/风扇/温度排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看PWR_BOARD_CFG_MISMATCH告警。\n2. 确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "按《硬件描述》核对电源盘配置",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【网管】查看电源盘的基本信息，参考**《硬件描述》手册中的电源盘槽位适配说明**，逐项核对并整改：   1. 电源盘是否配置在**指定槽位**——错则调整到适配槽位（高危）。   2. 含 5V 备份电源盘的配置数量是否为 **2 块**——否则更换电源盘调整。   3. 新老电源盘混插时，**新电源盘数量是否小于老电源盘数量**——否则更换调整。   4. 检查**交流、直流电源盘是否混插**。"
+   ],
+   "criteria": [
+    "四项配置规则是否全部符合"
+   ],
+   "branches": [
+    {
+     "if": "四项配置规则是否全部符合",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 末步]`",
+  "handoff": [
+   "网元名/机盘槽位、电源盘配置清单",
+   "已执行的排查步骤及结果（配置调整结果）"
+  ]
+ },
+ "verification": [
+  "【网管】PWR_BOARD_CFG_MISMATCH告警已消除。",
+  "【网管】电源盘配置符合适配规则",
+  "【网管】相关单盘/电源盘/风扇状态恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟（温度类回落有滞后），确认无复发。"
+ ],
+ "side_paths": "**不适用**。`[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 1,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 3,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

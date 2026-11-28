@@ -1,0 +1,88 @@
+{
+ "meta": {
+  "sop_id": "SOP-VC_AIS-PW缺陷指示告警处理",
+  "alarms": [
+   "VC_AIS"
+  ],
+  "title": "PW 缺陷指示告警",
+  "severity": "次要",
+  "severity_raw": "次要",
+  "source": "6.315(源 PDF p526)",
+  "flow_pages": [
+   "VC_AIS-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看并检查**上报 VP 层 LOC 告警的站点**，确认产生 VP 层 LOC 告警的**网元、机盘、OAM ID 等信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "清除 MIP 站点 VP 层 LOC",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "**参考 LOC 告警的处理步骤，清除 MIP 站点 VP 层 LOC 告警**（LOC 已有流程页：`LOC-主流程`），本端 VC_AIS 告警应消除。"
+   ],
+   "criteria": [
+    "LOC 清除后本告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "LOC 清除后本告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "MIP 站点 LOC 清除后本告警**仍存在** → 联系**烽火通信售后维护工程师**。`[运维补充, 原文无显式售后步骤]`",
+  "handoff": [
+   "本端（MEP）网元/机盘、MIP 站点与 OAM ID、LOC 处理记录"
+  ]
+ },
+ "verification": [
+  "【网管】VC_AIS 告警已消除（伴随 MIP 站点 VP 层 LOC 消除）。",
+  "【网管】PW/Tunnel 承载业务恢复。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 1,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 3,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

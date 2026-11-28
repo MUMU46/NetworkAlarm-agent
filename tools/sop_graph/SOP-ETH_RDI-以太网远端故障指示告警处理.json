@@ -1,0 +1,188 @@
+{
+ "meta": {
+  "sop_id": "SOP-ETH_RDI-以太网远端故障指示告警处理",
+  "alarms": [
+   "ETH_RDI"
+  ],
+  "title": "以太网远端故障指示",
+  "severity": "次要",
+  "severity_raw": "次要",
+  "source": "6.53(源 PDF p196)",
+  "flow_pages": [
+   "ETH_RDI-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 ETH_RDI 告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "标签值匹配核对 `[原文 2]`（不匹配时修改标签值，配置下发类）",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": null,
+   "escalate": false,
+   "actions": [
+    "查看产生告警线路的**本端发送业务标签值是否和对端接收业务标签值匹配**；如果不匹配，**根据实际业务规划修改标签值**。"
+   ],
+   "criteria": [
+    "标签值匹配后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "标签值匹配后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "对端接收端检查",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "查看**对端设备接收端是否有告警**；如果有，**排除对端故障**（按对端告警对应处理流程 `[运维补充]`）。"
+   ],
+   "criteria": [
+    "对端故障排除后本告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "对端故障排除后本告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "测试仪表 RDI 甄别",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "检查**测试仪表发送的报文中是否有 RDI 信息**：",
+    "- **RDI 信息为正常需求**（计划内测试）→ **无需处理**。",
+    "- **为非正常需求** → **更改设置**即可。"
+   ],
+   "criteria": [
+    "RDI 信息是否为正常需求（计划内测试）；非正常需求更改设置后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "RDI 信息是否为正常需求（计划内测试）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "非正常需求更改设置后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "RDI 信息为正常需求（计划内测试）",
+     "to": [
+      "END_NOP"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "为非正常需求（已按操作内容更改设置），消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "更改设置后仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "测试仪表甄别处理后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 5]`",
+  "handoff": [
+   "网元名/ID、告警机盘/线路、标签值修改记录",
+   "对端接收端检查结果、测试仪表甄别结论"
+  ]
+ },
+ "verification": [
+  "【网管】ETH_RDI 告警已消除。",
+  "【网管】对端接收状态恢复正常（不再回告 RDI）。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 11,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

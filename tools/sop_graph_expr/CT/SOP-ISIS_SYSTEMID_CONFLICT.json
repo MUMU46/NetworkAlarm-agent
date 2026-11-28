@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-ISIS_SYSTEMID_CONFLICT",
+ "generated_at": "2026-09-13 17:12:27",
+ "units": {
+  "4-A": {
+   "hash": "7a03dc1aedab06e8",
+   "actions": [
+    "1. 登录，确认告警网元（该网元的 system ID 必然与其**对接邻居网元**发生冲突）。"
+   ]
+  },
+  "4-B": {
+   "hash": "c465debf55df0086",
+   "actions": [
+    "1. 将该网元的ISIS system ID修改为全网唯一的取值。"
+   ]
+  }
+ }
+}

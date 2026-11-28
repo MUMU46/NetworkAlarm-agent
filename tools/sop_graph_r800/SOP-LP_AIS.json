@@ -1,0 +1,306 @@
+{
+ "meta": {
+  "sop_id": "SOP-LP_AIS",
+  "alarms": [
+   "LP_AIS"
+  ],
+  "title": "低阶通道告警",
+  "severity": "次要",
+  "severity_raw": "次要",
+  "source": "4.127(源 PDF p206)",
+  "flow_pages": [
+   "R800-LP_AIS-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看LP_AIS告警，确认产生告警的网元、机盘和线路等信息。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看LP_AIS告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看LP_AIS告警，确认产生告警的网元、机盘和线路等信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "根据低阶通道业务流向",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 根据低阶通道业务流向，检查上游各站是否有信号传输失效故障。 是：排除上游站的信号传输失效故障，清除RS_EXC、MS_AIS、AU_AIS、 AU_LOP等告警。告警仍存在，➔步骤3。 否：➔步骤3。"
+   ],
+   "criteria": [
+    "根据低阶通道业务流向，检查上游各站是否有信号传输失效故障"
+   ],
+   "branches": [
+    {
+     "if": "根据低阶通道业务流向，检查上游各站是否有信号传输失效故障",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "告警仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "在对端站将光信号收发自环",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 在对端站将光信号收发自环，查看自环后的光接收方向是否有TU_AIS或LP_AIS 告警。 是：说明故障点在对端站。 对端站也为烽火设备，➔步骤4。 对端站不为烽火设备，请参照对端站设备的设备手册进行处理。 否：更换本站光盘。告警仍存在，➔步骤7。"
+   ],
+   "criteria": [
+    "自环，查看自环后的光接收方向是否有TU_AIS或LP_AIS（是/否两向的后续处置见操作内容原文）"
+   ],
+   "branches": [
+    {
+     "if": "自环，查看自环后的光接收方向是否有TU_AIS或LP_AIS（是/否两向的后续处置见操作内容原文）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "是：说明故障点在对端站。 对端站也为烽火设备",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "更换本站光盘。告警仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "检查对端站及本站业务配置是否正确",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 检查对端站及本站业务配置是否正确。 是：➔步骤5。 否：重新配置业务，操作后，告警仍存在，➔步骤5。"
+   ],
+   "criteria": [
+    "对端站及本站业务配置是否正确"
+   ],
+   "branches": [
+    {
+     "if": "对端站及本站业务配置是否正确",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否：重新配置业务，操作后，告警仍存在",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "是",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "拔插或更换对端站光盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤5]",
+   "escalate": false,
+   "actions": [
+    "1. 拔插或更换对端站光盘。操作后，告警仍存在，➔步骤6。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "操作后，告警仍存在",
+     "to": [
+      "4-F"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-F",
+   "title": "切换对端站的主、备路由控制盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤6]",
+   "escalate": false,
+   "actions": [
+    "1. 切换对端站的主、备路由控制盘，或者拔插、更换对端路由控制盘。操作后， 告警仍存在，➔步骤7。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "操作后， 告警仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、LP_AIS 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】LP_AIS 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 6,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 20,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

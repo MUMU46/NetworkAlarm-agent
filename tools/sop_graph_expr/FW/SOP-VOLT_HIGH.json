@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-VOLT_HIGH",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "1cdb34c5dbc5f1c0",
+   "actions": [
+    "1. 进入查看 VOLT_HIGH 告警，确认产生该告警的网元、机盘及其定位信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "ed4ac737f3fda50d",
+   "actions": [
+    "1. **检查**外部供电电源的电压是否过高；**若电压过高**，**调整**外部供电电压，使其符合要求。"
+   ]
+  }
+ }
+}

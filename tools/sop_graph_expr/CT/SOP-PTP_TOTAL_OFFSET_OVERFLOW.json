@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PTP_TOTAL_OFFSET_OVERFLOW",
+ "generated_at": "2026-09-13 17:12:33",
+ "units": {
+  "4-A": {
+   "hash": "55d9db47c03e4b2c",
+   "actions": [
+    "1. 进入，查看 PTP_TOTAL_OFFSET_OVERFLOW 告警，确认产生该告警的机盘、网元等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "42e67adeee38cb4c",
+   "actions": [
+    "1. 检查告警节点的频率锁定状态，确保线路未引入不固定的时延。完成操作后，若告警仍未消除，➔转至步骤3。"
+   ]
+  }
+ }
+}

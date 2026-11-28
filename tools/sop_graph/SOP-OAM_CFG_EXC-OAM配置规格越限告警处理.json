@@ -1,0 +1,156 @@
+{
+ "meta": {
+  "sop_id": "SOP-OAM_CFG_EXC-OAM配置规格越限告警处理",
+  "alarms": [
+   "OAM_CFG_EXC"
+  ],
+  "title": "OAM 配置规格越限",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "6.169（源 PDF p321）",
+  "flow_pages": [
+   "单盘脱管/通信异常排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "通过网管查看告警，确认产生该告警的网元、机盘和定位信息。`[原文 步骤1]`",
+  "routing": [
+   [
+    "分支",
+    "判断",
+    "去向"
+   ],
+   [
+    "可删减配置",
+    "存在可合并/删除的超规格 OAM 配置",
+    "→ 步骤 4-1"
+   ],
+   [
+    "配置均为业务必需",
+    "OAM 配置需求超过当前盘规格",
+    "→ 步骤 4-2（更换大容量业务盘）"
+   ]
+  ],
+  "record": [
+   "记录告警机盘、当前 OAM 配置总数",
+   "`[运维补充]` 记录该盘 OAM 业务清单（评估删减对象）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "可删减配置 / 存在可合并/删除的超规格 OAM 配置",
+    "to": "4-1"
+   },
+   {
+    "cond": "配置均为业务必需 / OAM 配置需求超过当前盘规格",
+    "to": "4-2"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "删除超出规格的 OAM 配置",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 处理]",
+   "escalate": false,
+   "actions": [
+    "删除业务盘上超出规格的 OAM 配置，使总数回到规格范围内。"
+   ],
+   "criteria": [
+    "删除后告警消除 → 结束；仍存在（配置均为必需）→ 步骤 4-2。"
+   ],
+   "branches": [
+    {
+     "if": "删除后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在（配置均为必需）",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "更换大容量的业务盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 处理]",
+   "escalate": false,
+   "actions": [
+    "更换大容量的业务盘（规格满足 OAM 配置需求）。"
+   ],
+   "criteria": [
+    "更换后告警消除 → 结束；仍存在 → 步骤 4-3。"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-3"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-3",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[运维补充]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "删减配置/更换大容量盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[运维补充]`",
+  "handoff": [
+   "网元名/ID、告警机盘、OAM 配置总数与规格上限",
+   "删减配置清单/更换盘记录"
+  ]
+ },
+ "verification": [
+  "【网管】OAM_CFG_EXC 告警已消除。",
+  "【网管】该盘 OAM 配置总数 ≤ 规格上限。",
+  "【网管】该盘 OAM 功能正常，持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 4,
+  "appendix_lines": 11,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

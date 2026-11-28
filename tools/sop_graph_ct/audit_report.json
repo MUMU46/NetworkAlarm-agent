@@ -1,0 +1,4815 @@
+{
+ "SOP-1PPS_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-ACCESS_CAPACITY_ALARM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-ALN_ERR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-APS_MISMATCH-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 3
+    },
+    "cycles": 4,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-ARP_BACKUP_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-AU_AIS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 13,
+    "terms": {
+     "END_OK": 10,
+     "END_ESCALATE": 3
+    },
+    "cycles": 8,
+    "states": 11
+   }
+  ]
+ },
+ "SOP-AU_LOP": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 15,
+    "terms": {
+     "END_OK": 12,
+     "END_ESCALATE": 3
+    },
+    "cycles": 0,
+    "states": 12
+   }
+  ]
+ },
+ "SOP-AU_NPJE_ALARM-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-AU_PPJE_ALARM-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-BACKUP_FAULT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 2
+    },
+    "cycles": 3,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-BFD_DOWN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 17,
+    "terms": {
+     "END_OK": 14,
+     "END_ESCALATE": 3
+    },
+    "cycles": 0,
+    "states": 14
+   }
+  ]
+ },
+ "SOP-BFD_REMOTE_DOWN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-BGP_BACKWARD_TRANSITION": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-BGP_PEER_DOWN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-BGP_ROUTE_PREFIX_EXC": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-BGP_ROUTE_PREFIX_EXC_WARN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-BMC_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-BMC_SW": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-BOARD_MECH_ELEC_ABNOR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-BOARD_PWR_EXC_THR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-BRIDGE": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 6,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-CARD_ABSENT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-CARD_INACTIVE": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-CARD_MISMATCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-CARD_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-CES_LOFS-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 2
+    },
+    "cycles": 2,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-CFG_EXC_WARN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-CFG_MISMATCH-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-CFG_NOT_SAVE-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-CFG_RECOVERY_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_OK": 1,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-CFMOAM_CFG_INVALID": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-CLKIN_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 2,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-CLOCK_HARDWARE_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-CLOCK_OUTPUT_MODULE_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-CLOCK_STATUS_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-COMFAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-CONTEXT_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-CONTEXT_PACKET_LOS-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-CPU_USE_PER_OVER-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 11,
+    "terms": {
+     "END_OK": 8,
+     "END_ESCALATE": 2,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 8
+   }
+  ]
+ },
+ "SOP-CRC_ERR-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-CRITICAL_EVENT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-CUR_LOCK": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-DCVOLDOWN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-DCVOLOVER": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-DISK_USE_PER_OVER-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-DYING_GASP": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-E1_AIS-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-E1_CASMFL-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-E1_CRC-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-E1_ES_LIMIT-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-E1_FREQ_LIMIT-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 3,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-E1_LOF-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-E1_LOS-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-E1_RDI-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-E1_RMFAI-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-ECMP_DOWN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-ECMP_MEMBER_DOWN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 2,
+     "END_OK": 3
+    },
+    "cycles": 1,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-EFM_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-EOL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-ESMC_PACKET_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-ETHLB_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-ETH_AIS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 1,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-ETH_LCK": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-ETH_LOC": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 4,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-ETH_MMG": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-ETH_RDI": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-ETH_UNL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-ETH_UNM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-ETH_UNP": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 1,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-FANALAM-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 5
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-FAN_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-FEC_C_SD-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 5
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-FIBER_DISLOCATION_ALM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-FORCE_SWITCH-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-FPLL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-FREQ_OFFSET_LIMIT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-GID_MISMATCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-HP_BBE_LIMIT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 1,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-HP_ES_LIMIT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 1,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-HP_EXC": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 10,
+    "terms": {
+     "END_OK": 9,
+     "END_ESCALATE": 1
+    },
+    "cycles": 4,
+    "states": 8
+   }
+  ]
+ },
+ "SOP-HP_PLM_HP_SLM-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-HP_RDI": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 3
+    },
+    "cycles": 4,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-HP_SD": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-HP_SES_LIMIT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 1,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-HP_TIM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-HP_UNEQ": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-HYFRR_BACKUP_FAULT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 4,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-HYFRR_FORCE_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-HYFRR_LOCK_MAIN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-HYFRR_MANUAL_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-HYFRR_SWR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 3,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-HYFRR_SWTR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-HYFRR_SW_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 4,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-IOP_HIGH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-IOP_LOW": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 12,
+    "terms": {
+     "END_OK": 11,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 11
+   }
+  ]
+ },
+ "SOP-IPFRR_BACKUP_FAULT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 4,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-IPFRR_FORCE_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-IPFRR_LOCK_MAIN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-IPFRR_MANUAL_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-IPFRR_SWR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 4,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-IPFRR_SWTR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-IPFRR_SW_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 4,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-IPV4_VRF_DOWN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-IPV6_VRF_DOWN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-ISIS_ADJACENCY_DOWN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-ISIS_SYSTEMID_CONFLICT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-LAG_DOWN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-LAG_MEMBER_DOWN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-LASER_CCT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-LASER_CUT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-LASER_OFF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LASER_TCT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LASER_TF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LINK_FAULT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 2,
+     "END_OK": 4
+    },
+    "cycles": 2,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-LINK_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-LOCK_MAIN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LOOP": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-LOOPL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LOOPL_L-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LOOPL_T-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LOOP_L-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 5
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LOOP_T-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LP_BBE_LIMIT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-LP_ES_LIMIT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 8,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 8
+   }
+  ]
+ },
+ "SOP-LP_EXC": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-LP_PLM_LP_SLM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LP_RDI": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 3
+    },
+    "cycles": 3,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-LP_SD-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-LP_SES_LIMIT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LP_TIM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-LP_UNEQ": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-LTI": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 3,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-LTIE1_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-LTIE_HDB3": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-MAC_FLAPPING": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-MAIN_STANDBY_HW_MISMATCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MANUAL_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-MCOMFAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MECH_ELEC_CONTROL_ABNOR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-MEM_USE_PER_OVER-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-MODULE_ABSENT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-MODULE_MISMATCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-MODULE_UNAUTHENTICATED": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-MON1-n": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-MS_AIS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 2
+    },
+    "cycles": 4,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-MS_EXC": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 15,
+    "terms": {
+     "END_OK": 12,
+     "END_ESCALATE": 3
+    },
+    "cycles": 3,
+    "states": 11
+   }
+  ]
+ },
+ "SOP-MS_RDI": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 10,
+    "terms": {
+     "END_OK": 8,
+     "END_ESCALATE": 2
+    },
+    "cycles": 4,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-MS_SD": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 14,
+    "terms": {
+     "END_OK": 12,
+     "END_ESCALATE": 2
+    },
+    "cycles": 3,
+    "states": 11
+   }
+  ]
+ },
+ "SOP-MS_SES_LIMIT_MS_ES_LIMIT_MS_BBE_LIMIT_MS_UAS_LIMIT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 14,
+    "terms": {
+     "END_OK": 12,
+     "END_ESCALATE": 2
+    },
+    "cycles": 3,
+    "states": 11
+   }
+  ]
+ },
+ "SOP-MTN_CABM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MTN_CA_TIMEOUT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MTN_CB_ERR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-MTN_CCM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-MTN_CSTM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-MTN_CS_LF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-MTN_CS_RF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 5
+    },
+    "cycles": 3,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-MTN_CV_ERR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MTN_C_TIMEOUT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MTN_GIDM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MTN_GNM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-MTN_INM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MTN_LF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 2,
+     "END_OK": 3
+    },
+    "cycles": 2,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MTN_LOC": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 5
+    },
+    "cycles": 3,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-MTN_LOF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-MTN_LOGA": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-MTN_LOM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-MTN_MM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MTN_OB_ERR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-MTN_RDI": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 2,
+     "END_OK": 3
+    },
+    "cycles": 1,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MTN_RF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 2,
+     "END_OK": 3
+    },
+    "cycles": 1,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-MTN_RPF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 2,
+     "END_OK": 4
+    },
+    "cycles": 2,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-MTN_SD": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 3
+    },
+    "cycles": 1,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-MTN_UNP": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-M_系列主备不同步告警": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-NECOMFAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-NE_ISOLATED": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-OAM_CFG_EXC": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-OOCR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 2
+    },
+    "cycles": 1,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-OOP_HIGH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-OOP_LOW": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-OSPF_NBR_STATE_CHANGE": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 2,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-OTRX_ABSENT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-OUTSIDE_PTP_OFFSET_OVERFLOW": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-PCC_DOWN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-PK_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-PORT_MIRROR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-PORT_OFF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-POWERALM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-POWERINTERRUPTION": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-POWER_LOW_48V": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 5
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-PPI_LOS-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-PPS_ALM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-PREFIX_CONFLICT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-PROCESS_BLOCKING-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 1,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-PROTOCOL_ATTACK_ALARM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-PTP_1PPS_TOD_INPUT_DEGRADATION": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-PTP_1PPS_TOD_INPUT_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-PTP_ALM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-PTP_CLOCK_STATUS_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-PTP_CLOCK_UNLOCK": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-PTP_GM_CLOCK_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-PTP_GNSS1588_OFFSET_OVERFLOW": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 4
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-PTP_HARDWARE_FAULT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-PTP_INPUT_DEGRADATION": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-PTP_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-PTP_LOS_ANNOUNCE_PACKET": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-PTP_LOS_DELAY_RESP_PACKET": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-PTP_LOS_SIGNALING_PACKET": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-PTP_LOS_SYNC_PACKET": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-PTP_OUTPUT_MODUAL_FAULT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-PTP_PASSIVE_OFFSET_OVERFLOW": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-PTP_PORT_LF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-PTP_PORT_PASV_OFFSET_OVERFLOW": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-PTP_SIGNALING_PACKET_INVALID": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-PTP_SLAVE_PORT_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-PTP_TEST": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-PTP_TOTAL_OFFSET_OVERFLOW": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RCONTEXT_ACCESS_FAIL-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 4,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-RCONTEXT_PACKET_LOS-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 1,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-REF_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-RING_APS_MISMACH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-RING_FORCE_SW_W_E": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-RING_LOCK_MAIN_W_E": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-RING_MANUAL_SW_W_E": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-RING_OAM_LOC_W_E": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-RING_OAM_MMG_W_E": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RING_OAM_RDI_W_E": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 3,
+     "END_OK": 2
+    },
+    "cycles": 1,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RING_OAM_UNM_W_E": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RING_OAM_UNP_W_E": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RING_SWR_W_E": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-RING_SWTR_W_E": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-RING_SW_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-RLOS-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-RS_BBE_LIMIT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 10,
+    "terms": {
+     "END_OK": 8,
+     "END_ESCALATE": 2
+    },
+    "cycles": 2,
+    "states": 9
+   }
+  ]
+ },
+ "SOP-RS_ES_LIMIT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-RS_EXC": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 8,
+     "END_ESCALATE": 1
+    },
+    "cycles": 2,
+    "states": 7
+   }
+  ]
+ },
+ "SOP-RS_LOF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 3
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-RS_OOF-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-RS_SD": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-RS_SES_LIMIT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 8
+   }
+  ]
+ },
+ "SOP-RS_TIM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-RX_ERR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-RX_FLOW_EWR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-RX_FLOW_TH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-RX_FORCE_SWITCH-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RX_LOCK_MAIN-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RX_MANUAL_SWITCH-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-RX_SWTR-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-RX_SW_FAIL-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-RX_W_TO_P-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-SCK_LOS_SCLK_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-SD": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 3
+    },
+    "cycles": 1,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-SHUT_DOWN_48V-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-SID_CONFLICT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-SOFTWARE_UPGRADE_UNCONFIRMED": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-SPI_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-SSM_SD": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-STORAGECARD_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-SWR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 9,
+    "terms": {
+     "END_OK": 7,
+     "END_ESCALATE": 2
+    },
+    "cycles": 3,
+    "states": 6
+   }
+  ]
+ },
+ "SOP-SWTR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-SW_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 3,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-SYS_PORT_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 2
+    },
+    "cycles": 1,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-TEMP_TCT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-TF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 13,
+    "terms": {
+     "END_OK": 11,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 11
+   }
+  ]
+ },
+ "SOP-TOD_CRC_ERR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-TOD_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-TPOAM_CFG_INVALID": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-TU_AIS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 16,
+    "terms": {
+     "END_OK": 11,
+     "END_ESCALATE": 5
+    },
+    "cycles": 0,
+    "states": 11
+   }
+  ]
+ },
+ "SOP-TU_LOM-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-TU_LOP": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 7,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-TU_NPJE_ALARM-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-TU_PPJE_ALARM-CT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-TX_ERR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-TX_FLOW_EWR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-TX_FLOW_TH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-UNCORR_MEM_ECC_ERR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-V4ROUTE_EXC_WARN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-V4_ARP_IPCONFLICT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-V6ROUTE_EXC_WARN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-V6_NDP_IPCONFLICT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VCLB_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-VC_AIS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 1,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-VC_CSF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 3,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-VC_LCK": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-VC_LOC": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 1
+    },
+    "cycles": 4,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-VC_MMG": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VC_RDI": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-VC_UNM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VC_UNP": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VOLT_HIGH_POWER_HIGH_48V": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VOLT_LOW_POWER_LOW_48V": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VPLB_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-VPNFRR_BACKUP_FAULT": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 4,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-VPNFRR_FORCE_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-VPNFRR_LOCK_MAIN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-VPNFRR_MANUAL_SWITCH": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 3,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-VPNFRR_SWR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 4,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-VPNFRR_SWTR": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-VPNFRR_SW_FAIL": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 8,
+    "terms": {
+     "END_OK": 6,
+     "END_ESCALATE": 2
+    },
+    "cycles": 4,
+    "states": 5
+   }
+  ]
+ },
+ "SOP-VPWS_EXC_WARN": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 2,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-VP_AIS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 6,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 2
+    },
+    "cycles": 1,
+    "states": 3
+   }
+  ]
+ },
+ "SOP-VP_LCK": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-VP_LOC": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 7,
+    "terms": {
+     "END_OK": 5,
+     "END_ESCALATE": 2
+    },
+    "cycles": 4,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-VP_MMG": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VP_RDI": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VP_SSF": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_OK": 4,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-VP_UNM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VP_UNP": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VSLB_LOS": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 3,
+     "END_ESCALATE": 1
+    },
+    "cycles": 0,
+    "states": 4
+   }
+  ]
+ },
+ "SOP-VS_LCK": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 1,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 1
+   }
+  ]
+ },
+ "SOP-VS_LOC": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VS_MMG": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VS_RDI": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 5,
+    "terms": {
+     "END_ESCALATE": 3,
+     "END_OK": 2
+    },
+    "cycles": 2,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VS_UNM": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-VS_UNP": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_OK": 2,
+     "END_ESCALATE": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-WRG_BD_TYPE": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 3,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "SOP-fDISABLE": {
+  "errors": [],
+  "warns": [],
+  "infos": [
+   {
+    "paths": 4,
+    "terms": {
+     "END_ESCALATE": 1,
+     "END_OK": 2,
+     "END_NOP": 1
+    },
+    "cycles": 0,
+    "states": 2
+   }
+  ]
+ },
+ "_meta": {
+  "generated_at": "2026-08-29T19:08:25",
+  "sops": 318,
+  "seconds": 0.6,
+  "mode": "direct"
+ }
+}

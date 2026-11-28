@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PREFIX_CONFLICT-R800",
+ "generated_at": "2026-09-13 17:12:56",
+ "units": {
+  "4-A": {
+   "hash": "6558914f76135572",
+   "actions": [
+    "1. 在网管上查询PREFIX_CONFLICT告警，确认上报该告警的网元、机盘等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "88ab497a968b4c80",
+   "actions": [
+    "1. 检查**本端**的**环回口或 NNI 接口**的 IP 配置。"
+   ]
+  }
+ }
+}

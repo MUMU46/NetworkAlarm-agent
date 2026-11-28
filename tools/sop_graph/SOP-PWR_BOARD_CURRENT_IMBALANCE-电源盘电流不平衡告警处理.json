@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "sop_id": "SOP-PWR_BOARD_CURRENT_IMBALANCE-电源盘电流不平衡告警处理",
+  "alarms": [
+   "PWR_BOARD_CURRENT_IMBALANCE"
+  ],
+  "title": "主/备电源盘输入电流不平衡告警",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.258（源 PDF p446）",
+  "flow_pages": [
+   "PWR_BOARD_CURRENT_IMBALANCE-主流程",
+   "公共-外部供电检查",
+   "电源/风扇/温度排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看PWR_BOARD_CURRENT_IMBALANCE告警。\n2. 确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查电源盘输入端子",
+   "position": [
+    "下站"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【下站】检查**每个电源盘的输入端子**，确认输入端子连接是否良好、开关是否打开（不良则紧固/打开）。"
+   ],
+   "criteria": [
+    "端子连接与开关状态"
+   ],
+   "branches": [
+    {
+     "if": "端子连接与开关状态",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查电源线同源与等长",
+   "position": [
+    "下站"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【下站】检查电源盘的输入电源线是否正常：   1. 多个主用槽位（或备用槽位）之间的电源线是否**同源**。   2. 多个主用槽位（或备用槽位）之间的电源线长度是否**相同**。"
+   ],
+   "criteria": [
+    "电源线同源且等长"
+   ],
+   "branches": [
+    {
+     "if": "电源线同源且等长",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "对比各盘功耗排除故障盘",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "【网管】通过网管主控盘的单盘工作状态，**查看每个电源盘的功耗，对比检查是否有功耗异常**，排除/更换电源盘（高危）。"
+   ],
+   "criteria": [
+    "是否存在功耗异常盘"
+   ],
+   "branches": [
+    {
+     "if": "是否存在功耗异常盘",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 末步]`",
+  "handoff": [
+   "网元名/机盘槽位、各盘输入电流/功耗对比",
+   "已执行的排查步骤及结果（端子紧固/电源线调整/换盘结果）"
+  ]
+ },
+ "verification": [
+  "【网管】PWR_BOARD_CURRENT_IMBALANCE告警已消除。",
+  "【网管】主备电流差回到 ≤6A",
+  "【网管】相关单盘/电源盘/风扇状态恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟（温度类回落有滞后），确认无复发。"
+ ],
+ "side_paths": "**不适用**。`[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

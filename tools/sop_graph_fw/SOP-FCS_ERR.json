@@ -1,0 +1,265 @@
+{
+ "meta": {
+  "sop_id": "SOP-FCS_ERR",
+  "alarms": [
+   "FCS_ERR"
+  ],
+  "title": "手册未给中文全称",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "7.29(源 PDF p77)",
+  "flow_pages": [
+   "FW-FCS_ERR-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】查看FCS_ERR告警，确认产生该告警的网元、机盘和定位信息，定位哪个支路盘的哪路业务产生该告警。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "查看FCS_ERR告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 查看FCS_ERR告警，确认产生该告警的网元、机盘和定位信息，定位哪个支路盘的哪路业务产生该告警。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查告警机盘对应线路盘是否有光接口光功率过高过低告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 检查告警机盘对应线路盘是否有光接口光功率过高过低告警，再生段、复用段、 高低阶通道是否出现误码越限告警等： 若有，参考对应告警处理步骤，清除告警，确认本端GFP_LFD告警应消除。 若无，转下一步。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "用光纤环回本端线路盘光接口",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 用光纤环回本端线路盘光接口，查看告警是否消除： 若消除，说明本端设备无故障，需排查对端支路盘、交叉盘、线路盘问题， 转下一步。 若未消除，说明本端设备故障，需排查本端支路盘、交叉盘、线路盘问题， 转下一步。"
+   ],
+   "criteria": [
+    "环回后本端告警是否消失（后续处置见操作内容原文）"
+   ],
+   "branches": [
+    {
+     "if": "环回后本端告警是否消失（后续处置见操作内容原文）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "环回后告警消失（本端自洽）",
+     "action": "解除环回并按操作内容原文继续定位/排查，完成后回检 `[运维补充]`",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    },
+    {
+     "if": "环回后告警仍存在",
+     "action": "按操作内容原文处置（故障侧动作见原文），处置后回检 `[运维补充]`",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "多条业务均出现问题",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 若多条业务均出现问题，一般是交叉盘、线路盘问题，依次更换。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "非「多条业务均出现」场景",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "仅某支路盘业务出现问题",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 若仅某支路盘业务出现问题，一般是支路盘问题，更换支路盘。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "非「仅某支路盘业务出现」场景",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 如果告警仍存在，请联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、单盘/槽位、线路号、FCS_ERR 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】FCS_ERR 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 5,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 17,
+  "appendix_lines": 9,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

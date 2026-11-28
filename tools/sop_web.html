@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>告警故障处理系统</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --panel2:#1c232d; --line:#2d3644;
+  --ink:#e6edf3; --muted:#8b98a9; --faint:#5b6675;
+  --cyan:#39d0c9; --cyan-dim:#1c6e6a; --cyan-bg:rgba(57,208,201,.08);
+  --blue:#58a6ff; --amber:#e3b341; --amber-bg:rgba(227,179,65,.1);
+  --red:#f85149; --red-bg:rgba(248,81,73,.1); --green:#3fb950; --green-bg:rgba(63,185,80,.1);
+  --violet:#bc8cff; --violet-bg:rgba(188,140,255,.1);
+  --btn-ink:#04121a;   /* 主按钮文字色 (深色主题: 亮青底深字) */
+  --logo-ink:#04121a;   /* logo 图标文字色 */
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+/* 浅色主题 (body.light 覆盖) */
+body.light{
+  --bg:#f5f6f9; --panel:#ffffff; --panel2:#f1f3f7; --line:#e3e7ee;
+  --ink:#1b2334; --muted:#69738a; --faint:#98a1b6;
+  --cyan:#0f8f87; --cyan-dim:#cde9e6; --cyan-bg:rgba(15,143,135,.08);
+  --blue:#2563eb; --amber:#b07a12; --amber-bg:#fbf3e2;
+  --red:#d83a3a; --red-bg:#fdeeec; --green:#0e9f6e; --green-bg:#e9f7f0;
+  --violet:#7048d6; --violet-bg:#f2edfc;
+  --btn-ink:#ffffff;   /* 浅色主题: 深青底白字 */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+/* ---------- 左侧导航 ---------- */
+.nav{display:flex;flex-direction:column;background:var(--panel);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.nav .logo{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.nav .logo .sq{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:flex;align-items:center;justify-content:center;font:800 11px var(--mono);color:var(--logo-ink);flex:none;box-sizing:border-box}
+/* 浅色模式: 描边风格 (浅青底+深青字+细边), 与浅色主题协调 */
+body.light .logo .sq{background:linear-gradient(135deg,#e0f3f1,#e9effc);color:var(--cyan);border:1px solid var(--cyan-dim)}
+.nav .logo b{font-size:13px;letter-spacing:.5px;line-height:1.4}
+.nav .logo small{display:block;color:var(--faint);font-size:10px;font-weight:400;letter-spacing:1px}
+.nav .item{padding:8px 10px;border-radius:7px;color:var(--muted);font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.15s;border:none;background:none;width:100%;text-align:left;font-family:var(--sans)}
+.nav .item:hover{background:var(--panel2);color:var(--ink)}
+.nav .item.on{background:var(--cyan-dim);color:var(--cyan);font-weight:600}
+.nav .item .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+.nav .cap{font-size:10px;color:var(--faint);letter-spacing:2px;padding:14px 10px 6px}
+.nav .stat{margin-top:auto;padding:10px;background:var(--panel2);border-radius:8px;font-size:11px;color:var(--muted);line-height:2}
+.nav .stat .hdot{margin-left:0;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:11px}
+.theme-toggle{margin-top:10px;width:100%;padding:8px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:8px;cursor:pointer;font:13px var(--sans)}
+.theme-toggle:hover{border-color:var(--cyan);color:var(--cyan)}
+.nav .stat b{color:var(--cyan);font-family:var(--mono)}
+/* ---------- 主区 ---------- */
+.main{padding:22px 28px 60px;width:100%;max-width:none}   /* 2026-08-21 自适应占满视口(左右分栏随窗口伸缩) */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.top .t1{font-size:17px;font-weight:700;letter-spacing:.5px}
+.hdot{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.hdot i{width:7px;height:7px;border-radius:50%;background:#5a6b8c;display:inline-block}
+.hdot.on i{background:var(--green);box-shadow:0 0 6px var(--green)}
+.hdot.bad i{background:var(--red);box-shadow:0 0 6px var(--red)}
+.hdot.bad{color:var(--red)}
+/* 输入 */
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.qcard textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:14px/1.7 var(--sans);padding:10px 12px;resize:vertical;min-height:56px}
+.qcard textarea:focus{outline:none;border-color:var(--cyan)}
+.qrow{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.btn{background:var(--cyan);border:none;color:var(--btn-ink);font-weight:700;padding:8px 22px;border-radius:8px;cursor:pointer;letter-spacing:1px;font-family:var(--sans);font-size:14px}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.btn.small{padding:5px 12px;font-size:12.5px;border-radius:6px}
+.btn.out{background:transparent;border:1px solid var(--cyan);color:var(--cyan)}
+.btn.out:hover{background:var(--cyan-bg)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.examples{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.examples button{border:none;background:none;color:var(--faint);font-size:12px;padding:2px 0;border-bottom:1px dashed var(--line);cursor:pointer;font-family:var(--sans)}
+.examples button:hover{color:var(--cyan);border-bottom-color:var(--cyan)}
+.banner{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:13.5px}
+.banner.err{background:var(--red-bg);color:var(--red);border:1px solid rgba(248,81,73,.3)}
+.banner.info{background:var(--cyan-bg);color:var(--cyan)}
+/* 区块 */
+.sec{margin-top:22px}
+.sec-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sec-h .no{font:700 11px var(--mono);color:var(--cyan);border:1px solid var(--cyan-dim);border-radius:5px;padding:1px 7px}
+.sec-h .tt{font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--muted)}
+.blk{margin-top:16px}
+.blk-t{font-size:10.5px;color:var(--faint);letter-spacing:2px;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.blk-t:before{content:"";width:6px;height:6px;border-radius:2px;background:var(--line);flex:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font:600 12px var(--mono);background:var(--panel2);border:1px solid var(--line);color:var(--muted);padding:3px 10px;border-radius:6px}
+.chip.act{color:var(--cyan);border-color:var(--cyan-dim)}
+.chip.sup{color:var(--faint);text-decoration:line-through}
+.chip.gray{color:var(--muted)}
+.arrow{color:var(--faint);font-weight:700}
+/* 候选表 */
+table.cand{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.cand th{text-align:left;font-size:11px;color:var(--faint);letter-spacing:1.5px;border-bottom:1px solid var(--line);padding:8px 12px;font-weight:500;background:var(--panel2)}
+table.cand td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:middle}
+table.cand tr:hover td{background:var(--cyan-bg)}
+.rank{font:700 12px var(--mono);color:var(--faint)}
+tr:first-child .rank{color:var(--cyan)}
+.top1{font-size:10px;color:var(--cyan);border:1px solid var(--cyan-dim);border-radius:4px;padding:0 6px;margin-left:8px;letter-spacing:1px}
+.bar{background:var(--panel2);border-radius:99px;height:6px;width:90px;display:inline-block;vertical-align:middle;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan-dim),var(--cyan))}
+.score-v{cursor:help;border-bottom:1px dotted var(--faint)}
+.tip-float{position:fixed;z-index:999;background:#0a0e14;border:1px solid var(--cyan-dim);color:#cde8e6;font-size:11.5px;padding:7px 11px;border-radius:8px;white-space:pre;line-height:1.7;box-shadow:0 6px 18px rgba(0,0,0,.5);pointer-events:none;letter-spacing:.3px}
+.sop-name{max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.lib-tag{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:4px;font-size:10.5px;font-weight:600;border:1px solid var(--line);color:var(--muted)}
+/* 指纹/分层卡片 */
+.fp{border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;padding:10px 14px;margin-top:8px;background:var(--panel)}
+.fp.partial{border-left-color:var(--amber)}
+.fp .t{font-weight:700}
+.fp .fix{margin-top:4px;font-size:13.5px}
+.ai-card{border-left:4px solid var(--violet);background:var(--violet-bg);padding:12px 16px;border-radius:0 10px 10px 0;font-size:13.5px}
+/* 向导 (2026-08-21 左右分栏: 左=处理过程(步骤+轨迹), 右=流程图实时关联) */
+.wiz-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
+/* 2026-08-25 窄屏单列: 流程图取消吸顶满高, 回退为定高内滚 (避免末尾元素吸顶挡住后续内容) */
+@media(max-width:1100px){.wiz-grid{grid-template-columns:1fr}.flow-side{position:static;height:auto}.fs-canvas{flex:none;max-height:64vh}}
+.wiz-left{display:flex;flex-direction:column;gap:16px;min-width:0}
+/* 2026-08-25 流程图高度与视口对齐: 吸顶列撑满一屏 (上 14px 下 14px), 画布 flex 填满剩余高;
+   height 为兜底值, 未吸顶时由 fitFlowSide() 按面板实际视口位置收敛 (100vh 未扣页面顶部占用) */
+.flow-side{position:sticky;top:14px;height:calc(100vh - 28px);display:flex;flex-direction:column;gap:8px;min-width:0}
+.fs-head{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex:none}
+.fs-head b{color:var(--ink);letter-spacing:1px}
+.fs-crumb{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--muted)}   /* 2026-08-25 面包屑是当前页唯一指示, 11.5px 淡色看不清 → 提大一档提亮 */
+/* 2026-08-25 内容按面板宽度展示, 超过面板高时内部滚动; 不做整图缩到盒内 (fit-contain) — 高图会被缩得看不清
+   2026-09-02 支持缩放: svg 解除 max-width 上限, 宽度由 FSZ 档位控制 (未手动缩放时每页自动适应面板宽) */
+.fs-canvas{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px;overflow:auto;flex:1;min-height:0;font-size:13px}
+.fs-canvas svg{max-width:none;height:auto;display:block;margin:0 auto}
+.fs-canvas.grab{cursor:grab}
+.fs-canvas.grabbing{cursor:grabbing}
+.step-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:10px;padding:15px 18px}
+.step-card.risk{border-left-color:var(--red)}
+.group-bar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);background:var(--panel2);border-radius:7px;padding:5px 12px;margin-bottom:10px}
+.group-bar .mono{font-weight:700;color:var(--cyan)}
+.step-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.step-id{font:700 13px var(--mono);color:var(--cyan);background:var(--cyan-dim);padding:2px 10px;border-radius:6px}
+.step-head b{font-size:15.5px}
+.badge{font-size:11px;font-weight:700;padding:1px 9px;border-radius:99px;letter-spacing:.5px}
+.badge.risk{background:var(--red-bg);color:var(--red)}
+.badge.esc{background:var(--amber-bg);color:var(--amber)}
+.step-meta{font:12px var(--mono);color:var(--muted);margin-top:6px}
+.actions{margin-top:10px;background:var(--panel2);border-radius:8px;padding:10px 14px}
+.step-card.risk .actions{background:var(--red-bg)}
+.actions .at{font-size:10.5px;color:var(--muted);margin-bottom:4px;letter-spacing:2px}
+.step-card.risk .actions .at{color:var(--red);font-weight:700}
+.actions .li{padding:1.5px 0}
+.criteria{margin-top:8px;font-size:13px;color:var(--muted)}
+.step-table{margin-top:8px;width:100%;border-collapse:collapse;font-size:12.5px}
+.step-table th,.step-table td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.step-table th{background:var(--card2,rgba(128,128,128,.12));color:var(--muted);font-weight:600;white-space:nowrap}
+.options{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.opt{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:10px 14px;cursor:pointer;font:14px var(--sans)}
+.opt:hover{border-color:var(--cyan);color:var(--cyan)}
+.opt.term{border-color:rgba(63,185,80,.35)}
+.opt.term:hover{border-color:var(--green);color:var(--green)}
+.opt.action{border-color:rgba(227,179,65,.35)}
+.opt.risk{border-left:3px solid var(--red)}
+.risk-ack{display:flex;gap:8px;align-items:flex-start;margin:10px 0;padding:10px 12px;
+  border:1px solid var(--red);border-radius:8px;background:var(--red-bg);
+  color:var(--red);font-size:13px;font-weight:600;cursor:pointer}
+.risk-ack input{margin-top:2px;accent-color:var(--red);width:15px;height:15px;flex:none}
+.opt:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
+.wiz-nav{display:flex;gap:10px;margin-top:12px}
+.ask-card{border:1px solid rgba(227,179,65,.4);border-left:4px solid var(--amber);background:rgba(227,179,65,.06);border-radius:10px;padding:14px 16px}
+.ask-card .q{font-weight:600}
+/* 轨迹 */
+.trace-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;position:sticky;top:14px}
+.trace-card>b{font-size:10.5px;letter-spacing:2px;color:var(--faint)}
+.trace-card ol{list-style:none;margin:10px 0 0;padding:0 0 0 19px;position:relative}
+.trace-card ol:before{content:"";position:absolute;left:4px;top:6px;bottom:8px;width:2px;background:var(--line);border-radius:2px}
+.trace-card li{position:relative;margin-bottom:11px;font-size:12px;color:var(--muted);line-height:1.55}
+.trace-card li:before{content:"";position:absolute;left:-19px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--panel);border:2px solid var(--cyan)}
+.trace-card li:last-child:before{background:var(--cyan)}
+.trace-card li .tg{display:block;font-size:10.5px;color:var(--faint);margin-top:2px}
+.trace-card li .ta{display:block;font-size:11px;color:var(--ink);line-height:1.5;margin-top:2px}
+.trace-card li .tc{display:block;font-size:11.5px;color:var(--cyan);margin-top:2px}
+/* 报告 */
+.report{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:16px;overflow:hidden}
+.r-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.r-title{font-size:17px;font-weight:800;letter-spacing:1px}
+.r-sub{margin-top:2px;font-size:12px;color:var(--muted)}
+.r-stamp{flex:none;font-size:12px;font-weight:800;letter-spacing:2px;padding:6px 12px;border-radius:7px;border:2px solid}
+.r-stamp.ok{color:var(--green);border-color:var(--green);background:var(--green-bg)}
+.r-stamp.warn{color:var(--red);border-color:var(--red);background:var(--red-bg)}
+.r-stamp.info{color:var(--blue);border-color:var(--blue);background:rgba(88,166,255,.1)}
+.r-stamp.mute{color:var(--muted);border-color:var(--line);background:var(--panel2)}
+.r-sec{padding:14px 20px 4px}
+.r-sec h3{margin:0 0 8px;font-size:13.5px;letter-spacing:1px;display:flex;align-items:center;gap:9px;color:var(--cyan)}
+.r-sec h3 .rn{flex:none;width:20px;height:20px;line-height:20px;text-align:center;border-radius:5px;background:var(--cyan-dim);color:var(--cyan);font:700 11px var(--mono)}
+.r-kv{display:flex;gap:12px;padding:4px 0;font-size:13.5px}
+.r-kv .k{flex:none;width:76px;color:var(--faint);font-size:12px;letter-spacing:1px;padding-top:1px}
+.r-trace{width:100%;border-collapse:collapse;font-size:13px}
+.r-trace td{vertical-align:top;border-bottom:1px dashed var(--line);padding:6px 8px}
+.r-trace td.rn2{color:var(--faint);font:700 11px var(--mono);width:24px}
+.r-trace td.mono{white-space:nowrap;font-weight:700;color:var(--cyan);width:104px}
+.r-trace .g{font-weight:400;font-size:10.5px;color:var(--faint);margin-top:2px}
+.r-trace .act{color:var(--ink);font-size:12px}
+.r-trace .c{margin-top:2px;color:var(--muted);font-size:12px}
+.r-result{display:inline-block;margin-top:4px;padding:6px 14px;border-radius:7px;font-weight:700;font-size:13.5px}
+.r-result.ok{background:var(--green-bg);color:var(--green)}
+.r-result.warn{background:var(--red-bg);color:var(--red)}
+.r-result.info{background:rgba(88,166,255,.1);color:var(--blue)}
+.r-cause{margin-top:8px;padding:10px 14px;background:var(--violet-bg);border-left:4px solid var(--violet);border-radius:0 8px 8px 0;font-size:13px}
+.ai-pending{margin-top:6px;font-size:12px;color:var(--violet);animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.r-actions{display:flex;gap:10px;flex-wrap:wrap;padding:12px 20px 16px;border-top:1px solid var(--line)}
+.check{margin-top:10px}
+.check .li{padding:2px 0 2px 24px;position:relative;font-size:13.5px}
+.check .li:before{content:"";position:absolute;left:2px;top:7px;width:13px;height:13px;border:1.5px solid var(--line);border-radius:4px}
+/* SOP 抽屉 */
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(720px,92vw);background:var(--panel);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .28s cubic-bezier(.22,.8,.32,1);z-index:50;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+.drawer.open{transform:none}
+.drawer .d-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.drawer .d-head b{font-size:14.5px}
+.drawer .d-head .x{margin-left:auto;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer}
+.drawer .d-body{flex:1;overflow-y:auto;padding:16px 20px 40px;font-size:13.5px}
+.md h1{font-size:17px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.md h2{font-size:14.5px;margin-top:20px;color:var(--cyan)}
+.md h3{font-size:13px;color:var(--blue)}
+.md table{border-collapse:collapse;width:100%;font-size:12.5px;margin:8px 0}
+.md th,.md td{border:1px solid var(--line);padding:5px 9px;text-align:left}
+.md th{background:var(--panel2)}
+.md blockquote{border-left:3px solid var(--cyan-dim);margin:8px 0;padding:4px 12px;color:var(--muted);background:var(--cyan-bg)}
+.md code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 5px;font-family:var(--mono);font-size:12px;color:var(--amber)}
+.md pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto}
+.md pre code{background:none;border:none;color:var(--ink)}
+.md hr{border:none;border-top:1px solid var(--line);margin:16px 0}
+.md li{margin:3px 0}
+.md ul,.md ol{padding-left:22px}
+.md input[type=checkbox]{accent-color:var(--cyan)}
+.hidden{display:none}
+.footer{color:var(--faint);font-size:11px;margin-top:28px}
+/* ---------- 流程图弹层 (mermaid) ---------- */
+.flow-mask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;display:none}
+.flow-mask.open{display:flex;align-items:center;justify-content:center}
+.flow-panel{width:min(1600px,97vw);height:92vh;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.flow-panel .f-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.flow-panel .f-head b{font-size:14px}
+.flow-panel .f-head .x{margin-left:auto;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer}
+.flow-canvas{flex:1;overflow:auto;padding:16px;display:flex;background:var(--bg)}
+.flow-canvas .zoom-wrap{display:block;margin:auto;padding:8px}
+.flow-canvas svg{max-width:none;height:auto;display:block}
+.flow-canvas .loading{color:var(--muted);font-size:13px;display:block;padding:40px;text-align:center}
+.flow-canvas.grab{cursor:grab}
+.flow-canvas.grabbing{cursor:grabbing}
+.flow-stat{font-size:12px;color:var(--muted)}
+.f-crumb{display:none;align-items:center;gap:4px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--line);font-size:12.5px}
+.f-crumb.show{display:flex}
+.f-crumb .seg{color:var(--cyan);cursor:pointer;padding:2px 6px;border-radius:4px}
+.f-crumb .seg:hover{background:var(--panel-2,rgba(127,127,127,.12))}
+.f-crumb .seg.cur{color:var(--ink);font-weight:600;cursor:default}
+.f-crumb .sep{color:var(--faint)}
+.f-chips{display:none;flex-wrap:wrap;gap:6px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.f-chips.show{display:flex}
+.f-chips .chip{font-size:12px;color:var(--cyan);border:1px solid var(--line);border-radius:12px;padding:3px 10px;cursor:pointer;background:var(--panel)}
+.f-chips .chip:hover{border-color:var(--cyan)}
+.f-note{display:none;padding:8px 16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--warn-ink,#b8860b);background:rgba(216,180,80,.08)}
+.f-note.show{display:block}
+/* 解析不到告警时的现象候选框 (推测候选, 信息性样式, 非错误红) */
+.hint-box{margin:8px 0;padding:10px 12px;border:1px solid var(--line,#ddd);border-left:3px solid #4d6bfe;border-radius:6px;background:rgba(77,107,254,.06);font-size:13px;line-height:1.7}
+.hint-box .hint-note{color:var(--warn-ink,#b8860b);margin-bottom:6px}
+.hint-box .hint-hl{display:block;margin:8px 0 10px;padding:8px 12px;background:var(--red-bg);border-radius:6px;color:var(--red);font-weight:600;line-height:1.6}
+.hint-item{margin:4px 0}
+.hint-item b{color:var(--ink,#222)}
+.hint-item .muted{color:var(--muted,#888)}
+.hint-item .btn{margin-left:6px;margin-top:2px}
+.f-zoom{display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--muted)}
+.f-zoom button{width:26px;height:24px;padding:0;line-height:1}
+.f-zoom .zv{min-width:42px;text-align:center;font-family:var(--mono)}
+.f-tip{font-size:11px;color:var(--faint)}
+
+/* 打印: 隐藏左侧导航与页面铬元素, 报告占满整页, 单列无空白 (2026-08-21) */
+@media print{
+  html,body,.layout{height:auto!important;min-height:0!important}
+  .nav{display:none!important}
+  .layout{display:block!important;grid-template-columns:1fr!important}
+  .main{padding:0!important;max-width:100%!important}
+  .top,.r-actions,.f-zoom,.theme-toggle{display:none!important}
+  .wiz-grid{display:block!important;grid-template-columns:1fr!important}
+  .wiz-left{display:block!important}
+  .flow-side{display:none!important}   /* 打印不含流程图 (2026-08-21) */
+  .trace-card{position:static!important}
+  .report,.r-sec,.trace-card,.check,.ask-card,.step-card{box-shadow:none!important}
+  .report{break-inside:auto!important}
+  .r-sec,.r-kv,.trace-card,.check,.ask-card,.step-card{break-inside:avoid}
+  body{background:#fff}
+  .drawer{display:none!important}
+}
+</style>
+</head>
+<body>
+<script>try{document.body.classList.add(localStorage.getItem("afs_theme")||"");}catch(e){}</script>
+<div class="layout">
+  <nav class="nav">
+    <div class="logo"><div class="sq">AFS</div><b>告警故障处理系统<small>ALARM FAULT SYSTEM</small></b></div>
+    <div class="cap">导航</div>
+    <button class="item on" data-v="input"><span class="dot"></span>输入告警</button>
+    <button class="item" data-v="diag"><span class="dot"></span>诊断结果</button>
+    <button class="item" data-v="wiz"><span class="dot"></span>处理向导</button>
+    <div class="stat">数据规模<br><b id="meta-sops">-</b> SOP · <b id="meta-alarms">-</b> 告警<br>OTN + FW + CT + R800
+      <div class="muted" style="font-size:11px;margin-top:4px">级别覆盖 <b id="meta-sev">-</b> · v<b id="meta-ver">-</b></div>
+      <div class="hdot" id="hdot"><i></i><span>检测中</span></div></div>
+    <button class="theme-toggle" id="theme-toggle">☀️ 浅色</button>
+  </nav>
+
+  <main class="main">
+    <div class="top"><div class="t1">告警诊断与处理</div></div>
+
+    <section id="v-input">
+      <div class="qcard">
+        <textarea id="q" placeholder="输入告警代码（逗号分隔），例如：OTU_LOF, ODU_AIS, SM_BDI&#10;或一句话描述现象，例如：支路盘上报 ODU_AIS 伴随 PM_BDI，业务中断，怎么处理？"></textarea>
+        <div class="qrow">
+          <button class="btn" id="go">开始诊断</button>
+          <span class="muted" style="font-size:12px">Ctrl+Enter 提交</span>
+        </div>
+        <div class="examples">
+          <button data-t="OTU_LOF,ODU_AIS,SM_BDI,PM_BDI">告警风暴</button>
+          <button data-t="OTRX_ABSENT,RLOS">光模块缺失</button>
+          <button data-t="SM_BIP8_SD,PM_BIP8_SD">误码链</button>
+          <button data-t="MS_EXC">FW 复用段误码</button>
+        </div>
+        <div class="banner err hidden" id="err"></div>
+        <div class="hint-box hidden" id="hint"></div>
+      </div>
+    </section>
+
+    <section id="v-diag" class="hidden">
+      <div class="sec"><div class="sec-h"><span class="no">01</span><span class="tt">诊断结果</span></div>
+        <div id="diag-body"></div></div>
+    </section>
+
+    <section id="v-wiz" class="hidden">
+      <div class="sec-h"><span class="no">02</span><span class="tt">处理向导</span>
+        <button class="btn ghost small" id="back-diag" style="margin-left:auto">← 返回诊断</button></div>
+      <div id="wiz-body"></div>
+    </section>
+  </main>
+</div>
+
+<!-- SOP 抽屉 -->
+<div class="drawer" id="drawer">
+  <div class="d-head"><b id="d-title">SOP</b>
+    <button class="btn out small" id="d-wiz" style="display:none">进入处理 →</button>
+    <button class="x" id="d-close">×</button></div>
+  <div class="d-body" id="d-body"></div>
+</div>
+
+<!-- 流程图弹层 (mermaid, /static/mermaid.min.js 本地零外网) -->
+<div class="flow-mask" id="flow-mask">
+  <div class="flow-panel">
+    <div class="f-head"><b id="f-title">流程图</b><span class="flow-stat" id="f-stat"></span>
+      <span class="f-zoom"><button class="btn out small" id="f-zo" title="缩小">−</button>
+        <span class="zv" id="f-zv">100%</span>
+        <button class="btn out small" id="f-zi" title="放大">＋</button>
+        <button class="btn out small" id="f-fit" style="width:auto;padding:0 8px" title="缩放至适应弹层宽度">适应宽度</button></span>
+      <button class="btn out small" id="f-all" title="渲染全部页面(含子流程递归)">全部展开</button>
+      <button class="btn out small" id="f-copy">复制源码</button>
+      <span class="f-tip">点紫色节点下钻 · Ctrl+滚轮缩放 · 拖拽平移</span>
+      <button class="x" id="f-close">×</button></div>
+    <div class="f-crumb" id="f-crumb"></div>
+    <div class="f-chips" id="f-chips"></div>
+    <div class="f-note" id="f-note"></div>
+    <div class="flow-canvas grab" id="f-canvas"><span class="loading">渲染中…</span></div>
+  </div>
+</div>
+<script src="/static/mermaid.min.js"></script>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/\*\*/g,"").replace(/`/g,"")
+/* 2026-09-03 P0 渲染防御: join 前类型守卫 —— 引擎 peek 数据存在非数组形态
+   (routing 一维字符串数组 / tables 单表行数组), 裸 .join 即崩且异常文本被 answer catch
+   压入轨迹污染报告 (走查簇 1: FORCE 族/LOOP 族/OSC_BER r.join + GFP_FDI innerHTML 连锁) */
+const _joinArr=(v,sep)=>Array.isArray(v)?v.map(c=>String(c??"")).join(sep):String(v??"")
+  .replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S={sid:null,trace:[],curStepId:null,curStep:null,busy:false,input:"",diag:null,ai:null,meta:{},reportData:null,sop:null,alarm:null,rootSop:null,curSopTitle:"",substRestore:null};
+const AUTH_TOKEN=null;/*__AUTH_TOKEN__*/
+async function api(path,body,timeoutMs){
+  const h={"Content-Type":"application/json"};
+  if(AUTH_TOKEN)h["Authorization"]="Bearer "+AUTH_TOKEN;
+  const ctl=new AbortController();
+  const tm=timeoutMs?setTimeout(()=>ctl.abort(),timeoutMs):null;
+  let r;
+  try{
+    r=await fetch(path,{method:"POST",headers:h,body:JSON.stringify(body||{}),signal:ctl.signal});
+  }catch(e){
+    if(e.name==="AbortError")throw new Error("分析超时（"+Math.round(timeoutMs/1000)+"s），请重试；或直接输入告警代码 / 粘贴网管告警列表");
+    throw e;
+  }finally{if(tm)clearTimeout(tm);}
+  const j=await r.json().catch(()=>({error:"响应解析失败"}));
+  if(!r.ok||j.error)throw new Error((j.error?j.error+"":("HTTP "+r.status))+(j.code?" ("+j.code+")":""));
+  return j;
+}
+function showErr(msg){const e=$("#err");e.textContent=msg;e.classList.remove("hidden");}
+function clearErr(){$("#err").classList.add("hidden");$("#hint").classList.add("hidden");}
+/* 解析不到告警时的现象候选: 按描述关键词命中入口/关联告警, 告警按钮可点重新精确诊断 */
+function mdInline(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");}
+function renderHints(note,hints,hintNote){
+  const e=$("#hint");
+  let h=`<div class="hint-note">${esc(note)}</div>`;
+  if(hintNote)h+=`<div class="hint-hl">${mdInline(hintNote)}</div>`;
+  hints.forEach(x=>{
+    const hit=(x.matched&&x.matched.length)?`命中 ${esc(x.matched.join("、"))}`:"";
+    const ent=x.entry?` → ${esc(x.entry)}`:"";
+    h+=`<div class="hint-item"><b>${esc(x.label)}</b> <span class="muted">${hit}${ent}</span>`;
+    (x.alarms||[]).forEach(a=>{h+=`<button class="btn out small" data-hint-alarm="${esc(a)}">${esc(a)}</button>`;});
+    h+=`</div>`;
+  });
+  e.innerHTML=h;e.classList.remove("hidden");
+}
+function toast(msg,bad){const w=$("#wiz-body");if(!w)return;const t=document.createElement("div");t.className="banner "+(bad?"err":"info");t.textContent=msg;w.prepend(t);setTimeout(()=>t.remove(),2600);}
+function show(v){["input","diag","wiz"].forEach(x=>$("#v-"+x).classList.toggle("hidden",x!==v));
+  document.querySelectorAll(".nav .item").forEach(i=>i.classList.toggle("on",i.dataset.v===v));
+  /* 2026-09-04: 从处理/诊断返回输入页时还原用户原句 —— 现象候选点击曾把输入框
+     覆盖成识别码, 用户回来看到的是码而非自己输的内容 (用户反馈) */
+  if(v==="input"&&S.substRestore!==null){$("#q").value=S.substRestore;S.substRestore=null;}}
+/* ---------- markdown 渲染 (抽屉内 SOP 全文) ---------- */
+function md(src){
+  let t=esc(src);
+  t=t.replace(/```(\w*)\n([\s\S]*?)```/g,(_,l,c)=>`<pre><code>${c.trim()}</code></pre>`);
+  t=t.replace(/`([^`]+)`/g,"<code>$1</code>");
+  t=t.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  t=t.replace(/\n?(\|.+\|\n)((?:\|[-: |]+\|\n)?)((?:\|.+\|\n?)*)/g,(m,h,s,b)=>{
+    if(!b)return m;
+    const rows=[h,...b.trim().split("\n")].filter(r=>r.trim().startsWith("|")).map(r=>r.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim()));
+    let out="<table>";
+    rows.forEach((r,i)=>{out+=`<tr>${r.map(c=>`<${i===0?"th":"td"}>${c}</${i===0?"th":"td"}>`).join("")}</tr>`;});
+    return out+"</table>";
+  });
+  t=t.replace(/^&gt;\s?(.*)$/gm,"<blockquote>$1</blockquote>");
+  t=t.replace(/^### (.*)$/gm,"<h3>$1</h3>").replace(/^## (.*)$/gm,"<h2>$1</h2>").replace(/^# (.*)$/gm,"<h1>$1</h1>");
+  t=t.replace(/- \[ \] (.*)$/gm,'<li style="list-style:none"><input type="checkbox" disabled> $1</li>')
+      .replace(/- \[x\] (.*)$/gm,'<li style="list-style:none"><input type="checkbox" checked disabled> $1</li>');
+  t=t.replace(/^- (.*)$/gm,"<li>$1</li>");
+  t=t.replace(/(<li>[\s\S]*?<\/li>)(?![\s\S]*?<li>)/g,"<ul>$1</ul>");
+  t=t.replace(/^(\d+)\. (.*)$/gm,"<li>$2</li>");
+  t=t.replace(/(<li>[\s\S]*?<\/li>)(?![\s\S]*?<li>)/g,"<ol>$1</ol>");
+  t=t.replace(/^---$/gm,"<hr>");
+  t=t.split("\n").filter(l=>l.trim()).map(l=>{
+    if(/^<(h\d|ul|ol|table|blockquote|pre|hr)/.test(l)||l.startsWith("<li")||l.startsWith("<tr"))return l;
+    return `<p>${l}</p>`;
+  }).join("\n");
+  return `<div class="md">${t}</div>`;
+}
+/* ---------- 诊断 ---------- */
+function chip(a,cls,tip){return `<span class="chip ${cls||"act"}" ${tip?`title="${esc(tip)}"`:""}>${esc(a)}</span>`;}
+const SEV_STYLE={ "紧急":"#f85149","主要":"#e3b341","次要":"#58a6ff","提示":"#3fb950","未标注":"#8b98a9" };
+function sevBadge(s){
+  if(!s)return "";
+  const c=SEV_STYLE[s]||"#8b98a9";
+  return '<span class="sev" style="border-color:'+c+';color:'+c+'" title="告警级别">'+esc(s)+'</span>';
+}
+function renderDiag(d,ai){
+  clearErr();show("diag");
+  let h="";
+  // AI 解读卡片已按用户要求移除 (报告内保留处理结论等结构化内容)
+  const supBy={};(d.suppressed||[]).forEach(s=>supBy[s.alarm]=s.by);
+  const ev=d.input_evidence||{};   // 每个输入告警的命中依据 (悬停可查: 直查/笔误归正/中文名/惯用名/LLM)
+  h+=`<div class="blk"><div class="blk-t">输入告警</div><div class="chips">${d.alarms.map(a=>supBy[a]?chip(a,"sup",`伴随告警，被 ${supBy[a]} 抑制`):chip(a,null,ev[a]||"按告警代码直接诊断")).join("")}</div></div>`;
+  if((d.layered||[]).length>1)
+    h+=`<div class="blk"><div class="blk-t">分层视图 · 上游 → 下游</div><div class="chips">${d.layered.map(a=>chip(a,"gray")).join('<span class="arrow">▸</span>')}</div>
+      ${d.layer_hint?`<div class="muted" style="font-size:12px;margin-top:6px">${esc(d.layer_hint)}</div>`:""}</div>`;
+  h+=`<div class="blk"><div class="blk-t">根因候选 · 按得分降序</div>`;
+  if(!d.candidates||!d.candidates.length){h+=`<div class="muted">无候选</div></div>`;}
+  else{
+    h+=`<table class="cand"><tr><th>#</th><th>告警</th><th>处理 SOP</th><th>得分</th><th>伴随命中</th><th></th></tr>`+
+      d.candidates.map((r,i)=>`<tr><td><span class="rank">${i+1}</span></td>
+        <td style="font-family:var(--mono);font-weight:700">${esc(r.alarm)}${i===0?'<span class="top1">首要</span>':""}${sevBadge(r.severity)}</td>
+        <td style="font-size:12.5px"><span class="sop-name" title="${esc(r.sop||"")}">${r.sop?esc(r.sop):'<span class="muted">—</span>'}</span>${r.lib?`<span class="lib-tag">${esc(r.lib)}</span>`:""}</td>
+        <td><span class="bar"><i style="width:${Math.min(100,Math.round((r.score||0)*100))}%"></i></span> <span class="score-v" style="font:600 12px var(--mono);color:var(--muted)" data-tip="${esc(r.parts?`伴随覆盖 +${r.parts.coverage}\n上游层先验 +${r.parts.layer}\n关联集大小 +${r.parts.size}`:"无关联数据")}">${r.score}</span></td>
+        <td style="font-size:12px;color:var(--muted)">${r.hits&&r.hits.length?`${r.hits.length}/${r.n_related}`:"—"}</td>
+        <td><button class="btn out small sop-open" data-sop="${esc(r.sop||"")}" data-alarm="${esc(r.alarm)}">SOP</button>
+            <button class="btn out small flow-open" data-alarm="${esc(r.alarm)}" data-sop="${esc(r.sop||"")}" title="mermaid 流程图(含子流程)">图</button>
+            ${r.sop?`<button class="btn small to-wiz" data-alarm="${esc(r.alarm)}" data-sop="${esc(r.sop)}">进入处理</button>`:""}</td></tr>`).join("")+
+      `</table></div>`;
+  }
+  const fp=d.fingerprints||{exact:[],partial:[]};
+  if(fp.exact&&fp.exact.length){
+    h+=`<div class="blk"><div class="blk-t">指纹精确命中</div>`+
+      fp.exact.map(r=>`<div class="fp"><div class="t">◆ ${esc(r.biz)} 业务</div>
+        <div class="chips" style="margin-top:6px">${r.hits.map(x=>chip(x,"gray")).join("")}</div>
+        <div class="fix">故障点 / 处理：${esc(r.fix).replace(/\n/g,"<br>")}</div></div>`).join("")+`</div>`;
+  }
+  if(fp.partial&&fp.partial.length){
+    h+=`<div class="blk"><div class="blk-t">指纹部分命中 · 仅供参考</div>`+
+      fp.partial.map(r=>`<div class="fp partial"><span class="t">◇ ${esc(r.biz)} 业务</span>
+        <span class="muted" style="font-size:12px">｜命中 ${r.hits.length}/${d.alarms.length}</span>
+        <div class="fix">${esc(String(r.fix).split("\n")[0])}</div></div>`).join("")+`</div>`;
+  }
+  $("#diag-body").innerHTML=h;
+  $("#v-diag").scrollIntoView({behavior:"smooth"});
+}
+async function go(){
+  if(S.busy)return;
+  const text=$("#q").value.trim();
+  if(!text){showErr("请输入告警代码或一句话描述");return;}
+  S.busy=true;clearErr();
+  const btn=$("#go");btn.disabled=true;
+  btn.textContent="分析中…";
+  try{
+    const j=await api("/api/analyze",{text},20000);
+    S.input=text;
+    if(j.diagnosis){S.diag=j.diagnosis;S.ai=j.ai_summary||null;renderDiag(j.diagnosis,j.ai_summary);}
+    else if(j.alarms&&j.alarms.length===0){
+      S.diag=null;S.ai=null;
+      if(j.hints&&j.hints.length)renderHints(j.note||"",j.hints,j.hint_note||"");   // 现象候选(推测, 明确告知; hint_note 单独一行高亮)
+      else showErr(j.note||"未识别到告警代码");
+    }
+    else{S.diag=j;S.ai=null;renderDiag(j);}
+  }catch(e){showErr(e.message);
+    if(S.substRestore!==null){$("#q").value=S.substRestore;S.substRestore=null;}}   /* 分析失败: 原句即刻还原 (未发生视图切换, show 不会触发) */
+  btn.disabled=false;btn.textContent="开始诊断";S.busy=false;
+}
+/* ---------- SOP 抽屉 ---------- */
+async function openSop(sopId,alarm){
+  if(!sopId)return;
+  const j=await fetch("/api/sop/"+encodeURIComponent(sopId)).then(r=>r.json());
+  if(j.error){$("#d-body").innerHTML=`<div class="muted">${esc(j.error)}</div>`;}
+  else{
+    $("#d-title").textContent=`${(j.alarms||[]).join("/")} — ${j.title||""}`;
+    $("#d-body").innerHTML=md(j.markdown);
+    const w=$("#d-wiz");
+    w.style.display="inline-block";
+    w.onclick=()=>{$("#drawer").classList.remove("open");startWizard(alarm||j.alarms[0],sopId);};
+  }
+  $("#drawer").classList.add("open");
+}
+/* ---------- 向导 ---------- */
+function entryHtml(r){
+  const m=r.meta;
+  let h=`<div class="step-card"><div class="step-head"><b style="font-size:15px">${esc(m.title)}</b>
+    ${m.severity?`<span class="badge esc">${esc(m.severity)}</span>`:""}</div>
+    <div class="chips" style="margin-top:8px">${(m.alarms||[]).map(a=>chip(a)).join("")}</div>`;
+  if(r.confirm)h+=`<div style="margin-top:8px;font-size:13px"><b style="color:var(--muted)">【3.1 告警定位】</b>${esc(r.confirm)}</div>`;
+  if(r.routing&&r.routing.length)h+=`<div style="margin-top:8px;font-size:13px"><b style="color:var(--muted)">【3.2 第一分叉判断】</b><br>${r.routing.map(row=>esc(_joinArr(row," ｜ "))).join("<br>")}</div>`;
+  if(r.record&&r.record.length)h+=`<div style="margin-top:8px;font-size:13px"><b style="color:var(--muted)">【3.3 记录】</b>${r.record.map(x=>esc(x)).join("；")}</div>`;
+  return h+"</div>";
+}
+/* 2026-09-03 P0: 入口卡渲染异常时降级 —— entryHtml 崩曾使 renderWiz 未执行、#wiz-main
+   永远缺失, 之后每次 renderPeek/renderReport 连锁崩 "Cannot set properties of null
+   (setting 'innerHTML')" (GFP_FDI 型, 一维字符串 routing 触发 row.join)。降级卡保
+   renderWiz 先行建容器, 处理路由不受影响; 异常只进 console。 */
+function _entrySafe(j){
+  try{return entryHtml(j);}catch(_e){console.warn("entryHtml fallback:",_e);}
+  const m=(j&&j.meta)||{};
+  return `<div class="step-card"><div class="step-head"><b style="font-size:15px">${esc(m.title||"")}</b>
+    ${m.severity?`<span class="badge esc">${esc(m.severity)}</span>`:""}</div>
+    <div class="chips" style="margin-top:8px">${(m.alarms||[]).map(a=>chip(a)).join("")}</div>
+    <div class="criteria" style="margin-top:8px">入口信息按兼容模式显示（3.1/3.2 节内容展示不全，不影响下方处理选项）</div></div>`;
+}
+function stepHtml(pk){
+  const st=pk.step;
+  let h=`<div class="step-card ${st.risk?"risk":""}">`;
+  if(st.group)h+=`<div class="group-bar"><span class="mono">${esc(st.group.id)}</span>${esc(st.group.title)}</div>`;
+  // 2026-08-27: 跨 SOP 跳转期间提示当前实际所在的处理流程 (S.sop 已被 answer 跟随为子 SOP)
+  if(S.rootSop&&S.sop&&S.rootSop!==S.sop)
+    h+=`<div style="font-size:12px;color:var(--muted);margin-bottom:8px">⤷ 已转入 <b style="color:var(--ink)">${esc(S.curSopTitle||S.sop)}</b> 的处理流程，处理到终态后自动返回</div>`;
+  h+=`<div class="step-head"><span class="step-id">${esc(st.id)}</span><b>${esc(st.title)}</b>
+    ${st.risk?'<span class="badge risk">⚠ 高危</span>':""}
+    ${st.escalate?'<span class="badge esc">升级兜底</span>':""}</div>
+    <div class="step-meta">📍 ${esc((st.position||[]).join(" / "))||"-"}</div>`;
+  if(st.actions&&st.actions.length){
+    h+=`<div class="actions"><div class="at">${st.risk?"高危操作 · 执行前二次确认":"操作"}</div>
+      ${st.actions.map(a=>String(a).split("\n").filter(x=>x.trim()).map(x=>`<div class="li">▸ ${esc(x)}</div>`).join("")).join("")}</div>`;
+  }
+  const obs=(st.criteria||[]).filter(c=>!c.includes("→"));
+  if(obs.length)h+=`<div class="criteria">观察：${obs.map(c=>esc(c)).join("；")}</div>`;
+  // 2026-08-27: 步骤级表格 (告警→操作映射, 如 LOOP 族 4-2) 渲染进卡面
+  // 2026-09-03 P0: 引擎 peek 的 tables 是「单张表的行数组」(每元素一行一维数组),
+  //   旧代码按「表的数组」(每元素一张二维表) 渲染, 对行内字符串调 .join 即崩
+  //   (FORCE 族 4-3 命令表 / LOOP 族 4-2 换盘表 / OSC_BER 4-E 全中)。归一两种形态,
+  //   行/单元格一律 _joinArr/esc 兜底, 渲染失败返回空串不炸整卡。
+  if(st.tables&&st.tables.length){
+    /* 形态归一: 首元素是数组 → 「表的数组」(每元素一张二维表); 否则整个 tables
+       是「单张表的行数组」(引擎 peek 实际形态) → 整体包一层当一张表 */
+    const tbs=(Array.isArray(st.tables[0])&&Array.isArray(st.tables[0][0]))?st.tables:[st.tables];
+    h+=tbs.map(tb=>{
+      const rows=tb.filter(r=>Array.isArray(r)&&!/^[-: ]*$/.test(_joinArr(r,"")));
+      if(rows.length<2)return "";
+      try{
+        return `<table class="step-table"><thead><tr>${rows[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${
+          rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      }catch(_e){return "";}
+    }).join("");
+  }
+  h+="</div>";
+  if(pk.options&&pk.options.length){
+    // S2 (2026-08-22): 高危步骤强制二次确认 —— 未勾选前禁用全部选项按钮,
+    // 防「红色高亮仅视觉提示」导致高危动作被误点 (全分支审计: 高危无强制确认)
+    if(st.risk)h+=`<label class="risk-ack"><input type="checkbox" id="risk-ack">我已知晓本步为高危操作（环回/换盘/换光模块/光缆抢修等，可能中断业务），已评估影响并获得授权</label>`;
+    h+=`<div class="options">`+pk.options.map((o,i)=>
+      `<button class="opt ${esc(o.kind)} ${st.risk||o.kind==='action'?'risk':''}" data-c="${i+1}"${st.risk?" disabled":""}>${esc(o.label)}</button>`
+    ).join("")+
+    `<div class="wiz-nav"><button class="btn ghost small" id="btn-b">↩ 返回上一步</button><button class="btn ghost small" id="btn-q">⏹ 中止</button></div></div>`;
+  }
+  return h;
+}
+/* 2026-09-03 P0: 步骤卡渲染异常时的降级卡 —— 只保会话可继续 (id/标题/动作/选项按钮
+   纯文本), 异常文本只进 console, 不进页面与报告; 高危步同样强制二次确认 (S2 行为不降级) */
+function _peekFallback(pk){
+  const st=pk.step||{};
+  const acts=(st.actions||[]).map(a=>`<div class="li">▸ ${esc(a)}</div>`).join("");
+  const opts=(pk.options||[]).map((o,i)=>`<button class="opt ${esc(o.kind||"goto")}" data-c="${i+1}">${esc(o.label||("选项 "+(i+1)))}</button>`).join("");
+  return `<div class="step-card ${st.risk?"risk":""}">
+    ${st.group?`<div class="group-bar"><span class="mono">${esc(st.group.id)}</span>${esc(st.group.title)}</div>`:""}
+    <div class="step-head"><span class="step-id">${esc(st.id||"")}</span><b>${esc(st.title||"")}</b>
+    ${st.risk?'<span class="badge risk">⚠ 高危</span>':""}</div>
+    ${acts?`<div class="actions"><div class="at">操作</div>${acts}</div>`:""}
+    <div class="criteria" style="margin-top:6px">本步骤卡片按兼容模式显示（部分展示元素已省略，不影响选项与处理路由）</div>
+    ${opts?`${st.risk?'<label class="risk-ack"><input type="checkbox" id="risk-ack">我已知晓本步为高危操作，已评估影响并获得授权</label>':""}
+    <div class="options">${opts}<div class="wiz-nav"><button class="btn ghost small" id="btn-b">↩ 返回上一步</button><button class="btn ghost small" id="btn-q">⏹ 中止</button></div></div>`:""}
+  </div>`;
+}
+function askHtml(pk){
+  return `<div class="ask-card"><div class="q">${esc(pk.ask)}</div>
+    <div class="options"><button class="opt term" id="ask-y">已消除</button>
+    <button class="opt action" id="ask-n">仍存在</button></div></div>`;
+}
+function traceHtml(){
+  const sopShort=id=>String(id||"").replace(/^SOP-/,"").replace(/-(R800|CT|FW)$/,"");
+  const items=(S.trace||[]).map(t=>{
+    const act=t.actionsExpr||t.actions||"";
+    const sTag=(t.sop&&S.rootSop&&t.sop!==S.rootSop)?sopShort(t.sop)+"·":"";
+    return `<li><span class="mono" style="font-weight:600">${esc(sTag+t.step)}</span>
+      ${t.group?`<span class="tg">${esc(t.group.id)} ${esc(t.group.title)}</span>`:""}
+      ${act?`<span class="ta">${esc(act).replace(/\n/g,"<br>")}</span>`:""}
+      <span class="tc">${esc(t.cond)}</span></li>`;
+  }).join("");
+  return `<div class="trace-card"><b>处理轨迹</b><ol>${items||'<li class="muted">尚未开始</li>'}</ol></div>`;
+}
+function renderWiz(mainHtml){
+  show("wiz");
+  FSZ.manual=false;   /* 2026-09-02 新向导会话: 流程图缩放档重置回每页自动适应 (见 _fsFit) */
+  $("#wiz-body").innerHTML=`<div class="wiz-grid">
+    <div class="wiz-left"><div id="wiz-banner"></div><div id="wiz-main">${mainHtml}</div><div id="wiz-side">${traceHtml()}</div></div>
+    <div class="flow-side" id="flow-side">
+      <div class="fs-head"><b>流程图</b><span class="fs-crumb" id="fs-crumb"></span>
+        <span class="f-zoom"><button class="btn out small" id="fs-zo" title="缩小">−</button>
+          <span class="zv" id="fs-zv">100%</span>
+          <button class="btn out small" id="fs-zi" title="放大">＋</button>
+          <button class="btn out small" id="fs-fit" style="width:auto;padding:0 8px" title="缩放至适应面板宽度">适应</button></span></div>
+      <div class="fs-canvas grab" id="fs-canvas" title="Ctrl+滚轮缩放 · 按住拖拽平移"><span class="muted">进入步骤后自动定位对应流程图</span></div>
+    </div></div>`;
+  fitFlowSide();
+}
+/* 接管横幅 (2026-09-14 演示实测修复): 独立 #wiz-banner 槽位 —— 原先写在 mainHtml 里,
+   renderPeek 重写 #wiz-main 时被整体覆盖, 横幅与自动化轨迹从不显示 */
+function setWizBanner(html){const b=$("#wiz-banner");if(b)b.innerHTML=html||"";}
+
+/* 2026-08-25 面板高度收敛: CSS 100vh 没扣页面顶部(标题+诊断输入卡)的占用, 未吸顶时底部必超视口,
+   需滚整页才能看全 → 渲染后按面板当前视口位置实测高度(视口高-顶位置-下边距);
+   吸顶后(top 已=14)不再改, 保持原高度完整可见 */
+function fitFlowSide(){
+  const el=document.getElementById("flow-side");
+  if(!el||window.innerWidth<=1100)return;          // 窄屏单列走媒体查询(static+64vh)
+  const top=el.getBoundingClientRect().top;
+  if(top>14)el.style.height=Math.max(320,innerHeight-top-14)+"px";
+}
+window.addEventListener("resize",()=>{fitFlowSide();if(!FSZ.manual)_fsFit();});   /* 2026-09-02 自动适应档随窗口重算 */
+function renderPeek(pk){
+  if(pk.step){S.curStepId=pk.step.id;S.curStep=pk.step;}
+  let main;
+  if(pk.ask)main=askHtml(pk);
+  else if(!pk.step)return;
+  else{try{main=stepHtml(pk);}catch(_e){console.warn("stepHtml fallback:",_e);main=_peekFallback(pk);}}
+  const w=$("#wiz-main");if(w)w.innerHTML=main;   // 2026-09-03 P0: 容器缺失时跳过, 不炸 answer 链
+  const sd=$("#wiz-side");if(sd)sd.innerHTML=traceHtml();
+  syncFlowSide();   // 2026-08-21: 每步推进 → 右侧流程图定位+高亮当前步骤
+}
+/* 右侧流程图实时关联: 当前步骤 → /api/flow?step= → 定位页面+高亮节点 */
+let _fsSeq=0;   /* 2026-08-25 请求时序守卫: 快速连续推进时旧响应晚到会覆盖新图, 过期响应丢弃 */
+async function syncFlowSide(){
+  const side=$("#flow-side");
+  if(!side||!S.alarm||!S.curStepId){return;}
+  const seq=++_fsSeq;
+  const q=["theme="+_flowTheme()];
+  if(S.sop)q.push("sop="+encodeURIComponent(S.sop));
+  q.push("step="+encodeURIComponent(S.curStepId));
+  const cv=$("#fs-canvas");
+  // 2026-08-21 防闪烁: 保留旧图, 新图渲染完成后再整体替换 (不再先清空显示「定位中…」)
+  try{
+    const j=await fetch("/api/flow/"+encodeURIComponent(S.alarm)+"?"+q.join("&")).then(r=>r.json());
+    if(seq!==_fsSeq)return;
+    if(j.error){
+      // 降级: 定位不到(如 3.2 分叉虚拟步) → 渲染主流程页
+      try{
+        const f2=await fetch("/api/flow/"+encodeURIComponent(S.alarm)+"?theme="+_flowTheme()+(S.sop?"&sop="+encodeURIComponent(S.sop):"")).then(r=>r.json());
+        if(seq!==_fsSeq)return;
+        if(f2.mermaid){
+          $("#fs-crumb").textContent=(f2.pages||[]).map(p=>p.name).join(" ▸ ");
+          _mm().render("fsg"+(+Date.now()), f2.mermaid).then(({svg})=>{
+            if(seq!==_fsSeq)return;
+            cv.innerHTML=svg;
+            requestAnimationFrame(_fsSettle);   /* 2026-09-02 渲染落位后套用缩放档 */
+          });
+          return;
+        }
+      }catch(_e){}
+      cv.innerHTML=`<span class="muted">${esc(j.error)}</span>`;$("#fs-crumb").textContent="";return;
+    }
+    const loc=j.loc||{};
+    // 2026-08-25: 优先用后端 loc.names (完整链显示名); 响应 pages 只含被渲染末页,
+    // 按其反查会漏父页 → 面包屑显示原始 key (swf_main ▸ …), 旧路径仅作回退
+    const crumbs=(loc.names&&loc.names.length?loc.names
+      :(loc.pages||[]).map(k=>{const n=(j.pages||[]).find(p=>p.key===k);return n?n.name:k;})).join(" ▸ ");
+    $("#fs-crumb").textContent=crumbs||((j.pages||[]).map(p=>p.name).join(" ▸ "));
+    if(!j.mermaid){cv.innerHTML="<span class='muted'>无流程图页面</span>";return;}
+    _mm().render("fsg"+(+Date.now()), j.mermaid).then(({svg})=>{
+      if(seq!==_fsSeq)return;
+      cv.innerHTML=svg;
+      requestAnimationFrame(_fsSettle);   /* 2026-09-02 渲染落位后套用缩放档 */
+    }).catch(e=>{if(seq===_fsSeq)cv.innerHTML="<span class='muted'>流程图渲染失败</span>";});
+  }catch(e){if(seq===_fsSeq)cv.innerHTML="<span class='muted'>流程图加载失败</span>";}
+}
+/* 2026-09-02 向导流程图缩放: 与弹层同一套交互 (按钮/Ctrl+滚轮/适应宽度/拖拽平移)。
+   基准宽取 viewBox (图自然宽, 不受 mermaid svg width=100% 伸缩影响);
+   manual=用户手动定档, 跨步骤渲染保留 (每步 syncFlowSide 重画 svg 后 _fsApply 复用档位),
+   renderWiz (新向导会话) 重置; 未手动缩放时每张新页自动适应面板宽 (≈旧版 svg 撑满画布宽) */
+const FSZ={scale:1,min:.2,max:6,manual:false};
+function _fsSvg(){
+  const cv=$("#fs-canvas");
+  if(!cv)return null;
+  const svg=cv.querySelector("svg");
+  if(!svg)return null;
+  if(!svg.dataset.baseW){
+    const vb=svg.viewBox&&svg.viewBox.baseVal;
+    svg.dataset.baseW=String((vb&&vb.width)||svg.getBoundingClientRect().width||1);
+  }
+  return svg;
+}
+function _fsApply(){
+  const s=_fsSvg();
+  if(s){
+    s.style.maxWidth="none";   /* mermaid svg 自带内联 max-width:<自然宽>px, CSS 压不过内联 — 不清则放大被封顶 */
+    s.style.width=(parseFloat(s.dataset.baseW)*FSZ.scale)+"px";
+  }
+  const z=$("#fs-zv");if(z)z.textContent=Math.round(FSZ.scale*100)+"%";
+}
+function _fsZoom(f){FSZ.manual=true;FSZ.scale=Math.min(FSZ.max,Math.max(FSZ.min,FSZ.scale*f));_fsApply();}
+function _fsFit(){
+  const s=_fsSvg();if(!s)return;
+  const cv=$("#fs-canvas");
+  FSZ.scale=Math.min(cv.clientWidth/parseFloat(s.dataset.baseW)*0.95,2);   /* 窄图最多放大到 2 倍, 同弹层 _fitWidth */
+  FSZ.manual=false;                                                        /* 点「适应」= 回到每页自动适应 */
+  _fsApply();cv.scrollLeft=0;cv.scrollTop=0;
+}
+function _fsSettle(){FSZ.manual?_fsApply():_fsFit();}
+document.addEventListener("click",e=>{        /* 头部按钮随 renderWiz 重建 → document 委托绑定 */
+  if(e.target.closest("#fs-zi"))_fsZoom(1.25);
+  else if(e.target.closest("#fs-zo"))_fsZoom(1/1.25);
+  else if(e.target.closest("#fs-fit"))_fsFit();
+});
+document.addEventListener("wheel",e=>{        /* #fs-canvas 同为动态元素; Ctrl/⌘+滚轮缩放 (同弹层) */
+  if(!(e.ctrlKey||e.metaKey))return;
+  if(!e.target.closest||!e.target.closest("#fs-canvas"))return;
+  e.preventDefault();
+  _fsZoom(e.deltaY<0?1.12:1/1.12);
+},{passive:false});
+(()=>{                                        /* 按住拖拽平移 (同弹层: 改 scrollLeft/Top) */
+  let pan=null;
+  document.addEventListener("mousedown",e=>{
+    if(!e.target.closest)return;
+    const cv=e.target.closest("#fs-canvas");
+    if(!cv||!cv.querySelector("svg"))return;
+    pan={cv,x:e.clientX,y:e.clientY,l:cv.scrollLeft,t:cv.scrollTop};
+    cv.classList.add("grabbing");e.preventDefault();
+  });
+  window.addEventListener("mousemove",e=>{
+    if(!pan)return;
+    pan.cv.scrollLeft=pan.l-(e.clientX-pan.x);
+    pan.cv.scrollTop=pan.t-(e.clientY-pan.y);
+  });
+  window.addEventListener("mouseup",()=>{if(pan){pan.cv.classList.remove("grabbing");pan=null;}});
+})();
+async function startWizard(alarm,sop){
+  clearErr();
+  try{
+    let j=await api("/api/wizard/new",{alarm});
+    if(j.choices){
+      const idx=j.choices.findIndex(c=>c.sop_id===sop);
+      if(idx<0){renderChooser(alarm,j.choices);return;}
+      j=await api("/api/wizard/new",{alarm,choice:idx+1});
+    }
+    if(!j.session_id){toast(j.error||"会话创建失败",true);return;}
+    S.sid=j.session_id;S.trace=[];S.curStepId=null;S.curStep=null;S.meta=j.meta||{};
+    // 2026-08-21: SOP 上下文以会话响应的 meta.sop_id 为准 (多 SOP 告警经选择器进入时
+    // 外层 sop 参数是 null, 39 个双 SOP 告警曾因此丢上下文 → 右侧流程图定位落空)
+    S.alarm=alarm;S.sop=(j.meta&&j.meta.sop_id)||sop||null;
+    S.rootSop=S.sop;   /* 2026-08-27: 根 SOP 记录, 跨 SOP 跳转期间 stepHtml 据此显示「已转入」条 */
+    renderWiz(_entrySafe(j));setWizBanner("");
+    if(j.terminal){renderReport(j);return;}
+    renderPeek(j.peek);
+  }catch(e){toast(e.message,true);}
+}
+function renderChooser(alarm,choices){
+  renderWiz(`<div class="step-card">告警 <b style="font-family:var(--mono)">${esc(alarm)}</b> 匹配多份 SOP：
+    <div class="options">${choices.map((c,i)=>`<button class="opt goto wiz-choice" data-c="${i+1}">${esc(c.sop_id)}（键 ${esc(c.key)}）</button>`).join("")}</div></div>`);
+  document.querySelectorAll(".wiz-choice").forEach(b=>b.onclick=async()=>{
+    const j=await api("/api/wizard/new",{alarm,choice:+b.dataset.c});
+    S.sid=j.session_id;S.trace=[];S.curStepId=null;S.curStep=null;S.meta=j.meta||{};
+    S.alarm=alarm;S.sop=(j.meta&&j.meta.sop_id)||choices[+b.dataset.c-1].sop_id||null;
+    S.rootSop=S.sop;
+    renderWiz(_entrySafe(j));setWizBanner("");
+    if(!j.terminal)renderPeek(j.peek);else renderReport(j);
+  });
+}
+async function answer(choice,label){
+  if(!S.sid||S.busy)return;
+  S.busy=true;
+  if(choice==="b"){S.trace.pop();}
+  else if(S.curStepId){
+    const st=S.curStep||{};
+    /* 2026-08-29 走查修复: ① trace 行记录应答时所在 SOP (跨SOP子向导行在报告里加
+       归属标识, 与父 SOP 同名步骤 4-A/4-B 不再混淆); ② 去掉 actions 300 字截断 ——
+       高危多分支步骤的处置动作曾整段被截丢 (HP_PLM 4-E 两分支不可见) */
+    /* 2026-08-29 二轮: 行级动作回检的 ask 应答不独立成行 —— 选项行 cond 已内嵌
+       「回检已消除/仍存在」结局 (如「有问题·回检已消除」), 再推「回检：…」行即
+       OTN 走查 M1 行错位=-1 (前端=服务端+1, 12 SOP 系统性); 处置卡 ask (上一行
+       是「…后回检」无结局词) 仍独立成行保留结局记录 */
+    const _last = S.trace[S.trace.length-1];
+    const _askOutcome = typeof label==="string" && label.indexOf("回检：")===0;
+    const _lastHasOutcome = _last && _last.step===S.curStepId &&
+      /回检\s*(已消除|仍存在)/.test(String(_last.cond||""));
+    /* 2026-09-03 W1: 子流程行级动作回检 (行 id 含 #) 的 ask 应答并入上一行 ——
+       服务端对行级动作选项不记 trace 行、回检应答才记一行 (一行一应答), 前端若
+       再推「回检：…」独立行则前端=服务端+1, 报告按行号对齐失败回退前端标签 →
+       全部行去向箭头丢失 + ask 原始标签独立成行 (LOS A-12 等 ~87 MED 根因)。
+       判词补「·回检已消除/仍存在」与服务端 cond 同构; 步骤级处置卡 (服务端选项
+       与应答各记一行, 共两行) 不并入, 维持独立行不变 */
+    const _rowActAsk = _askOutcome && _last && _last.step===S.curStepId &&
+      String(S.curStepId||"").indexOf("#")>=0 &&
+      /执行【[^】]*】后回检/.test(String(_last.cond||""));
+    if(_rowActAsk){
+      const _ok=/已消除/.test(label);
+      _last.cond=String(_last.cond||"").trimEnd()+"·回检"+(_ok?"已消除":"仍存在");
+      _last.to=_ok?"已消除":"仍存在";   // 本地兜底去向; 行数对齐时以服务端 to 为准
+    }else if(!(_askOutcome && _lastHasOutcome)){
+      /* AI 表述缓存 (2026-09-12): st.orig 存在时 st.actions=润色/st.orig.actions=原文;
+         卡面直接显示润色 (无标注无切换), 轨迹 actions 记原文 (报告二章与 causeRule
+         用, 交付物可溯源), actionsExpr 记润色仅供时间轴展示与卡面一致 */
+      const _o=st.orig||{};
+      S.trace.push({step:S.curStepId,title:st.title||"",group:st.group||null,
+        sop:S.sop||null,risk:!!st.risk,   /* 2026-09-03 P4: 二章轨迹行高危标记 (应答时所在步骤的 risk) */
+        actions:(_o.actions||st.actions||[]).map(a=>String(a).trim()).filter(Boolean).join("\n"),
+        actionsExpr:st.orig?(st.actions||[]).map(a=>String(a).trim()).filter(Boolean).join("\n"):null,
+        cond:String(label||choice).slice(0,60)});
+    }
+  }
+  let j=null;
+  try{
+    j=await api("/api/wizard/answer",{session_id:S.sid,choice});
+    // 2026-08-27: 跨 SOP 跳转跟随真实上下文 —— sop_meta 与根 SOP 不同时更新
+    // S.sop/S.alarm (右侧流程图按当前 SOP 定位), 步骤卡显示「已转入」条
+    if(j.sop_meta&&j.sop_meta.sop_id){
+      S.curSopTitle=j.sop_meta.title||"";
+      if(j.sop_meta.sop_id!==S.sop){
+        S.sop=j.sop_meta.sop_id;
+        S.alarm=(j.sop_meta.alarms&&j.sop_meta.alarms[0])||S.alarm;
+      }
+    }
+    if(j.terminal){S.sid=null;renderReport(j);}
+    else if(j.error){
+      toast(j.error||"执行异常",true);
+    }
+    else{
+      if(choice==="b"&&S.curStepId&&j.peek.step&&j.peek.step.id===S.curStepId)toast("已在起点");
+      renderPeek(j.peek);
+    }
+  }catch(e){
+    /* 2026-09-03 P0: 异常文本不再压入轨迹 —— 曾把 "r.join is not a function" 等 JS
+       异常串写进报告二章/五章 (走查簇 1 崩溃泄漏)。API/网络层错误按原文提示,
+       渲染层异常已由 _entrySafe/_peekFallback 降级兜底, 会话不中断。 */
+    if(!j)toast(e.message,true);
+    else{console.warn("render:",e);toast("本步渲染异常，已按兼容模式显示（不影响处理路由）",true);}
+  }
+  S.busy=false;
+}
+/* ---------- 报告 ---------- */
+const TERM_CLS={END_OK:"ok",VERIFY:"ok",END_ESCALATE:"warn",SECTION5:"info",END_NOP:"mute",ABORTED:"mute"};
+function causeRule(tr,terminal){
+  if(!tr||!tr.length)return "（无处理过程记录）";
+  const last=tr[tr.length-1];
+  const act=(last.actions||"").split("\n")[0]||last.title||last.step;
+  /* 2026-09-03 P4: chain 空 (单步轨迹) 不再回退占位词「初始检查」——取唯一轨迹步
+     (末行) 的步骤标题; 多步轨迹语义不变 */
+  const chain=[...new Set(tr.slice(0,-1).map(t=>t.title||t.step).filter(Boolean))].join(" → ")
+    ||(last.title||last.step||"");
+  /* 2026-09-03 P4: END_NOP 提示类告警不套「根因指向故障点」因果句式 (误指故障);
+     ABORTED 同理不宣告「告警消除」 */
+  if(/END_NOP/.test(terminal||""))
+    return "该告警为正常提示类告警，无需处理，不指向设备故障。";
+  if(/ABORTED/.test(terminal||""))
+    return "会话被人工中止，未形成完整排查结论。";
+  if(/ESCALATE|升级/.test(terminal||""))
+    return `处理过程显示：经 ${chain} 逐步排查仍未消除，已升级售后。根因指向排查未覆盖的深层故障，需售后进一步定位。`;
+  return `处理过程显示：经 ${chain} 逐步排查，最终在「${act}」环节告警消除，根因指向该环节对应的故障点。`;
+}
+function mergedTrace(j){
+  const back=(j.report&&j.report.trace)||[];
+  /* 2026-08-29 走查修复: 服务端行数与前端应答行数一致才按行号覆盖 cond/to ——
+     跨SOP子向导等场景一旦行数不齐, 整段判词会错位一格, 宁可回退前端选项标签 */
+  const aligned=back.length===(S.trace||[]).length;
+  return (S.trace||[]).map((t,i)=>({
+    step:t.step,title:t.title,group:t.group,actions:t.actions,sop:t.sop||null,risk:!!t.risk,
+    cond:(aligned&&back[i]&&back[i].cond)||t.cond,
+    /* 2026-09-03 W1: 未对齐时不再一律丢去向 —— 行级动作回检合并行本地记有
+       「已消除/仍存在」兜底去向, 回退前端标签时保留 (对齐时仍以服务端为准) */
+    to:(aligned&&back[i]&&back[i].to)||t.to||""}));
+}
+function resolveAct(tr){
+  if(!tr||!tr.length)return "";
+  const last=tr[tr.length-1];
+  const act=(last.actions||"").split("\n")[0];
+  return (last.title?`${last.title}：`:"")+act;
+}
+function reportText(j){
+  const r=j.report||{};
+  const md2=s=>String(s??"").replace(/\*\*/g,"").replace(/`/g,"")
+    .replace(/\[\[([^\]]*?)\|([^\]]*?)\]\]/g,"$2").replace(/\[\[([^\]]*?)\]\]/g,"$1")
+    .replace(/\s*\[(?:原文|运维补充|手册|笔记)[^\]]*\]/g,"")
+    .replace(/^>\s*/gm,"");
+  const now=new Date().toLocaleString("zh-CN",{hour12:false});
+  const fp=(S.diag&&S.diag.fingerprints&&S.diag.fingerprints.exact||[])[0];
+  const top=S.diag&&S.diag.candidates&&S.diag.candidates[0];
+  const L=[];
+  L.push("【告警故障处理报告】");
+  L.push("生成时间："+now);
+  L.push("处理结果："+md2(r.term_name||""));
+  L.push("");
+  L.push("一、问题现象");
+  L.push("  告警："+md2((r.alarms||[]).join("、"))+"（"+md2(r.title||"")+"）");
+  if(S.meta&&S.meta.severity)L.push("  级别："+md2(S.meta.severity));
+  if(fp)L.push("  指纹命中："+md2(fp.biz)+" 业务 —— "+md2(String(fp.fix).split("\n")[0]));
+  L.push("");
+  L.push("二、处理过程");
+  const sopShort=id=>String(id||"").replace(/^SOP-/,"").replace(/-(R800|CT|FW)$/,"");
+  mergedTrace(j).forEach((t,i)=>{
+    const sTag=(t.sop&&S.rootSop&&t.sop!==S.rootSop)?sopShort(t.sop)+"·":"";
+    L.push("  "+(i+1)+". ["+sTag+md2(t.step)+"]"+(t.risk?" ⚠高危":"")+(t.title?" "+md2(t.title):""));
+    if(t.actions)md2(t.actions).split("\n").forEach(a=>L.push("      · "+a));
+    L.push("      判断/去向："+md2(t.cond)+(t.to?" → "+md2(_joinArr(t.to," → ")):""));
+  });
+  L.push("");
+  L.push("三、解决方案");
+  L.push("  "+md2(r.result||""));
+  const act=resolveAct(mergedTrace(j));
+  if(/END_OK|VERIFY/.test(j.terminal||"")&&act)L.push("  处置手段："+md2(act));
+  if(r.escalate&&r.escalate.condition)L.push("  升级条件："+md2(r.escalate.condition));
+  if(r.side_paths)L.push("  旁路排查："+md2(r.side_paths));
+  let secN=3;
+  if(/END_OK|VERIFY/.test(j.terminal||"")&&r.verification&&r.verification.length){
+    secN++;L.push("");L.push("四、后续跟踪清单（告警消除后验证）");
+    r.verification.forEach(v=>L.push("  □ "+md2(v)));
+  }
+  if(/ESCALATE/.test(j.terminal||"")&&r.escalate&&r.escalate.handoff&&r.escalate.handoff.length){
+    secN++;L.push("");L.push("四、售后交接清单");
+    r.escalate.handoff.forEach(h=>L.push("  □ "+md2(h)));
+  }
+  L.push("");
+  L.push("一二三四五六七八"[secN]+"、原因分析");
+  if(top)L.push("  根因候选第一："+md2(top.alarm)+(top.sop?" → "+md2(top.sop):"")+"（得分 "+top.score+"）");
+  if(fp)L.push("  故障点/处理："+md2(String(fp.fix).split("\n")[0]));
+  L.push("  处理结论："+md2(causeRule(mergedTrace(j),j.terminal)));
+  L.push("");
+  L.push("—— 由告警故障处理系统生成 · 路由为确定性步骤图引擎 ——");
+  return L.join("\n");
+}
+function renderReport(j){
+  const r=j.report||{};
+  S.reportData=j;
+  const now=new Date().toLocaleString("zh-CN",{hour12:false});
+  const fp=(S.diag&&S.diag.fingerprints&&S.diag.fingerprints.exact||[])[0];
+  const top=S.diag&&S.diag.candidates&&S.diag.candidates[0];
+  const trace=mergedTrace(j);
+  let sn=0;const SN=()=>"一二三四五六七"[sn++];
+  const okDone=/END_OK|VERIFY/.test(j.terminal||"");
+  const escDone=/ESCALATE/.test(j.terminal||"");
+  let h=`<div class="report">
+    <div class="r-head"><div><div class="r-title">处理报告</div>
+      <div class="r-sub">${esc(r.title||"")} · ${now}</div></div>
+      <div class="r-stamp ${TERM_CLS[j.terminal]||"info"}">${esc((r.term_name||j.terminal||"").replace(/^[^\s]+\s+/,""))}</div></div>
+    <div class="r-sec"><h3><span class="rn">${SN()}</span>问题现象</h3>
+      <div class="r-kv"><span class="k">告警</span><span>${esc((r.alarms||[]).join("、"))}</span></div>
+      ${(S.meta&&S.meta.severity)?`<div class="r-kv"><span class="k">级别</span><span>${esc(S.meta.severity)}</span></div>`:""}
+      ${S.input?`<div class="r-kv"><span class="k">输入</span><span>${esc(S.input)}</span></div>`:""}
+      ${fp?`<div class="r-kv"><span class="k">指纹命中</span><span>${esc(fp.biz)} 业务 —— ${esc(String(fp.fix).split("\n")[0])}</span></div>`:""}
+      </div>
+    <div class="r-sec"><h3><span class="rn">${SN()}</span>处理过程</h3>
+      <table class="r-trace">${trace.map((t,i)=>`<tr>
+        <td class="rn2">${i+1}</td>
+        <td class="mono">${(t.sop&&t.sop!==S.rootSop)?`<span class="g">${esc(String(t.sop).replace(/^SOP-/,"").replace(/-(R800|CT|FW)$/,""))} 转入</span>`:""}${esc(t.step)}${t.risk?`<span class="g" style="color:var(--red)">⚠高危</span>`:""}${t.group?`<div class="g">${esc(t.group.id)} ${esc(t.group.title)}</div>`:""}</td>
+        <td>${t.actions?`<div class="act">${esc(t.actions).replace(/\n/g,"<br>")}</div>`:""}
+            <div class="c">${esc(t.cond)}${t.to?` → ${esc(_joinArr(t.to," → "))}`:""}</div></td></tr>`).join("")}
+      </table></div>
+    <div class="r-sec"><h3><span class="rn">${SN()}</span>解决方案</h3>
+      <div class="r-result ${TERM_CLS[j.terminal]||"info"}">${esc(r.result||"")}</div>
+      ${okDone&&resolveAct(trace)?`<div class="r-kv" style="margin-top:8px"><span class="k">处置手段</span><span>${esc(resolveAct(trace))}</span></div>`:""}
+      ${escDone&&r.escalate&&r.escalate.condition?`<div class="r-kv" style="margin-top:8px"><span class="k">升级条件</span><span>${esc(r.escalate.condition)}</span></div>`:""}
+      ${r.side_paths?`<div class="r-kv"><span class="k">旁路排查</span><span>${esc(r.side_paths)}</span></div>`:""}</div>
+    ${okDone&&r.verification&&r.verification.length?`<div class="r-sec"><h3><span class="rn">${SN()}</span>后续跟踪清单</h3>
+      <div class="check">${r.verification.map(v=>`<div class="li">${esc(v)}</div>`).join("")}</div></div>`:""}
+    ${escDone&&r.escalate&&r.escalate.handoff&&r.escalate.handoff.length?`<div class="r-sec"><h3><span class="rn">${SN()}</span>售后交接清单</h3>
+      <div class="check">${r.escalate.handoff.map(x=>`<div class="li">交付：${esc(x)}</div>`).join("")}</div></div>`:""}
+    <div class="r-sec"><h3><span class="rn">${SN()}</span>原因分析</h3>
+      ${top?`<div class="r-kv"><span class="k">根因候选</span><span><b style="font-family:var(--mono)">${esc(top.alarm)}</b>${top.sop?` → ${esc(top.sop)}`:""}　得分 ${top.score}</span></div>`:""}
+      ${fp?`<div class="r-kv"><span class="k">故障点</span><span>${esc(String(fp.fix).split("\n")[0])}</span></div>`:""}
+      <div class="r-kv"><span class="k">处理结论</span></div>
+      <div class="r-cause" id="r-cause">${esc(causeRule(trace,j.terminal))}</div></div>
+    <div class="r-actions"><button class="btn" id="rep-copy">📋 复制报告文本</button>
+      <button class="btn ghost" id="rep-print">🖨 打印</button>
+      <button class="btn ghost" id="rep-diag">← 返回诊断</button>
+      <button class="btn ghost" id="rep-new">新一轮</button></div>
+  </div>`;
+  const w=$("#wiz-main");if(w)w.innerHTML=h;   // 2026-09-03 P0: 容器缺失守卫 (报告数据/文本不受影响)
+  // 2026-08-25: 报告已含「处理过程」轨迹表格, 底部轨迹卡不再重复显示
+  const sd=$("#wiz-side");if(sd)sd.innerHTML="";
+  // AI 处理结论 (基于轨迹总结, 仅供参考; 完成场景才调用; LLM 可用时先显示进行中提示)
+  const causeEl=document.getElementById("r-cause");
+  if(/END_OK|VERIFY/.test(j.terminal||"")){
+    fetch("/api/meta").then(r=>r.json()).then(m=>{
+      // 2026-08-21: 用 configured 判定(有 key 即会调 LLM 生成原因总结), 不依赖 status 探测结果
+      // (status 可能因被动探测超时变 untested/fail, 但 report/cause 仍走 LLM —— 之前因此不显示提示)
+      const cfg=(m.llm||{}).configured;
+      if(cfg&&causeEl){
+        const pd=document.createElement("div");
+        pd.className="ai-pending";pd.id="ai-pending";
+        pd.textContent="🤖 AI 正在总结处理结论…";
+        causeEl.appendChild(pd);
+      }
+    }).catch(()=>{});
+    api("/api/report/cause",{title:r.title,alarms:r.alarms||[],trace,terminal:j.terminal})
+      .then(res=>{
+        const pd=document.getElementById("ai-pending");if(pd)pd.remove();
+        const t=(res.cause||"").trim();
+        // 护栏: 只拦结果性否定(结尾 40 字内出现未消除/失败), 不拦过程描述中的「仍存在」
+        const ok=t&&!/(未消除|仍未消除|无法消除|失败|仍未能)/.test(t.slice(-40));
+        if(ok&&causeEl)causeEl.innerHTML=esc(t)+'<div class="muted" style="font-size:11px;margin-top:6px">（AI 基于本轨迹生成，仅供参考）</div>';
+      }).catch(()=>{const pd=document.getElementById("ai-pending");if(pd)pd.remove();});
+  }
+  const copy=document.getElementById("rep-copy");
+  if(copy)copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(reportText(j));}
+    catch(e){const ta=document.createElement("textarea");ta.value=reportText(j);document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
+    copy.textContent="✓ 已复制";setTimeout(()=>copy.textContent="📋 复制报告文本",1600);
+  };
+  const pr=document.getElementById("rep-print");if(pr)pr.onclick=()=>window.print();
+  const rd=document.getElementById("rep-diag");if(rd)rd.onclick=()=>{show("diag");$("#v-diag").scrollIntoView({behavior:"smooth"});};
+  const rn=document.getElementById("rep-new");if(rn)rn.onclick=()=>{show("input");$("#v-input").scrollIntoView({behavior:"smooth"});$("#q").focus();$("#q").select();};
+}
+/* ---------- 事件 ---------- */
+/* S2: 高危步骤强制确认 —— 勾选后启用选项按钮; 自测脚本经 __riskAck 自动代确认 */
+document.addEventListener("change",e=>{
+  if(e.target.id==="risk-ack"){
+    document.querySelectorAll("#wiz-main .opt[data-c]").forEach(b=>b.disabled=!e.target.checked);
+  }});
+window.__riskAck=()=>{const cb=document.getElementById("risk-ack");
+  if(cb&&!cb.checked){cb.checked=true;cb.dispatchEvent(new Event("change",{bubbles:true}));}};   /* bubbles: 合成事件须冒泡到 document 级 change 监听才启用选项 */
+window.addEventListener("error",ev=>{showErr("页面脚本错误: "+ev.message);});
+document.addEventListener("mouseover",e=>{
+  const v=e.target.closest(".score-v");
+  if(!v)return;
+  const tip=document.createElement("div");
+  tip.className="tip-float";tip.textContent=v.dataset.tip||"";
+  document.body.appendChild(tip);
+  const move=ev=>{tip.style.left=Math.min(ev.clientX+14,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=(ev.clientY+16)+"px";};
+  move(e);
+  v.addEventListener("mousemove",move);
+  v.addEventListener("mouseleave",()=>{tip.remove();},{once:true});
+});
+document.addEventListener("click",e=>{
+  const s=e.target.closest(".sop-open");
+  if(s){openSop(s.dataset.sop,s.dataset.alarm);return;}
+  const w=e.target.closest(".to-wiz");
+  if(w){startWizard(w.dataset.alarm,w.dataset.sop);return;}
+  const o=e.target.closest("#wiz-main .opt[data-c]");
+  if(o&&!e.target.closest(".wiz-choice")){
+    const c=o.dataset.c,lab=o.textContent.replace(/^\d+/,"").trim();
+    o.disabled=true;setTimeout(()=>answer(c,lab),120);return;
+  }
+  if(e.target.closest("#btn-b"))answer("b");
+  else if(e.target.closest("#btn-q"))answer("q");
+  else if(e.target.closest("#ask-y"))answer({action_clear:true},"回检：告警已消除");
+  else if(e.target.closest("#ask-n"))answer({action_clear:false},"回检：告警仍存在");
+  if(e.target.id==="d-close")$("#drawer").classList.remove("open");
+  // SOP 抽屉开着时, 点击抽屉外部任意位置自动关闭
+  if($("#drawer").classList.contains("open")&&!e.target.closest("#drawer"))
+    $("#drawer").classList.remove("open");
+});
+$("#go").onclick=go;
+$("#back-diag").onclick=()=>{show("diag");$("#v-diag").scrollIntoView({behavior:"smooth"});};
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))go();});
+document.querySelectorAll(".examples button").forEach(b=>b.onclick=()=>{$("#q").value=b.dataset.t;go();});
+document.querySelectorAll(".nav .item").forEach(i=>i.onclick=()=>show(i.dataset.v));
+
+
+/* ---------- 流程图弹层 (默认主流程单页 · 紫色节点下钻 · 面包屑返回; /api/flow/{alarm}) ---------- */
+const FLOW={alarm:null,sop:"",text:"",mode:"single",stack:[],names:{},jumps:{}};
+const FZ={scale:1,min:.1,max:10};
+function _flowTheme(){return document.body.classList.contains("light")?"light":"dark";}
+function _mm(){
+  if(!window.mermaid)throw new Error("mermaid.min.js 未加载 (/static/mermaid.min.js)");
+  const dark=_flowTheme()==="dark";
+  mermaid.initialize({startOnLoad:false,securityLevel:"loose",
+    theme:(dark?"dark":"default"),
+    themeVariables:(dark?{
+      fontSize:"15px",fontFamily:"system-ui,-apple-system,'PingFang SC',sans-serif",
+      lineColor:"#9aa3af",              // 连线提亮 (深色下默认偏暗)
+      textColor:"#e6e9ee",clusterBkg:"#23272e",clusterBorder:"#4a525e",
+      edgeLabelBackground:"#2b2f36",edgeLabelColor:"#c8cdd5",
+      primaryColor:"#2b2f36",primaryBorderColor:"#4a525e",primaryTextColor:"#e6e9ee",
+      titleColor:"#c8cdd5",nodeTextColor:"#e6e9ee",
+    }:{
+      fontSize:"15px",fontFamily:"system-ui,-apple-system,'PingFang SC',sans-serif"})});
+  return window.mermaid;
+}
+function _baseSvg(){
+  const svg=$("#f-canvas").querySelector("svg");
+  if(!svg)return null;
+  if(!svg.dataset.baseW){                      // 自然宽度只记一次: 优先 viewBox (svg width=100% 在 flex 容器里解析不出真实宽, 会记成 300)
+    const vb=svg.viewBox&&svg.viewBox.baseVal;
+    svg.dataset.baseW=String((vb&&vb.width)||svg.getBoundingClientRect().width||1);
+    svg.style.maxWidth="none";                 /* 2026-09-02: mermaid svg 内联 max-width 会把放大封顶在自然宽 (CSS max-width:none 压不过内联) */
+  }
+  return svg;
+}
+function _applyZoom(){
+  const svg=_baseSvg();
+  if(svg)svg.style.width=(parseFloat(svg.dataset.baseW)*FZ.scale)+"px";
+  $("#f-zv").textContent=Math.round(FZ.scale*100)+"%";
+}
+function _zoomBy(f){FZ.scale=Math.min(FZ.max,Math.max(FZ.min,FZ.scale*f));_applyZoom();}
+function _fitWidth(){
+  const svg=_baseSvg();
+  if(!svg)return;
+  const cv=$("#f-canvas");
+  const fit=Math.min(cv.clientWidth/parseFloat(svg.dataset.baseW)*0.95,2);
+  FZ.scale=(FLOW.mode==="all")?Math.max(fit,0.5):fit;   // 全景下限 50%: 结构可辨, 超宽滚动
+  _applyZoom();cv.scrollLeft=0;cv.scrollTop=0;
+}
+function _crumb(){
+  const c=$("#f-crumb"),ch=$("#f-chips");
+  if(FLOW.mode==="all"){                    // 全景: 显示页面标签栏 (图缩小后 subgraph 名难辨)
+    c.classList.remove("show");c.innerHTML="";
+    ch.classList.add("show");
+    ch.innerHTML=(Object.keys(FLOW.names).map(k=>
+      `<span class="chip" data-k="${esc(k)}">${esc(FLOW.names[k])}</span>`).join(""));
+    return;
+  }
+  ch.classList.remove("show");ch.innerHTML="";
+  if(FLOW.mode!=="single"||!FLOW.stack.length){c.classList.remove("show");c.innerHTML="";return;}
+  c.classList.add("show");
+  c.innerHTML=FLOW.stack.map((k,i)=>{
+    const nm=k==="__all__"?"⟨全部展开⟩":(FLOW.names[k]||k);
+    return `<span class="seg${i===FLOW.stack.length-1?" cur":""}" data-k="${esc(k)}">${esc(nm)}</span>`+
+      (i<FLOW.stack.length-1?'<span class="sep">›</span>':"");
+  }).join("");
+}
+async function renderFlow(){
+  const cv=$("#f-canvas");
+  cv.innerHTML='<span class="loading">渲染中…</span>';
+  try{
+    const q=[];
+    if(FLOW.mode==="all")q.push("all=1");
+    else if(FLOW.stack.length)q.push("page="+encodeURIComponent(FLOW.stack[FLOW.stack.length-1]));
+    q.push("theme="+_flowTheme());if(FLOW.sop)q.push("sop="+encodeURIComponent(FLOW.sop));
+    const j=await fetch("/api/flow/"+encodeURIComponent(FLOW.alarm)+(q.length?"?"+q.join("&"):"")).then(r=>r.json());
+    if(j.error)throw new Error(j.error);
+    FLOW.text=j.mermaid;
+    FLOW.jumps=j.jumps||{};
+    (j.pages||[]).forEach(p=>FLOW.names[p.key]=p.name);
+    if(j.main&&!FLOW.names[j.main])FLOW.names[j.main]=(j.pages.find(p=>p.key===j.main)||{}).name||j.main;
+    if(j.main)FLOW.mainKey=j.main;
+    if(FLOW.mode==="single"&&!FLOW.stack.length&&j.main)FLOW.stack=[j.main];
+    $("#f-stat").textContent=`${j.n_pages} 页 · ${j.nodes} 节点 · ${j.edges} 边`;
+    const {svg,bindFunctions}=await _mm().render("fsvg"+Date.now(),j.mermaid);
+    cv.innerHTML=`<div class="zoom-wrap">${svg}</div>`;
+    if(bindFunctions){                     // click 交互绑定: svg 字符串本身不带事件, 必须手动挂接
+      const el=cv.querySelector("svg");
+      if(el)bindFunctions(el);
+    }
+    const nt=$("#f-note");                 // 无专属页回退提示 (如 PM_BDI 族 → OTU_LOF 参考页)
+    if(j.fallback&&FLOW.mode==="single"){
+      nt.textContent=`⚠️ ${FLOW.alarm} 无专属流程图页（手册未提供，其 SOP 声明排查思路参考下列页面）：${(j.pages||[]).map(p=>p.name).join("、")}`;
+      nt.classList.add("show");
+    }else nt.classList.remove("show");
+    _crumb();
+    _bindClusters();                         // 全景模式: 点 subgraph 空白/标题 → 打开该页单图
+    requestAnimationFrame(_fitWidth);
+  }catch(e){cv.innerHTML=`<span class="loading">渲染失败: ${esc(e.message)}</span>`;}
+}
+function _bindClusters(){
+  if(FLOW.mode!=="all")return;
+  const svg=$("#f-canvas svg");
+  if(!svg)return;
+  const keys=Object.keys(FLOW.names);
+  svg.querySelectorAll("g.cluster").forEach(cl=>{
+    const id=cl.getAttribute("data-id")||cl.id||"";
+    const key=keys.find(k=>id===k||id.includes(k));
+    if(!key)return;
+    cl.style.cursor="pointer";
+    const t=document.createElementNS("http://www.w3.org/2000/svg","title");
+    t.textContent="点击查看「"+(FLOW.names[key]||key)+"」单页大图";
+    cl.appendChild(t);
+    cl.addEventListener("click",ev=>{ev.stopPropagation();
+      FLOW.mode="single";FLOW.stack=["__all__",key];
+      $("#f-all").textContent="全部展开";
+      renderFlow();
+    });
+  });
+}
+window._flowJump=function(arg){                // mermaid 传入 nodeId 或 event(按版本/形态)
+  let nid=arg;
+  if(arg&&arg.target&&arg.target.closest){      // event 形态: 从命中的 SVG 元素取节点 id
+    const g=arg.target.closest("[id]");
+    nid=g?g.id:null;
+  }
+  if(!nid||!FLOW.jumps[nid])return;
+  const tgt=FLOW.jumps[nid];
+  if(FLOW.mode==="all"){                        // 全景图点子图 → 进入该页, 面包屑首段回全景
+    FLOW.mode="single";FLOW.stack=["__all__",tgt];
+    $("#f-all").textContent="全部展开";
+  }else if(FLOW.mode==="single"){
+    const i=FLOW.stack.indexOf(tgt);
+    if(i>=0){FLOW.stack=FLOW.stack.slice(0,i+1);}   // 已在路径中 → 回退到该层 (防循环下钻)
+    else FLOW.stack.push(tgt);
+  }
+  renderFlow();
+};
+document.addEventListener("click",e=>{
+  const hb=e.target.closest("[data-hint-alarm]");       // 现象候选 → 该告警重新精确诊断
+  if(hb){S.substRestore=$("#q").value;   /* 留档原句: 返回输入页时还原 (2026-09-04) */
+    $("#q").value=hb.dataset.hintAlarm;go();return;}
+  const b=e.target.closest(".flow-open");
+  if(!b)return;
+  FLOW.alarm=b.dataset.alarm;FLOW.sop=b.dataset.sop||"";FLOW.mode="single";FLOW.stack=[];FLOW.names={};
+  $("#f-all").textContent="全部展开";
+  $("#f-title").textContent=FLOW.alarm+" 处理流程图";
+  $("#flow-mask").classList.add("open");
+  renderFlow();       // 无参 → 后端默认主流程单页(含 main 字段回填面包屑首段)
+});
+$("#f-close").onclick=()=>$("#flow-mask").classList.remove("open");   // 仅 × 关闭, 遮罩不关
+$("#f-all").onclick=()=>{
+  FLOW.mode=FLOW.mode==="single"?"all":"single";
+  if(FLOW.mode==="all"){FLOW.stack=[];}
+  else{FLOW.stack=[FLOW.mainKey||FLOW.alarm];renderFlow();}
+  $("#f-all").textContent=FLOW.mode==="all"?"分页浏览":"全部展开";
+  renderFlow();
+};
+$("#f-chips").addEventListener("click",e=>{
+  const s=e.target.closest(".chip");
+  if(!s)return;
+  FLOW.mode="single";FLOW.stack=["__all__",s.dataset.k];
+  $("#f-all").textContent="全部展开";
+  renderFlow();
+});
+$("#f-crumb").addEventListener("click",e=>{
+  const s=e.target.closest(".seg");
+  if(!s||s.classList.contains("cur"))return;
+  if(s.dataset.k==="__all__"){                 // 回到全景图
+    FLOW.mode="all";FLOW.stack=[];renderFlow();return;
+  }
+  const i=FLOW.stack.indexOf(s.dataset.k);
+  if(i>=0){FLOW.stack=FLOW.stack.slice(0,i+1);renderFlow();}
+});
+$("#f-copy").onclick=async()=>{
+  if(!FLOW.alarm)return;
+  // 复制源码按当前视图(主流程/下钻页/全部)请求, 但方向改为横向 LR 排版
+  try{
+    const q=[];
+    if(FLOW.mode==="all")q.push("all=1");
+    else if(FLOW.stack.length)q.push("page="+encodeURIComponent(FLOW.stack[FLOW.stack.length-1]));
+    q.push("theme="+_flowTheme());if(FLOW.sop)q.push("sop="+encodeURIComponent(FLOW.sop));
+    q.push("dir=LR");
+    const j=await fetch("/api/flow/"+encodeURIComponent(FLOW.alarm)+(q.length?"?"+q.join("&"):"")).then(r=>r.json());
+    if(j.error)throw new Error(j.error);
+    await navigator.clipboard.writeText(j.mermaid);$("#f-copy").textContent="已复制 ✓";
+  }catch(e){$("#f-copy").textContent="复制失败";}
+  setTimeout(()=>$("#f-copy").textContent="复制源码",1500);
+};
+$("#f-zi").onclick=()=>_zoomBy(1.25);
+$("#f-zo").onclick=()=>_zoomBy(1/1.25);
+$("#f-fit").onclick=_fitWidth;
+$("#f-canvas").addEventListener("wheel",e=>{
+  if(!e.ctrlKey&&!e.metaKey)return;
+  e.preventDefault();
+  _zoomBy(e.deltaY<0?1.12:1/1.12);
+},{passive:false});
+(()=>{  // 按住拖拽平移 (svg 区域 grab)
+  const cv=$("#f-canvas");let pan=null;
+  cv.addEventListener("mousedown",e=>{
+    if(!cv.querySelector("svg"))return;
+    pan={x:e.clientX,y:e.clientY,l:cv.scrollLeft,t:cv.scrollTop};
+    cv.classList.add("grabbing");e.preventDefault();
+  });
+  window.addEventListener("mousemove",e=>{
+    if(!pan)return;
+    cv.scrollLeft=pan.l-(e.clientX-pan.x);
+    cv.scrollTop=pan.t-(e.clientY-pan.y);
+  });
+  window.addEventListener("mouseup",()=>{pan=null;cv.classList.remove("grabbing");});
+})();
+
+async function _selftest_input_restore(){
+  // 2026-09-04 用户反馈: 从处理过程返回输入页应保留用户原句, 而非现象候选替换后的告警码。
+  // 模拟 1215 替换路径: 留档 → 覆盖 → show("input") 应还原且标志只消费一次。
+  const q=document.getElementById("q");
+  const orig="支路盘上报 ODU_AIS 伴随 PM_BDI，业务中断";
+  q.value=orig;
+  S.substRestore=q.value;q.value="PM_BDI";          /* 模拟现象候选点击的替换 */
+  show("diag");show("input");
+  if(q.value!==orig)throw new Error("输入还原失败: "+q.value);
+  if(S.substRestore!==null)throw new Error("还原标志未一次性消费");
+  show("diag");show("input");
+  if(q.value!==orig)throw new Error("二次进入输入页不应再改动输入框");
+  q.value="";                                       /* 复位, 不影响后续用例 */
+}
+
+/* ---------- 自测 (?selftest=1) ---------- */
+async function _selftest(){
+  const mode=new URLSearchParams(location.search).get("selftest");
+  if(mode==="escalate"){return _selftest_escalate();}
+  try{
+    const d=await api("/api/analyze",{text:"OTU_LOF,ODU_AIS,SM_BDI,PM_BDI"});
+    S.input="OTU_LOF,ODU_AIS,SM_BDI,PM_BDI";S.diag=d.diagnosis||d;S.ai=null;
+    renderDiag(d.diagnosis||d);
+    await _selftest_row_action();   /* 2026-08-27: 行分支处置动作交互化走查 (A12 家族回归窗口) */
+    const l=await api("/api/wizard/new",{alarm:"LINK_DOWN"});
+    if(!l.session_id)throw new Error("LINK_DOWN 会话创建失败");
+    renderWiz(entryHtml(l));
+    if(!l.terminal)renderPeek(l.peek);
+    const grouped=!!document.querySelector(".group-bar")&&!!(l.peek&&l.peek.step&&l.peek.step.group);
+    await api("/api/wizard/answer",{session_id:l.session_id,choice:"q"});
+    if(!grouped)throw new Error("LINK_DOWN 分组条未渲染");
+    const w=await api("/api/wizard/new",{alarm:"OTU_LOF"});
+    S.sid=w.session_id;S.trace=[];S.curStepId=null;S.curStep=null;S.meta=w.meta||{};
+    S.alarm="OTU_LOF";S.sop=(w.meta&&w.meta.sop_id)||null;   /* 2026-08-25: 直驱渲染须补会话上下文, 否则 syncFlowSide 守卫提前返回, 流程图侧栏从未被自测覆盖 */
+    S.rootSop=S.sop;
+    renderWiz(entryHtml(w));
+    if(w.terminal){renderReport(w);}
+    else{
+      renderPeek(w.peek);
+      // 2026-08-25: 写死选择器随 SOP 数据演进漂移 (OTU_LOF 首步已改 3.2 routing) →
+      // 改语义走查: 按 kind 优先级选分支, 「仍存在→」行推进垫底, ask 回检卡选「仍存在」续走, 直到终态
+      const PREF=["routing","action","goto","term","sub_done"];
+      const settle=async()=>{await new Promise(r=>setTimeout(r,250));while(S.busy)await new Promise(r=>setTimeout(r,50));};
+      const askedRow={};   /* 2026-08-27: 行级动作回检「仍存在」回落本行会同卡再现,
+                              每个步骤 id 只 n 一次, 第二次转 y 走消除终态防打转 */
+      for(let n=0;S.sid&&n<10;n++){
+        const ask=document.querySelector("#wiz-main #ask-n");
+        if(ask){
+          const key=S.curStepId||"_";
+          if(!askedRow[key]){askedRow[key]=1;ask.click();}
+          else{document.getElementById("ask-y").click();}
+          await settle();continue;
+        }
+        let el=null;
+        for(const k of PREF){
+          el=[...document.querySelectorAll("#wiz-main .opt."+k)]
+            .find(b=>!/^仍存在/.test(b.textContent.trim()));
+          if(el)break;
+        }
+        if(!el)throw new Error("向导无可选分支");
+        window.__riskAck&&window.__riskAck();el.click();await settle();
+      }
+    }
+    const ok=!!document.querySelector(".report")
+      &&document.querySelectorAll(".r-sec").length>=4
+      &&!!document.querySelector(".to-wiz")
+      &&document.querySelectorAll(".chip").length>0
+      &&document.querySelectorAll(".r-trace tr").length>=1
+      &&document.querySelectorAll("#wiz-side .trace-card").length===0   /* 2026-08-25 报告态轨迹卡已隐藏, 轨迹以报告表格为准 */
+      &&(document.getElementById("r-cause")||{textContent:""}).textContent.trim().length>10;
+    await _selftest_input_restore();  /* 2026-09-04: 现象候选替换后返回输入页还原原句 */
+    await _selftest_theme_walk();   /* 2026-08-27: 主题切换 → 流程图跟随重渲走查 */
+    document.body.dataset.selftest=ok?"ok":"incomplete";
+  }catch(e){
+    document.body.dataset.selftest="fail:"+e.message;
+    showErr("自测失败: "+e.message);
+  }
+}
+async function _selftest_row_action(){
+  // 行分支处置动作交互化 (2026-08-27): OTU_LOF 多波→现象1 的 4-E-1 表格行,
+  // 断言「否 → 执行【清洁/更换…】后回检」动作选项渲染、ask 回检卡点明动作、
+  // 回检「仍存在」回落本行复查 —— 此前该动作在向导里全程不可见 (用户实测缺陷)
+  const w=await api("/api/wizard/new",{alarm:"OTU_LOF"});
+  let pk=w.peek, sid=w.session_id;
+  renderWiz(entryHtml(w));   /* 主自测此时还未渲染向导容器, 行走查自建 (#wiz-main 依赖) */
+  for(const t of ["多波故障（线路问题）","现象1（PA 盘 ILS 且 EOSC 盘 RLOS）"]){
+    const i=pk.options.findIndex(o=>o.label.includes(t));
+    if(i<0)throw new Error("行动作走查: 未找到入口 "+t);
+    pk=(await api("/api/wizard/answer",{session_id:sid,choice:String(i+1)})).peek;
+  }
+  // 2026-08-28: 行推进应答词分型后, 纯检查行是「本项完成 → 第 2 项」而非「仍存在 →」
+  const i1=pk.options.findIndex(o=>o.kind==="goto"&&/第 2 项/.test(o.label));
+  if(i1<0)throw new Error("行动作走查: 4-E-1#1 无行推进选项");
+  pk=(await api("/api/wizard/answer",{session_id:sid,choice:String(i1+1)})).peek;   // → #2
+  const ai=pk.options.findIndex(o=>o.kind==="action");
+  if(ai<0||!/清洁|更换/.test(pk.options[ai].label))
+    throw new Error("4-E-1#2 缺处置动作选项: "+pk.options.map(o=>o.label).join("|"));
+  renderPeek(pk);
+  if(!document.querySelector("#wiz-main .opt.action"))throw new Error("动作选项未渲染为按钮");
+  pk=(await api("/api/wizard/answer",{session_id:sid,choice:String(ai+1)})).peek;
+  renderPeek(pk);
+  const q=document.querySelector(".ask-card .q");
+  if(!q||!q.textContent.includes("执行动作【"))throw new Error("行动作回检卡未点明动作: "+(q&&q.textContent));
+  pk=(await api("/api/wizard/answer",{session_id:sid,choice:{action_clear:false}})).peek;
+  renderPeek(pk);
+  if((pk.step||{}).id!=="4-E-1#2")throw new Error("回检仍存在未回本行复查, 实际="+(pk.step||{}).id);
+  // 2026-08-28: 重复执行提示 (回检仍存在后同动作选项带执行次数+指名推进出口)
+  const act2=(pk.options||[]).find(o=>o.kind==="action");
+  if(!act2||!/已执行 1 次仍存在/.test(act2.label)||!/是 → 第 3 项/.test(act2.label))
+    throw new Error("重复执行提示缺失: "+(act2&&act2.label));
+  await api("/api/wizard/answer",{session_id:sid,choice:"q"});
+}
+async function _selftest_theme_walk(){
+  // 主题切换 → 流程图跟随重渲: 直驱调用 themeBtn.onclick (selftest 同款直驱机制, 非模拟点击),
+  // 归一化 render id 后对比 SVG 配色指纹, 双向切换各等一次重渲染, 结束恢复原主题
+  const svgFp=()=>{const st=document.querySelector("#fs-canvas svg style");return st?st.textContent.replace(/fsg\d+/g,""):"";};
+  const fp0=svgFp();
+  if(!fp0)throw new Error("主题走查前置: 流程图侧栏无图");
+  document.getElementById("theme-toggle").onclick();
+  await new Promise(r=>setTimeout(r,2500));   // 等 /api/flow 重取 + mermaid 重渲染
+  const fp1=svgFp();
+  document.getElementById("theme-toggle").onclick();
+  await new Promise(r=>setTimeout(r,2500));
+  const fp2=svgFp();
+  if(fp1===fp0)throw new Error("切主题后流程图配色未变");
+  if(fp2===fp1)throw new Error("切回主题后流程图配色未变");
+}
+async function _selftest_escalate(){
+  try{
+    const d=await api("/api/analyze",{text:"ODU_LOF"});
+    S.input="ODU_LOF";S.diag=d.diagnosis||d;S.ai=null;
+    renderDiag(d.diagnosis||d);
+    const w=await api("/api/wizard/new",{alarm:"ODU_LOF"});
+    S.sid=w.session_id;S.trace=[];S.curStepId=null;S.curStep=null;S.meta=w.meta||{};
+    S.alarm="ODU_LOF";S.sop=(w.meta&&w.meta.sop_id)||null;   /* 同主链路: 补会话上下文让流程图侧栏进自测 */
+    S.rootSop=S.sop;
+    renderWiz(entryHtml(w));
+    renderPeek(w.peek);
+    // 2026-08-25: 语义走查 (写死 .opt.goto 随数据漂移失效) —— 含「升级」选项优先, 否则按 kind 优先级,
+    // 「仍存在→」行推进垫底; 走到 END_ESCALATE 验证升级报告
+    const PREF=["routing","action","goto","term","sub_done"];
+    const settle=async()=>{await new Promise(r=>setTimeout(r,250));while(S.busy)await new Promise(r=>setTimeout(r,50));};
+    for(let n=0;S.sid&&n<10;n++){
+      const ask=document.querySelector("#wiz-main #ask-n");
+      if(ask){ask.click();await settle();continue;}
+      const all=[...document.querySelectorAll("#wiz-main .opt[data-c]")];   // 高危步选项默认 disabled, __riskAck 代确认后点
+      let el=all.find(b=>b.textContent.includes("升级"));
+      if(!el)for(const k of PREF){
+        el=all.find(b=>b.classList.contains(k)&&!/^仍存在/.test(b.textContent.trim()));
+        if(el)break;
+      }
+      if(!el)throw new Error("向导无可选分支");
+      window.__riskAck&&window.__riskAck();el.click();await settle();
+    }
+    const secs=document.querySelectorAll(".r-sec h3").length;
+    const handoff=[...document.querySelectorAll(".r-sec h3")].some(h=>h.textContent.includes("售后交接清单"));
+    const causeTxt=(document.getElementById("r-cause")||{textContent:""}).textContent;
+    const ok=!!document.querySelector(".r-stamp.warn")&&secs>=5&&handoff
+      &&causeTxt.includes("升级售后")&&!/告警已?消除|得以消除|已解决/.test(causeTxt);
+    document.body.dataset.selftest=ok?"ok":"incomplete";
+  }catch(e){
+    document.body.dataset.selftest="fail:"+e.message;
+    showErr("自测失败: "+e.message);
+  }
+}
+if(new URLSearchParams(location.search).get("selftest"))_selftest();
+/* ---------- 页脚统计 + LLM 状态 ---------- */
+/* 主题切换 */
+const themeBtn=document.getElementById("theme-toggle");
+function applyTheme(){
+  const light=document.body.classList.contains("light");
+  themeBtn.textContent=light?"🌙 深色":"☀️ 浅色";
+}
+themeBtn.onclick=()=>{
+  document.body.classList.toggle("light");
+  try{localStorage.setItem("afs_theme",document.body.classList.contains("light")?"light":"");}catch(e){}
+  applyTheme();
+  // 流程图配色是后端按 theme 出图时内联进 SVG 的, 切主题必须重取重渲; 两处函数自带状态守卫,
+  // 无流程图上下文时调用为空操作
+  if(FLOW.alarm&&$("#flow-mask").classList.contains("open"))renderFlow();
+  if(S.alarm&&S.curStepId)syncFlowSide();
+};
+applyTheme();
+fetch("/api/meta").then(r=>r.json()).then(m=>{
+  $("#meta-sops").textContent=m.sops;$("#meta-alarms").textContent=m.alarms;
+  const sev=m.severity||{};if(sev.total)$("#meta-sev").textContent=sev.covered+"/"+sev.total;else $("#meta-sev").textContent="-";
+  if(m.version)$("#meta-ver").textContent=m.version;
+  updateLlm(m);
+});
+function updateLlm(m){
+  const d=$("#hdot");
+  const llm=m.llm||{};
+  if(llm.status==="ok"){d.className="hdot on";d.querySelector("span").textContent="LLM 已接入";}
+  else if(llm.status==="fail"){d.className="hdot bad";d.querySelector("span").textContent="LLM 不可用"+(llm.err?`（${llm.err.slice(0,24)}）`:"");}
+  else if(llm.status==="reachable"){d.className="hdot";d.querySelector("span").textContent="LLM 服务可达·待调用";}
+  else if(llm.status==="untested"){d.className="hdot";d.querySelector("span").textContent="LLM 已配置·待调用";}
+  else{d.className="hdot";d.querySelector("span").textContent="LLM 未配置";}
+}
+/* LLM 状态实时刷新: 10s 轮询 (状态由服务端被动探测驱动, 本地零成本) */
+setInterval(()=>{
+  fetch("/api/meta").then(r=>r.json()).then(m=>updateLlm(m)).catch(()=>{});
+}, 10000);
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-BACKUP_DOWN-备用失效",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "6623bfe1cb1e24c8",
+   "actions": [
+    "1. 通过网管查看 **BACKUP_DOWN** 告警，确认触发该告警的网元、单盘等相关信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "a4dc496021d4124b",
+   "actions": [
+    "1. 重新插拔备用ACU盘；若告警仍存在，➔步骤3。"
+   ]
+  },
+  "4-C": {
+   "hash": "1814e27994684394",
+   "actions": [
+    "1. 执行**ACU盘**的更换操作。"
+   ]
+  }
+ }
+}

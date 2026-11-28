@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-VS_RDI-R800",
+ "generated_at": "2026-09-13 17:13:03",
+ "units": {
+  "4-A": {
+   "hash": "0bf52589a7dae3aa",
+   "actions": [
+    "1. 通过查询 VS_RDI 告警，确认触发该告警的**网元、线路**等相关信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "0ee93fe6f44df393",
+   "actions": [
+    "1. 检查对端设备接收端是否存在 VS_AIS、VS_MMG、VS_UNM 等告警。若存在，说明对端故障，予以排除；排除操作后，若本端 VS_RDI 告警仍未消除，则➔步骤3。若不存在，则➔步骤3。"
+   ]
+  }
+ }
+}

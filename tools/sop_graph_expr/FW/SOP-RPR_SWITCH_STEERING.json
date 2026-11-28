@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-RPR_SWITCH_STEERING",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "654fc288da971b01",
+   "actions": [
+    "1. 通过查看告警，确认产生该告警的机盘。"
+   ]
+  },
+  "4-B": {
+   "hash": "e3d831abd6ab0d37",
+   "actions": [
+    "1. 恢复中断的链路连接。待“等待恢复时间”结束后，业务将回切至原有路径，相关告警随之消失。"
+   ]
+  }
+ }
+}

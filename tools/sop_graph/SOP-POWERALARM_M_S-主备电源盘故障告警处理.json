@@ -1,0 +1,134 @@
+{
+ "meta": {
+  "sop_id": "SOP-POWERALARM_M_S-主备电源盘故障告警处理",
+  "alarms": [
+   "POWERALARM_M",
+   "POWERALARM_S"
+  ],
+  "title": "主用/备用电源盘故障告警",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.228/6.229（源 PDF p423）",
+  "flow_pages": [
+   "POWERALARM_M/S-主流程",
+   "公共-外部供电检查",
+   "电源/风扇/温度排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看POWERALARM_M告警。\n2. 确认产生该告警的**网元、机盘和定位信息**、主/备电源盘。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查外部输入电源与 PDP 连接",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": true,
+   "source": "[原文 1]",
+   "escalate": false,
+   "actions": [
+    "【网管+下站】检查**外部输入电源是否正常**、**PDP 和主用/备用电源盘之间连接是否正常**。   若不正常，调整外部电源或 PDP 和电源盘之间的连接（高危）。   > 详见公共子流程 `公共-外部供电检查`。"
+   ],
+   "criteria": [
+    "外部输入与 PDP 连接是否正常"
+   ],
+   "branches": [
+    {
+     "if": "外部输入与 PDP 连接是否正常",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "更换主用/备用电源盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【下站】检查主用/备用电源盘是否正常，若不正常，**更换主用/备用电源盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "换盘后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "换盘后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 末步]`",
+  "handoff": [
+   "网元名/机盘槽位、主备电源盘状态",
+   "已执行的排查步骤及结果（外部输入/PDP 连接检查/换盘结果）"
+  ]
+ },
+ "verification": [
+  "【网管】POWERALARM_M告警已消除。",
+  "【网管】主/备电源盘状态恢复正常",
+  "【网管】相关单盘/电源盘/风扇状态恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟（温度类回落有滞后），确认无复发。"
+ ],
+ "side_paths": "**不适用**。`[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

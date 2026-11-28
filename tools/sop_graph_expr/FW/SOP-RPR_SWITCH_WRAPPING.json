@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-RPR_SWITCH_WRAPPING",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "904064146321a252",
+   "actions": [
+    "1. 进入网管查看RPR_SWITCH_WRAPPING倒换告警，**确认产生该告警的网元、线路等信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "146e5aa0f033ac7b",
+   "actions": [
+    "1. 进入产生该告警的网元 **GFI2-R 盘**的控制命令界面，对该机盘的告警线路**下发清除强制倒换命令**。"
+   ]
+  }
+ }
+}

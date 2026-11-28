@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-LOOP_L",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "90f7448ed989cb87",
+   "actions": [
+    "1. 进入网管查看 LOOP_L 告警，确认产生该告警的网元、时隙等相关信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "eff62dbbdaa977dd",
+   "actions": [
+    "1. 通过网管下发时隙的**“不使能”****环回**命令。"
+   ]
+  }
+ }
+}

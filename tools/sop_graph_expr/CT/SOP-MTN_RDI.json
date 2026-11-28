@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-MTN_RDI",
+ "generated_at": "2026-09-13 17:12:31",
+ "units": {
+  "4-A": {
+   "hash": "07f6fdfdd8dea688",
+   "actions": [
+    "1. 进入查看 MTN_RDI 告警，通过该告警确定其所在的网元、机盘及定位信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "c3171fe7e0cbf649",
+   "actions": [
+    "1. 查看并处理远端上报的MTN_LOC告警。"
+   ]
+  }
+ }
+}

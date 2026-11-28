@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "sop_id": "SOP-TEMP_ABNORMAL-机盘温度异常告警处理",
+  "alarms": [
+   "TEMP_ABNORMAL"
+  ],
+  "title": "机盘温度异常告警",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.306（源 PDF p519）",
+  "flow_pages": [
+   "TEMP_ABNORMAL-主流程",
+   "公共-环境温度/制冷检查",
+   "电源/风扇/温度排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看TEMP_ABNORMAL告警。\n2. 确认产生该告警的**网元、机盘和定位信息**、温度异常机盘（经 Tmax 比对定位）。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "查各盘 Tmax 定位温度异常盘",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 1]",
+   "escalate": false,
+   "actions": [
+    "【网管】通过网管查看子框中各机盘的性能和状态信息，**检查各盘的 Tmax 和当前反馈温度，找到产生温度异常的机盘**。"
+   ],
+   "criteria": [
+    "定位到温度异常机盘"
+   ],
+   "branches": [
+    {
+     "if": "定位到温度异常机盘",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查机房空调制冷设备",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【网管+下站】检查该站**机房的空调制冷设备是否正常**，使制冷设备能够正常工作。   > 详见公共子流程 `公共-环境温度/制冷检查`。"
+   ],
+   "criteria": [
+    "机房制冷是否正常"
+   ],
+   "branches": [
+    {
+     "if": "机房制冷是否正常",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换温度异常机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【下站】可能是温度异常的机盘故障，**更换该盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "换盘后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "换盘后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 步骤4]`",
+  "handoff": [
+   "网元名/机盘槽位、温度异常盘（Tmax 比对记录）",
+   "已执行的排查步骤及结果（机房制冷/换盘结果）"
+  ]
+ },
+ "verification": [
+  "【网管】TEMP_ABNORMAL告警已消除。",
+  "【网管】温度异常盘温度回落至 Tmax 内",
+  "【网管】相关单盘/风扇状态恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟（温度类回落有滞后），确认无复发。"
+ ],
+ "side_paths": "**不适用**。`[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

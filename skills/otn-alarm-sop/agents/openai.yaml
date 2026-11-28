@@ -1,0 +1,4 @@
+interface:
+  display_name: "OTN 告警处理 SOP 生成"
+  short_description: "按模板生成告警处理 SOP 并与流程图双向校验"
+  default_prompt: "为 OTU_LOF 告警生成处理 SOP"

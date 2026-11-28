@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "sop_id": "SOP-PDP_LIGHTNING_FAIL-PDP防雷模块失效告警处理",
+  "alarms": [
+   "PDP_LIGHTNING_FAIL"
+  ],
+  "title": "PDP防雷模块失效告警",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.99（源 PDF p251）",
+  "flow_pages": [
+   "PDP_LIGHTNING_FAIL-主流程",
+   "公共-门限/电平检查",
+   "电源/风扇/温度排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看PDP_LIGHTNING_FAIL告警。\n2. 确认产生该告警的**网元、机盘和定位信息**、告警机盘所接的 PDP 单元。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "查防雷模块失效电平设置",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【网管】查看告警机盘（CCU 盘）的「单盘配置」→「告警门限及告警电平配置块」→「**防雷模块失效电平**」项，如果是「高电平」改为「低电平」。   > EMU 盘路径：「单盘配置」→「告警屏蔽配置块」→「告警设置」→「PDP_LIGHTNING_FAIL」，配置内容相同。   > 详见公共子流程 `公共-门限/电平检查`。"
+   ],
+   "criteria": [
+    "电平设置是否正确"
+   ],
+   "branches": [
+    {
+     "if": "电平设置是否正确",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "观察 PDP 防雷告警灯",
+   "position": [
+    "下站"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【下站】确定产生告警的机盘所接的 **PDP 单元**，观察 PDP 上**防雷模块告警灯**——若亮红灯，确定为 PDP 防雷模块损坏。"
+   ],
+   "criteria": [
+    "告警灯是否红灯"
+   ],
+   "branches": [
+    {
+     "if": "告警灯是否红灯",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "断电更换 PDP 防雷模块",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "【下站】**断开 PDP 与外接电源之间的连线**，采用**同型号的 PDP 防雷模块**更换失效的模块（高危，防触电）。"
+   ],
+   "criteria": [
+    "更换后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 末步]`",
+  "handoff": [
+   "网元名/机盘槽位、PDP 单元位置",
+   "已执行的排查步骤及结果（电平修正/告警灯观察/换防雷模块结果）"
+  ]
+ },
+ "verification": [
+  "【网管】PDP_LIGHTNING_FAIL告警已消除。",
+  "【网管】PDP 防雷模块恢复正常",
+  "【网管】相关单盘/电源盘/风扇状态恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟（温度类回落有滞后），确认无复发。"
+ ],
+ "side_paths": "**不适用**。`[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "meta": {
+  "sop_id": "SOP-EYESAFE-眼保护告警处理",
+  "alarms": [
+   "EYESAFE"
+  ],
+  "title": "眼保护",
+  "severity": "主要",
+  "severity_raw": "主要",
+  "source": "6.58(源 PDF p200)",
+  "flow_pages": [
+   "EYESAFE-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 EYESAFE 告警，确定产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "眼保护命令改「自动」",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】查看告警机盘状态的控制命令中**「眼保护」命令是否为「强制」**。",
+    "2. 如果是，**更改告警机盘的控制命令项「眼保护」为「自动」**。更改前确认无人操作——原文提示：因为取消了眼保护的告警，有可能线路上有维护人员还在进行操作，**确认无人操作再取消眼保护告警，以免造成人身伤害**。"
+   ],
+   "criteria": [
+    "命令修改后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "命令修改后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "与 OSC 盘同现光丢失 → 线路故障排查",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【网管】若告警仍存在，检查**告警机盘和 OSC 盘是否均出现光丢失告警**；是则**确认线路故障**，进入**子流程 4-B-1**（线路故障五现象排查）。"
+   ],
+   "criteria": [
+    "机盘与 OSC 盘是否同现光丢失（确认线路故障）"
+   ],
+   "branches": [
+    {
+     "if": "机盘与 OSC 盘是否同现光丢失（确认线路故障）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "均出现光丢失（确认线路故障）",
+     "to": [
+      "4-B-1"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "非该场景（仅本盘光丢失，OSC 正常）",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {
+  "4-B-1": {
+   "id": "4-B-1",
+   "title": "线路故障五现象排查（复用公共子流程 pub_linefault）",
+   "position": [],
+   "risk": false,
+   "source": "[[EYESAFE]] 原文步骤3，对应公共页 `公共-线路故障排查`（pub_linefault）。逐现象判定处理，每现象处理后回检 EYESAFE。",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "下站·高危"
+     ],
+     "action": "**现象1 光纤中断**（PA 盘 ILS + EOSC 盘 RLOS）：检查光纤 4 项——折弯半径 ≥40mm / 光接头接触良好 / 光缆连接器清洁 / 光缆完好；不满足 → 清洁光纤连接器或更换光纤",
+     "branch": "回检 EYESAFE；仍存在→下一行"
+    },
+    {
+     "no": "2",
+     "position": [
+      "下站/外线·高危"
+     ],
+     "action": "**处理光缆故障·抢修**（定位断点/损耗点，必要时更换光缆）",
+     "branch": "回检 EYESAFE；仍存在→下一行"
+    },
+    {
+     "no": "3",
+     "position": [
+      "下站"
+     ],
+     "action": "**现象2 光功率异常**（PA 盘 ILS，EOSC 无 RLOS）：检查 OSCAD 与放大盘间尾纤，有问题清洁或更换；监控信道光功率降低且光缆衰减过大 → 处理光缆故障（下站/外线·高危）",
+     "branch": "回检 EYESAFE；仍存在→下一行"
+    },
+    {
+     "no": "4",
+     "position": [
+      "下站·高危"
+     ],
+     "action": "**现象3 分合波盘单盘故障**（FAIL 告警）：更换故障单盘",
+     "branch": "回检 EYESAFE；仍存在→下一行"
+    },
+    {
+     "no": "5",
+     "position": [
+      "下站·高危"
+     ],
+     "action": "**现象4 设备到 ODF 架法兰盘损坏**：更换故障法兰盘",
+     "branch": "回检 EYESAFE；仍存在→下一行"
+    },
+    {
+     "no": "6",
+     "position": [
+      "网管+下站·高危"
+     ],
+     "action": "**现象5 色散补偿与光缆长度不符**：核实光缆类型/长度，调整 DCM 补偿距离与实际吻合；仍不匹配更换 DCM 模块",
+     "branch": "回检 EYESAFE；仍存在→第 7 节 升级兜底"
+    }
+   ]
+  }
+ },
+ "escalate": {
+  "condition": "线路光纤排除后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 4]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、眼保护命令状态、OSC 盘光丢失情况、线路光纤排查结果"
+  ]
+ },
+ "verification": [
+  "【网管】EYESAFE 告警已消除。",
+  "【网管】放大盘输出光功率恢复正常。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景；线路光纤分支按公共子流程展开。",
+ "stats": {
+  "steps": 2,
+  "subflows": 1,
+  "table_rows": 6,
+  "branches": 6,
+  "appendix_lines": 12,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

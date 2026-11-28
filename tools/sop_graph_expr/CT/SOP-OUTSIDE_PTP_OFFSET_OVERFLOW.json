@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-OUTSIDE_PTP_OFFSET_OVERFLOW",
+ "generated_at": "2026-09-13 17:12:31",
+ "units": {
+  "4-A": {
+   "hash": "fff3baa986d47b0e",
+   "actions": [
+    "1. 进入查看 OUTSIDE_PTP_OFFSET_OVERFLOW 告警，**确认**产生该告警的**网元**。"
+   ]
+  },
+  "4-B": {
+   "hash": "668cc8649f53fac2",
+   "actions": [
+    "1. 检查 PTP 端口的光纤是否等长。若是，➔步骤 3；若否，调整光纤使 PTP 端口光纤等长。操作后，若告警仍然存在，➔步骤 3。"
+   ]
+  }
+ }
+}

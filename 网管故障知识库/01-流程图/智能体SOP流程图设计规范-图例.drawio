@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-08-20T11:30:00.000Z" agent="WorkBuddy" version="22.0.0">
+  <diagram id="sop_legend" name="智能体SOP流程图设计规范-图例">
+    <mxGraphModel dx="1422" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="智能体SOP流程图设计规范 — 图例（Legend）" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="20" width="650" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="sec1_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#CCCCCC;dashed=1;dashPattern=5 3;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="810" height="470" as="geometry"/>
+        </mxCell>
+        <mxCell id="sec1_hdr" value="一、节点类型（5种固定分类，禁止自定义）" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="770" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="c101" value="开始&#10;（故障告警触发）" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="140" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="desc_start" value="开始节点（仅一个）&#10;• 唯一流程入口&#10;• 优先标注故障告警触发启动&#10;• 椭圆形" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="210" y="130" width="350" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="c102" value="查询本站接收光功率" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="205" width="140" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="desc_task" value="任务节点（动作节点）&#10;• 命名规则：动词+对象&#10;• 方形框，智能体核心执行单元" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="210" y="205" width="350" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c103" value="本站接收光功率是否&#10;小于接收灵敏度阈值？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="265" width="160" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="desc_dec" value="判定网关（判断节点）&#10;• 命名：完整谓词条件，禁止简写&#10;• 菱形框&#10;• 阈值应标注在节点&#10;• 禁止&quot;正常？&quot;&quot;OK？&quot;等简写" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="210" y="265" width="350" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c104" value="【子流程：检测光功率链路】" style="shape=process;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="160" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="desc_sub" value="子流程节点&#10;• 带双线边框矩形（预定义流程形）&#10;• 支持超链接跳转到详细页面&#10;• 命名：子流程：+动词+对象" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="220" y="360" width="350" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c105" value="故障已解决" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="130" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c106" value="故障未解决&#10;（建议人工介入）" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="190" y="420" width="150" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="desc_end" value="结束节点（两个，强制）&#10;• 每张图必须包含两类结束出口&#10;• 不允许出现第三种结束节点" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="360" y="420" width="350" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="sec2_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#CCCCCC;dashed=1;dashPattern=5 3;" vertex="1" parent="1">
+          <mxGeometry x="20" y="570" width="810" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="sec2_hdr" value="二、高危操作标记（默认需人工二次确认）" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="580" width="770" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="c107" value="查询本站接收光功率&#10;（常规操作）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="625" width="150" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmp_label" value="→" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="195" y="625" width="40" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c108" value="执行保护倒换测试&#10;（高危操作）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#b85450;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="255" y="625" width="170" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="desc_risk" value="标记方式：&#10;• 红色边框（strokeWidth=3）&#10;• 属性备注：risk_level:high&#10;• 推荐备注风险后果" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="445" y="625" width="350" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="risk_types" value="需标记的高危操作类型：&#10;• 业务配置修改/下发    • 控制命令（单板/模块复位、单盘软件升级、光端口激光器关闭、保护倒换）&#10;• 高频或海量从设备读取数据（全网状态查询/轮询）    • 重启软件服务" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="40" y="695" width="770" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="sec3_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#CCCCCC;dashed=1;dashPattern=5 3;" vertex="1" parent="1">
+          <mxGeometry x="20" y="790" width="810" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sec3_hdr" value="三、命名规范" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="800" width="770" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="good_task_hdr" value="✅ 任务节点命名正例" style="text;html=1;strokeColor=none;fillColor=#E8F5E9;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="40" y="840" width="360" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="good_dec_hdr_2" value="✅ 判定条件命名正例" style="text;html=1;strokeColor=none;fillColor=#FFEBEE;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#C62828;" vertex="1" parent="1">
+          <mxGeometry x="420" y="840" width="360" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="good_task" value="• 查询本站接收光功率&#10;• 校验对端单板在位状态&#10;• 执行保护倒换测试&#10;• 记录故障快照&#10;• 通知现场更换光模块" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="40" y="875" width="360" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="bad_task" value="• 进行光层排查&#10;    （过粗，不可映射为单一工具）&#10;• 点击网元管理界面以太接口配置&#10;  光电模式菜单（过细，UI操作非业务语义）&#10;• 确认单盘是否异常&#10;    （自然语言模糊，无明确动作）" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontColor=#C62828;" vertex="1" parent="1">
+          <mxGeometry x="420" y="875" width="360" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="good_dec_hdr" value="✅ 判定条件命名正例" style="text;html=1;strokeColor=none;fillColor=#E8F5E9;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="40" y="990" width="360" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="bad_dec_hdr" value="❌ 判定条件命名反例" style="text;html=1;strokeColor=none;fillColor=#FFEBEE;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#C62828;" vertex="1" parent="1">
+          <mxGeometry x="420" y="990" width="360" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="good_dec" value="• 本站接收光功率是否小于&#10;  接收灵敏度阈值&#10;• 对端单板是否在位&#10;• 保护倒换后业务是否恢复" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1025" width="360" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="bad_dec" value="• 光功率是否异常（模糊）&#10;• 是否正常（无主语无标准）&#10;• OK?（口语化，不可解析）" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontColor=#C62828;" vertex="1" parent="1">
+          <mxGeometry x="420" y="1025" width="360" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="sec4_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#CCCCCC;dashed=1;dashPattern=5 3;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1150" width="810" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="sec4_hdr" value="四、流程结构规范" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1160" width="770" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="struct_rules" value="• 主干清晰：主流程+子流程拆分模式，通用逻辑下沉至公共子流程&#10;• 禁止交叉连线、远距离折返连线；同一出口分支保持并列，连线简短&#10;• 单张图超过20个节点时，应将可内聚逻辑片段剥离为子流程&#10;• 每个SOP末尾必须汇聚至两个结束出口之一，不允许第三种结束节点" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1195" width="770" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="sec5_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#CCCCCC;dashed=1;dashPattern=5 3;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1290" width="810" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="sec5_hdr" value="五、示例流程" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1300" width="770" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="c109" value="开始&#10;（告警触发）" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1345" width="120" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c110" value="查询本站接收光功率" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="335" y="1410" width="150" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="c111" value="本站接收光功率是否&#10;小于接收灵敏度阈值？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="305" y="1470" width="210" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c112" value="【子流程：&#10;检测光功率链路】" style="shape=process;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1490" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c113" value="故障未解决&#10;（建议人工介入）" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1570" width="140" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c114" value="执行保护倒换测试&#10;（高危：红色边框）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#b85450;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="560" y="1490" width="180" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c115" value="保护倒换后业务&#10;是否恢复？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="555" y="1570" width="190" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c116" value="故障已解决" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="1660" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="c117" value="故障未解决" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="660" y="1660" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="c118" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="c109" target="c110">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="c119" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="c110" target="c111">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="c120" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontColor=#C62828;fontSize=11;" edge="1" parent="1" source="c111" target="c112">
+          <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="200" y="1510"/>
+          </Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c121" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="c112" target="c113">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="c122" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontColor=#2E7D32;fontSize=11;" edge="1" parent="1" source="c111" target="c114">
+          <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="620" y="1510"/>
+          </Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c123" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="c114" target="c115">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="c124" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontColor=#2E7D32;fontSize=11;" edge="1" parent="1" source="c115" target="c116">
+          <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="490" y="1605"/>
+          </Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c125" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontColor=#C62828;fontSize=11;" edge="1" parent="1" source="c115" target="c117">
+          <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="720" y="1605"/>
+          </Array></mxGeometry>
+        </mxCell>
+        <mxCell id="flow_note" value="说明：上图为简化示例，展示开始→任务→判定→（高危任务/子流程）→结束的典型路径。&#10;高危操作用红色边框标记，子流程节点引用独立流程图。" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1620" width="770" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer" value="依据文档：FH/XTJGSJ/2018115/RA (Rev.A-20160629) | 2026-08-11" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;fontColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1665" width="650" height="25" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

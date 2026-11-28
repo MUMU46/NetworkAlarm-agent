@@ -1,0 +1,176 @@
+{
+ "meta": {
+  "sop_id": "SOP-LOOP_T-R800",
+  "alarms": [
+   "LOOP_T"
+  ],
+  "title": "支路设备环回告警",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "4.123(源 PDF p203)",
+  "flow_pages": [
+   "R800-LOOP_T-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看LOOP_T告警，确认产生告警的网元、机盘和端口等信息。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看LOOP_T告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看LOOP_T告警，确认产生告警的网元、机盘和端口等信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查告警机盘的端口是否由于测试或维护而设置了端口内环",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 检查告警机盘的端口是否由于测试或维护而设置了端口内环。 是：将对应端口的“支路设备环回”控制命令设为“关”，并下发控制命令。若告警仍存在，➔步骤3。 否：➔步骤3。"
+   ],
+   "criteria": [
+    "环回后是否由于测试或维护而设置了端口内（是/否两向的后续处置见操作内容原文）"
+   ],
+   "branches": [
+    {
+     "if": "环回后是否由于测试或维护而设置了端口内（是/否两向的后续处置见操作内容原文）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "将对应端口的“支路设备环回”控制命令设为“关”，并下发控制命令。若告警仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "环回后告警消失（本端自洽）",
+     "action": "解除环回并按操作内容原文继续定位/排查，完成后回检 `[运维补充]`",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "拔插告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 拔插告警机盘。若告警仍存在，➔步骤4。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "若告警仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、LOOP_T 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】LOOP_T 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 10,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

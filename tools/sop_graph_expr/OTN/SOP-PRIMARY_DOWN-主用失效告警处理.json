@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PRIMARY_DOWN-主用失效告警处理",
+ "generated_at": "2026-09-13 17:12:18",
+ "units": {
+  "4-A": {
+   "hash": "3255d3e00c1ed4ee",
+   "actions": [
+    "**拔插**主用 ASCU 或 CCU 盘（以排除软件异常或接触不良问题）。"
+   ]
+  },
+  "4-B": {
+   "hash": "82e094aeca0d070a",
+   "actions": [
+    "更换主用 ASCU 或 CCU 盘（备件型号须与在用型号一致）。"
+   ]
+  }
+ }
+}

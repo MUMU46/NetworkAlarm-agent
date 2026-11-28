@@ -1,0 +1,214 @@
+{
+ "meta": {
+  "sop_id": "SOP-PORT_OFF_PORT_MIRROR-端口关断与端口镜像告警处理",
+  "alarms": [
+   "PORT_OFF",
+   "PORT_MIRROR"
+  ],
+  "title": "端口关断与端口镜像",
+  "severity": "提示",
+  "severity_raw": "两告警均为提示",
+  "source": "6.222 / 6.221（源 PDF p416 / p415）",
+  "flow_pages": [
+   "单盘脱管/通信异常排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "进入网管查看对应告警，确认产生该告警的网元、机盘和定位信息。`[原文 步骤1]`",
+  "routing": [
+   [
+    "告警",
+    "分叉",
+    "判断",
+    "去向"
+   ],
+   [
+    "PORT_OFF",
+    "配置核查",
+    "「端口开关」为「关」且为误操作",
+    "→ 步骤 4-1"
+   ],
+   [
+    "PORT_OFF",
+    "配置核查",
+    "端口开关非「关」（配置正常）",
+    "→ 步骤 4-2（换盘）"
+   ],
+   [
+    "PORT_MIRROR",
+    "配置核查",
+    "测试/维护已完毕",
+    "→ 步骤 4-1'"
+   ],
+   [
+    "PORT_MIRROR",
+    "配置核查",
+    "测试进行中",
+    "无需处理，测试完毕后关闭"
+   ]
+  ],
+  "record": [
+   "记录告警机盘/端口、端口状态（关/镜像模式）",
+   "`[运维补充]` 记录该端口承载业务（PORT_OFF 时业务中断）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "PORT_OFF / 配置核查 / 「端口开关」为「关」且为误操作",
+    "to": "4-1"
+   },
+   {
+    "cond": "PORT_OFF / 配置核查 / 端口开关非「关」（配置正常）",
+    "to": "4-2"
+   },
+   {
+    "cond": "PORT_MIRROR / 配置核查 / 测试/维护已完毕",
+    "to": "4-1'"
+   },
+   {
+    "cond": "PORT_MIRROR / 配置核查 / 测试进行中",
+    "to": "END_NOP"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "PORT_OFF——核对并恢复端口开关",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "在「网元配置」→「PTN 相关配置」→「物理接口属性」→「端口工作状态」中查看「端口开关」是否设置为「关」；如果是误操作，将「端口开关」设置为「开」。"
+   ],
+   "criteria": [
+    "恢复后告警消除 → 结束；仍存在 → 步骤 4-2。"
+   ],
+   "branches": [
+    {
+     "if": "恢复后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-1'",
+   "title": "PORT_MIRROR——关闭端口镜像",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "检查端口是否由于测试或维护而设置了端口镜像；若测试或维护完毕，将网元配置「端口镜像配置」中的 mirror_mode 设为「关」，并执行「写到数据库」命令。"
+   ],
+   "criteria": [
+    "关闭后告警消除 → 结束；仍存在 → 步骤 4-3。"
+   ],
+   "branches": [
+    {
+     "if": "关闭后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-3"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "PORT_OFF——更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "端口开关非「关」仍存在告警（机盘故障场景），更换告警机盘。"
+   ],
+   "criteria": [
+    "更换后告警消除 → 结束；仍存在 → 步骤 4-3。"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-3"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-3",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 末步]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "处理链执行完毕后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 末步]`",
+  "handoff": [
+   "网元名/ID、告警机盘/端口、告警代码",
+   "端口配置修改记录（开关状态/mirror_mode）、换盘记录"
+  ]
+ },
+ "verification": [
+  "【网管】对应告警已消除。",
+  "【网管】PORT_OFF：端口开关为「开」；PORT_MIRROR：mirror_mode 为「关」且已写库。",
+  "【网管】PORT_OFF：对应端口业务恢复。",
+  "【网管】持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 本族为端口配置提示告警，无线路/多波旁路维度。",
+ "stats": {
+  "steps": 4,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 12,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

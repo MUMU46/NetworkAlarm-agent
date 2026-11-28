@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-RING_OAM_UNP_W_E",
+ "generated_at": "2026-09-13 17:12:33",
+ "units": {
+  "4-A": {
+   "hash": "114fa46578d4b1e9",
+   "actions": [
+    "1. 登录【网管**, 查看产生 **RING_OAM_UNP_W/E 告警的环信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "ca6ffc45711e9ff8",
+   "actions": [
+    "1. 检查本端CV帧发送周期与对端是否一致。若一致，➔步骤3。若不一致，先修改为一致；修改后若告警仍存在，➔步骤3。"
+   ]
+  }
+ }
+}

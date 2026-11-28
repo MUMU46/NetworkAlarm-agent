@@ -1,0 +1,663 @@
+{
+ "meta": {
+  "sop_id": "SOP-BFD_DOWN",
+  "alarms": [
+   "BFD_DOWN"
+  ],
+  "title": "BFD会话状态DOWN告警",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "(源 PDF p98)",
+  "flow_pages": [
+   "CT-BFD_DOWN-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看BFD_DOWN告警，确认产生该告警的网元、机盘和BFD ID等信息。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "按小节选择对应排障流程",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[结构入口·多分段]",
+   "escalate": false,
+   "actions": [
+    "- 小节「处理步骤-CiTRANS 690接口及业务BFD_DOWN」对应的完整排障流程见下方步骤；按实际机盘/场景身份进入。",
+    "- 小节「处理步骤-LSP通道BFD_DOWN」对应的完整排障流程见下方步骤；按实际机盘/场景身份进入。"
+   ],
+   "criteria": [
+    "本告警所属的处理步骤小节属于下列哪一段（见操作内容分段说明）"
+   ],
+   "branches": [
+    {
+     "if": "本告警所属的处理步骤小节属于下列哪一段（见操作内容分段说明）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "处理步骤-CiTRANS 690接口及业务BFD_DOWN",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "处理步骤-LSP通道BFD_DOWN",
+     "to": [
+      "4-H"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "进入网管查看BFD_DOWN告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看BFD_DOWN告警，确认产生该告警的网元、机盘和BFD ID等信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "右键单击主拓扑中的告警网元",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 右键单击主拓扑中的告警网元，从快捷菜单中选择“打开网元管理器”。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "在弹出的“网元管理器”窗口选择“高级”＞“状态命令行”＞“BFD…",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 在弹出的“网元管理器”窗口选择“高级”＞“状态命令行”＞“BFD状态” →“BFD for protocol状态”。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "查看BFD业务“会话状态”",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤5]",
+   "escalate": false,
+   "actions": [
+    "1. 查看BFD业务“会话状态”，检查对应端口的物理状态是否为LINK_DOWN。 是：清除端口物理连接故障，确保端口的物理状态为Up。若告警仍存在➔步骤6。 否：➔步骤6。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "（清除端口物理连接故障，确保端口的物理状态为Up后仍存在）",
+     "to": [
+      "4-F"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-F"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-F",
+   "title": "检查对端“LINK BFD配置”是否被删除或配置参数错误",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤6]",
+   "escalate": false,
+   "actions": [
+    "1. 检查对端“LINK BFD配置”是否被删除或配置参数错误。右键单击主拓扑的告警网元，从快捷菜单中选择“打开网元管理器”。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-G"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-G",
+   "title": "在弹出的“网元管理器”窗口选择“BFD配置”＞“LINK…",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤7]",
+   "escalate": false,
+   "actions": [
+    "1. 在弹出的“网元管理器”窗口选择“BFD配置”＞“LINK BFD”，打开 “LINK BFD”窗格，确认“本地会话ID”对应的设备“端口名”及“远端IP地址”是否正确。 是：根据工程实际情况，确认需要建立的BFD会话并修改参数配置，确保 BFD会话的正确。若建立新的BFD会话后，告警仍存在，➔步骤8。 否：➔步骤8。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "若建立新的BFD会话后",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-H",
+   "title": "进入网管查看BFD_DOWN告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤9]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看BFD_DOWN告警，确认产生该告警的网元、机盘、BFD ID 等信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-I"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-I",
+   "title": "在告警网元交叉盘的机盘状态“BFD状态”中根据BFD ID",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤10]",
+   "escalate": false,
+   "actions": [
+    "1. 在告警网元交叉盘的机盘状态“BFD状态”中，根据BFD ID，确认告警 BFD会话对应的机盘槽位号、端口号等信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-J"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-J",
+   "title": "在BFD会话对应机盘的机盘状态“端口状态信息”中",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤11]",
+   "escalate": false,
+   "actions": [
+    "1. 在BFD会话对应机盘的机盘状态“端口状态信息”中，查看其对应端口的物理状态是否为LINK_DOWN。 是：清除端口物理连接故障，确保端口的物理状态为Up。若告警仍存在，➔步骤12。 否：➔步骤12。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "（清除端口物理连接故障，确保端口的物理状态为Up后仍存在）",
+     "to": [
+      "4-K"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-K"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-K",
+   "title": "检查对端的BFD会话是否被删除或未配置",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤12]",
+   "escalate": false,
+   "actions": [
+    "1. 检查对端的BFD会话是否被删除或未配置。检查方法如下： 在网管告警网元对应的网元管理器的“BFD配置”中，检查BFD会话的配置条目。 登录本端或对端的网元协议栈，通过show bfd session命令，检查BFD会话的数据条目。 是：根据工程实际情况，确认是否需要建立新的BFD会话。若建立新的BFD会话后，告警仍存在，➔步骤13。 否：➔步骤13。"
+   ],
+   "criteria": [
+    "对端的BFD会话是否被删除或未配置"
+   ],
+   "branches": [
+    {
+     "if": "对端的BFD会话是否被删除或未配置",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "若建立新的BFD会话后",
+     "to": [
+      "4-L"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-L"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-L",
+   "title": "检查BFD会话所监测的链路通道是否出现故障",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤13]",
+   "escalate": false,
+   "actions": [
+    "1. 检查BFD会话所监测的链路通道是否出现故障。 是：根据工程实际情况，清除链路路径的光纤线路、Tunnel或PW等故障。若告警仍存在，➔步骤14。 否：➔步骤14。"
+   ],
+   "criteria": [
+    "BFD会话所监测的链路通道是否出现故障"
+   ],
+   "branches": [
+    {
+     "if": "BFD会话所监测的链路通道是否出现故障",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "若告警仍存在",
+     "to": [
+      "4-M"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-M"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-M",
+   "title": "在“BFD配置”中检查BFD配置是否错误",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤14]",
+   "escalate": false,
+   "actions": [
+    "1. 在“BFD配置”中，检查BFD配置是否错误。 是：参考CiTRANS 680配置指南手册，修改并确保BFD会话的参数配置正确。若告警仍存在，➔步骤15。 否：➔步骤15。"
+   ],
+   "criteria": [
+    "在“BFD配置”中，检查BFD配置是否错误"
+   ],
+   "branches": [
+    {
+     "if": "在“BFD配置”中，检查BFD配置是否错误",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "若告警仍存在",
+     "to": [
+      "4-N"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-N"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-N",
+   "title": "联系烽火通信售后维护工程师",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤15]",
+   "escalate": false,
+   "actions": [
+    "1. 联系烽火通信售后维护工程师。 u CiTRANS 690 LSP通道BFD_DOWN 1) 进入网管查看BFD_DOWN告警，确认产生该告警的网元、机盘、lsp_name 等信息。 2) 查看BFD会话所在端口的物理状态是否为DOWN。 是：将端口的物理状态设置为UP。操作后，若告警仍存在，➔步骤11。 否：➔步骤11。 3) 检查对端的BFD会话是否被删除或未配置。 是：根据工程实际情况，确认是否需要建立新的BFD会话。若建立新的BFD会话后，告警仍存在，➔步骤12。 否：➔步骤12。 4) 检查BFD会话所监测的链路通道是否出现故障。 是：根据工程实际情况，清除链路路径的光纤线路、Tunnel或PW等故障。若告警仍存在，➔步骤13。 否：➔步骤13。 5) 检查BFD配置是否错误。 是：参考《CiTRANS 690配置指南手册》，修改并确保BFD会话的参数配置正确。若告警仍存在，➔步骤14。 否：➔步骤14。 6) 联系烽火通信售后维护工程师。"
+   ],
+   "criteria": [
+    "该步执行后回检告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后回检告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、BFD_DOWN 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】BFD_DOWN 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 14,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 48,
+  "appendix_lines": 9,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

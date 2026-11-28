@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PCS_LOBL-PCS块丢失告警处理",
+ "generated_at": "2026-09-13 17:12:18",
+ "units": {
+  "4-A": {
+   "hash": "47df9c32c2dea326",
+   "actions": [
+    "**更换产生告警的单盘**，更换时备件必须与在用单盘型号保持一致。"
+   ]
+  }
+ }
+}

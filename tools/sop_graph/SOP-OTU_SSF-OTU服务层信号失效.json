@@ -1,0 +1,270 @@
+{
+ "meta": {
+  "sop_id": "SOP-OTU_SSF-OTU服务层信号失效",
+  "alarms": [
+   "OTU_SSF"
+  ],
+  "title": "OTU 服务层信号失效（OTUk 服务层信号失效告警）",
+  "severity": "未标注",
+  "severity_raw": "",
+  "source": "6.201（源 PDF p385）",
+  "flow_pages": [
+   "OTU_SSF-主流程",
+   "OTU_SSF-伴随告警排查"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 OTU_SSF 告警，确认产生该告警的**网元、单盘、线路号**，定位该告警。`[原文 步骤1]`\n2. 确认告警为**当前持续告警**（排除历史告警/瞬态抖动），记录告警产生时间。\n3. 记录该网元在拓扑中的上下游站点及业务路由（OTUk 通道走向）。",
+  "routing": [
+   [
+    "接收方向伴随告警",
+    "判定",
+    "去向"
+   ],
+   [
+    "单盘接收方向上报 **[[RLOS]] / [[OTRX_ABSENT]]** 告警",
+    "对应原因1（步骤2 判定组）",
+    "→ **步骤 4-A**，优先排查 RLOS/OTRX_ABSENT 组 `[原文 步骤1→步骤2]`"
+   ],
+   [
+    "单盘接收方向上报 **OTU_LOF / OTU_LOM / [[OTU_AIS]]** 告警",
+    "对应原因2（步骤3 判定组）",
+    "→ **步骤 4-B**，优先排查 OTU_LOF/LOM/AIS 组 `[原文 步骤1→步骤3]`"
+   ]
+  ],
+  "record": [
+   "- **上报位置**：线路盘 / 支路侧（两者伴随告警清单相同，见 1.4）",
+   "- **接收方向伴随（根因）告警清单**（按 1.4 节对照）：逆业务流向 / 在该机盘接收方向观察是否上报 [[RLOS]] / [[OTRX_ABSENT]] / OTU_LOF / OTU_LOM / [[OTU_AIS]]"
+  ],
+  "routing_opts": [
+   {
+    "cond": "单盘接收方向上报 [[RLOS]] / [[OTRX_ABSENT]] 告警 / 对应原因1（步骤2 判定组）",
+    "to": "4-A"
+   },
+   {
+    "cond": "单盘接收方向上报 OTU_LOF / OTU_LOM / [[OTU_AIS]] 告警 / 对应原因2（步骤3 判定组）",
+    "to": "4-B"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "RLOS/OTRX_ABSENT 组——优先排查",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】检查该机盘**线路侧接收方向**是否上报 [[RLOS]] / [[OTRX_ABSENT]] 告警。`[原文 步骤2]`",
+    "2. 若上报，**优先处理此告警**，根据相应告警处理方法（流程图页 `RLOS-主流程` / `OTRX_ABSENT-主流程`）消除此告警。"
+   ],
+   "criteria": [
+    "RLOS / OTRX_ABSENT 是否已消除；消除后回检 OTU_SSF 是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "RLOS / OTRX_ABSENT 是否已消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除后回检 OTU_SSF 是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "OTU_SSF 消除",
+     "to": [
+      "VERIFY"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在（该组告警未命中、或消除后 OTU_SSF 仍在）",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "OTU_LOF/LOM/AIS 组——优先排查",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】检查站点该机盘**接收方向**是否上报 OTU_LOF / OTU_LOM / [[OTU_AIS]] 告警。`[原文 步骤3]`",
+    "2. 若上报，**优先处理这些告警**，根据相应告警处理方法（流程图页 `OTU_LOF-主流程` / `OTU_LOM-主流程` / `OTU_AIS-主流程`）消除这些告警。"
+   ],
+   "criteria": [
+    "OTU_LOF / OTU_LOM / OTU_AIS 是否已消除；消除后回检 OTU_SSF 是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "OTU_LOF / OTU_LOM / OTU_AIS 是否已消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除后回检 OTU_SSF 是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "OTU_SSF 消除",
+     "to": [
+      "VERIFY"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在（该组告警未命中、或消除后 OTU_SSF 仍在）",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "伴随告警排查子流程——逐项消除根因告警",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤2 / 步骤3]",
+   "escalate": false,
+   "actions": [
+    "按下表「子流程 4-C-1」**自上而下**逐项执行，每项处理后回检 OTU_SSF。"
+   ],
+   "criteria": [
+    "接收方向伴随根因告警逐项排查"
+   ],
+   "branches": [
+    {
+     "if": "接收方向伴随根因告警逐项排查",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "逐项排查（每项处理后回检 OTU_SSF）",
+     "to": [
+      "4-C-1"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {
+  "4-C-1": {
+   "id": "4-C-1",
+   "title": "伴随根因告警逐项消除",
+   "position": [],
+   "risk": false,
+   "source": "[[OTU_SSF]] 步骤2/3。流程图为可跳转子页：`OTU_SSF-伴随告警排查` → 各根因告警主流程页。",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "网管",
+      "网管/下站"
+     ],
+     "action": "**排查 [[RLOS]] 告警**：检查接收方向是否上报光信号丢失告警；是则按 [[RLOS]] 处理方法（流程图页 `RLOS-主流程`）消除 `[原文 步骤2]`",
+     "branch": "**上报该告警** → 转入 [[RLOS]] 处理；处理后回检 → **OTU_SSF 消除？** 是→第 6 节；否→第 2 项"
+    },
+    {
+     "no": "2",
+     "position": [
+      "网管",
+      "网管/下站"
+     ],
+     "action": "**排查 [[OTRX_ABSENT]] 告警**：检查接收方向是否上报光模块不在位告警；是则按 [[OTRX_ABSENT]] 处理方法（流程图页 `OTRX_ABSENT-主流程`）消除 `[原文 步骤2]`",
+     "branch": "**上报该告警** → 转入 [[OTRX_ABSENT]] 处理；处理后回检 → **OTU_SSF 消除？** 是→第 6 节；否→第 3 项"
+    },
+    {
+     "no": "3",
+     "position": [
+      "网管",
+      "网管/下站"
+     ],
+     "action": "**排查 OTU_LOF 告警**：检查接收方向是否上报 OTU 帧丢失告警；是则按 OTU_LOF 处理方法（流程图页 `OTU_LOF-主流程`，KB 笔记 [[OTN_LOF_OTU_LOF]]）消除 `[原文 步骤3]`",
+     "branch": "处理后回检 → **OTU_SSF 消除？** 是→第 6 节；否→第 4 项"
+    },
+    {
+     "no": "4",
+     "position": [
+      "网管",
+      "网管/下站"
+     ],
+     "action": "**排查 OTU_LOM 告警**：检查接收方向是否上报 OTU 复帧丢失告警；是则按 OTU_LOM 处理方法（流程图页 `OTU_LOM-主流程`，KB 笔记 [[OTN_LOM_OTU_LOM]]）消除 `[原文 步骤3]`",
+     "branch": "处理后回检 → **OTU_SSF 消除？** 是→第 6 节；否→第 5 项"
+    },
+    {
+     "no": "5",
+     "position": [
+      "网管",
+      "网管/下站"
+     ],
+     "action": "**排查 [[OTU_AIS]] 告警**：检查接收方向是否上报 OTU 告警指示信号告警；是则按 [[OTU_AIS]] 处理方法（流程图页 `OTU_AIS-主流程`）消除 `[原文 步骤3]`",
+     "branch": "**上报该告警** → 转入 [[OTU_AIS]] 处理；处理后回检 → **OTU_SSF 消除？** 是→第 6 节；否→返回主流程联系售后（第 7 节）"
+    }
+   ]
+  }
+ },
+ "escalate": {
+  "condition": "满足任一即联系**烽火通信售后维护工程师** `[原文 步骤4]`：\n步骤 4-A/4-B 优先组处理完毕，OTU_SSF **仍存在**，且进入子流程 4-C。\n步骤 4-C 子流程 5 项伴随根因告警**全部排查处理完毕**，OTU_SSF **仍存在** → 返回主流程，按原文步骤4 联系售后。",
+  "handoff": [
+   "网元名/ID、机盘槽位、线路号、**上报位置（线路盘 / 支路侧）**",
+   "接收方向伴随告警类型分叉结论（RLOS/OTRX_ABSENT 组 / OTU_LOF·LOM·AIS 组）",
+   "已执行的排查步骤及结果（各伴随根因告警是否上报、处理过程及是否消除）",
+   "伴随告警清单及演变",
+   "相关告警截图、性能/光功率测试数据"
+  ]
+ },
+ "verification": [
+  "【网管】**OTU_SSF 告警已消除**：上报告警机盘当前告警中无 OTU_SSF。",
+  "【网管】**伴随根因告警已消除**：接收方向追溯到的 [[RLOS]] / [[OTRX_ABSENT]] / OTU_LOF / OTU_LOM / [[OTU_AIS]] 均已消除。",
+  "【网管】确认**当前业务已恢复**（查询相关 OTUk 通道/波道业务性能恢复正常）。`[原文 对系统的影响]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认 OTU_SSF 无复发、伴随根因告警无复发、业务无瞬断。"
+ ],
+ "side_paths": "> OTU_SSF 为伴随告警、无自身开销动作，**线路/多波故障的排查发生在其伴随根因告警（[[RLOS]] / OTU_LOF / OTU_LOM 等）层面**，而非 OTU_SSF 层面。当步骤 4-A/4-B/4-C 追溯到的根因告警本身判定为多波/线路故障时，按该告警 SOP 进入附录D 线路故障排查。| 伴随根因告警 | 若表现为多波/线路故障 | 引用 ||------------|----------------------|------|| [[RLOS]] | PA 盘 ILS / EOSC 盘 RLOS / 分合波盘 FAIL / ODF 法兰盘损坏 / 色散补偿失配 / 光纤中断 | 附录D（线路中断/光功率异常/分合波盘/法兰盘/色散补偿）+ [[RLOS]] SOP || OTU_LOF / OTU_LOM | 同一收端多波同时上报 | 附录D + [[OTN_LOF_OTU_LOF]] / [[OTN_LOM_OTU_LOM]] SOP 第 5 节 |> **流程图对应**：伴随根因告警主流程页（`RLOS-主流程` / `OTU_LOF-主流程` 等）及其引用的线路排查子页；OTU_SSF 两页面本身不含线路旁路分支（多波排查发生在根因告警页）。",
+ "stats": {
+  "steps": 3,
+  "subflows": 1,
+  "table_rows": 5,
+  "branches": 10,
+  "appendix_lines": 21,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

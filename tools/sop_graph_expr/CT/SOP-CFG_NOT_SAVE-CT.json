@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-CFG_NOT_SAVE-CT",
+ "generated_at": "2026-09-13 17:12:24",
+ "units": {
+  "4-A": {
+   "hash": "a9c5be0c60a92fd9",
+   "actions": [
+    "1. 进入网管查看CFG_NOT_SAVE告警，确认产生该告警的**网元、机盘和定位信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "57932b64393ed491",
+   "actions": [
+    "1. **执行配置保存命令。**"
+   ]
+  }
+ }
+}

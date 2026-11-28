@@ -1,0 +1,130 @@
+{
+ "meta": {
+  "sop_id": "SOP-MODULE_RATE_MISMATCH-模块速率不匹配告警处理",
+  "alarms": [
+   "MODULE_RATE_MISMATCH"
+  ],
+  "title": "模块速率不匹配",
+  "severity": "主要",
+  "severity_raw": "主要",
+  "source": "6.149(源 PDF p298)",
+  "flow_pages": [
+   "MODULE_RATE_MISMATCH-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "核对「激光器调制模式」",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】查看告警端口的**「激光器调制模式」**是否匹配光模块规格。",
+    "2. 如果不匹配，修改配置。`[原文]` 操作入口：进入网元管理器，「设备树」中选择网元，「操作树」中单击「常用功能」→「OTN 物理端口」，打开「OTN 物理端口」选项卡，设置「激光器调制模式」。"
+   ],
+   "criteria": [
+    "配置修改后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "配置修改后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "核对「波长配置」",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】查看告警端口的**「波长配置」**是否匹配光模块规格。",
+    "2. 如果不匹配，修改配置。`[原文]` 操作入口：进入网元管理器，「设备树」中选择网元，「操作树」中单击「常用功能」→「波长配置」，打开「波长配置」选项卡，设置波长。"
+   ],
+   "criteria": [
+    "配置修改后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "配置修改后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "波长配置核对后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 4]`",
+  "handoff": [
+   "网元名/ID、告警端口、光模块规格、调制模式/波长配置修改情况"
+  ]
+ },
+ "verification": [
+  "【网管】MODULE_RATE_MISMATCH 告警已消除。",
+  "【网管】业务恢复正常运行。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

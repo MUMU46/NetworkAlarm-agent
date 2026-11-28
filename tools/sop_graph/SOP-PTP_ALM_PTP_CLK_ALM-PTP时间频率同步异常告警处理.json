@@ -1,0 +1,172 @@
+{
+ "meta": {
+  "sop_id": "SOP-PTP_ALM_PTP_CLK_ALM-PTP时间频率同步异常告警处理",
+  "alarms": [
+   "PTP_ALM",
+   "PTP_CLK_ALM"
+  ],
+  "title": "时间同步异常 / 同步时钟异常",
+  "severity": "主要",
+  "severity_raw": "PTP_ALM 次要 / PTP_CLK_ALM 主要",
+  "source": "6.241(源 PDF p433) / 6.242(源 PDF p434)",
+  "flow_pages": [
+   "PTP_ALM/PTP_CLK_ALM-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看 PTP_ALM / PTP_CLK_ALM 告警，确定产生该告警的**机盘**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查外接 PTP 时钟源状态",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2(PTP_CLK_ALM)]",
+   "escalate": false,
+   "actions": [
+    "- **适用告警**：PTP_CLK_ALM（**PTP_ALM 原文无此步**）。",
+    "【网管】检查**外接 PTP 时钟源状态**。"
+   ],
+   "criteria": [
+    "时钟源状态正常且告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "时钟源状态正常且告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查频率锁定情况",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2(PTP_ALM) / 3(PTP_CLK_ALM)]",
+   "escalate": false,
+   "actions": [
+    "【网管】检查告警节点的**频率锁定情况**，**确保时间与频率锁定在同一时间源**（两告警此步原文同文）。"
+   ],
+   "criteria": [
+    "锁定修正后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "锁定修正后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 3(PTP_ALM) / 4(PTP_CLK_ALM)]",
+   "escalate": false,
+   "actions": [
+    "【下站】**更换告警机盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "更换后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换告警机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 4/5]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、外接时钟源状态与频率锁定检查结果、换盘情况（备件型号）"
+  ]
+ },
+ "verification": [
+  "【网管】PTP_ALM / PTP_CLK_ALM 告警已消除。",
+  "【网管】时间与频率锁定状态正常（同一时间源）。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

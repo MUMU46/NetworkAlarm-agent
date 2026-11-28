@@ -1,0 +1,173 @@
+{
+ "meta": {
+  "sop_id": "SOP-TEC_CCT-制冷电流过限告警处理",
+  "alarms": [
+   "TEC_CCT"
+  ],
+  "title": "制冷电流过限",
+  "severity": "次要",
+  "severity_raw": "次要",
+  "source": "6.304(源 PDF p517)",
+  "flow_pages": [
+   "TEC_CCT-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 TEC_CCT 告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查制冷电流门限设置",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】检查告警机盘的网元配置「OAPA 放大盘专有配置」→「泵浦激光器 1/2 设置」配置项中的**「制冷电流上限」是否设置过高，或「制冷电流下限」是否设置过低**。`[原文]`",
+    "2. 如果是，**调整门限设置**。一般选择默认值，**上限为 1900mA，下限为 -1900mA**。`[原文]`"
+   ],
+   "criteria": [
+    "门限调整后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "门限调整后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "改善机盘工作环境温度",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】查看机盘环境温度，**改善机盘工作环境温度**。",
+    "2. 环境温度过高，一般会有 [[CASETEMP_HIGH]] 告警出现。`[原文]`"
+   ],
+   "criteria": [
+    "环境改善后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "环境改善后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "【下站】**更换告警机盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "换盘后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "换盘后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换告警机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 5]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、制冷电流门限设置、环境温度、换盘情况"
+  ]
+ },
+ "verification": [
+  "【网管】TEC_CCT 告警已消除。",
+  "`[运维补充]` 伴随的 CASETEMP_HIGH（若有）一并确认消除。",
+  "【网管】激光器制冷恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

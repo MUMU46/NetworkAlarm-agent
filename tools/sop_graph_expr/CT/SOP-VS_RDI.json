@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-VS_RDI",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "0bf52589a7dae3aa",
+   "actions": [
+    "1. 进入查看 **VS_RDI** 告警，确认产生该告警的网元、线路等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "0ee93fe6f44df393",
+   "actions": [
+    "1. 检查对端设备接收端是否存在VS_AIS、VS_MMG、VS_UNM等告警。 若存在：可排除对端故障。执行该操作后，若本端VS_RDI告警仍未消失，➔步骤3。 若不存在：➔步骤3。"
+   ]
+  }
+ }
+}

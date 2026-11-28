@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-V6_NDP_IPCONFLICT-R800",
+ "generated_at": "2026-09-13 17:13:00",
+ "units": {
+  "4-A": {
+   "hash": "72513d74b24b8f54",
+   "actions": [
+    "1. 进入网管，查看 V6_NDP_IPCONFLICT 告警，确认产生告警的**网元、机盘和端口等信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "ea5d63c924240e0a",
+   "actions": [
+    "1. 修改存在冲突的对端接口或本端接口IP，并**重启本端接口**。"
+   ]
+  }
+ }
+}

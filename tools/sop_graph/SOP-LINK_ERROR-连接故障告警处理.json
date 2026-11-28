@@ -1,0 +1,171 @@
+{
+ "meta": {
+  "sop_id": "SOP-LINK_ERROR-连接故障告警处理",
+  "alarms": [
+   "LINK_ERROR"
+  ],
+  "title": "连接故障(链路通道故障)",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.102(源 PDF p255)",
+  "flow_pages": [
+   "LINK_ERROR-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 LINK_ERROR 告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "背板插座连接检查",
+   "position": [
+    "下站"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "检查**背板插座的连接状态**，确保连接牢固。"
+   ],
+   "criteria": [
+    "连接紧固后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "连接紧固后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "UXU2 交叉盘倒换与更换",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "将 **UXU2 机盘倒换到备用**，处于「不激活」状态；**待告警消除后，更换交叉盘**。"
+   ],
+   "criteria": [
+    "倒换后告警是否消除（消除后完成换盘）"
+   ],
+   "branches": [
+    {
+     "if": "倒换后告警是否消除（消除后完成换盘）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除（换盘完成）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换业务机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "**更换业务机盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "更换后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换业务机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 5]`",
+  "handoff": [
+   "网元名/ID、告警机盘/端口、UXU2 主备状态",
+   "背板检查、交叉盘倒换/更换、业务盘更换记录（备件型号）"
+  ]
+ },
+ "verification": [
+  "【网管】LINK_ERROR 告警已消除。",
+  "【网管】告警端口数据业务恢复。",
+  "`[运维补充]` 交叉盘主备状态正常，持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

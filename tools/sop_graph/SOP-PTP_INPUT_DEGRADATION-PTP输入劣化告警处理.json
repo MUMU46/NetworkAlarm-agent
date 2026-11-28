@@ -1,0 +1,90 @@
+{
+ "meta": {
+  "sop_id": "SOP-PTP_INPUT_DEGRADATION-PTP输入劣化告警处理",
+  "alarms": [
+   "PTP_INPUT_DEGRADATION",
+   "PTP_1PPS_TOD_INPUT_DEGRADATION"
+  ],
+  "title": "PTP 输入劣化 / 1PPS+TOD 输入劣化",
+  "severity": "主要",
+  "severity_raw": "两告警均为主要",
+  "source": "6.246(源 PDF p436) / 6.239(源 PDF p432)",
+  "flow_pages": [
+   "PTP_INPUT_DEGRADATION/1PPS_TOD_DEGRADATION-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看告警，确认产生该告警的**网元、机盘和定位信息**，确认接口类型（PTP / 1PPS+TOD）。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "上游输入源处理（按接口分流）",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "- **PTP_INPUT_DEGRADATION（PTP 接口版）**【网管】：检查 **Master 节点，使其能正常锁定外时钟或上游节点**（Master 侧锁定恢复后其输出 clockclass 回升）。",
+    "- **PTP_1PPS_TOD_INPUT_DEGRADATION（1PPS+TOD 接口版）**【网管+下站】（高危）：**更换输入时间源**。"
+   ],
+   "criteria": [
+    "处理后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "处理后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上游处理后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 3]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、接口类型与输入源质量等级情况、上游处理记录"
+  ]
+ },
+ "verification": [
+  "【网管】对应输入劣化告警已消除。",
+  "【网管】输入时间源质量等级恢复（clockclass/秒脉冲状态不低于门限）。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 1,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 3,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "meta": {
+  "sop_id": "SOP-LOCK_BAK-强制倒备用",
+  "alarms": [
+   "LOCK_BAK"
+  ],
+  "title": "强制倒备用",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "3.67(源 PDF p148)",
+  "flow_pages": [
+   "FW-LOCK_BAK-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】确认告警机盘执行的命令操作是否为正常需要。 是，无需处理该告警。 不是，取消该控制命令。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "通过网管系统查看LOCK_BAK告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 通过网管系统查看LOCK_BAK告警，确定产生该告警的网元、线路等信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "确认告警机盘执行的命令操作是否为正常需要",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 确认告警机盘执行的命令操作是否为正常需要。 是，无需处理该告警。 不是，取消该控制命令。"
+   ],
+   "criteria": [
+    "是否属于原文所述的正常/预期场景"
+   ],
+   "branches": [
+    {
+     "if": "是否属于原文所述的正常/预期场景",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "属于原文所述正常场景（见操作内容）",
+     "to": [
+      "END_NOP"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "非预期场景但告警已消除/消失",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "非预期场景且告警仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 若告警仍存在，联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、单盘/槽位、线路号、LOCK_BAK 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】LOCK_BAK 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 7,
+  "appendix_lines": 7,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

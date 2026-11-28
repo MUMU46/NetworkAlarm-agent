@@ -1,0 +1,212 @@
+{
+ "meta": {
+  "sop_id": "SOP-TU_LOM_TUX-低阶交叉侧支路单元复帧丢失告警处理",
+  "alarms": [
+   "TU_LOM_TUX"
+  ],
+  "title": "低阶交叉侧支路单元复帧丢失",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.312(源 PDF p524)",
+  "flow_pages": [
+   "TU_LOM_TUX-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查对端交叉盘",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "检查**对端交叉盘是否正常**（含 H4 生成与低阶时隙映射）；如果不是，排除相应故障。"
+   ],
+   "criteria": [
+    "对端处理后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "对端处理后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查本端交叉盘",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "检查**本端交叉盘是否正常**（低阶时隙映射）；如果不是，排除相应故障。"
+   ],
+   "criteria": [
+    "处理后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "处理后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "对端交叉盘主备切换",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "对**对端的交叉盘进行主备切换**。"
+   ],
+   "criteria": [
+    "切换后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "切换后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "本端交叉盘主备切换",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 5]",
+   "escalate": false,
+   "actions": [
+    "对**本端的交叉盘进行主备切换**。"
+   ],
+   "criteria": [
+    "切换后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "切换后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "本端交叉盘主备切换后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 6]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、对端站点",
+   "两端交叉盘检查结果与主备切换执行情况"
+  ]
+ },
+ "verification": [
+  "【网管】TU_LOM_TUX 告警已消除。",
+  "【网管】低阶交叉侧复帧同步恢复，业务正常。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 4,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 12,
+  "appendix_lines": 12,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "meta": {
+  "sop_id": "SOP-FERF-光监控信道收对告处理",
+  "alarms": [
+   "FERF"
+  ],
+  "title": "光监控信道收对告",
+  "severity": "未标注",
+  "severity_raw": "",
+  "source": "6.68（源 PDF p213）",
+  "flow_pages": [
+   "FERF-主流程",
+   "OSC 中断类告警-主流程",
+   "RLOS-主流程",
+   "单盘脱管/通信异常排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管查看告警，确定产生该告警的**机盘**。\n2. 确认组网方式（链形/环形）与对端站点。",
+  "routing": [
+   [
+    "现象",
+    "判定",
+    "去向"
+   ],
+   [
+    "对端光监控盘「人工设置发 FERF」项为**「发送」**",
+    "人工误设",
+    "→ **步骤 4-A**（设置为「不发送」）"
+   ],
+   [
+    "对端光监控盘收信号出现 **OSC_LOF / RLOS**",
+    "对端监控信道故障",
+    "→ **步骤 4-B**（转 [[OSC_LOF]]/[[RLOS]] 处理）"
+   ]
+  ],
+  "record": [],
+  "routing_opts": [
+   {
+    "cond": "对端光监控盘「人工设置发 FERF」项为「发送」 / 人工误设",
+    "to": "4-A"
+   },
+   {
+    "cond": "对端光监控盘收信号出现 OSC_LOF / RLOS / 对端监控信道故障",
+    "to": "4-B"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "取消对端人工设置发 FERF",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 原因1]",
+   "escalate": false,
+   "actions": [
+    "在网管上查看对端设备的光监控盘的「人工设置发 FERF」项是否设置为「发送」，**如果是，设置为「不发送」**。"
+   ],
+   "criteria": [
+    "取消后 FERF 告警是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "取消后 FERF 告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "按对端 OSC_LOF / RLOS 处理",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": false,
+   "source": "[原文 原因2]",
+   "escalate": false,
+   "actions": [
+    "对端光监控盘收信号出现 OSC_LOF 或 RLOS → **处理步骤参见 [[OSC_LOF]] 和 [[RLOS]]**。",
+    "- OSC_LOF：按 `SOP-OSC中断类告警处理` 步骤 4-B~4-E（环回本端/对端 OSC 盘、查跳线/衰减器、查 IOP_LOW/OSCAD 插损、换盘）。",
+    "- RLOS：按 `SOP-RLOS` 处理（收光丢失，光路排查）。"
+   ],
+   "criteria": [
+    "对端告警处理后本端 FERF 是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "对端告警处理后本端 FERF 是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[运维补充]`（原文未列售后步，按统一兜底）",
+  "handoff": [
+   "网元名/OSC 盘、对端站点、对端告警（OSC_LOF/RLOS）清单",
+   "已执行的排查步骤及结果（人工发 FERF 设置检查、对端处理结果）"
+  ]
+ },
+ "verification": [
+  "【网管】FERF 告警已消除。",
+  "【网管】对端 OSC_LOF/RLOS 告警同步消除。",
+  "【网管】网管与设备通信恢复，脱管设备重新可见（链形组网）。",
+  "`[运维补充]` 持续观察 15~30 分钟，确认无复发。"
+ ],
+ "side_paths": "### 5.1 线路故障排查 `[运维补充]`对端 OSC_LOF/RLOS 的根因可能是线路光纤故障，参照 [[D-线路故障排查]] 与 `公共-线路故障排查` 处理。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 11,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

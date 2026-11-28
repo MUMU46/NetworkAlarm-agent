@@ -1,0 +1,175 @@
+{
+ "meta": {
+  "sop_id": "SOP-FANALM-风扇告警处理",
+  "alarms": [
+   "FANALM"
+  ],
+  "title": "风扇告警",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.60（源 PDF p202）",
+  "flow_pages": [
+   "FANALM-主流程",
+   "公共-门限/电平检查",
+   "公共-风扇健康检查",
+   "电源/风扇/温度排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看FANALM告警。\n2. 确认产生该告警的**网元、机盘和定位信息**、风扇单元编号。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "查风扇告警电平设置",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【网管】查看告警机盘的告警电平设置：   - CCU 盘：「单盘配置」→「告警门限及告警电平配置块」→「**风扇告警1/2/3/4...电平**」，如果是「低电平」改为「高电平」。   - EMU 盘：「单盘配置」→「告警屏蔽配置块」→「告警设置」→「FANALM1/2/3...」，配置内容相同。   > 详见公共子流程 `公共-门限/电平检查`。"
+   ],
+   "criteria": [
+    "电平设置是否正确"
+   ],
+   "branches": [
+    {
+     "if": "电平设置是否正确",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "重新插好风扇单元",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【下站】检查该子框的**风扇是否不在位或没插好**，重新插好风扇单元。"
+   ],
+   "criteria": [
+    "风扇是否在位且插好"
+   ],
+   "branches": [
+    {
+     "if": "风扇是否在位且插好",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换风扇单元",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "【下站】**更换风扇单元**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "换风扇后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "换风扇后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 步骤5]`",
+  "handoff": [
+   "网元名/机盘槽位、风扇单元编号",
+   "已执行的排查步骤及结果（电平修正/插好/换风扇结果）"
+  ]
+ },
+ "verification": [
+  "【网管】FANALM告警已消除。",
+  "【网管】风扇单元运转恢复正常",
+  "【网管】相关单盘/风扇状态恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟（温度类回落有滞后），确认无复发。"
+ ],
+ "side_paths": "**不适用**。`[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

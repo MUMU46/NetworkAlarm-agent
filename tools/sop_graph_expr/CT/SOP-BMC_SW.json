@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-BMC_SW",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "84feb0c0758c497a",
+   "actions": [
+    "1. 无需处理，切换动作完成后，该告警将自动消除。"
+   ]
+  }
+ }
+}

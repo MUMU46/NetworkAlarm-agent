@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-NE_ISOLATED",
+ "generated_at": "2026-09-13 17:12:31",
+ "units": {
+  "4-A": {
+   "hash": "aa83f59d76827f46",
+   "actions": [
+    "1. 登录，查看并定位产生 NE_ISOLATED 告警的网元。"
+   ]
+  },
+  "4-B": {
+   "hash": "930727b68e119644",
+   "actions": [
+    "1. 对告警网元进行故障排查，排查完成后即可在网元上关闭“一键隔离控制命令”。"
+   ]
+  }
+ }
+}

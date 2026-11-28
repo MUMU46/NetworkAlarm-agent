@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PCS_HI_BER-PCS误码过限告警",
+ "generated_at": "2026-09-13 17:12:18",
+ "units": {
+  "4-A": {
+   "hash": "18a49d0684c2f492",
+   "actions": [
+    "【下站】**更换存在告警的单盘**。`[原文 步骤2]`"
+   ]
+  },
+  "4-B": {
+   "hash": "ad9700eed180acf0",
+   "actions": [
+    "【网管】在网管上观察 **PCS_HI_BER 告警是否已消除**。"
+   ]
+  }
+ }
+}

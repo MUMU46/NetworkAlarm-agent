@@ -1,0 +1,247 @@
+{
+ "meta": {
+  "sop_id": "SOP-WAV_EXC_W_RECOG_ERR_W_ADJUST_ERR-波长监测告警族处理",
+  "alarms": [
+   "WAV_EXC",
+   "W_RECOG_ERR",
+   "W_ADJUST_ERR"
+  ],
+  "title": "波长监测告警族（波长漂移过限 / 波长识别错误 / 波长调节错误）",
+  "severity": "次要",
+  "severity_raw": "WAV_EXC 次要；W_RECOG_ERR/W_ADJUST_ERR 提示",
+  "source": "6.292 / 6.293 / 6.291（源 PDF p538 / p539 / p531）",
+  "flow_pages": [
+   "电源/风扇/温度排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "查看 OPM 盘告警，确定产生该告警的波道（W_RECOG_ERR 同时确认相邻波道）。`[原文 步骤1]`",
+  "routing": [
+   [
+    "告警",
+    "分叉",
+    "判断",
+    "去向"
+   ],
+   [
+    "WAV_EXC / W_RECOG_ERR",
+    "盘温核查",
+    "对应波道 OTU 盘存在盘温过高告警",
+    "→ 步骤 4-1"
+   ],
+   [
+    "WAV_EXC / W_RECOG_ERR",
+    "波长配置",
+    "盘温正常/处理后仍存在，OTU 盘波长可调",
+    "→ 步骤 4-2"
+   ],
+   [
+    "W_ADJUST_ERR",
+    "OTU 盘核查",
+    "与 OPM 相连的 OTU 盘故障",
+    "→ 步骤 4-3"
+   ],
+   [
+    "W_ADJUST_ERR",
+    "OPM 盘核查",
+    "OTU 盘正常/处理后仍存在",
+    "→ 步骤 4-4（插拔/换 OPM）"
+   ]
+  ],
+  "record": [
+   "记录告警波道（及相邻波道）、OPM 盘",
+   "记录伴随告警（盘温过高类、[[CASETEMP_HIGH]] 等）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "WAV_EXC / W_RECOG_ERR / 盘温核查 / 对应波道 OTU 盘存在盘温过高告警",
+    "to": "4-1"
+   },
+   {
+    "cond": "WAV_EXC / W_RECOG_ERR / 波长配置 / 盘温正常/处理后仍存在，OTU 盘波长可调",
+    "to": "4-2"
+   },
+   {
+    "cond": "W_ADJUST_ERR / OTU 盘核查 / 与 OPM 相连的 OTU 盘故障",
+    "to": "4-3"
+   },
+   {
+    "cond": "W_ADJUST_ERR / OPM 盘核查 / OTU 盘正常/处理后仍存在",
+    "to": "4-4"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "核查 OTU 盘温与环境",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "查看告警波道（及相邻波道）对应 OTU 盘是否有盘温过高告警；若有，检查该站点机房环境温度是否过高、设备是否有风扇告警，对应处理。"
+   ],
+   "criteria": [
+    "环境/风扇处理后告警消除 → 结束；仍存在 → 步骤 4-2。"
+   ],
+   "branches": [
+    {
+     "if": "环境/风扇处理后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "重新配置 OTU 波长",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "通过网元交叉界面对该波道（W_RECOG_ERR：该波道及相邻波道）OTU 盘进行 OTU 波长配置（仅针对波长可调的 OTU 盘）。"
+   ],
+   "criteria": [
+    "配置后告警消除 → 结束；仍存在 → 步骤 4-3。"
+   ],
+   "branches": [
+    {
+     "if": "配置后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-3"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-3",
+   "title": "更换 OTU 盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤4]",
+   "escalate": false,
+   "actions": [
+    "WAV_EXC：更换告警波道对应的 OTU 盘；W_RECOG_ERR：依次更换告警波道、其相邻波道对应的 OTU 盘；W_ADJUST_ERR：检查与 OPM 盘相连的 OTU 盘故障，若有则处理 OTU 盘故障。"
+   ],
+   "criteria": [
+    "更换后告警消除 → 结束；仍存在 → 步骤 4-4。"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-4"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-4",
+   "title": "处理/更换 OPM 盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤5 / W_ADJUST_ERR 步骤3-4]",
+   "escalate": false,
+   "actions": [
+    "WAV_EXC / W_RECOG_ERR：更换 OPM 盘（一般针对所有波道出现波长漂移告警的情况）；W_ADJUST_ERR：插拔 OPM 盘；若告警仍存在，更换告警机盘。"
+   ],
+   "criteria": [
+    "更换后告警消除 → 结束；仍存在 → 步骤 4-5。"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-5"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-5",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 末步]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "处理链执行完毕后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 末步]`",
+  "handoff": [
+   "网元名/ID、OPM 盘、告警波道（及相邻波道）、告警代码",
+   "盘温/环境核查结果、波长配置修改记录、换盘记录"
+  ]
+ },
+ "verification": [
+  "【网管】对应波长监测告警已消除。",
+  "【网管】OPM 盘监测该波道波长恢复正常（漂移在门限内）。",
+  "【网管】该波道业务稳定，持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 5,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 8,
+  "appendix_lines": 19,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

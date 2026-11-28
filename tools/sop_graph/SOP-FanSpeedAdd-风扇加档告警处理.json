@@ -1,0 +1,92 @@
+{
+ "meta": {
+  "sop_id": "SOP-FanSpeedAdd-风扇加档告警处理",
+  "alarms": [
+   "FanSpeedAdd"
+  ],
+  "title": "风扇加档运行告警",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "6.61（源 PDF p203）",
+  "flow_pages": [
+   "FanSpeedAdd-主流程",
+   "公共-风扇健康检查",
+   "电源/风扇/温度排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看FanSpeedAdd告警。\n2. 确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "无需处理（自动消失）",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 1]",
+   "escalate": false,
+   "actions": [
+    "【网管】**无需处理**——风扇加档属正常调速行为，持续约 20s 后告警自动消失。   `[运维补充]` 若频繁加档，转 `公共-风扇健康检查`（防尘网/机房环境）。"
+   ],
+   "criteria": [
+    "约 20s 后告警自动消失"
+   ],
+   "branches": [
+    {
+     "if": "约 20s 后告警自动消失",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 无（原文仅一步）]`",
+  "handoff": [
+   "网元名/机盘槽位",
+   "已执行的排查步骤及结果（无需处理）"
+  ]
+ },
+ "verification": [
+  "【网管】FanSpeedAdd告警已消除。",
+  "【网管】（约 20s 后自动消失）",
+  "【网管】相关单盘/风扇状态恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟（温度类回落有滞后），确认无复发。"
+ ],
+ "side_paths": "**不适用**。`[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 1,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 3,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

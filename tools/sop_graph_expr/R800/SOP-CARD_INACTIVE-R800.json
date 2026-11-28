@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-CARD_INACTIVE-R800",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "0570dd140350787a",
+   "actions": [
+    "1. 使用控制命令激活单盘。"
+   ]
+  },
+  "4-B": {
+   "hash": "814cc4e0d0892142",
+   "actions": [
+    "1. 设备完成上电重启并恢复正常运行后，该告警应消失。"
+   ]
+  }
+ }
+}

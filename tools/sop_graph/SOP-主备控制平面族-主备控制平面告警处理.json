@@ -1,0 +1,357 @@
+{
+ "meta": {
+  "sop_id": "SOP-主备控制平面族-主备控制平面告警处理",
+  "alarms": [
+   "M_SWITCH",
+   "M_STANDBY_MGMT_INFO_MISMATCH",
+   "BACKUP_DOWN",
+   "BACKUP_FAULT",
+   "BKIP_ERR"
+  ],
+  "title": "主备控制平面告警族（主备切换 / 主备管理信息不一致 / 备用失效 / 备用故障 / 备用IP地址非法）",
+  "severity": "主要",
+  "severity_raw": "BACKUP_DOWN 主要；其余提示",
+  "source": "6.135 / 6.134 / 6.35 / 6.36 / 6.37（源 PDF p286 / p285 / p156 / p157 / p158）",
+  "flow_pages": [
+   "业务中断排查-总入口",
+   "单盘脱管/通信异常排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "进入网管查看告警，确认产生该告警的网元、机盘和定位信息。`[原文 各告警步骤1]`",
+  "routing": [
+   [
+    "告警",
+    "分叉",
+    "判断",
+    "去向"
+   ],
+   [
+    "M_SWITCH",
+    "切换原因",
+    "正常需求（自动/计划切换）",
+    "→ 无需处理（正常主备切换提示）"
+   ],
+   [
+    "M_SWITCH",
+    "切换原因",
+    "异常（原主用故障）",
+    "→ 步骤 4-2"
+   ],
+   [
+    "M_STANDBY_MGMT_INFO_MISMATCH",
+    "平台属性",
+    "备用主控盘平台属性与主用不一致",
+    "→ 步骤 4-3"
+   ],
+   [
+    "BACKUP_DOWN",
+    "版本核对",
+    "主备软件版本不一致",
+    "→ 步骤 4-1"
+   ],
+   [
+    "BACKUP_DOWN",
+    "版本核对",
+    "版本一致",
+    "→ 步骤 4-2（插拔/换备用盘）"
+   ],
+   [
+    "BACKUP_FAULT",
+    "伴随告警",
+    "存在 LINK_LOS、RLOS 等",
+    "→ 步骤 4-4"
+   ],
+   [
+    "BACKUP_FAULT",
+    "伴随告警",
+    "无伴随告警（机盘故障）",
+    "→ 步骤 4-5（换盘）"
+   ],
+   [
+    "BKIP_ERR",
+    "IP 网段",
+    "备用 IP 与备用骨干节点不同网段",
+    "→ 步骤 4-6"
+   ]
+  ],
+  "record": [
+   "记录告警机盘（主/备）、主备架构类型",
+   "记录伴随告警（[[LINK_LOS]]、[[RLOS]] 等）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "M_SWITCH / 切换原因 / 正常需求（自动/计划切换）",
+    "to": "END_NOP"
+   },
+   {
+    "cond": "M_SWITCH / 切换原因 / 异常（原主用故障）",
+    "to": "4-2"
+   },
+   {
+    "cond": "M_STANDBY_MGMT_INFO_MISMATCH / 平台属性 / 备用主控盘平台属性与主用不一致",
+    "to": "4-3"
+   },
+   {
+    "cond": "BACKUP_DOWN / 版本核对 / 主备软件版本不一致",
+    "to": "4-1"
+   },
+   {
+    "cond": "BACKUP_DOWN / 版本核对 / 版本一致",
+    "to": "4-2"
+   },
+   {
+    "cond": "BACKUP_FAULT / 伴随告警 / 存在 LINK_LOS、RLOS 等",
+    "to": "4-4"
+   },
+   {
+    "cond": "BACKUP_FAULT / 伴随告警 / 无伴随告警（机盘故障）",
+    "to": "4-5"
+   },
+   {
+    "cond": "BKIP_ERR / IP 网段 / 备用 IP 与备用骨干节点不同网段",
+    "to": "4-6"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "BACKUP_DOWN——核对主备软件版本",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "查看备用 ASCU/CCU 与主用 ASCU/CCU 盘软件版本是否一致。"
+   ],
+   "criteria": [
+    "不一致 → 升级至同一版本后回检；一致/升级后仍存在 → 步骤 4-2。"
+   ],
+   "branches": [
+    {
+     "if": "不一致",
+     "action": "升级至同一版本后回检",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    },
+    {
+     "if": "一致/升级后仍存在",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "插拔备用盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 BACKUP_DOWN 步骤3 / M_SWITCH 步骤2]",
+   "escalate": false,
+   "actions": [
+    "BACKUP_DOWN：拔插备用 ASCU/CCU 盘；M_SWITCH（异常切换场景）：原主用 EMU 盘故障，插拔或更换该盘。"
+   ],
+   "criteria": [
+    "插拔后告警消除 → 结束；仍存在 → 步骤 4-3 / 4-5。"
+   ],
+   "branches": [
+    {
+     "if": "插拔后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-3",
+      "4-5"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-3",
+   "title": "更换备用盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤4/步骤2]",
+   "escalate": false,
+   "actions": [
+    "BACKUP_DOWN：更换备用 ASCU/CCU 盘；M_STANDBY_MGMT_INFO_MISMATCH：更换备用主控盘，让备用盘与主用盘的平台属性（子框类型、盘号板号）保持一致。"
+   ],
+   "criteria": [
+    "更换后告警消除 → 结束；仍存在 → 步骤 4-7。"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-7"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-4",
+   "title": "BACKUP_FAULT——清除伴随根因告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "查看告警所在网元是否有 [[LINK_LOS]]、[[RLOS]] 等告警，参照相关告警处理的内容清除以上告警。"
+   ],
+   "criteria": [
+    "根因清除后告警消除 → 结束；仍存在 → 步骤 4-5。"
+   ],
+   "branches": [
+    {
+     "if": "根因清除后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-5"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-5",
+   "title": "BACKUP_FAULT——更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "告警仍存在，更换告警机盘。"
+   ],
+   "criteria": [
+    "更换后告警消除 → 结束；仍存在 → 步骤 4-7。"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-7"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-6",
+   "title": "BKIP_ERR——重新配置备用 IP 地址",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "在「Devcfg」窗口中重新配置节点的备用 IP 地址，使备用 IP 地址与备用骨干节点的 IP 地址配置在同一个网段。"
+   ],
+   "criteria": [
+    "配置后告警消除 → 结束；仍存在 → 步骤 4-7。"
+   ],
+   "branches": [
+    {
+     "if": "配置后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-7"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-7",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 末步]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "对应处理链执行完毕后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 末步]`",
+  "handoff": [
+   "网元名/ID、告警机盘（主/备）、告警代码",
+   "主备软件版本、插拔/更换记录、IP 配置修改记录"
+  ]
+ },
+ "verification": [
+  "【网管】对应告警已消除。",
+  "【网管】主备状态正常（主备版本一致、备用控平在线、主备信息一致）。",
+  "【网管】持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 本族为设备内主备控制平面问题，无线路/多波旁路维度；BACKUP_FAULT 的线路根因由 LINK_LOS/RLOS 处理承接。",
+ "stats": {
+  "steps": 7,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 12,
+  "appendix_lines": 21,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

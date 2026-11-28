@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-DCCCUTTHROUGH",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "2c7f3d31f4f2347e",
+   "actions": [
+    "1. 在网管系统中查看DCCCUTTHROUGH告警，确认产生该告警的网元、单盘等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "69b832f122c9731d",
+   "actions": [
+    "1. 检查是否已通过**透明帧窗口**下发了**DCC直通测试命令**。若已下发，则**取消对应的测试命令**。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-VPWS_EXC_WARN",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "20b60d0d9e7ecfb1",
+   "actions": [
+    "1. 进入，查看 VPWS_EXC_WARN 告警，确定该告警机盘所在的网元、机盘以及定位信息。"
+   ]
+  }
+ }
+}

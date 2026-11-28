@@ -1,0 +1,158 @@
+{
+ "meta": {
+  "sop_id": "SOP-CPU_MEM_DISK_USE_PER_OVER-单盘资源占用率告警族处理",
+  "alarms": [
+   "CPU_USE_PER_OVER",
+   "MEM_USE_PER_OVER",
+   "DISK_USE_PER_OVER"
+  ],
+  "title": "单盘资源占用率告警族（CPU 占用率过高 / 内存占用率过高 / 磁盘占用率过高）",
+  "severity": "紧急",
+  "severity_raw": "DISK_USE_PER_OVER 紧急；其余提示",
+  "source": "6.51 / 6.146 / 6.58（源 PDF p175 / p292 / p186）",
+  "flow_pages": [
+   "单盘脱管/通信异常排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "通过网管系统查看告警，确认产生该告警的网元、机盘和定位信息。`[原文 步骤1]`",
+  "routing": [
+   [
+    "分支",
+    "判断",
+    "去向"
+   ],
+   [
+    "资源占用真实过高",
+    "该盘 CPU/内存/磁盘占用超出正常水平",
+    "→ 步骤 4-1（减少占用）"
+   ],
+   [
+    "门限设置不合理",
+    "占用正常但门限过低",
+    "→ 步骤 4-1'（门限核查）"
+   ]
+  ],
+  "record": [
+   "记录告警机盘、资源类型（CPU/内存/磁盘）与占用率",
+   "`[运维补充]` 记录该盘承载业务/数据量"
+  ],
+  "routing_opts": [
+   {
+    "cond": "资源占用真实过高 / 该盘 CPU/内存/磁盘占用超出正常水平",
+    "to": "4-1"
+   },
+   {
+    "cond": "门限设置不合理 / 占用正常但门限过低",
+    "to": "4-1'"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "减少单盘资源占用",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "检查并减少单盘的 CPU 使用/内存使用/磁盘使用，使对应利用率低于告警门限值。"
+   ],
+   "criteria": [
+    "占用率下降、告警消除 → 结束；仍存在 → 步骤 4-1'。"
+   ],
+   "branches": [
+    {
+     "if": "占用率下降、告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-1'"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-1'",
+   "title": "核对单盘告警门限配置",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[运维补充]",
+   "escalate": false,
+   "actions": [
+    "在「单盘告警门限」中核对对应占用率告警门限是否设置过低；如需调整，修改门限设置。"
+   ],
+   "criteria": [
+    "门限调整后告警消除 → 结束；仍存在 → 步骤 4-2。"
+   ],
+   "branches": [
+    {
+     "if": "门限调整后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 步骤3]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "处理链执行完毕后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 步骤3]`",
+  "handoff": [
+   "网元名/ID、告警机盘、资源类型与占用率数值",
+   "资源削减/门限调整操作记录"
+  ]
+ },
+ "verification": [
+  "【网管】对应资源占用率告警已消除。",
+  "【网管】该盘对应利用率低于告警门限。",
+  "【网管】持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 4,
+  "appendix_lines": 11,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

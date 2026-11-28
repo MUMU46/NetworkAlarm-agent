@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-CARD_MISMATCH",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "1c89fdab07c49895",
+   "actions": [
+    "1. 进入网管查看CARD_MISMATCH告警，确认产生该告警的机盘以及其所在的槽位。"
+   ]
+  },
+  "4-B": {
+   "hash": "158b0902fe1a16d0",
+   "actions": [
+    "1. 删除与插入的机盘类型不匹配的配置。完成操作后，若该告警依然存在，➔步骤3。"
+   ]
+  }
+ }
+}

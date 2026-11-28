@@ -1,0 +1,13 @@
+{
+ "files": 318,
+ "steps": 1158,
+ "subflows": 0,
+ "table_rows": 0,
+ "branches": 4013,
+ "unresolved": 0,
+ "dangling": 0,
+ "escalate_ok": 318,
+ "alarm_codes": 338,
+ "sops": 318,
+ "severity_covered": 335
+}

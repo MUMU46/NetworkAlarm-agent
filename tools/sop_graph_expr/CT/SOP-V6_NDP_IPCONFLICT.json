@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-V6_NDP_IPCONFLICT",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "72513d74b24b8f54",
+   "actions": [
+    "1. **进入网管**，查看 **V6_NDP_IPCONFLICT** 告警，确认触发该告警的网元、机盘及端口等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "09a21ded1726b7d2",
+   "actions": [
+    "1. 修改上报该告警的站点所对应接口的 IPv6 地址。"
+   ]
+  }
+ }
+}

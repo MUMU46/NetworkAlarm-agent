@@ -1,0 +1,228 @@
+{
+ "meta": {
+  "sop_id": "SOP-SWR_SWTR_BRIDGE_P_TO_W_W_TO_P-倒换状态告警族处理",
+  "alarms": [
+   "SWR",
+   "SWTR",
+   "BRIDGE",
+   "P_TO_W",
+   "W_TO_P"
+  ],
+  "title": "倒换状态告警族（倒收 / 等待恢复 / 桥接 / 备用倒主用 / 主用倒备用）",
+  "severity": "次要",
+  "severity_raw": "BRIDGE/SWTR 次要；SWR/P_TO_W/W_TO_P 提示",
+  "source": "6.286 / 6.300 / 6.38 / 6.253 / 6.309（源 PDF p501 / p504 / p163 / p448 / p533）",
+  "flow_pages": [
+   "保护倒换异常排查-ODUk1+1保护",
+   "保护倒换异常排查-OLP保护",
+   "保护倒换异常排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "进入网管查看对应告警，确认产生该告警的网元、机盘和定位信息（SWR 通常在 CCU 盘或交叉盘上报，定位信息含网元名称、告警机盘与槽位、保护类型与保护组）。`[原文 步骤1]`",
+  "routing": [
+   [
+    "告警",
+    "分叉",
+    "判断",
+    "去向"
+   ],
+   [
+    "SWR / BRIDGE / P_TO_W / W_TO_P",
+    "倒换原因",
+    "伴随 MANUAL_SWITCH / FORCE_SWITCH 等命令告警",
+    "→ 步骤 4-3（命令确认）"
+   ],
+   [
+    "SWR / BRIDGE",
+    "倒换原因",
+    "无命令告警（主用通道故障触发）",
+    "→ 步骤 4-1（主用通道根因告警处理）"
+   ],
+   [
+    "P_TO_W / W_TO_P",
+    "倒换原因",
+    "无命令告警（备用通道/线路故障触发）",
+    "→ 步骤 4-2（主备通道故障定位）"
+   ],
+   [
+    "SWTR",
+    "恢复状态",
+    "等待恢复",
+    "→ 无需处理，等待自动消失"
+   ]
+  ],
+  "record": [
+   "记录告警机盘/保护组、主备通道、当前承载通道",
+   "记录伴随告警（[[MANUAL_SWITCH]]、[[FORCE_SWITCH]]、[[BACKUP_FAULT]]、[[SW_FAIL]]、[[RLOS]] 等）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "SWR / BRIDGE / P_TO_W / W_TO_P / 倒换原因 / 伴随 MANUAL_SWITCH / FORCE_SWITCH 等命令告警",
+    "to": "4-3"
+   },
+   {
+    "cond": "SWR / BRIDGE / 倒换原因 / 无命令告警（主用通道故障触发）",
+    "to": "4-1"
+   },
+   {
+    "cond": "P_TO_W / W_TO_P / 倒换原因 / 无命令告警（备用通道/线路故障触发）",
+    "to": "4-2"
+   },
+   {
+    "cond": "SWTR / 恢复状态 / 等待恢复",
+    "to": "END_NOP"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "定位主用通道并处理根因告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 SWR 步骤2-5 / BRIDGE 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 右键单击告警条目「定位到盘或端口」，快速定位到告警机盘；",
+    "2. 定位到 CCU 盘或交叉盘后，右键单击「单盘状态」；在单盘状态中选择「OTN 保护状态」，找到保护组，定位主用 ODUk 端口（SWR 告警一般因主用故障引起，关注工作槽位、ODUk 端口）；",
+    "3. 查看工作槽位、端口上的告警（如 RLOS、IOP_LOW/IOPM_LOW、IOP_HIGH/IOPM_HIGH、OTN_LOF/OTU_LOF、OTU_AIS、ODU_AIS、ODU_OCI、ODU_LCK、RS_LOF、RS_SD 等），优先处理此类引起倒换的告警（触发各类保护倒换的告警请参考保护倒换触发条件/告警）。"
+   ],
+   "criteria": [
+    "根因告警处理后对应倒换状态告警消除 → 结束；仍存在 → 步骤 4-3。"
+   ],
+   "branches": [
+    {
+     "if": "根因告警处理后对应倒换状态告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-3"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "P_TO_W/W_TO_P——主备通道故障定位",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 P_TO_W 步骤4 / W_TO_P 步骤3]",
+   "escalate": false,
+   "actions": [
+    "检查备用/主用通道或线路的业务是否有触发倒换操作的告警（如 [[RLOS]]；OCP 盘与 OTU 盘构成正反向通道保护时，OTU 盘的相关告警也能触发倒换操作，具体见《故障处理》）。"
+   ],
+   "criteria": [
+    "有告警 → 定位备用/主用通道或线路的故障，进行相关故障处理操作；处理后告警消除 → 结束；仍存在 → 步骤 4-3。"
+   ],
+   "branches": [
+    {
+     "if": "有告警",
+     "action": "定位备用/主用通道或线路的故障，进行相关故障处理操作",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    },
+    {
+     "if": "处理后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-3"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-3",
+   "title": "确认/清除倒换命令",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 SWR 步骤6 / BRIDGE 步骤3-4]",
+   "escalate": false,
+   "actions": [
+    "如果 SWR/BRIDGE 告警发生时伴随 [[MANUAL_SWITCH]]（人工倒换）或 [[FORCE_SWITCH]]（强制倒换）告警，则判断该告警是由网管控制命令产生，属于正常提示；待维护人员完成预期任务后，通过网管清除倒换操作，恢复主用状态。"
+   ],
+   "criteria": [
+    "命令清除后告警消除 → 结束；仍存在 → 步骤 4-4。"
+   ],
+   "branches": [
+    {
+     "if": "命令清除后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-4"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-4",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 SWR 步骤7]",
+   "escalate": true,
+   "actions": [
+    "上述操作仍无法解决问题，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "处理链执行完毕后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 SWR 步骤7]`",
+  "handoff": [
+   "网元名/ID、告警机盘/保护组、主备通道与当前承载通道",
+   "根因告警清单与处理记录、命令执行/清除记录"
+  ]
+ },
+ "verification": [
+  "【网管】对应倒换状态告警已消除。",
+  "【网管】SWTR 等待恢复时间过后自动消失（无需处理）`[原文]`。",
+  "【网管】业务回到预期通道（主用/备用与计划一致）。",
+  "【网管】保护组状态正常（可自动倒换），持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录场景；主备通道线路维度由步骤 4-1/4-2 的根因告警处理承接。",
+ "stats": {
+  "steps": 4,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 7,
+  "appendix_lines": 21,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

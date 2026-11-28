@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "sop_id": "SOP-CC_FAIL-控制信道故障告警处理",
+  "alarms": [
+   "CC_FAIL"
+  ],
+  "title": "控制信道故障告警",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.24（源 PDF p169）",
+  "flow_pages": [
+   "CC_FAIL-主流程",
+   "单盘脱管/通信异常排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 CC_FAIL 告警。\n2. 确定产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查对端控制平面是否在位",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 检查**对端控制平面是否在位**。",
+    "2. 查看**其它节点是否也出现该告警**——若其它节点也有此告警，确定是**对端控制平面不在位**或**对端节点被孤立**（即没有任何光纤与之相连）。"
+   ],
+   "criteria": [
+    "对端控制平面是否正常/是否孤立。"
+   ],
+   "branches": [
+    {
+     "if": "对端控制平面是否正常/是否孤立",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "对端控制平面不在位或孤立",
+     "action": "**启动对端控制平面**或**连接对端设备光纤**，执行后回检告警是否消除",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    },
+    {
+     "if": "对端控制平面正常",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "更换对端站点主控盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "更换对端站点主控盘。"
+   ],
+   "criteria": [
+    "换盘后告警是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "换盘后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换本端站点告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "更换本端站点告警机盘。"
+   ],
+   "criteria": [
+    "换盘后告警是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "换盘后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 5]`",
+  "handoff": [
+   "网元名/机盘槽位、对端站点与其它节点同告警情况",
+   "已执行的排查步骤及结果（对端控制平面检查/连接光纤/换主控盘/换机盘）"
+  ]
+ },
+ "verification": [
+  "【网管】CC_FAIL 告警已消除。",
+  "【网管】控制平面通信恢复正常，其它节点同告警消失。",
+  "【网管】控制信道/控制平面恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟，确认无复发。"
+ ],
+ "side_paths": "**不适用**。`[原文]` 原文无附录/旁路场景。`[运维补充]` 若伴随 OSC 类告警且整网元脱管，转 `SOP-单盘脱管通信异常处理` 步骤 4-E（OSC 根因）。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

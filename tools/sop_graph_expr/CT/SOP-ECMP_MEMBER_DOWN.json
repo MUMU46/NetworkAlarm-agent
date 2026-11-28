@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-ECMP_MEMBER_DOWN",
+ "generated_at": "2026-09-13 17:12:24",
+ "units": {
+  "4-A": {
+   "hash": "9ec2a0e88bb7c6c6",
+   "actions": [
+    "1. 进入，确定该告警所属的 ECMP 组，并在组内排查哪条 LSP 上报了 VP_LOC 告警。"
+   ]
+  },
+  "4-B": {
+   "hash": "5e892bd7b3eb2049",
+   "actions": [
+    "1. 参考 VP_LOC 排查并处理成员 LSP 的故障。"
+   ]
+  }
+ }
+}

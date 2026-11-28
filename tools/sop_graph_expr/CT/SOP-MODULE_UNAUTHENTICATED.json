@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-MODULE_UNAUTHENTICATED",
+ "generated_at": "2026-09-13 17:12:31",
+ "units": {
+  "4-A": {
+   "hash": "e3a37edc4fef3c63",
+   "actions": [
+    "1. 换用设备支持的模块一个, 重新插入。"
+   ]
+  }
+ }
+}

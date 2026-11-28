@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-POWERALM",
+ "generated_at": "2026-09-13 17:12:33",
+ "units": {
+  "4-A": {
+   "hash": "a0854d0c469e8bc7",
+   "actions": [
+    "1. 进入查看 POWERALM 告警，确认产生该告警的网元、机盘及定位信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "d7fe4ed4b482a329",
+   "actions": [
+    "1. **更换告警机盘。**"
+   ]
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "otn": {
+  "files": 218,
+  "steps": 840,
+  "subflows": 175,
+  "table_rows": 866,
+  "branches": 2300,
+  "unresolved": 0,
+  "dangling": 0,
+  "escalate_ok": 218,
+  "alarm_codes": 339,
+  "sops": 218,
+  "severity_covered": 289
+ },
+ "fw": {
+  "files": 235,
+  "steps": 1000,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 3359,
+  "unresolved": 0,
+  "dangling": 0,
+  "escalate_ok": 235,
+  "alarm_codes": 237,
+  "sops": 235,
+  "severity_covered": 230
+ },
+ "ct": {
+  "files": 318,
+  "steps": 1158,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 4013,
+  "unresolved": 0,
+  "dangling": 0,
+  "escalate_ok": 318,
+  "alarm_codes": 338,
+  "sops": 318,
+  "severity_covered": 335
+ },
+ "r800": {
+  "files": 283,
+  "steps": 1124,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 3928,
+  "unresolved": 0,
+  "dangling": 0,
+  "escalate_ok": 283,
+  "alarm_codes": 289,
+  "sops": 283,
+  "severity_covered": 286
+ },
+ "merged": {
+  "alarm_codes": 692,
+  "sops": 1054,
+  "same_name_alarms": 304
+ }
+}

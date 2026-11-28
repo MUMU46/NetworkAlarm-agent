@@ -1,0 +1,224 @@
+{
+ "meta": {
+  "sop_id": "SOP-BGP_PEER_DOWN",
+  "alarms": [
+   "BGP_PEER_DOWN"
+  ],
+  "title": "手册未给中文名",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "(源 PDF p102)",
+  "flow_pages": [
+   "CT-BGP_PEER_DOWN-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 BGP_PEER_DOWN 告警，确定产生该告警的网元、机盘和定位信息。 `[运维补充]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看BGP_PEER_DOWN告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看BGP_PEER_DOWN告警，确定该告警机盘所在的网元、机盘和定位信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "排查是否由于设备与网管之间存在路由节点故障引起本端网元暂时告…",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 排查是否由于设备与网管之间存在路由节点故障引起本端网元暂时告警。 若由于设备与网管之间存在路由节点故障，则需等待路由重新收敛。 若等待几分钟后告警消失，则可认为线路上存在路由节点故障，需排除上游站点故障。 若等待几分钟后告警仍存在，➔步骤3。"
+   ],
+   "criteria": [
+    "排查是否由于设备与网管之间存在路由节点故障引起本端网元暂时告"
+   ],
+   "branches": [
+    {
+     "if": "排查是否由于设备与网管之间存在路由节点故障引起本端网元暂时告",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "若等待几分钟后告警仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查网管服务器是否可以ping通告警网元管理IP地址",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 检查网管服务器是否可以ping通告警网元管理IP地址。 若ping不通，参考《故障处理》分册解决设备脱管问题。 若ping的通，➔步骤4。"
+   ],
+   "criteria": [
+    "网管服务器是否可以ping通告警网元管理IP地址"
+   ],
+   "branches": [
+    {
+     "if": "网管服务器是否可以ping通告警网元管理IP地址",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已按操作内容执行",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "检查告警网元的BGP配置是否正确",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 检查告警网元的BGP配置是否正确。 若不正确，参考《配置指南》分册重新配置BGP-LS。 若正确，➔步骤5。"
+   ],
+   "criteria": [
+    "告警网元的BGP配置是否正确"
+   ],
+   "branches": [
+    {
+     "if": "告警网元的BGP配置是否正确",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已按操作内容执行",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、BGP_PEER_DOWN 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】BGP_PEER_DOWN 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 4,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 14,
+  "appendix_lines": 7,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

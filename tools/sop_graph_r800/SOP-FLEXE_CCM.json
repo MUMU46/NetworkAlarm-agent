@@ -1,0 +1,128 @@
+{
+ "meta": {
+  "sop_id": "SOP-FLEXE_CCM",
+  "alarms": [
+   "FLEXE_CCM"
+  ],
+  "title": "FLEXE时隙开销失配",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "4.69(源 PDF p128)",
+  "flow_pages": [
+   "R800-FLEXE_CCM-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 FLEXE_CCM 告警，确定产生该告警的网元、机盘和定位信息。 `[运维补充]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "查看本端FlexE Client配置的PHY及对应时隙与对端…",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 查看本端FlexE Client配置的PHY及对应时隙与对端是否一致。 否：修改FlexE Client占用的PHY及对应时隙配置，使两端保持一致。若告警仍然存在，➔步骤2。 是：➔步骤2。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "若告警仍然存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "是",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "查看FlexE Group配置模式是否为动态配置模式",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 查看FlexE Group配置模式是否为动态配置模式。 否：修改FlexE Group配置模式为动态配置模式。若告警仍然存在，➔步骤 3。 是：➔步骤3。"
+   ],
+   "criteria": [
+    "FlexE Group配置模式是否为动态配置模式"
+   ],
+   "branches": [
+    {
+     "if": "FlexE Group配置模式是否为动态配置模式",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "修改FlexE Group配置模式为动态配置模式。若告警仍然存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "是",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、FLEXE_CCM 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】FLEXE_CCM 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 7,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

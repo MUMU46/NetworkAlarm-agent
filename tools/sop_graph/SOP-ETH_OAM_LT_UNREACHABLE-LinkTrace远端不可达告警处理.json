@@ -1,0 +1,130 @@
+{
+ "meta": {
+  "sop_id": "SOP-ETH_OAM_LT_UNREACHABLE-LinkTrace远端不可达告警处理",
+  "alarms": [
+   "ETH_OAM_LT_UNREACHABLE"
+  ],
+  "title": "LinkTrace 远端不可达",
+  "severity": "次要",
+  "severity_raw": "次要",
+  "source": "6.52(源 PDF p195)",
+  "flow_pages": [
+   "ETH_OAM_LT_UNREACHABLE-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "OAM 配置一致性核对",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "在网元配置界面 OAM 配置中查看**本对端各项配置信息是否一致**；如果不一致，根据实际情况修改。"
+   ],
+   "criteria": [
+    "配置一致后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "配置一致后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "对接设备硬件检查",
+   "position": [
+    "下站+局方"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "检查**告警端口对接的设备硬件是否有故障**（如光模块或设备故障），**请局方维护人员协同处理**。"
+   ],
+   "criteria": [
+    "硬件处理后备告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "硬件处理后备告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "对接设备硬件处理后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 4]`",
+  "handoff": [
+   "网元名/ID、告警机盘/端口、对接设备归属",
+   "OAM 配置差异与修改记录、硬件检查与协同处理记录"
+  ]
+ },
+ "verification": [
+  "【网管】ETH_OAM_LT_UNREACHABLE 告警已消除（LinkTrace 恢复可达）。",
+  "【网管】该线路业务恢复。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

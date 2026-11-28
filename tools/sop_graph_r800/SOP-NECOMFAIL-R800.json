@@ -1,0 +1,376 @@
+{
+ "meta": {
+  "sop_id": "SOP-NECOMFAIL-R800",
+  "alarms": [
+   "NECOMFAIL"
+  ],
+  "title": "管理盘通信中断告警",
+  "severity": "通信中断",
+  "severity_raw": "通信中断",
+  "source": "4.161(源 PDF p260)",
+  "flow_pages": [
+   "R800-NECOMFAIL-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看NECOMFAIL告警，确认产生该告警的网元。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看NECOMFAIL告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看NECOMFAIL告警，确认产生该告警的网元。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查到告警网元的链路上是否存在RLOS…",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 检查到告警网元的链路上是否存在RLOS、LINK_LOS等告警。 是：清除链路上的RLOS、LINK_LOS等告警。若告警仍存在，➔步骤3。 否：➔步骤3。"
+   ],
+   "criteria": [
+    "到告警网元的链路上是否存在RLOS、LINK_LOS等告警"
+   ],
+   "branches": [
+    {
+     "if": "到告警网元的链路上是否存在RLOS、LINK_LOS等告警",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "存在上述告警",
+     "to": [],
+     "to_sop": [
+      "RLOS",
+      "LINK_LOS"
+     ]
+    },
+    {
+     "if": "处理后本告警已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "处理后本告警仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "无上述告警",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查到告警网元的光纤连接否存在问题",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 检查到告警网元的光纤连接否存在问题。 是：排除光纤连接问题。若告警仍存在，➔步骤4。 否：➔步骤4。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "排除光纤连接问题。若告警仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "通过tracert获取到告警网元的路径",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 通过tracert获取到告警网元的路径，通过ping来检测确认故障段的范围。 问题出现在烽火网络内部，➔步骤5。 问题出现在我司网络外部，➔步骤8。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "问题出现在烽火网络内部",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "问题出现在我司网络外部",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "通过Windows主机的route PRINT命令",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤5]",
+   "escalate": false,
+   "actions": [
+    "1. 通过Windows主机的route PRINT命令，查看默认路由或到指定网元路由表（如使用route PRINT 0.0.0.0查看默认路由，或使用route PRINT 10.18.1.1查看具体网元的路由），查看有无脱管网元相关路由，并进一步确认路由的正确性（下一跳端口正确无误，不存在多个默认路由的情况）。 配置错误：在Windows主机上修改纠正该路由表问题，保证静态路由正常。 若故障仍存在，➔步骤6。 配置正确：➔步骤6。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "若故障仍存在",
+     "to": [
+      "4-F"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "配置正确",
+     "to": [
+      "4-F"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-F",
+   "title": "选择一个可以登录的站点",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤6]",
+   "escalate": false,
+   "actions": [
+    "1. 选择一个可以登录的站点，执行telnet操作，使用show ip ospf database命令查看 OSPF数据库信息，观察OSPF数据库的信息判断网络中是否出现如下的情况： 多个网元的IP地址配置为一样（show ip ospf database命令显示结果LSA序列号是否出现在短时间内迅速增加变大的情况）。 网元的掩码配置不合理（部分网元配置过大或过小，造成部分站点的网管数据包被误路由）。 本地域被分割的情况下在多个ABR上配置路由汇总（本地域被分割，建议取消汇总）。 多个网元的IP地址在一个网段中，但是既通过光纤连接又通过网线连接 （现网禁止这样组网）。 解决上述问题后，若故障仍存在，➔步骤7。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "解决上述问题后，若故障仍存在",
+     "to": [
+      "4-G"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-G",
+   "title": "检查告警网元的网元管理盘/主控盘是否故障",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤7]",
+   "escalate": false,
+   "actions": [
+    "1. 检查告警网元的网元管理盘/主控盘是否故障。 是：排除网元管理盘/主控盘故障。 否：➔步骤8。"
+   ],
+   "criteria": [
+    "告警网元的网元管理盘/主控盘是否故障"
+   ],
+   "branches": [
+    {
+     "if": "告警网元的网元管理盘/主控盘是否故障",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 汇总信息，联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、NECOMFAIL 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】NECOMFAIL 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 7,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 27,
+  "appendix_lines": 7,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-FREQ_OFFSET_LIMIT",
+ "generated_at": "2026-09-13 17:12:24",
+ "units": {
+  "4-A": {
+   "hash": "62e64f390ec15101",
+   "actions": [
+    "1. 将参考源频率设置为低于解除门限的数值。"
+   ]
+  }
+ }
+}

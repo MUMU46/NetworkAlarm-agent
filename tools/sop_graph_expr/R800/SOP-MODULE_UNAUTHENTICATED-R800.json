@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-MODULE_UNAUTHENTICATED-R800",
+ "generated_at": "2026-09-13 17:12:56",
+ "units": {
+  "4-A": {
+   "hash": "66a22080dbb19f3f",
+   "actions": [
+    "1. 通过网管查询MODULE_UNAUTHENTICATED告警，据此确认触发该告警的网元、单盘及接口等相关信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "e3a37edc4fef3c63",
+   "actions": [
+    "1. 取一个设备支持的模块进行更换并插入。"
+   ]
+  }
+ }
+}

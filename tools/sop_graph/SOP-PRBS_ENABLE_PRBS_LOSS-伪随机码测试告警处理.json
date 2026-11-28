@@ -1,0 +1,197 @@
+{
+ "meta": {
+  "sop_id": "SOP-PRBS_ENABLE_PRBS_LOSS-伪随机码测试告警处理",
+  "alarms": [
+   "PRBS_ENABLE",
+   "PRBS_LOSS"
+  ],
+  "title": "伪随机码测试使能/失步",
+  "severity": "未标注",
+  "severity_raw": "未标(正文:测试期间业务信号被中断)",
+  "source": "6.236 / 6.237(源 PDF p428 / p430)",
+  "flow_pages": [
+   "PRBS_ENABLE/PRBS_LOSS-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看告警，确定产生该告警的**单盘**。",
+  "routing": [
+   [
+    "上报告警",
+    "判定",
+    "去向"
+   ],
+   [
+    "**PRBS_ENABLE**（伪随机码使能）",
+    "非正常测试需求所致",
+    "→ **步骤 4-A**（「PRBS 使能控制」置「关」）"
+   ],
+   [
+    "**PRBS_LOSS**（伪随机码失步）",
+    "对端未使能 / 两端测试类型不一致",
+    "→ **步骤 4-B**（对端置「开」后核对 4-C）"
+   ]
+  ],
+  "record": [],
+  "routing_opts": [
+   {
+    "cond": "PRBS_ENABLE（伪随机码使能） / 非正常测试需求所致",
+    "to": "4-A"
+   },
+   {
+    "cond": "PRBS_LOSS（伪随机码失步） / 对端未使能 / 两端测试类型不一致",
+    "to": "4-B"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "PRBS_ENABLE —「PRBS 使能控制」置「关」",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】检查伪随机码的测试是否为**正常需求**。",
+    "2. 如果不是，在「控制命令」中设置告警单盘的**「PRBS 使能控制」为「关」**。"
+   ],
+   "criteria": [
+    "命令下发后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "命令下发后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "PRBS_LOSS — 对端「PRBS 使能控制」置「开」",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【网管】将对端单盘控制命令中的**「PRBS 使能控制」设置为「开」**。"
+   ],
+   "criteria": [
+    "对端开启后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "对端开启后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "PRBS_LOSS — 两端测试类型保持一致",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【网管】确认**两端机盘的 PRBS 测试类型保持一致**（不一致则修改）。"
+   ],
+   "criteria": [
+    "类型一致后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "类型一致后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "按变体步骤处理后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[运维补充] 原文未列售后步骤，按模板兜底`",
+  "handoff": [
+   "网元名/ID、告警单盘、PRBS 使能控制状态、两端测试类型"
+  ]
+ },
+ "verification": [
+  "【网管】PRBS_ENABLE/PRBS_LOSS 告警已消除。",
+  "`[运维补充]` 业务信号恢复承载。",
+  "【网管】告警消失且不复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

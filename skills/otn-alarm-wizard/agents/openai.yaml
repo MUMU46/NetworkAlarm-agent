@@ -1,0 +1,4 @@
+interface:
+  display_name: "OTN 告警智能处理向导"
+  short_description: "多告警根因诊断 + 逐步处理向导 + 自然语言入口（确定性路由）"
+  default_prompt: "网管报了 OTU_LOF 和 ODU_AIS，帮我诊断根因并逐步处理"

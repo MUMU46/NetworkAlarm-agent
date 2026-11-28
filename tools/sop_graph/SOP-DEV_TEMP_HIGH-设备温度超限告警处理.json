@@ -1,0 +1,257 @@
+{
+ "meta": {
+  "sop_id": "SOP-DEV_TEMP_HIGH-设备温度超限告警处理",
+  "alarms": [
+   "DEV_TEMP_HIGH"
+  ],
+  "title": "设备温度超限告警",
+  "severity": "主要",
+  "severity_raw": "主要",
+  "source": "6.40（源 PDF p185）",
+  "flow_pages": [
+   "DEV_TEMP_HIGH-主流程",
+   "公共-环境温度/制冷检查",
+   "公共-风扇健康检查",
+   "电源/风扇/温度排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看DEV_TEMP_HIGH告警。\n2. 确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "原因1：查 FANALM 排风扇故障",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 1]",
+   "escalate": false,
+   "actions": [
+    "【网管】检查该站点网管盘是否有 [[FANALM]] 告警，根据相应的告警处理步骤**排除风扇单元故障**（转 FANALM SOP）。   > 详见公共子流程 `公共-风扇健康检查`。"
+   ],
+   "criteria": [
+    "是否排除风扇故障"
+   ],
+   "branches": [
+    {
+     "if": "是否排除风扇故障",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "原因2：风扇控制模式调全速",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【网管】检查**风扇单元的控制模式**，如设置为「慢速」，需将其调整为「**全速**」或「**智能控制**」模式。   > 详见公共子流程 `公共-风扇健康检查`。"
+   ],
+   "criteria": [
+    "控制模式是否为全速/智能"
+   ],
+   "branches": [
+    {
+     "if": "控制模式是否为全速/智能",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "原因3：清洁防尘网",
+   "position": [
+    "下站"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "1. 【下站】检查**防尘网上积累的灰尘是否过多**而导致散热不及时——可将手置于风扇出风处感觉出风的温度和出风是否顺畅。   2. 若因防尘网被堵塞而影响散热效果，**取出并清洁防尘网**。   > 详见公共子流程 `公共-风扇健康检查`。"
+   ],
+   "criteria": [
+    "防尘网是否清洁/出风顺畅"
+   ],
+   "branches": [
+    {
+     "if": "防尘网是否清洁/出风顺畅",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "原因4：查机房环境温度与制冷",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": false,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "【网管+下站】检查设备所在**机房的环境温度是否正常**；如不正常，检查**机房制冷设备工作是否正常**。   > 详见公共子流程 `公共-环境温度/制冷检查`。"
+   ],
+   "criteria": [
+    "机房环境温度与制冷是否正常"
+   ],
+   "branches": [
+    {
+     "if": "机房环境温度与制冷是否正常",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "原因5：调整设备工作负荷",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 5]",
+   "escalate": false,
+   "actions": [
+    "【网管】**调整设备工作负荷**（设备长时间超负荷导致温度过高；评估业务影响后调整）。"
+   ],
+   "criteria": [
+    "负荷调整后温度是否回落"
+   ],
+   "branches": [
+    {
+     "if": "负荷调整后温度是否回落",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 末步（按统一兜底）]`",
+  "handoff": [
+   "网元名/机盘槽位、风扇控制模式",
+   "已执行的排查步骤及结果（5 原因逐项处理结果）"
+  ]
+ },
+ "verification": [
+  "【网管】DEV_TEMP_HIGH告警已消除。",
+  "【网管】设备温度回落正常",
+  "【网管】相关单盘/风扇状态恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟（温度类回落有滞后），确认无复发。"
+ ],
+ "side_paths": "**不适用**。`[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 5,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 15,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PTP_LOS_ANNOUNCE_PACKET",
+ "generated_at": "2026-09-13 17:12:33",
+ "units": {
+  "4-A": {
+   "hash": "74ad7519041902fe",
+   "actions": [
+    "1. 进入，查看 **PTP_LOS_ANNOUNCE_PACKET** 告警，确认产生该告警的机盘、网元等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "ff74ece505ba39ba",
+   "actions": [
+    "1. 检查 PTP 物理端口连接线是否正常。若正常，➔步骤 3；若不正常，先排除 PTP 物理端口连接故障。排除后若告警仍存在，➔步骤 3。"
+   ]
+  },
+  "4-C": {
+   "hash": "ccc97af79b76dd7c",
+   "actions": [
+    "1. 在网元管理器界面，检查PTP逻辑端口的时钟配置参数，确认其配置正确。完成该操作后，若告警仍然存在，➔步骤4。"
+   ]
+  }
+ }
+}

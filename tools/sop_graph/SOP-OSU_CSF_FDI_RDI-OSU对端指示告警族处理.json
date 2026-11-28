@@ -1,0 +1,248 @@
+{
+ "meta": {
+  "sop_id": "SOP-OSU_CSF_FDI_RDI-OSU对端指示告警族处理",
+  "alarms": [
+   "OSU_CSF",
+   "OSU_FDI",
+   "OSU_RDI"
+  ],
+  "title": "OSU 对端指示告警族（客户信号失效 / 前向缺陷指示 / 远端故障指示）",
+  "severity": "次要",
+  "severity_raw": "三告警均为次要",
+  "source": "6.187 / 6.188 / 6.190（源 PDF p359 / p361 / p367）",
+  "flow_pages": [
+   "OSU_RDI/CSF/FDI-主流程",
+   "OSU_RDI/CSF/FDI-对端关联告警排查"
+  ]
+ },
+ "entry": {
+  "confirm": "通过网管查看告警，确定产生该告警的网元、机盘和定位信息。`[原文 步骤1]`",
+  "routing": [
+   [
+    "告警",
+    "分叉",
+    "判断",
+    "去向"
+   ],
+   [
+    "OSU_CSF / OSU_FDI",
+    "对端告警",
+    "对端客户侧机盘存在 RLOS 等异常告警",
+    "→ 步骤 4-1"
+   ],
+   [
+    "OSU_CSF / OSU_FDI",
+    "对端告警",
+    "对端无相关告警（机盘故障）",
+    "→ 步骤 4-3（换对端光模块/机盘）"
+   ],
+   [
+    "OSU_RDI",
+    "对端状态",
+    "对端存在 AIS、MMG、UNM 等异常告警",
+    "→ 步骤 4-2"
+   ],
+   [
+    "OSU_RDI",
+    "业务设置",
+    "本端发送设置与对端不匹配",
+    "→ 步骤 4-2'（修改配置）"
+   ]
+  ],
+  "record": [
+   "记录告警机盘/端口、对端站点与客户侧机盘",
+   "记录伴随告警（对端 RLOS/OTRX_ABSENT/LINK_LOS/LINK_DOWN/LOC_FAULT/RS_LOF/PACKET_SD/AIS/MMG/UNM 等）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "OSU_CSF / OSU_FDI / 对端告警 / 对端客户侧机盘存在 RLOS 等异常告警",
+    "to": "4-1"
+   },
+   {
+    "cond": "OSU_CSF / OSU_FDI / 对端告警 / 对端无相关告警（机盘故障）",
+    "to": "4-3"
+   },
+   {
+    "cond": "OSU_RDI / 对端状态 / 对端存在 AIS、MMG、UNM 等异常告警",
+    "to": "4-2"
+   },
+   {
+    "cond": "OSU_RDI / 业务设置 / 本端发送设置与对端不匹配",
+    "to": "4-2'"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "CSF/FDI——检查对端客户侧机盘告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "检查对端站点客户侧机盘是否存在 [[RLOS]]、[[OTRX_ABSENT]]、[[LINK_LOS]]、[[LINK_DOWN]] 等异常告警；若存在异常告警，参考对应告警处理步骤清除对端站点告警。"
+   ],
+   "criteria": [
+    "对端告警清除后本端告警消除 → 结束；仍存在 → 步骤 4-3。"
+   ],
+   "branches": [
+    {
+     "if": "对端告警清除后本端告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-3"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "RDI——检查对端 AIS 类告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "检查对端站点是否存在 AIS、MMG、UNM 等异常告警；若存在异常告警，参考对应告警处理步骤清除对端站点告警。"
+   ],
+   "criteria": [
+    "对端告警清除后本端告警消除 → 结束；仍存在 → 步骤 4-2'。"
+   ],
+   "branches": [
+    {
+     "if": "对端告警清除后本端告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-2'"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2'",
+   "title": "RDI——核对本端业务设置",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "检查本端发送业务设置与对端设置是否不匹配（标签值、MEG-ID 和 MEP-ID 等）；若不匹配，修改配置。"
+   ],
+   "criteria": [
+    "配置一致后告警消除 → 结束；仍存在 → 步骤 4-3。"
+   ],
+   "branches": [
+    {
+     "if": "配置一致后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-3"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-3",
+   "title": "更换对端光模块/机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤3-4/4-5]",
+   "escalate": false,
+   "actions": [
+    "若告警仍存在，更换对端站点客户侧机盘的光模块；若告警仍存在，更换对端站点客户侧机盘。"
+   ],
+   "criteria": [
+    "更换后告警消除 → 结束；仍存在 → 步骤 4-4。"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-4"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-4",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 末步]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "处理链执行完毕后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 末步]`",
+  "handoff": [
+   "网元名/ID、告警机盘/端口、对端站点与机盘",
+   "对端伴随告警清单与处理记录、业务设置修改记录、换模块/换盘记录"
+  ]
+ },
+ "verification": [
+  "【网管】对应 OSU 告警已消除。",
+  "【网管】对端站点伴随告警（RLOS 等）已清除。",
+  "【网管】OSU 通道业务恢复，持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录场景；对端线路维度由步骤 4-1/4-2 的伴随告警处理承接。",
+ "stats": {
+  "steps": 5,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 8,
+  "appendix_lines": 18,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "meta": {
+  "sop_id": "SOP-PUMP_OOP_HIGH_LOW-泵浦输出光功率异常告警处理",
+  "alarms": [
+   "PUMP_OOP_HIGH",
+   "PUMP_OOP_LOW"
+  ],
+  "title": "泵浦输出光功率过高/不足",
+  "severity": "未标注",
+  "severity_raw": "未标",
+  "source": "6.253 / 6.254(源 PDF p441 / p443)",
+  "flow_pages": [
+   "PUMP_OOP_HIGH/LOW-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看全网告警，确定产生该告警的**机盘**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "核对泵浦光功率门限设置",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】检查网管配置项门限设置值：",
+    "- HIGH：检查**「泵浦光功率过高门限」**的设置值，**一般选择默认配置 30dBm**；如果过低，调整门限设置。",
+    "- LOW：检查**「泵浦光功率不足门限」**的设置值，**一般选择默认配置 15dBm**；如果过高，调整门限设置。",
+    "2. `[原文]` 界面入口：点击「资源」→「打开网元管理器」→「设备树」→「子框」→「上报告警的单盘」→「操作树」→「高级」→「单盘配置」→「单盘专有配置」。",
+    "3. `[原文]` 提示：泵浦光功率门限值对泵浦激光器 1～4 都有效。"
+   ],
+   "criteria": [
+    "门限调整后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "门限调整后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【下站】**更换告警机盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "换盘后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "换盘后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换告警机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。",
+  "handoff": [
+   "网元名/ID、告警机盘、门限设置值、换盘情况"
+  ]
+ },
+ "verification": [
+  "【网管】PUMP_OOP_HIGH/LOW 告警已消除。",
+  "【网管】泵浦输出光功率恢复正常，业务正常。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

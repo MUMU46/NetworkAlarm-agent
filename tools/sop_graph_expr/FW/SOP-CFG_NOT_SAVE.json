@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-CFG_NOT_SAVE",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "c7fe380671037624",
+   "actions": [
+    "1. 进入查看 CFG_NOT_SAVE 告警，确认产生该告警的**网元**。"
+   ]
+  },
+  "4-B": {
+   "hash": "c47b54f5b6982494",
+   "actions": [
+    "1. **执行配置保存操作**。"
+   ]
+  }
+ }
+}

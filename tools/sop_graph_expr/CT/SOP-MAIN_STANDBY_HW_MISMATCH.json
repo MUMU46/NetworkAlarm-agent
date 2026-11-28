@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-MAIN_STANDBY_HW_MISMATCH",
+ "generated_at": "2026-09-13 17:12:29",
+ "units": {
+  "4-A": {
+   "hash": "0cc6ae89070ab4e4",
+   "actions": [
+    "1. 进入网管，查看 **MAIN_STANDBY_HW_MISMATCH** 告警，确认产生该告警的网元、机盘及定位信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "587f7466335e2f69",
+   "actions": [
+    "1. **分别**查看主、备用主控交叉盘的硬件版本，将其中**的旧版本硬件更换为新版本硬件**，并保证两块主控交叉盘的**硬件版本保持一致**。"
+   ]
+  }
+ }
+}

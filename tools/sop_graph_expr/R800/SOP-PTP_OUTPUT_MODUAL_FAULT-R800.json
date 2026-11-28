@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PTP_OUTPUT_MODUAL_FAULT-R800",
+ "generated_at": "2026-09-13 17:12:56",
+ "units": {
+  "4-A": {
+   "hash": "021707e5d04eec1d",
+   "actions": [
+    "1. 进入网管查看PTP_OUTPUT_MODUAL_FAULT告警，确认产生该告警的机盘、网元等相关信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "bf77621629a01ef8",
+   "actions": [
+    "1. **更换告警机盘**。完成更换后，若该告警**仍未消除**，则转至➔步骤3。"
+   ]
+  }
+ }
+}

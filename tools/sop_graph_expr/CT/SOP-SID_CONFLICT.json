@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-SID_CONFLICT",
+ "generated_at": "2026-09-13 17:12:42",
+ "units": {
+  "4-A": {
+   "hash": "3c03a14010453808",
+   "actions": [
+    "1. 对本端 SR 节点的**标签配置**进行检查。"
+   ]
+  }
+ }
+}

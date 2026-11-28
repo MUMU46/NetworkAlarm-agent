@@ -1,0 +1,89 @@
+{
+ "meta": {
+  "sop_id": "SOP-CARD_LOCATION_INDICATE_ALM-单盘位置指示告警处理",
+  "alarms": [
+   "CARD_LOCATION_INDICATE_ALM"
+  ],
+  "title": "单盘位置指示",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "6.20(源 PDF p165)",
+  "flow_pages": [
+   "CARD_LOCATION_INDICATE_ALM-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "下发「单盘位置指示」为「关」",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】进入网元管理器，「设备树」选择告警机盘，「操作树」选择「高级」→「控制命令」，打开「控制命令」选项卡。`[原文]`",
+    "2. 单击「单盘位置指示」，下发「单盘位置指示」命令为**「关」**（设置「位置指示」）。"
+   ],
+   "criteria": [
+    "命令下发后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "命令下发后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "命令下发后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 3]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、已执行「位置指示=关」操作与结果"
+  ]
+ },
+ "verification": [
+  "【网管】CARD_LOCATION_INDICATE_ALM 告警已消除。",
+  "`[运维补充]` 面板 UA 灯停止闪烁。",
+  "【网管】告警消失且不复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 1,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 3,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

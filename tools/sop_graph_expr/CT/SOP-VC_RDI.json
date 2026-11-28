@@ -1,0 +1,25 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-VC_RDI",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "0dc126bdaf4daa14",
+   "actions": [
+    "1. 进入, 查看并检查上报VC层AIS或VP层LOC告警的站点, 确认产生告警的网元、机盘、OAM_ID等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "1db1770f9e3cb1cf",
+   "actions": [
+    "1. 对出现VP层LOC告警的站点进行检查，参考VP层告警的处理步骤，清除故障站点的VC层RDI告警。"
+   ]
+  },
+  "4-C": {
+   "hash": "2dc250a4709f7989",
+   "actions": [
+    "1. 若该告警依然存在，则可能是 VC 层发生故障，此时应参考 VC 层告警的处理步骤，清除故障站点的 VC 层 AIS 告警，清除后本端的 VC 层 RDI 告警应随之消除。"
+   ]
+  }
+ }
+}

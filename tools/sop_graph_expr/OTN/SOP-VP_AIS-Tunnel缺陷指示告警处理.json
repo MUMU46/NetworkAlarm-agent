@@ -1,0 +1,32 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-VP_AIS-Tunnel缺陷指示告警处理",
+ "generated_at": "2026-09-13 17:12:18",
+ "units": {
+  "4-1": {
+   "hash": "7d29d369ed072a1e",
+   "actions": [
+    "当本端线路盘出现光接口、OTU、SM、PM 的如下相关告警时（表 6-19），请参考对应告警的处理步骤清除告警，并确认本端 **AIS 告警** 已消除：",
+    "| 类别 | 告警 |",
+    "| **光接口告警** | IOP_LOW、IOP_HIGH |",
+    "| **OTUk 引导的告警** | OTUk_AIS、OTUk_LOF、OTUk_LOM、OTUk_SSF |",
+    "| **SM 引导的告警** | SM_BIP8_SD、SM_BDI、SM_BEI_SD、SM_TIM |",
+    "| **FEC 告警** | FEC_C_SD、FEC_D_SD |",
+    "| **ODU 引导的告警** | ODUk_AIS/OCI/LCK/LOF |",
+    "| **PM 引导的告警** | PM_AIS/OCI/LCK/SSF/TIM、PM_BIP8_SD |"
+   ]
+  },
+  "4-2": {
+   "hash": "c5cc7e50db2c8cfb",
+   "actions": [
+    "检查上游站点对应的机盘，判断其是否为引发本站告警的故障源，若确认故障则更换该机盘。"
+   ]
+  },
+  "4-3": {
+   "hash": "262a78806205efff",
+   "actions": [
+    "若告警仍然存在，请联系烽火通信售后维护工程师（见第 7 节）。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-FLEXE_RDI",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "16888c002e127b57",
+   "actions": [
+    "1. 进入查看 FLEXE_RDI 告警，确认该告警机盘所在的网元、机盘及定位信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "7435232ddd741106",
+   "actions": [
+    "1. **查看并处理**远端上报的FLEXE_LOC告警。"
+   ]
+  }
+ }
+}

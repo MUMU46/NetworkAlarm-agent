@@ -1,0 +1,96 @@
+{
+ "meta": {
+  "sop_id": "SOP-ETH_MMG_UNL_UNM_UNP-以太网OAM配置失配告警处理",
+  "alarms": [
+   "ETH_MMG",
+   "ETH_UNL",
+   "ETH_UNM",
+   "ETH_UNP"
+  ],
+  "title": "以太网不期望的维护实体组 / 等级 / 端点 / 时间间隔失配",
+  "severity": "次要",
+  "severity_raw": "四告警均为次要",
+  "source": "6.51 / 6.54 / 6.55 / 6.56(源 PDF p195/p197/p198/p198)",
+  "flow_pages": [
+   "ETH_MMG/UNL/UNM/UNP-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看告警，确认产生该告警的**网元、机盘和定位信息**，确认告警类型（MMG / UNL / UNM / UNP）。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "按告警类型核对修改 OAM 配置",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 2(各告警)]",
+   "escalate": false,
+   "actions": [
+    "在**网元配置界面 OAM 配置**中，按告警类型核对并修改（见 1.1 对照表）：",
+    "- **ETH_MMG**：查看对端 MEG 配置是否与本端一致；不一致则根据实际情况修改本端或对端 **MEG-ICC 或 MEG-UMC** 信息，使两端 MEG 信息保持一致。",
+    "- **ETH_UNL / ETH_UNM**：查看对端 MEP 配置是否与本端一致；不一致则修改对等 **MEP-ID** 信息，与对端保持一致。",
+    "- **ETH_UNP**：查看本端 CCM 帧发送周期是否与对端一致；不一致则修改 CCM 帧发送周期使两端一致（**建议值 3.33ms**）。"
+   ],
+   "criteria": [
+    "配置一致后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "配置一致后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "配置一致化后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 3(各告警)]`",
+  "handoff": [
+   "网元名/ID、告警机盘/线路、告警类型",
+   "修改前后配置值（MEG-ICC/UMC、MEP-ID、CCM 周期）"
+  ]
+ },
+ "verification": [
+  "【网管】对应配置失配告警已消除。",
+  "`[运维补充]` 若因伴随 ETH_LOC 触发，确认 ETH_LOC 一并消除。",
+  "【网管】该线路 OAM 功能恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 1,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 3,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

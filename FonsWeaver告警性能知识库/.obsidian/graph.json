@@ -1,0 +1,51 @@
+{
+  "collapse-filter": true,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "path:02-告警处理/",
+      "color": {
+        "a": 1,
+        "rgb": 16667811
+      }
+    },
+    {
+      "query": "path:03-性能处理/",
+      "color": {
+        "a": 1,
+        "rgb": 14725458
+      }
+    },
+    {
+      "query": "path:00-概述/",
+      "color": {
+        "a": 1,
+        "rgb": 8997898
+      }
+    },
+    {
+      "query": "path:04-附录/",
+      "color": {
+        "a": 1,
+        "rgb": 12503269
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 0.25622815830038215,
+  "close": false
+}

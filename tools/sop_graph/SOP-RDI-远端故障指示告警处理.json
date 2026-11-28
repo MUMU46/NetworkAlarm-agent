@@ -1,0 +1,228 @@
+{
+ "meta": {
+  "sop_id": "SOP-RDI-远端故障指示告警处理",
+  "alarms": [
+   "RDI"
+  ],
+  "title": "远端故障指示告警",
+  "severity": "次要",
+  "severity_raw": "次要",
+  "source": "6.261（源 PDF p449）",
+  "flow_pages": [
+   "LOC-主流程",
+   "RDI-VC层RDI排查",
+   "RDI-VP层RDI排查"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 RDI 告警，确认产生该告警的**网元、机盘、定位信息**（Tunnel ID / OAM_ID），完成定位。`[原文 VP层RDI 步骤1]` / `[原文 VC层RDI 步骤1]`\n2. 确认告警为**当前持续告警**（排除历史告警/瞬态抖动），记录告警产生时间。\n3. 记录该网元在拓扑中的远端 MEP 站点及 Tunnel / PW 路由。",
+  "routing": [
+   [
+    "层次",
+    "判定",
+    "去向"
+   ],
+   [
+    "**VP 层 RDI**",
+    "Tunnel 层 / 线路盘上报（远端 Tunnel 故障回传）",
+    "→ **步骤 4-A**（VP 层 RDI 排查子流程） `[原文 VP层RDI 步骤1-2]`"
+   ],
+   [
+    "**VC 层 RDI**",
+    "PW 层 / 支路盘上报（远端 PW 故障回传）",
+    "→ **步骤 4-B**（VC 层 RDI 排查子流程） `[原文 VC层RDI 步骤1-3]`"
+   ]
+  ],
+  "record": [
+   "- **层次**：VP 层 RDI 还是 VC 层 RDI",
+   "- **远端站点**标识及其当前告警清单（按 1.4 节对照）：",
+   "- VP 层 RDI → 到远端站点观察 **VP_LOC**",
+   "- VC 层 RDI → 到远端站点观察 **VC 层 AIS** 或 **VP_LOC**"
+  ],
+  "routing_opts": [
+   {
+    "cond": "VP 层 RDI / Tunnel 层 / 线路盘上报（远端 Tunnel 故障回传）",
+    "to": "4-A"
+   },
+   {
+    "cond": "VC 层 RDI / PW 层 / 支路盘上报（远端 PW 故障回传）",
+    "to": "4-B"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "VP 层 RDI 排查（子流程）",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 VP层RDI 步骤1-2]",
+   "escalate": false,
+   "actions": [
+    "按下表「子流程 4-A-1」**自上而下**逐项执行，处理后回检。"
+   ],
+   "criteria": [
+    "子流程逐项执行过程中本端 VP 层 RDI 是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "子流程逐项执行过程中本端 VP 层 RDI 是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "进入子流程 4-A-1（逐项执行，处理后回检）",
+     "to": [
+      "4-A-1"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "子流程处理完毕 VP 层 RDI 仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "VC 层 RDI 排查（子流程）",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 VC层RDI 步骤1-3]",
+   "escalate": false,
+   "actions": [
+    "按下表「子流程 4-B-1」**自上而下**逐项执行，每步处理后回检。"
+   ],
+   "criteria": [
+    "按子流程 4-B-1 逐项执行（每项处理后回检 本端 VC 层 RDI）"
+   ],
+   "branches": [
+    {
+     "if": "按子流程 4-B-1 逐项执行（每项处理后回检 本端 VC 层 RDI）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "进入子流程 4-B-1（逐项执行，处理后回检）",
+     "to": [
+      "4-B-1"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "子流程处理完毕 本端 VC 层 RDI 仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {
+  "4-A-1": {
+   "id": "4-A-1",
+   "title": "VP 层 RDI 处理",
+   "position": [],
+   "risk": false,
+   "source": "[[RDI]] VP 层 RDI 步骤 1–2。流程图为可跳转子页：`RDI-VP层RDI排查` → `LOC-主流程`（VP/VC 层 LOC 由 LOC 流程页覆盖）。",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "网管"
+     ],
+     "action": "进入网管查看并检查上报 VP 层 RDI 告警的站点；**确认远端产生 VP_LOC 告警的网元、机盘、Tunnel ID 等信息** `[原文 VP层RDI 步骤1]`",
+     "branch": "→ 第 2 项"
+    },
+    {
+     "no": "2",
+     "position": [
+      "网管",
+      "网管/下站"
+     ],
+     "action": "参考 **VP 层 LOC 告警的处理步骤**（跳 [[LOC]] SOP / 流程图页 `LOC-主流程`），**清除故障站点的 VP_LOC 告警** `[原文 VP层RDI 步骤2]`",
+     "branch": "处理后回检 → **VP 层 RDI 消除？** 是→第 6 节；否→返回主流程（→第 7 节 升级兜底）"
+    }
+   ]
+  },
+  "4-B-1": {
+   "id": "4-B-1",
+   "title": "VC 层 RDI 处理",
+   "position": [],
+   "risk": false,
+   "source": "[[RDI]] VC 层 RDI 步骤 1–3。流程图为可跳转子页：`RDI-VC层RDI排查` → `LOC-主流程`（VP/VC 层 LOC 由 LOC 流程页覆盖）。",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "网管"
+     ],
+     "action": "进入网管查看并检查上报 **VC 层 AIS 或 VP 层 LOC** 告警的站点；**确认产生告警的网元、机盘、OAM_ID 等信息** `[原文 VC层RDI 步骤1]`",
+     "branch": "→ 第 2 项"
+    },
+    {
+     "no": "2",
+     "position": [
+      "网管",
+      "网管/下站"
+     ],
+     "action": "检查出现 **VP_LOC** 告警的站点，参考 **VP 层 LOC 告警的处理步骤**（跳 [[LOC]] SOP / 流程图页 `LOC-主流程`），清除远端 VP_LOC `[原文 VC层RDI 步骤2]`",
+     "branch": "处理后回检 → **VC 层 RDI 消除？** 是→第 6 节；否→第 3 项"
+    },
+    {
+     "no": "3",
+     "position": [
+      "网管",
+      "网管/下站"
+     ],
+     "action": "若该告警**仍存在**，可能是 VC 层故障，参考 **VC 层 LOC 告警的处理步骤**（跳 [[LOC]] SOP / 流程图页 `LOC-主流程`），**清除故障站点的 VC 层 AIS 告警** `[原文 VC层RDI 步骤3]`",
+     "branch": "处理后回检 → **VC 层 RDI 消除？** 是→第 6 节；否→返回主流程（→第 7 节 升级兜底）"
+    }
+   ]
+  }
+ },
+ "escalate": {
+  "condition": "满足任一即联系**烽火通信售后维护工程师**：\nVP 层 RDI：步骤 4-A 第 2 项（清除远端 VP_LOC）处理完毕，本端 VP 层 RDI **仍存在**。`[运维补充]`\nVC 层 RDI：步骤 4-B 第 3 项（清除远端 VC 层 AIS）处理完毕，本端 VC 层 RDI **仍存在**。`[运维补充]`\n> `[运维补充]` 原文 6.261（VP 层 RDI 步骤 2 / VC 层 RDI 步骤 3）均未给出「告警仍存在」后的兜底升级步骤；流程图 `RDI-主流程` 设有「处理后告警消除？—否→联系烽火通信售后维护工程师」兜底节点，作为标准化升级出口（见第 7 节偏差记录②）。",
+  "handoff": [
+   "网元名/ID、机盘槽位、**层次（VP 层 RDI / VC 层 RDI）**、Tunnel ID / OAM_ID",
+   "层次分叉结论（VP 层 RDI / VC 层 RDI）",
+   "远端站点标识及上报的根因告警清单（VP_LOC / VC 层 AIS）及演变",
+   "已执行的排查步骤及结果（远端 VP_LOC / VC 层 AIS 处理及是否消除）",
+   "相关告警截图、性能/光功率测试数据"
+  ]
+ },
+ "verification": [
+  "【网管】**本端 RDI 告警已消除**（VP 层 RDI 或 VC 层 RDI，当前告警中无此条）。",
+  "【网管】**远端根因告警已消除**：远端站点的 VP_LOC（VP 层 RDI 场景）/ VC 层 AIS 或 VP_LOC（VC 层 RDI 场景）均已消除。",
+  "【网管】确认「业务单向中断」已恢复（查询相关 Tunnel / PW 业务性能恢复正常）。",
+  "`[运维补充]` 持续观察 15~30 分钟，确认 RDI 无复发、远端根因告警无复发、业务无瞬断。"
+ ],
+ "side_paths": "> RDI 为回插告警，**线路/多波故障的排查发生在其根因告警（[[LOC]]，即 VP_LOC / VC 层 AIS）层面**，而非 RDI 层面。当步骤 4-A / 4-B 追溯到的根因告警（LOC）本身判定为多波/线路故障时，按 [[LOC]] SOP 进入附录 D 线路故障排查。| 根因告警 | 若表现为多波/线路故障 | 引用 ||---------|----------------------|------|| [[LOC]]（VP_LOC / VC 层 AIS） | 线路中断 / 光功率异常 / 分合波盘故障 / 色散补偿失配 等 | 附录 D（线路故障排查）+ [[LOC]] SOP |> **流程图对应**：根因告警主流程页（`LOC-主流程` / `LOC-线路故障告警排查`）及其引用的线路排查子页；RDI 三个页面本身不含线路旁路分支。",
+ "stats": {
+  "steps": 2,
+  "subflows": 2,
+  "table_rows": 5,
+  "branches": 6,
+  "appendix_lines": 19,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

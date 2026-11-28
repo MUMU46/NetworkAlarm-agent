@@ -1,0 +1,25 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-BGP_ROUTE_PREFIX_EXC_WARN",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "526e9021ef09dfff",
+   "actions": [
+    "1. 控制对端邻居的路由通告数量。"
+   ]
+  },
+  "4-B": {
+   "hash": "f10399d6ee1f4a88",
+   "actions": [
+    "1. 通过网管对预警门限进行修改。"
+   ]
+  },
+  "4-C": {
+   "hash": "f01188189d132757",
+   "actions": [
+    "1. 通过网管操作，取消最大前缀门限规格告警的配置。"
+   ]
+  }
+ }
+}

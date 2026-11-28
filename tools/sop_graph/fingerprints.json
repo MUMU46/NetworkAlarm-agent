@@ -1,0 +1,461 @@
+{
+ "entries": [
+  {
+   "biz": "OTN",
+   "cust": [
+    "SM_BDI",
+    "ODU_AIS"
+   ],
+   "trib": [
+    "ODU_AIS",
+    "RLOS",
+    "OTRX_ABSENT"
+   ],
+   "line": [],
+   "fix": "A端支路盘↔客户\n查A端支路盘光接口/跳纤, 或更换支路盘",
+   "pages": [
+    "RLOS-主流程",
+    "OTRX_ABSENT-主流程"
+   ]
+  },
+  {
+   "biz": "OTN",
+   "cust": [
+    "ODU_AIS"
+   ],
+   "trib": [
+    "ODU_AIS"
+   ],
+   "line": [
+    "SM_BDI",
+    "RLOS",
+    "OTRX_ABSENT"
+   ],
+   "fix": "C端线路盘↔对端\n查C端线路盘光接口/跳纤, 或更换线路盘",
+   "pages": [
+    "RLOS-主流程",
+    "OTRX_ABSENT-主流程"
+   ]
+  },
+  {
+   "biz": "OTN",
+   "cust": [],
+   "trib": [
+    "PM_BIP8_SD"
+   ],
+   "line": [
+    "SM_BIP8_SD"
+   ],
+   "fix": "线路传输劣化\n高阶SM误码引发低阶PM, 查线路/光功率",
+   "pages": [
+    "SM_BIP8_SD-主流程",
+    "PM_BIP8_SD-主流程"
+   ]
+  },
+  {
+   "biz": "OTN",
+   "cust": [
+    "RLOS",
+    "OTRX_ABSENT",
+    "LINK_LOS",
+    "LINK_DOWN",
+    "PACKET_SD"
+   ],
+   "trib": [],
+   "line": [],
+   "fix": "两端支路盘都报→查两端光接口/跳纤/换支路盘;\n同网元业务经过的支路盘/线路盘都报→查该网元线路盘",
+   "pages": [
+    "LINK_LOS-主流程",
+    "PACKET_SD-主流程"
+   ]
+  },
+  {
+   "biz": "SDH",
+   "cust": [
+    "RS_LOF"
+   ],
+   "trib": [
+    "OPU_CSF",
+    "RLOS",
+    "OTRX_ABSENT",
+    "RS_LOF"
+   ],
+   "line": [],
+   "fix": "A端支路盘↔客户\n查A端支路盘光接口/跳纤, 或更换支路盘",
+   "pages": [
+    "RS_LOF-主流程",
+    "RLOS-主流程"
+   ]
+  },
+  {
+   "biz": "SDH",
+   "cust": [],
+   "trib": [
+    "RS_SD",
+    "RS_ES_LIMIT",
+    "RS_SES_LIMIT",
+    "RS_UAS_LIMIT"
+   ],
+   "line": [],
+   "fix": "A端支路盘段\n查支路盘光接口/跳纤/更换",
+   "pages": [
+    "RS_SD-主流程",
+    "RS 误码越限类告警-主流程"
+   ]
+  },
+  {
+   "biz": "SDH",
+   "cust": [
+    "RLOS"
+   ],
+   "trib": [
+    "ODU_AIS"
+   ],
+   "line": [
+    "SM_BDI",
+    "OTU_LOF",
+    "OTU_AIS"
+   ],
+   "fix": "C端线路盘↔对端\n查C端线路盘光接口/跳纤/更换",
+   "pages": [
+    "OTU_LOF-主流程",
+    "SM_BDI-主流程"
+   ]
+  },
+  {
+   "biz": "SDH",
+   "cust": [],
+   "trib": [],
+   "line": [
+    "OPU_PLM",
+    "MSIM"
+   ],
+   "fix": "映射配置(NNI对接)\n查两端OPU映射/业务配置一致性",
+   "pages": [
+    "OPU_PLM-主流程",
+    "OPU_MSIM-主流程"
+   ]
+  },
+  {
+   "biz": "GE",
+   "cust": [],
+   "trib": [
+    "GFP_CSF",
+    "RLOS",
+    "LINK_LOS",
+    "PACKET_SD"
+   ],
+   "line": [],
+   "fix": "A端支路盘↔客户\n查A端支路盘光接口/跳纤/更换",
+   "pages": [
+    "GFP_CSF-主流程",
+    "LINK_LOS-主流程"
+   ]
+  },
+  {
+   "biz": "GE",
+   "cust": [],
+   "trib": [
+    "ODU_AIS"
+   ],
+   "line": [
+    "SM_BDI",
+    "OTU_LOF"
+   ],
+   "fix": "C端线路盘↔对端\n查C端线路盘光接口/跳纤/更换",
+   "pages": [
+    "SM_BDI-主流程",
+    "OTU_LOF-主流程"
+   ]
+  },
+  {
+   "biz": "GE",
+   "cust": [],
+   "trib": [
+    "PM_BIP8_SD"
+   ],
+   "line": [
+    "SM_BIP8_SD"
+   ],
+   "fix": "线路传输劣化\n查线路/光功率",
+   "pages": [
+    "SM_BIP8_SD-主流程",
+    "PM_BIP8_SD-主流程"
+   ]
+  },
+  {
+   "biz": "GE",
+   "cust": [
+    "GFP",
+    "F",
+    "GFP"
+   ],
+   "trib": [],
+   "line": [],
+   "fix": "封装配置\n统一GFP-F/GFP-T封装(ALS×双向断组合见速查笔记)",
+   "pages": [
+    "GFP_CSF-主流程"
+   ]
+  },
+  {
+   "biz": "10GE/40GE/100GE",
+   "cust": [],
+   "trib": [
+    "GFP_CSF",
+    "RLOS",
+    "OTRX_ABSENT",
+    "LOC_FAULT",
+    "REM_FAULT"
+   ],
+   "line": [],
+   "fix": "A端支路盘↔客户\n查A端支路盘光接口/跳纤/更换",
+   "pages": [
+    "GFP_CSF-主流程",
+    "LOC_FAULT-主流程"
+   ]
+  },
+  {
+   "biz": "10GE/40GE/100GE",
+   "cust": [],
+   "trib": [
+    "ODU_AIS"
+   ],
+   "line": [
+    "SM_BDI",
+    "OTU_LOF"
+   ],
+   "fix": "C端线路盘↔对端\n查C端线路盘光接口/跳纤/更换",
+   "pages": [
+    "SM_BDI-主流程",
+    "OTU_LOF-主流程"
+   ]
+  },
+  {
+   "biz": "10GE/40GE/100GE",
+   "cust": [],
+   "trib": [
+    "REM_FAULT"
+   ],
+   "line": [],
+   "fix": "对端客户侧\n查对端客户设备链路",
+   "pages": [
+    "REM_FAULT-主流程"
+   ]
+  },
+  {
+   "biz": "10GE/40GE/100GE",
+   "cust": [
+    "GFP",
+    "BMP",
+    "GMP"
+   ],
+   "trib": [],
+   "line": [],
+   "fix": "封装配置\n统一封装模式(NNI对接)",
+   "pages": [
+    "GFP_CSF-主流程"
+   ]
+  },
+  {
+   "biz": "10GE",
+   "cust": [
+    "RS_LOF"
+   ],
+   "trib": [
+    "OPU_CSF",
+    "RLOS",
+    "OTRX_ABSENT",
+    "RS_LOF"
+   ],
+   "line": [],
+   "fix": "A端支路盘↔客户\n查A端支路盘光接口/跳纤/更换",
+   "pages": [
+    "RS_LOF-主流程",
+    "RLOS-主流程"
+   ]
+  },
+  {
+   "biz": "10GE",
+   "cust": [],
+   "trib": [
+    "RS_SD",
+    "RS_ES_LIMIT",
+    "RS_SES_LIMIT",
+    "RS_UAS_LIMIT"
+   ],
+   "line": [],
+   "fix": "A端支路盘段\n查支路盘光接口/跳纤/更换",
+   "pages": [
+    "RS_SD-主流程",
+    "RS 误码越限类告警-主流程"
+   ]
+  },
+  {
+   "biz": "10GE",
+   "cust": [
+    "RS_LOF"
+   ],
+   "trib": [
+    "ODU_AIS"
+   ],
+   "line": [
+    "SM_BDI",
+    "OTU_LOF"
+   ],
+   "fix": "C端线路盘↔对端\n查C端线路盘光接口/跳纤/更换",
+   "pages": [
+    "OTU_LOF-主流程",
+    "SM_BDI-主流程"
+   ]
+  },
+  {
+   "biz": "VC",
+   "cust": [
+    "RS_LOF"
+   ],
+   "trib": [
+    "RS_LOF",
+    "RS_OOF"
+   ],
+   "line": [],
+   "fix": "A端支路盘↔客户\n查客户设备光模块/接口、A站支路盘Client口、链路光纤",
+   "pages": [
+    "RS_LOF-主流程",
+    "RS_OOF-主流程"
+   ]
+  },
+  {
+   "biz": "VC",
+   "cust": [],
+   "trib": [
+    "RS_LOF"
+   ],
+   "line": [
+    "RS_LOF",
+    "RS_OOF"
+   ],
+   "fix": "A-B光路\n查A-B光路光功率/损耗、A站线路盘发光模块、两端再生段时钟·J0",
+   "pages": [
+    "RS_LOF-主流程",
+    "RLOS-主流程"
+   ]
+  },
+  {
+   "biz": "VC",
+   "cust": [],
+   "trib": [],
+   "line": [
+    "RS_SES_LIMIT",
+    "ES_LIMIT",
+    "BBE_LIMIT",
+    "UAS_LIMIT"
+   ],
+   "fix": "线路盘/光路\n查线路盘及对端光模块性能(收光/偏置)、光纤衰耗色散",
+   "pages": [
+    "RS 误码越限类告警-主流程"
+   ]
+  },
+  {
+   "biz": "VC",
+   "cust": [],
+   "trib": [],
+   "line": [
+    "RS_TIM"
+   ],
+   "fix": "J0 配置\n核查两端线路盘J0字节与规划值一致\n(段链路误码/衰耗致J0丢失)",
+   "pages": [
+    "SM_TIM-主流程"
+   ]
+  },
+  {
+   "biz": "VC",
+   "cust": [],
+   "trib": [],
+   "line": [
+    "MS_EXC",
+    "SD",
+    "MS_SES_LIMIT",
+    "MS_ES_LIMIT",
+    "MS_BBE_LIMIT",
+    "MS_UAS_LIMIT",
+    "MS_RDI"
+   ],
+   "fix": "A-B线路盘段\n查A/B站线路盘光模块与链路质量(衰耗/色散)",
+   "pages": [
+    "MS_EXC-主流程",
+    "MS_RDI-主流程"
+   ]
+  },
+  {
+   "biz": "MPLS-TP",
+   "cust": [
+    "RLOS",
+    "LINK_DOWN"
+   ],
+   "trib": [
+    "VC_LOC",
+    "VC_RDI"
+   ],
+   "line": [],
+   "fix": "PW标签/拥塞\n查PW标签配置、链路拥塞",
+   "pages": [
+    "LOC-主流程"
+   ]
+  },
+  {
+   "biz": "MPLS-TP",
+   "cust": [],
+   "trib": [
+    "VC_AIS",
+    "VP_LOC",
+    "VP_AIS"
+   ],
+   "line": [],
+   "fix": "LSP层配置\n查有VP告警点的LSP层配置",
+   "pages": []
+  },
+  {
+   "biz": "MPLS-TP",
+   "cust": [],
+   "trib": [
+    "VC_CSF",
+    "RLOS",
+    "OTRX_ABSENT",
+    "LINK_LOS",
+    "LINK_DOWN"
+   ],
+   "line": [],
+   "fix": "A端支路盘↔客户\n查A端支路盘光接口/跳纤/更换",
+   "pages": [
+    "LINK_LOS-主流程",
+    "LINK_DOWN-主流程"
+   ]
+  },
+  {
+   "biz": "MPLS-TP",
+   "cust": [],
+   "trib": [
+    "VP_LOC",
+    "VP_RDI"
+   ],
+   "line": [],
+   "fix": "线路盘LSP层\n查路由点线路盘LSP层配置、线路侧光模块/尾纤",
+   "pages": [
+    "LOC-主流程"
+   ]
+  },
+  {
+   "biz": "MPLS-TP",
+   "cust": [],
+   "trib": [
+    "TX_BYTES"
+   ],
+   "line": [],
+   "fix": "支路盘/VLAN\n查支路盘TX_BYTES性能、VLAN配置",
+   "pages": [
+    "LINK_LOS-主流程"
+   ]
+  }
+ ],
+ "count": 29
+}

@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-VS_LCK",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "ebc094746b60793a",
+   "actions": [
+    "1. **本告警无需处理。**"
+   ]
+  }
+ }
+}

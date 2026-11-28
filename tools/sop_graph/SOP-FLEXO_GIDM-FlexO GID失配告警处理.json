@@ -1,0 +1,125 @@
+{
+ "meta": {
+  "sop_id": "SOP-FLEXO_GIDM-FlexO GID失配告警处理",
+  "alarms": [
+   "FLEXO_GIDM"
+  ],
+  "title": "FLEXO GID 失配",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "6.75（源 PDF p216）",
+  "flow_pages": [
+   "FLEXO_GIDM/MM-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "通过网管系统查看告警，确认产生该告警的网元、机盘和定位信息。`[原文 步骤1]`",
+  "routing": [
+   [
+    "分支",
+    "判断",
+    "去向"
+   ],
+   [
+    "GID 不一致",
+    "本端发送 GID 与接收 GID（对端配置）不一致",
+    "→ 步骤 4-1（修改使一致）"
+   ],
+   [
+    "一致（仍存在）",
+    "GID 相同但告警未消",
+    "→ 步骤 4-2（售后）"
+   ]
+  ],
+  "record": [
+   "记录告警机盘、本端发送 GID 与接收 GID 值",
+   "记录伴随告警（[[FLEXO_LOF]] 等）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "GID 不一致 / 本端发送 GID 与接收 GID（对端配置）不一致",
+    "to": "4-1"
+   },
+   {
+    "cond": "一致（仍存在） / GID 相同但告警未消",
+    "to": "4-2"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "核对并修改 FlexO GID 值",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "检查本端发送的 FlexO GID 值与接收的 FlexO GID 值是否一致；如果不是，修改 FlexO GID 值使两端一致。",
+    "- 查看接收 FlexO GID 值的操作入口：进入网元管理器，在「设备树」中选择单盘，在「操作树」中单击「高级」→「单盘状态」，打开「单盘状态」选项卡；选择「FlexO_Group 状态」选项卡，查看「接收 GroupId」。",
+    "- 设置发送 FlexO GID 值的操作入口：进入网元管理器，在「设备树」中选择网元，在「操作树」中单击「业务管理」→「FlexO Group」，打开「FlexO Group」选项卡，设置「GId」。"
+   ],
+   "criteria": [
+    "两端一致后告警消除 → 结束；仍存在 → 步骤 4-2。"
+   ],
+   "branches": [
+    {
+     "if": "两端一致后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 步骤3]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "GID 一致化后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 步骤3]`",
+  "handoff": [
+   "网元名/ID、告警机盘、本端发送/接收 GID 值",
+   "GID 修改前后记录、伴随告警"
+  ]
+ },
+ "verification": [
+  "【网管】FLEXO_GIDM 告警已消除。",
+  "【网管】本端发送 GID 与接收 GID 一致。",
+  "【网管】FlexO 业务恢复，持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 2,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

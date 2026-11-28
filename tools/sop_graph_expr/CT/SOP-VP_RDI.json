@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-VP_RDI",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "ce5db377a431d5d1",
+   "actions": [
+    "1. 进入，查看并检查上报VP层RDI告警的站点，确认产生**VP_RDI告警**的网元、机盘、Tunnel ID等信息，并根据定位至故障LSP。"
+   ]
+  },
+  "4-B": {
+   "hash": "03312f2e13a614a9",
+   "actions": [
+    "1. 参考 VP 层告警的处理步骤，对故障站点的 VP 层 LOC 告警进行清除，本端 VP 层 RDI 告警应随之消除。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-READ_ENVIRONMENT_TEMP_FAIL-读风扇温度传感器失效告警处理",
+ "generated_at": "2026-09-13 17:12:18",
+ "units": {
+  "4-A": {
+   "hash": "1554de75fa8f2b1d",
+   "actions": [
+    "【下站】在确定该告警单盘所监测的风扇后，**更换风扇**（传感器随风扇一体，备件与在用型号保持一致）。"
+   ]
+  }
+ }
+}

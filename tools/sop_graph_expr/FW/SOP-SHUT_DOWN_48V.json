@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-SHUT_DOWN_48V",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "6aa8126108d88eac",
+   "actions": [
+    "1. 通过查询当前告警信息，据此定位并确认产生该告警的机盘。"
+   ]
+  },
+  "4-B": {
+   "hash": "e4850a00df63d70d",
+   "actions": [
+    "1. 对该盘执行**上电**操作。"
+   ]
+  }
+ }
+}

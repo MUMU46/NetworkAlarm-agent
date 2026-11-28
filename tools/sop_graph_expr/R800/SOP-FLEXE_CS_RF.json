@@ -1,0 +1,31 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-FLEXE_CS_RF",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "5bba1ef339b34c27",
+   "actions": [
+    "1. 进入查看 FLEXE_CS_RF 告警，**确定**该告警机盘所在的网元、机盘和定位信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "9ea6634753d6e1f1",
+   "actions": [
+    "1. 检查客户侧发向光纤是否已插入；若未插入，请将其插入。"
+   ]
+  },
+  "4-C": {
+   "hash": "67e9aec820da70b8",
+   "actions": [
+    "1. 若该告警仍然存在，请检查远端客户端设备上是否存在 RLOS、OTRX_ABSENT、LINK_LOS 或 LINK_DOWN 告警。如存在上述告警，请参照相应的告警处理步骤将其清除。"
+   ]
+  },
+  "4-D": {
+   "hash": "7af5aa15d22abd08",
+   "actions": [
+    "1. 若告警依然存在，则执行**更换告警机盘**操作。"
+   ]
+  }
+ }
+}

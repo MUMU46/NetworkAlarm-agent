@@ -1,0 +1,222 @@
+{
+ "meta": {
+  "sop_id": "SOP-CONF_MISMATCH-参数配置不匹配告警处理",
+  "alarms": [
+   "CONF_MISMATCH"
+  ],
+  "title": "参数配置不匹配",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "6.50（源 PDF p174）",
+  "flow_pages": [
+   "单盘脱管/通信异常排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "通过网管查看告警，确定产生该告警的机盘。`[原文 步骤1]`",
+  "routing": [
+   [
+    "分支",
+    "判断",
+    "去向"
+   ],
+   [
+    "版本/配置不匹配",
+    "单盘软件版本或配置非本盘",
+    "→ 步骤 4-3（重新下载）"
+   ],
+   [
+    "版本/配置正常",
+    "盘程序运行异常",
+    "→ 步骤 4-1（插拔）/ 4-2（切换 CCU）"
+   ]
+  ],
+  "record": [
+   "记录告警机盘、当前软件版本与配置",
+   "记录伴随告警（[[CC_FAIL]]、[[COMFAIL]] 等）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "版本/配置不匹配 / 单盘软件版本或配置非本盘",
+    "to": "4-3"
+   },
+   {
+    "cond": "版本/配置正常 / 盘程序运行异常",
+    "to": "4-1"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "插拔告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "插拔告警机盘。"
+   ],
+   "criteria": [
+    "插拔后告警消除 → 结束；仍存在 → 步骤 4-2。"
+   ],
+   "branches": [
+    {
+     "if": "插拔后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "切换主备 CCU 机盘",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "切换主备 CCU 机盘（排除 CCU 侧故障）。"
+   ],
+   "criteria": [
+    "切换后告警消除 → 结束；仍存在 → 步骤 4-3。"
+   ],
+   "branches": [
+    {
+     "if": "切换后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-3"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-3",
+   "title": "核对软件版本与配置",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤4]",
+   "escalate": false,
+   "actions": [
+    "检查单盘软件版本和配置，如果与该单盘不匹配，重新下载软件版本和单盘配置。"
+   ],
+   "criteria": [
+    "重新下载后告警消除 → 结束；仍存在 → 步骤 4-4。"
+   ],
+   "branches": [
+    {
+     "if": "重新下载后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-4"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-4",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤5]",
+   "escalate": false,
+   "actions": [
+    "更换告警机盘。"
+   ],
+   "criteria": [
+    "更换后告警消除 → 结束；仍存在 → 步骤 4-5。"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-5"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-5",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 步骤6]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "处理链执行完毕后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 步骤6]`",
+  "handoff": [
+   "网元名/ID、告警机盘、当前软件版本与配置",
+   "插拔/CCU 切换/重新下载/换盘操作记录"
+  ]
+ },
+ "verification": [
+  "【网管】CONF_MISMATCH 告警已消除。",
+  "【网管】单盘软件版本与配置与本盘匹配。",
+  "【网管】单盘工作正常，持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录场景。",
+ "stats": {
+  "steps": 5,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 8,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

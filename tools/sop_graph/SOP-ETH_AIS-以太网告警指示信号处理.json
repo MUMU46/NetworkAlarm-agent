@@ -1,0 +1,193 @@
+{
+ "meta": {
+  "sop_id": "SOP-ETH_AIS-以太网告警指示信号处理",
+  "alarms": [
+   "ETH_AIS"
+  ],
+  "title": "以太网告警指示信号",
+  "severity": "次要",
+  "severity_raw": "次要",
+  "source": "6.48(源 PDF p192)",
+  "flow_pages": [
+   "ETH_AIS-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 ETH_AIS 告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "本端 CSF 伴随检查",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "检查本端是否存在 **CSF 等影响业务接收的告警**；若有，**先处理 CSF 告警**（CSF 已有流程页）。"
+   ],
+   "criteria": [
+    "CSF 处理后本告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "CSF 处理后本告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "对端设备检查",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "查看**对端设备是否正常工作，支路盘和业务配置是否正确**，清除对端设备故障。"
+   ],
+   "criteria": [
+    "对端处理后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "对端处理后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换本端机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "**更换本端站点告警机盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [],
+   "branches": [
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "更换对端机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 5]",
+   "escalate": false,
+   "actions": [
+    "**更换对端站点相关机盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [],
+   "branches": [
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换对端机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 6]`",
+  "handoff": [
+   "网元名/ID、本端/对端机盘槽位、CSF 处理记录",
+   "对端检查结果、两端换盘情况（备件型号）"
+  ]
+ },
+ "verification": [
+  "【网管】本端 ETH_AIS 已消除。",
+  "`[运维补充]` 对端连锁的 ETH_AIS（RDI 回告）一并确认消除。",
+  "【网管】以太网业务接收恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 4,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 10,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

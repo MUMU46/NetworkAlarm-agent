@@ -1,0 +1,282 @@
+{
+ "meta": {
+  "sop_id": "SOP-VPNFRR_BACKUP_FAULT-R800",
+  "alarms": [
+   "VPNFRR_BACKUP_FAULT"
+  ],
+  "title": "VPN FRR备用故障告警",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "4.269(源 PDF p382)",
+  "flow_pages": [
+   "R800-VPNFRR_BACKUP_FAULT-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看VPNFRR_BACKUP_FAULT告警，确认产生该告警的网元、机盘和定位信息。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看VPNFRR_BACKUP_FAULT告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看VPNFRR_BACKUP_FAULT告警，确认产生该告警的网元、机盘和定位信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "查询VPN FRR保护的备用路径信息",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 查询VPN FRR保护的备用路径信息。 1) 在业务管理“L3VPN业务”选项卡中，根据告警定位信息中的VPN名称等信息，筛选VPN FRR保护关联的L3VPN业务。 2) 单击该L3VPN业务条目，在下方的“路由信息”、“关联关系/属性”窗格中，查询承载业务的Tunnel、机盘、接口、FRR属性等信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查备用路径经过的机盘是否存在信号失效或信号劣化告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 检查备用路径经过的机盘是否存在信号失效或信号劣化告警，如RLOS、 LINK_LOS、VP_LOC、SD等。 是：清除告警机盘的RLOS、LINK_LOS、VP_LOC、SD等告警。若告警仍存在，➔步骤4。 否：➔步骤4。"
+   ],
+   "criteria": [
+    "备用路径经过的机盘是否存在信号失效或信号劣化告警"
+   ],
+   "branches": [
+    {
+     "if": "备用路径经过的机盘是否存在信号失效或信号劣化告警",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "存在上述告警",
+     "to": [],
+     "to_sop": [
+      "RLOS",
+      "LINK_LOS",
+      "VP_LOC",
+      "SD"
+     ]
+    },
+    {
+     "if": "处理后本告警已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "处理后本告警仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "无上述告警",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "检查备用路径光纤线路是否故障",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 检查备用路径光纤线路是否故障。 是：协调维护人员清除光纤线路故障。若告警仍存在，➔步骤5。 否：➔步骤5。"
+   ],
+   "criteria": [
+    "备用路径光纤线路是否故障"
+   ],
+   "branches": [
+    {
+     "if": "备用路径光纤线路是否故障",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "故障（协调维护人员清除光纤线路故障后仍存在）",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "检查备用路径经过的机盘和网元是否存在硬件故障",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤5]",
+   "escalate": false,
+   "actions": [
+    "1. 检查备用路径经过的机盘和网元是否存在硬件故障，如接口故障、机盘故障、 网元掉电等。 是：清除硬件故障。若告警仍存在，➔步骤6。 否：➔步骤6。"
+   ],
+   "criteria": [
+    "备用路径经过的机盘和网元是否存在硬件故障"
+   ],
+   "branches": [
+    {
+     "if": "备用路径经过的机盘和网元是否存在硬件故障",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "存在硬件故障（清除硬件故障后仍存在）",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 汇总信息，联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、VPNFRR_BACKUP_FAULT 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】VPNFRR_BACKUP_FAULT 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 5,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 19,
+  "appendix_lines": 7,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

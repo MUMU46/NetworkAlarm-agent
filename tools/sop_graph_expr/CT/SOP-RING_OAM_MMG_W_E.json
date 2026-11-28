@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-RING_OAM_MMG_W_E",
+ "generated_at": "2026-09-13 17:12:33",
+ "units": {
+  "4-A": {
+   "hash": "641bf5036b02277a",
+   "actions": [
+    "1. 进入，查看产生RING_OAM_MMG_W/E告警的**网元及环信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "e937e7d15a72234d",
+   "actions": [
+    "1. **检查本端MEG配置是否与对端一致**。若一致，➔步骤3；若不一致，根据工程规划，修改相应ICC或UMC信息，使本端MEG信息与对端保持一致；同时修改MEP ID，使本端MEP ID与对端保持一致。若告警仍存在，➔步骤3。"
+   ]
+  }
+ }
+}

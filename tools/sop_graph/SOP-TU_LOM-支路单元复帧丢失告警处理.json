@@ -1,0 +1,172 @@
+{
+ "meta": {
+  "sop_id": "SOP-TU_LOM-支路单元复帧丢失告警处理",
+  "alarms": [
+   "TU_LOM"
+  ],
+  "title": "支路单元复帧丢失",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.311(源 PDF p523)",
+  "flow_pages": [
+   "TU_LOM-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查交叉配置",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "检查**交叉配置是否正常**；如果不是，**按工程实际情况重新配置交叉数据**。",
+    "> `[运维补充]` 若伴随 RLOS/RS_LOF/MS_RDI（断纤/误码根因），先按对应告警处理。"
+   ],
+   "criteria": [
+    "配置重配后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "配置重配后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "拔插/更换主控盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "**拔插主控盘，等待几分钟**；如果告警仍存在，**更换主控盘**。"
+   ],
+   "criteria": [
+    "主控盘处理后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "主控盘处理后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "拔插/更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "**拔插告警机盘，等待几分钟**；如果告警仍存在，**更换告警机盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "更换后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换告警机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 5]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、155M 时隙使用情况",
+   "交叉配置重配记录、主控盘/机盘拔插与换件情况（备件型号）"
+  ]
+ },
+ "verification": [
+  "【网管】TU_LOM 告警已消除。",
+  "【网管】复帧同步恢复，业务正常。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 14,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PTP_TEST",
+ "generated_at": "2026-09-13 17:12:33",
+ "units": {
+  "4-A": {
+   "hash": "35a82ce0f8901498",
+   "actions": [
+    "1. 无需处理。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,13 @@
+Windows环境使用说明：
+1，修改llm_config.json目录中的大模型信息；
+2，修改start_server.bat中的PYTHONHOME路径；
+3，执行start_server.bat打开网页即可。
+
+Linux/MAC环境使用说明：
+1，修改llm_config.json目录中的大模型信息；
+2，cd到tools目录；
+3，执行python3 sop_web.py 启动服务
+4，执行python3 sop_web.py -stop 关闭服务
+
+SOP在告警性能知识库/06-告警处理流程SOP, Drawio文件在告警性能知识库/05-流程图。
+每次修改后，建议记录一下修改了哪些页面，同步发给我做合并即可。

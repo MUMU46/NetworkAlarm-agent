@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-V4_ARP_IPCONFLICT",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "ec99624e58a66c70",
+   "actions": [
+    "1. 进入查看 V4_ARP_IPCONFLICT 告警，**确认**产生该告警的网元、机盘和端口等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "9bb06f2e240a34a9",
+   "actions": [
+    "1. **修改**上报该告警的站点对应接口的ipv4地址。"
+   ]
+  }
+ }
+}

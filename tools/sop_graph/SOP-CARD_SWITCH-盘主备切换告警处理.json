@@ -1,0 +1,130 @@
+{
+ "meta": {
+  "sop_id": "SOP-CARD_SWITCH-盘主备切换告警处理",
+  "alarms": [
+   "CARD_SWITCH"
+  ],
+  "title": "盘主备切换",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "6.21(源 PDF p166)",
+  "flow_pages": [
+   "CARD_SWITCH-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 CARD_SWITCH 告警，确定产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "核查「主备倒换」控制命令",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】查看中央控制盘是否执行了「主备倒换」的控制命令。",
+    "2. 如果是，判断该操作是否属于**正常维护需要**；如果不属于正常维护需要，执行**「解除当前状态」**的控制命令。"
+   ],
+   "criteria": [
+    "解除后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "解除后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "复位面板「SW」按键",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【下站】检查中央控制盘面板上的「SW」按键是否按下，如果是，**使之复位**。"
+   ],
+   "criteria": [
+    "复位后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "复位后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "SW 按键复位后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 4]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、已执行「解除当前状态」/SW 复位操作与结果"
+  ]
+ },
+ "verification": [
+  "【网管】CARD_SWITCH 告警已消除。",
+  "`[运维补充]` 中央控制盘主备状态恢复正常。",
+  "【网管】告警消失且不复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

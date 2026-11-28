@@ -1,0 +1,132 @@
+{
+ "meta": {
+  "sop_id": "SOP-MCLK_FAIL_SCLK_FAIL-主备时钟失效告警处理",
+  "alarms": [
+   "MCLK_FAIL",
+   "SCLK_FAIL"
+  ],
+  "title": "主时钟失效 / 备用时钟失效",
+  "severity": "提示",
+  "severity_raw": "MCLK_FAIL 未标 / SCLK_FAIL 提示",
+  "source": "6.142(源 PDF p291) / 6.273(源 PDF p476)",
+  "flow_pages": [
+   "MCLK_FAIL/SCLK_FAIL-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】MCLK_FAIL：进入网管查看告警，确认产生该告警的**网元、单盘、线路号**，定位该告警。\n2. 【网管】SCLK_FAIL：通过网管系统查看告警，确定该告警机盘所在的**子框**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "重新插拔时钟盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 2(MCLK_FAIL「重新插拔、更换时钟盘等方式」)]",
+   "escalate": false,
+   "actions": [
+    "【下站】对告警对应的时钟盘**重新插拔**（确认插紧、槽位接触良好）。"
+   ],
+   "criteria": [
+    "插拔后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "插拔后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "更换时钟盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【下站】**更换时钟盘**（MCLK_FAIL：更换主用时钟盘；SCLK_FAIL：更换该子框的时钟盘）。备件与在用型号一致（对照表 6-5）。"
+   ],
+   "criteria": [
+    "更换后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换时钟盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 3]`",
+  "handoff": [
+   "网元名/ID、子框型号、时钟盘槽位、是否主备同现",
+   "插拔/换盘情况（备件型号、处理后现象）"
+  ]
+ },
+ "verification": [
+  "【网管】MCLK_FAIL / SCLK_FAIL 告警已消除。",
+  "`[运维补充]` 主备时钟告警一并确认消除（未同现时确认另一侧未新增）。",
+  "【网管】网管盘时钟信号恢复正常（主用/备用时钟状态）。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发，业务无中断。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 14,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

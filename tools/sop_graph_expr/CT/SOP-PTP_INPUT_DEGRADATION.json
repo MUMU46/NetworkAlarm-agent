@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PTP_INPUT_DEGRADATION",
+ "generated_at": "2026-09-13 17:12:33",
+ "units": {
+  "4-A": {
+   "hash": "a7f1b5d469dd41bb",
+   "actions": [
+    "1. 通过进入网管界面，查看 **PTP_INPUT_DEGRADATION** 告警信息，确认该告警所涉及的 **机盘、网元** 等相关信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "2e83f3d7c3a8894d",
+   "actions": [
+    "1. 检查MASTER节点，确认其已正常锁定上游时间源。完成上述操作后，若告警仍然存在，➔步骤3。"
+   ]
+  }
+ }
+}

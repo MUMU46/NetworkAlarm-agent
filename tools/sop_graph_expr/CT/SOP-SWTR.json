@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-SWTR",
+ "generated_at": "2026-09-13 17:12:42",
+ "units": {
+  "4-A": {
+   "hash": "d5adfbceb0a4126d",
+   "actions": [
+    "1. **无需处理**，等待恢复时间截止后，业务**返回主用路径**，告警即可**消除**。"
+   ]
+  }
+ }
+}

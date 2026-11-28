@@ -1,0 +1,88 @@
+{
+ "meta": {
+  "sop_id": "SOP-LASER_CUT-激光器硬关断告警处理",
+  "alarms": [
+   "LASER_CUT"
+  ],
+  "title": "激光器硬关断",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.93(源 PDF p247)",
+  "flow_pages": [
+   "LASER_CUT-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 LASER_CUT 告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查光纤并复位 CUT 按键",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 【下站】确保机盘的**光纤连接正确，光纤端面整洁**。",
+    "2. 【下站】按下告警盘面板上的**「CUT」按键，使之弹起**，告警消失。"
+   ],
+   "criteria": [
+    "按键弹起后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "按键弹起后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "CUT 按键弹起后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 3]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、光纤连接/端面检查与按键复位结果"
+  ]
+ },
+ "verification": [
+  "【网管】LASER_CUT 告警已消除。",
+  "【网管】放大盘激光器恢复发光，业务恢复正常。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 1,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 3,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

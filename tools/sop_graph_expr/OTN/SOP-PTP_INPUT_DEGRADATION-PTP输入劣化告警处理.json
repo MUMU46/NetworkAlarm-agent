@@ -1,0 +1,14 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PTP_INPUT_DEGRADATION-PTP输入劣化告警处理",
+ "generated_at": "2026-09-13 17:12:18",
+ "units": {
+  "4-A": {
+   "hash": "90b161fa3dc895f6",
+   "actions": [
+    "- **PTP_INPUT_DEGRADATION（PTP 接口版）**【网管】：检查 **Master 节点，确保其能够正常锁定外时钟或上游节点**（Master 侧锁定恢复后，其输出的 clockclass 会回升）。",
+    "- **PTP_1PPS_TOD_INPUT_DEGRADATION（1PPS+TOD 接口版）**【网管+下站】（高危）：**更换输入时间源**。"
+   ]
+  }
+ }
+}

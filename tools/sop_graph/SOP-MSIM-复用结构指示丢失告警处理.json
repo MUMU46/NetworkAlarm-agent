@@ -1,0 +1,114 @@
+{
+ "meta": {
+  "sop_id": "SOP-MSIM-复用结构指示丢失告警处理",
+  "alarms": [
+   "MSIM"
+  ],
+  "title": "复用结构指示丢失",
+  "severity": "主要",
+  "severity_raw": "主要",
+  "source": "6.151（源 PDF p302）",
+  "flow_pages": [
+   "误码/性能劣化排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "通过网管查看告警，确定产生该告警的单盘。`[原文 步骤1]`",
+  "routing": [
+   [
+    "分支",
+    "判断",
+    "去向"
+   ],
+   [
+    "机盘故障",
+    "单盘不支持该复用结构（故障场景）",
+    "→ 步骤 4-1（更换）"
+   ]
+  ],
+  "record": [
+   "记录告警单盘、承载业务与复用结构类型",
+   "记录伴随告警（业务中断类告警）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "机盘故障 / 单盘不支持该复用结构（故障场景）",
+    "to": "4-1"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "更换告警机盘。"
+   ],
+   "criteria": [
+    "更换后告警消除 → 结束；仍存在 → 步骤 4-2。"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[运维补充]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[运维补充]`",
+  "handoff": [
+   "网元名/ID、告警单盘、承载业务与复用结构类型",
+   "换盘记录"
+  ]
+ },
+ "verification": [
+  "【网管】MSIM 告警已消除。",
+  "【网管】该单盘业务恢复正常。",
+  "【网管】持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 2,
+  "appendix_lines": 12,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

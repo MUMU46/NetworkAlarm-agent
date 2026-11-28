@@ -1,0 +1,131 @@
+{
+ "meta": {
+  "sop_id": "SOP-REF_SWITCH-参考源切换告警处理",
+  "alarms": [
+   "REF_SWITCH"
+  ],
+  "title": "参考源切换",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "6.263(源 PDF p452)",
+  "flow_pages": [
+   "REF_SWITCH-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 REF_SWITCH 告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "查找并修复原时钟参考源",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【网管】**查找并修复原时钟参考源**，选择主备时钟源中**较稳定的时钟源**为当前时钟源。",
+    "> `[运维补充]` 若伴随 OOCR（锁定源频率超限），先按 [[SOP-OOCR-锁定源频率超限告警处理]] 处理外时钟源，再回切。"
+   ],
+   "criteria": [
+    "修复/回切后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "修复/回切后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【下站】**更换告警机盘**（机盘故障导致参考源切换场景；备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "更换后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换告警机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 4]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、切换前后参考源情况",
+   "修复/回切/换盘情况（备件型号、处理后现象）"
+  ]
+ },
+ "verification": [
+  "【网管】REF_SWITCH 告警已消除。",
+  "【网管】时钟参考源跟踪稳定（锁定状态正常）。",
+  "`[运维补充]` 无指针调整/误码类衍生告警，持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

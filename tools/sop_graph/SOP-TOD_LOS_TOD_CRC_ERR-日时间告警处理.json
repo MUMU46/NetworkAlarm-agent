@@ -1,0 +1,172 @@
+{
+ "meta": {
+  "sop_id": "SOP-TOD_LOS_TOD_CRC_ERR-日时间告警处理",
+  "alarms": [
+   "TOD_LOS",
+   "TOD_CRC_ERR"
+  ],
+  "title": "日时间丢失 / 日时间校验错误",
+  "severity": "主要",
+  "severity_raw": "两告警均为主要",
+  "source": "6.310(源 PDF p522) / 6.309(源 PDF p521)",
+  "flow_pages": [
+   "TOD_LOS/TOD_CRC_ERR-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看 TOD_LOS / TOD_CRC_ERR 告警，确定产生该告警的**机盘**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "时间服务器侧排查（按告警分流）",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "- **TOD_LOS**：检查并**保证时间服务器正常发送时间信号**（必要时维护或更换时间服务器，详见公共子流程 `公共-时间服务器检查`）。",
+    "- **TOD_CRC_ERR**：检查并**排除时间服务器 TOD 校验方式配置错误**。"
+   ],
+   "criteria": [
+    "处理后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "处理后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "维护或更换时间源信号线",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【下站】**维护或更换时间源信号线**（TOD_LOS：维护或更换；TOD_CRC_ERR：修理或更换）。"
+   ],
+   "criteria": [
+    "处理后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "处理后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "【下站】确认告警机盘故障，**更换该盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "更换后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换告警机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 5]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、时间服务器发送/校验配置检查结果、信号线与换盘情况（备件型号）"
+  ]
+ },
+ "verification": [
+  "【网管】TOD_LOS / TOD_CRC_ERR 告警已消除。",
+  "【网管】TOD 时间信息恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 14,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

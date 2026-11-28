@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-POWER_MODULE_INPUT_FAIL-机盘工作电源失效告警处理",
+ "generated_at": "2026-09-13 17:12:18",
+ "units": {
+  "4-A": {
+   "hash": "3d8e37b65a2ecc58",
+   "actions": [
+    "【下站】**直接更换告警机盘**，更换的备件须与在用型号一致（原文仅此一步）。"
+   ]
+  }
+ }
+}

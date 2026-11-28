@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-SYS_PORT_LOS",
+ "generated_at": "2026-09-13 17:12:42",
+ "units": {
+  "4-A": {
+   "hash": "3f5c61218f808ce6",
+   "actions": [
+    "1. 进入查看SYS_PORT_LOS告警，确认产生该告警的**网元、机盘及其槽位**。"
+   ]
+  },
+  "4-B": {
+   "hash": "490445db2ae67eaa",
+   "actions": [
+    "1. 检查出现**SYS_PORT_LOS**告警的机盘是否同时存在**FAIL**告警。若存在：先清除**FAIL**告警；待**FAIL**告警清除后，若**SYS_PORT_LOS**告警仍未消除，则➔**步骤 3**。若不存在：➔**步骤 3**。"
+   ]
+  }
+ }
+}

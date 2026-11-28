@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-CLOCK_STATUS_SWITCH",
+ "generated_at": "2026-09-13 17:12:24",
+ "units": {
+  "4-A": {
+   "hash": "8153b0b4d59d10f2",
+   "actions": [
+    "1. 确认**是否人为倒换时钟源**或者**更改配置**。"
+   ]
+  },
+  "4-B": {
+   "hash": "061b875c2a983c16",
+   "actions": [
+    "1. **检查**是否存在其他时钟告警。"
+   ]
+  }
+ }
+}

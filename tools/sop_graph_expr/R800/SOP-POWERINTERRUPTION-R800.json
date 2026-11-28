@@ -1,0 +1,25 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-POWERINTERRUPTION-R800",
+ "generated_at": "2026-09-13 17:12:56",
+ "units": {
+  "4-A": {
+   "hash": "6ae3dc4effce94d9",
+   "actions": [
+    "1. 进入查看 POWERINTERRUPTION 告警，**确认**产生该告警的网元、机盘及定位信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "eac60983f9575b34",
+   "actions": [
+    "1. **检查**告警设备的**外部供电电源电压**是否处于正常范围内；若不在正常范围内，则**调整外部供电电压**至符合要求。"
+   ]
+  },
+  "4-C": {
+   "hash": "bb6358bd30c74f64",
+   "actions": [
+    "1. 若告警仍持续存在，则更换产生该告警的设备。"
+   ]
+  }
+ }
+}

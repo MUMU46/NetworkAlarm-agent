@@ -1,0 +1,25 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PRIMARY_DOWN-主用失效",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "5497565671d96fdf",
+   "actions": [
+    "1. 通过网管系统查看PRIMARY_DOWN告警，查明上报该告警的网元、单盘等具体信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "29e8ef260bff26fd",
+   "actions": [
+    "1. **重新插拔**主用ACU盘。"
+   ]
+  },
+  "4-C": {
+   "hash": "6ca44b3c1b5d4e3c",
+   "actions": [
+    "1. 若告警仍未消除，则确认为主用ACU盘故障，并更换该盘。"
+   ]
+  }
+ }
+}

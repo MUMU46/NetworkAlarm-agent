@@ -1,0 +1,320 @@
+{
+ "meta": {
+  "sop_id": "SOP-CONTEXT_PACKET_LOS-CT",
+  "alarms": [
+   "CONTEXT_PACKET_LOS"
+  ],
+  "title": "本端链路包丢失告警",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "(源 PDF p125)",
+  "flow_pages": [
+   "CT-CONTEXT_PACKET_LOS-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看CONTEXT_PACKET_LOS告警，确认产生该告警的网元、机盘和定位信息。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看CONTEXT_PACKET_LOS告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看CONTEXT_PACKET_LOS告警，确认产生该告警的网元、机盘和定位信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "查看仿真盘配置",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 查看仿真盘配置，检查配置是否错误。 存在配置错误：修改配置。若告警仍存在，➔步骤3。 不存在配置错误：➔步骤3。 CES业务基本配置规范如下表所示。 设备类型配置规范 CiTRANS 660/680 u 设备类型部分STM-N仿真盘支持PTN和IPRAN两种配置模式，仿真盘的设备类型模式必需与设备一致。 注意：更改设备类型可能导致机盘重启或业务中断。 u CiTRANS 660/680 u CiTRANS 650/690 u 封装帧个数默认是4帧/包，本端和远端的封装帧数必须相同。 配置错误时，本端和远端都会出现 CONTEXT_MALFORMED_PKTS（链路收畸形包数）。 u 仿真类型仿真类型有结构化、非结构化两种。本端和远端的仿真类型必须相同，否则会引起丢包和畸形包。 u 时钟恢复方式支持自适应（ACR）和差分（DCR）的时钟恢复方式，默认为ACR模式。本端和远端的时钟恢复方式必须相同，配置错误时本端和远端都会出现 CONTEXT_MALFORMED_PKTS。"
+   ],
+   "criteria": [
+    "仿真盘配置，检查配置是否错误"
+   ],
+   "branches": [
+    {
+     "if": "仿真盘配置，检查配置是否错误",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "若告警仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "不存在配置错误",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查告警业务路径上的线路盘是否有丢包",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 检查告警业务路径上的线路盘是否有丢包。 是：清除告警业务路径上的线路盘丢包问题。若告警仍存在，➔步骤4。 否：➔步骤4。"
+   ],
+   "criteria": [
+    "告警业务路径上的线路盘是否有丢包"
+   ],
+   "branches": [
+    {
+     "if": "告警业务路径上的线路盘是否有丢包",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "有丢包（清除告警业务路径上的线路盘丢包问题后仍存在）",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "检查告警机盘的链路性能是否正常",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 检查告警机盘的链路性能是否正常。 是：CONTEXT_RX_PKTS（链路接收的包数）性能数与 CONTEXT_TX_PKTS（链路发送的包数）性能数相同，且无其他链路异常性能。➔步骤7。 否：性能中有下表中任何一个异常性能时，➔步骤5。 常见的仿真链路异常性能如下表所示。 性能分类性能代码性能全称仿真链路 CONTEXT_MISORDERDROP_ PKTS 链路丢乱序包数 CONTEXT_MALFORMED_PKTS 链路收畸形包数 CONTEXT_OVERRUN_PKTS 链路溢出包数 CONTEXT_UNDERRUN_PKTS 链路下插空包数 CONTEXT_LOSS_PKTS 链路收丢包数 CRC_ERR CRC校验错"
+   ],
+   "criteria": [
+    "告警机盘的链路性能是否正常"
+   ],
+   "branches": [
+    {
+     "if": "告警机盘的链路性能是否正常",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否：性能中有下表中任何一个异常性能时",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "检查告警网元的时钟状态是否锁定",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤5]",
+   "escalate": false,
+   "actions": [
+    "1. 检查告警网元的时钟状态是否锁定。 是：➔步骤6。 否：检查告警网元的时钟配置，确保时钟被锁定。若告警仍存在，➔步骤 6。"
+   ],
+   "criteria": [
+    "告警网元的时钟状态是否锁定"
+   ],
+   "branches": [
+    {
+     "if": "告警网元的时钟状态是否锁定",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "不锁定（检查告警网元的时钟配置，确保时钟被锁定后仍存在）",
+     "to": [
+      "4-F"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "是",
+     "to": [
+      "4-F"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-F",
+   "title": "当告警网元为CiTRANS 660/680时",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤6]",
+   "escalate": false,
+   "actions": [
+    "1. 当告警网元为CiTRANS 660/680时，右键单击告警机盘，在快捷菜单中选择 “状态监视”，查看仿真链路时钟状态和缓存。 时钟状态为Acquiring或Holdover：网络时钟异常，需同步网络时钟。操作后，若告警仍存在，➔步骤7。 时钟状态为Acquired：查看缓存状态是否正常。 缓存状态反映的是当前FIFO（缓存）中仿真包的个数，当时钟状态为 Acquired时，当前包数标准值为10±1。若当前包数过大或过小，则时钟发生漂移或抖动时，可能导致丢包，尝试重新开启本端或远端链路使能。操作后，若告警仍存在，➔步骤7。 在仿真盘状态监视界面查看时钟状态及缓存（FIFO）状态，如下图所示。 时钟状态时钟状态说明如下表所示。 状态"
+   ],
+   "criteria": [
+    "该步执行后回检告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后回检告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "非「告警网元为CiTRANS 660/680」场景",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 联系**烽火通信售后维护工程师**。 `[运维补充]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、CONTEXT_PACKET_LOS 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】CONTEXT_PACKET_LOS 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 6,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 22,
+  "appendix_lines": 7,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

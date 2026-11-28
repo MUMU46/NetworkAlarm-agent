@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-MTN_CV_ERR",
+ "generated_at": "2026-09-13 17:12:31",
+ "units": {
+  "4-A": {
+   "hash": "4f05a4aedd963816",
+   "actions": [
+    "1. 进入，查看 **MTN_CV_ERR** 告警，以确定产生该告警的 **网元**、**机盘** 及相关 **定位信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "c3fe7502219d680d",
+   "actions": [
+    "1. 检查源网元与宿网元对应的 SAPI、DAPI 配置是否一致；若不一致，请将其修改为一致。配置规则如下： u 源网元的“CV SAPI”应与宿网元的“CV DAPI”保持一致； u 源网元的“CV DAPI”应与宿网元的“CV SAPI”保持一致。"
+   ]
+  }
+ }
+}

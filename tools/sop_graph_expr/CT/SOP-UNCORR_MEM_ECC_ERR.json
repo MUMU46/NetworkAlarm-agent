@@ -1,0 +1,25 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-UNCORR_MEM_ECC_ERR",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "4ddcb2c7ece8a3e7",
+   "actions": [
+    "1. 进入网管查看UNCORR_MEM_ECC_ERR告警，**确认**产生告警的**网元、机盘等信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "36fcaca1d8d10e22",
+   "actions": [
+    "1. 将产生告警的机盘重新插拔一次。若该告警仍然存在，➔步骤3。"
+   ]
+  },
+  "4-C": {
+   "hash": "45729a69fe81bf01",
+   "actions": [
+    "1. **更换告警机盘**。更换后若告警**仍存在**，➔**步骤4**。"
+   ]
+  }
+ }
+}

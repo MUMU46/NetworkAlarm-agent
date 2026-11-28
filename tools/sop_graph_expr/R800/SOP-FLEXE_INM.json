@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-FLEXE_INM",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "104630a242bdac7e",
+   "actions": [
+    "1. 进入查看 FLEXE_INM 告警，**确定该告警机盘所在的网元、机盘和定位信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "dec4333e02531ecd",
+   "actions": [
+    "1. 在网管上分别检查本端和对端网元对接的**FlexE物理接口**的“phy索引”及未装载instance数量，确认与对端是否**一致**。若不一致，请修改**phy索引值**或未装载instance数量，使两端保持**一致**。 以下图为例，本端FlexE Group组1指定成员接口**flexe-50g 0/1/0/4**的“phy索引”为1，那么与flexe-50g 0/1/0/4对接的对端网元的FlexE物理接口的“phy索引”也应设置为1。"
+   ]
+  }
+ }
+}

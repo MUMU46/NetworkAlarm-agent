@@ -1,0 +1,130 @@
+{
+ "meta": {
+  "sop_id": "SOP-PTP_GM_CLOCK_SWITCH-GM时钟切换告警处理",
+  "alarms": [
+   "PTP_GM_CLOCK_SWITCH"
+  ],
+  "title": "GM 时钟切换",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "6.245(源 PDF p436)",
+  "flow_pages": [
+   "PTP_GM_CLOCK_SWITCH-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 PTP_GM_CLOCK_SWITCH 告警，确认产生该告警的**网元、机盘和端口信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "查看端口网线/光纤连接",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【网管+下站】查看该端口的**网线/光纤是否连接松动或故障**，对应处理（紧固/更换）。"
+   ],
+   "criteria": [
+    "连接处理后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "连接处理后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "【下站】**更换告警机盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "更换后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换告警机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 5]`",
+  "handoff": [
+   "网元名/ID、告警机盘与端口信息、GM 规划核查结论",
+   "网线/光纤处理与换盘情况（备件型号、处理后现象）"
+  ]
+ },
+ "verification": [
+  "【网管】PTP_GM_CLOCK_SWITCH 告警已消除（规划改变场景待倒换稳定后自动消除）。",
+  "【网管】GM 跟踪源稳定，时钟域无反复倒换。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

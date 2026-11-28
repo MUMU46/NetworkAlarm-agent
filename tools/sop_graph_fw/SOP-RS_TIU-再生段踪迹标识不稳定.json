@@ -1,0 +1,190 @@
+{
+ "meta": {
+  "sop_id": "SOP-RS_TIU-再生段踪迹标识不稳定",
+  "alarms": [
+   "RS_TIU"
+  ],
+  "title": "再生段踪迹标识不稳定",
+  "severity": "主要",
+  "severity_raw": "主要",
+  "source": "3.156(源 PDF p238)",
+  "flow_pages": [
+   "FW-RS_TIU-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看RS_TIU告警，确认产生告警的网元、线路等信息。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看RS_TIU告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看RS_TIU告警，确认产生告警的网元、线路等信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "在单盘性能中查看是否有B1误码",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 在单盘性能中查看是否有B1误码。有B1误码，参照RS_BBE_LIMIT的处理方法排除B1误码；无B1误码，➔步骤3。"
+   ],
+   "criteria": [
+    "在单盘性能中查看是否有B1误码"
+   ],
+   "branches": [
+    {
+     "if": "在单盘性能中查看是否有B1误码",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已按操作内容执行",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "按RS_BBE_LIMIT处理",
+     "to": [],
+     "to_sop": [
+      "RS_BBE_LIMIT"
+     ]
+    },
+    {
+     "if": "处理后本告警已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "处理后本告警仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "告警光接口用光纤自环（光纤自环时，可根据需要使用光衰减器，保）…",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 告警光接口用光纤自环（光纤自环时，可根据需要使用光衰减器，保证接收光功率在正常范围内），查看是否有RS_TIU告警。 4 RS_TIU若告警仍存在，更换本站故障光盘。更换光盘后，RS_TIU若告警仍存在，➔步骤4。 无RS_TIU告警，请检查对端站是否能正常发送J0。排除对端故障后若告警仍存在，➔步骤4。"
+   ],
+   "criteria": [
+    "环回/自环后按操作内容原文判定（是/否两向的后续处置见操作内容原文）"
+   ],
+   "branches": [
+    {
+     "if": "环回/自环后按操作内容原文判定（是/否两向的后续处置见操作内容原文）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "更换光盘后，RS_TIU若告警仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "环回后告警消失（本端自洽）",
+     "action": "解除环回并按操作内容原文继续定位/排查，完成后回检 `[运维补充]`",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 若告警仍存在，联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、单盘/槽位、线路号、RS_TIU 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】RS_TIU 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 12,
+  "appendix_lines": 7,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

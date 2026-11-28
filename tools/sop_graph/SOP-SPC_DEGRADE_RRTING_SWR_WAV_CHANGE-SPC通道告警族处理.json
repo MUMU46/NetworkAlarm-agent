@@ -1,0 +1,256 @@
+{
+ "meta": {
+  "sop_id": "SOP-SPC_DEGRADE_RRTING_SWR_WAV_CHANGE-SPC通道告警族处理",
+  "alarms": [
+   "SPC_DEGRADE",
+   "SPC_RRTING",
+   "SPC_SWR",
+   "SPC_WAV_CHANGE"
+  ],
+  "title": "SPC 通道告警族（通道降级 / 重路由 / 通道倒换 / 通道变波）",
+  "severity": "次要",
+  "severity_raw": "SPC_RRTING 次要；其余提示",
+  "source": "6.287~6.290（源 PDF p493~495）",
+  "flow_pages": []
+ },
+ "entry": {
+  "confirm": "进入网管查看对应告警，确认产生该告警的网元、机盘和定位信息（SPC 通道）。`[原文 步骤1]`",
+  "routing": [
+   [
+    "告警",
+    "分叉",
+    "判断",
+    "去向"
+   ],
+   [
+    "SPC_DEGRADE",
+    "主备路径",
+    "主备同路径/共节点",
+    "→ 步骤 4-1"
+   ],
+   [
+    "SPC_DEGRADE",
+    "备用路径",
+    "备用路径不可用",
+    "→ 步骤 4-2"
+   ],
+   [
+    "SPC_RRTING",
+    "倒换结果",
+    "重路由倒换成功（告警消失）",
+    "→ 无需处理"
+   ],
+   [
+    "SPC_RRTING",
+    "倒换结果",
+    "重路由倒换失败",
+    "→ 步骤 4-3"
+   ],
+   [
+    "SPC_SWR / SPC_WAV_CHANGE",
+    "通道状态",
+    "故障已恢复",
+    "→ 步骤 4-4（返回原始通道）"
+   ]
+  ],
+  "record": [
+   "记录 SPC 通道、主备路径（及波长）、重路由业务",
+   "记录伴随告警（线路/OTU 类告警）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "SPC_DEGRADE / 主备路径 / 主备同路径/共节点",
+    "to": "4-1"
+   },
+   {
+    "cond": "SPC_DEGRADE / 备用路径 / 备用路径不可用",
+    "to": "4-2"
+   },
+   {
+    "cond": "SPC_RRTING / 倒换结果 / 重路由倒换成功（告警消失）",
+    "to": "END_NOP"
+   },
+   {
+    "cond": "SPC_RRTING / 倒换结果 / 重路由倒换失败",
+    "to": "4-3"
+   },
+   {
+    "cond": "SPC_SWR / SPC_WAV_CHANGE / 通道状态 / 故障已恢复",
+    "to": "4-4"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "SPC_DEGRADE——恢复主用路径",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 步骤1]",
+   "escalate": false,
+   "actions": [
+    "将业务恢复到主用路径、或持续执行倒换指令，直到主/备路径不重合或不存在重合节点。"
+   ],
+   "criteria": [
+    "路径分离后告警消除 → 结束；仍存在 → 步骤 4-2。"
+   ],
+   "branches": [
+    {
+     "if": "路径分离后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "SPC_DEGRADE——排查备用路径故障",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "排查备用路径故障，确保备用路径连接正常，且不存在主/备同路径和主/备共节点的情况。"
+   ],
+   "criteria": [
+    "备用路径恢复正常后告警消除 → 结束；仍存在 → 步骤 4-5。"
+   ],
+   "branches": [
+    {
+     "if": "备用路径恢复正常后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-5"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-3",
+   "title": "SPC_RRTING——重路由失败排查",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "排查线路或 OTU 故障，待故障恢复后，将重路由业务切换到原始路径。"
+   ],
+   "criteria": [
+    "故障恢复、业务切回原始路径后告警消除 → 结束；仍存在 → 步骤 4-5。"
+   ],
+   "branches": [
+    {
+     "if": "故障恢复、业务切回原始路径后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-5"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-4",
+   "title": "SPC_SWR/WAV_CHANGE——返回原始 SPC 通道",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 步骤1]",
+   "escalate": false,
+   "actions": [
+    "恢复原始 SPC 通道之后，将业务返回至原始 SPC 通道（SPC_WAV_CHANGE 附加：继续执行倒换操作，确认倒换通道的波长与原始通道的波长一致）。"
+   ],
+   "criteria": [
+    "业务返回原始通道后告警消除 → 结束；仍存在 → 步骤 4-5。"
+   ],
+   "branches": [
+    {
+     "if": "业务返回原始通道后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-5"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-5",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 末步]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "处理链执行完毕后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 末步]`",
+  "handoff": [
+   "网元名/ID、SPC 通道、主备路径（及波长）、重路由业务",
+   "倒换/恢复操作记录、线路/OTU 故障排查记录"
+  ]
+ },
+ "verification": [
+  "【网管】对应 SPC 告警已消除。",
+  "【网管】SPC 通道状态正常（主备路径分离/业务在原始通道）。",
+  "【网管】业务正常，持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录场景；线路维度由 SPC_RRTING 的线路排查承接。",
+ "stats": {
+  "steps": 5,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 8,
+  "appendix_lines": 19,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

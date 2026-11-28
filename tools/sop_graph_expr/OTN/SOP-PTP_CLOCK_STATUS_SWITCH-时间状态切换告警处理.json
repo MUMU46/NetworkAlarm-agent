@@ -1,0 +1,14 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PTP_CLOCK_STATUS_SWITCH-时间状态切换告警处理",
+ "generated_at": "2026-09-13 17:12:18",
+ "units": {
+  "4-A": {
+   "hash": "19307dd12db510d0",
+   "actions": [
+    "【网管】检查**线路时钟配置**，**确认线路上不存在不固定时延**。",
+    "> `[运维补充]` 若同时出现 PTP_LOS / PTP_1PPS_TOD_INPUT_LOS 等输入丢失类告警，应先依据相应 SOP 恢复输入源。"
+   ]
+  }
+ }
+}

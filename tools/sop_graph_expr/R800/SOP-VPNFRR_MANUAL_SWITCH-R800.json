@@ -1,0 +1,25 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-VPNFRR_MANUAL_SWITCH-R800",
+ "generated_at": "2026-09-13 17:13:03",
+ "units": {
+  "4-A": {
+   "hash": "2d19f7e89964cb4e",
+   "actions": [
+    "1. 进入网管查看 VPNFRR_MANUAL_SWITCH 告警，确认上报该告警的网元、机盘及定位信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "065253b20d7224bc",
+   "actions": [
+    "1. 在窗口中，单击菜单栏“业务管理”＞“L3VPN业务”，依据告警定位信息中的 **VPN名称** 等信息，筛选出与 VPN FRR 保护相关联的 **L3VPN**。"
+   ]
+  },
+  "4-C": {
+   "hash": "b9c1ecb34ebde1ce",
+   "actions": [
+    "1. 确认对告警业务下发的人工倒换命令是否为测试需要。如果是，则无需处理该告警；如果不是，请右键单击告警业务，选择“VPN FRR保护倒换”＞“清除倒换”。若告警仍存在，➔步骤4。"
+   ]
+  }
+ }
+}

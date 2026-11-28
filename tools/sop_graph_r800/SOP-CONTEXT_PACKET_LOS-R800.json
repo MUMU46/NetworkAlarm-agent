@@ -1,0 +1,375 @@
+{
+ "meta": {
+  "sop_id": "SOP-CONTEXT_PACKET_LOS-R800",
+  "alarms": [
+   "CONTEXT_PACKET_LOS"
+  ],
+  "title": "本端链路包丢失告警",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "4.31(源 PDF p86)",
+  "flow_pages": [
+   "R800-CONTEXT_PACKET_LOS-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看CONTEXT_PACKET_LOS告警，确认产生该告警的网元、机盘和定位信息。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看CONTEXT_PACKET_LOS告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看CONTEXT_PACKET_LOS告警，确认产生该告警的网元、机盘和定位信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "查看仿真盘配置",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 查看仿真盘配置，检查配置是否错误。 存在配置错误：修改配置。若告警仍存在，➔步骤3。 不存在配置错误：➔步骤3。"
+   ],
+   "criteria": [
+    "仿真盘配置，检查配置是否错误"
+   ],
+   "branches": [
+    {
+     "if": "仿真盘配置，检查配置是否错误",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "若告警仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "不存在配置错误",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查告警业务路径上的线路盘是否有丢包",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 检查告警业务路径上的线路盘是否有丢包。 是：清除告警业务路径上的线路盘丢包问题。若告警仍存在，➔步骤4。 否：➔步骤4。"
+   ],
+   "criteria": [
+    "告警业务路径上的线路盘是否有丢包"
+   ],
+   "branches": [
+    {
+     "if": "告警业务路径上的线路盘是否有丢包",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "有丢包（清除告警业务路径上的线路盘丢包问题后仍存在）",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "检查告警机盘的链路性能是否正常",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 检查告警机盘的链路性能是否正常。 是：CONTEXT_RX_PKTS（链路接收的包数）性能数与 CONTEXT_TX_PKTS（链路发送的包数）性能数相同，且无其他链路异常性能。➔步骤7。 否：性能中有下表中任何一个异常性能时，➔步骤5。 常见的仿真链路异常性能如下表所示。 性能分类性能代码性能全称仿真链路 CONTEXT_MISORDERDROP_ PKTS 链路丢乱序包数性能分类性能代码性能全称 CONTEXT_MALFORMED_PKTS 链路收畸形包数 CONTEXT_OVERRUN_PKTS 链路溢出包数 CONTEXT_UNDERRUN_PKTS 链路下插空包数 CONTEXT_LOSS_PKTS 链路收丢包数 CRC_ERR CRC校验错"
+   ],
+   "criteria": [
+    "告警机盘的链路性能是否正常"
+   ],
+   "branches": [
+    {
+     "if": "告警机盘的链路性能是否正常",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "是",
+     "to": [
+      "4-G"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "否：性能中有下表中任何一个异常性能时",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "检查告警网元的时钟状态是否锁定",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤5]",
+   "escalate": false,
+   "actions": [
+    "1. 检查告警网元的时钟状态是否锁定。 是：➔步骤6。 否：检查告警网元的时钟配置，确保时钟被锁定。若告警仍存在，➔步骤 6。"
+   ],
+   "criteria": [
+    "告警网元的时钟状态是否锁定"
+   ],
+   "branches": [
+    {
+     "if": "告警网元的时钟状态是否锁定",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "不锁定（检查告警网元的时钟配置，确保时钟被锁定后仍存在）",
+     "to": [
+      "4-F"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "是",
+     "to": [
+      "4-F"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-F",
+   "title": "当告警机盘支持状态监视时",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤6]",
+   "escalate": false,
+   "actions": [
+    "1. （可选）当告警机盘支持状态监视时，右键单击告警机盘，在快捷菜单中选择 “状态监视”，查看仿真链路时钟状态和缓存。 时钟状态为Acquiring或Holdover：网络时钟异常，需同步网络时钟。操作后，若告警仍存在，➔步骤7。 时钟状态为Acquired：查看缓存状态是否正常。 缓存状态反映的是当前FIFO（缓存）中仿真包的个数，当时钟状态为 Acquired时，当前包数标准值为10±1。如果当前包数过大或过小，则时钟发生漂移或抖动时，可能导致丢包，尝试重新开启本端或远端链路使能。 操作后，若告警仍存在，➔步骤7。 在仿真盘状态监视界面查看时钟状态及缓存（FIFO）状态，如下图所示。 时钟状态时钟状态说明如下表所示。 状态"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "非「告警机盘支持状态监视」场景",
+     "to": [
+      "4-G"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "操作后，若告警仍存在",
+     "to": [
+      "4-G"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "时钟状态为Acquiring或Holdover（网络时钟异常后仍存在）",
+     "to": [
+      "4-G"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "时钟状态为Acquired（查看缓存状态是否正常后仍存在）",
+     "to": [
+      "4-G"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-G",
+   "title": "环回告警接口",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤7]",
+   "escalate": false,
+   "actions": [
+    "1. 环回告警接口，观察告警是否消失。 当告警机盘为光接口盘时，用尾纤环回告警接口；当告警机盘为电接口盘时， 在DDF架环回告警的E1接口。 是：协调维护人员排除客户侧设备故障。若告警仍存在，➔步骤8。 否：告警机盘故障。拔插、更换告警机盘，若告警仍存在，➔步骤8。 提示： 用尾纤环回光接口时，环回接口上其他CES业务会中断（如有其他CES业务）。"
+   ],
+   "criteria": [
+    "环回后本端告警是否消失（是/否两向的后续处置见操作内容原文）"
+   ],
+   "branches": [
+    {
+     "if": "环回后本端告警是否消失（是/否两向的后续处置见操作内容原文）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "拔插、更换告警机盘，若告警仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "环回后告警消失（本端自洽）",
+     "action": "解除环回并按操作内容原文继续定位/排查，完成后回检 `[运维补充]`",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 汇总信息，联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、机盘/槽位、线路号、CONTEXT_PACKET_LOS 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】CONTEXT_PACKET_LOS 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 7,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 27,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "meta": {
+  "sop_id": "SOP-MODULE_PROTECT-模块保护告警处理",
+  "alarms": [
+   "MODULE_PROTECT"
+  ],
+  "title": "模块保护",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.148(源 PDF p297)",
+  "flow_pages": [
+   "MODULE_PROTECT-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查整框散热与模块温度",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管+下站】检查**整框散热是否正常**，检查**告警机盘的模块温度**是否正常。",
+    "2. 若散热异常，**处理散热异常问题**。"
+   ],
+   "criteria": [
+    "散热处理后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "散热处理后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "5min 后执行「端口复位」",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】确认机盘是否支持「端口复位」控制命令。",
+    "2. 是：待 **5min 后**，如果告警仍存在，执行**「端口复位」**命令。`[原文]` 操作入口：进入网元管理器，「设备树」选择相应机盘，「操作树」选择「高级」→「控制命令」，打开「控制命令」选项卡，单击「端口复位」设置「端口」。",
+    "3. 否：进入第 7 节升级兜底。`[原文 4]`"
+   ],
+   "criteria": [
+    "端口复位后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "端口复位后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "端口复位后（或机盘不支持端口复位）告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 4]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、模块温度、散热检查与端口复位执行情况"
+  ]
+ },
+ "verification": [
+  "【网管】MODULE_PROTECT 告警已消除。",
+  "【网管】业务恢复。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

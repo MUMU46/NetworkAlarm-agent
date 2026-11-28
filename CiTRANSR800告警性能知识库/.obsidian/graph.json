@@ -1,0 +1,34 @@
+{
+  "colorGroups": [
+    {
+      "query": "path:02-\u544a\u8b66\u5904\u7406/",
+      "color": {
+        "a": 1,
+        "rgb": 16667811
+      }
+    },
+    {
+      "query": "path:03-\u6027\u80fd\u5904\u7406/",
+      "color": {
+        "a": 1,
+        "rgb": 14725458
+      }
+    },
+    {
+      "query": "path:00-\u6982\u8ff0/",
+      "color": {
+        "a": 1,
+        "rgb": 8997898
+      }
+    },
+    {
+      "query": "path:04-\u9644\u5f55/",
+      "color": {
+        "a": 1,
+        "rgb": 12503269
+      }
+    }
+  ],
+  "showAttachments": false,
+  "showOrphans": true
+}

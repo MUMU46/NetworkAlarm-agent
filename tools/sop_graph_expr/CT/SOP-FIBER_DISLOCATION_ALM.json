@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-FIBER_DISLOCATION_ALM",
+ "generated_at": "2026-09-13 17:12:24",
+ "units": {
+  "4-A": {
+   "hash": "e19a7c1541b884f8",
+   "actions": [
+    "1. **进入网管**，查看产生 **FIBER_DISLOCATION_ALM** 告警所在的**网元、端口**等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "057a0f8378c752a6",
+   "actions": [
+    "1. 按正确方式调整光纤连纤，并重新做好相应标记。"
+   ]
+  }
+ }
+}

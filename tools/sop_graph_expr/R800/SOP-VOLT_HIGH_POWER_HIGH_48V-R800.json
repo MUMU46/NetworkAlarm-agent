@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-VOLT_HIGH_POWER_HIGH_48V-R800",
+ "generated_at": "2026-09-13 17:13:00",
+ "units": {
+  "4-A": {
+   "hash": "9e7a168a94a16a9d",
+   "actions": [
+    "1. 进入网管查看 VOLT_HIGH/POWER_HIGH_48V 告警，**确定该告警机盘所在的网元、机盘和定位信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "4c3ce6894a077a7b",
+   "actions": [
+    "1. 若告警仍然存在，检查外部供电电源的电压是否过高；若过高，则调整外部供电电压，使其符合要求。"
+   ]
+  }
+ }
+}

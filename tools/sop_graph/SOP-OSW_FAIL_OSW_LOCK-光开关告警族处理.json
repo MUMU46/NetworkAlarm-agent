@@ -1,0 +1,204 @@
+{
+ "meta": {
+  "sop_id": "SOP-OSW_FAIL_OSW_LOCK-光开关告警族处理",
+  "alarms": [
+   "OSW_FAIL",
+   "OSW_LOCK"
+  ],
+  "title": "光开关告警族（光开关切换失效 / 光开关死锁）",
+  "severity": "紧急",
+  "severity_raw": "OSW_LOCK 紧急；OSW_FAIL 次要",
+  "source": "6.191 / 6.192（源 PDF p368 / p369）",
+  "flow_pages": [
+   "保护倒换异常排查-总入口",
+   "光路中断排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "通过网管查看告警，确定产生该告警的机盘。`[原文 步骤1]`",
+  "routing": [
+   [
+    "告警",
+    "分叉",
+    "判断",
+    "去向"
+   ],
+   [
+    "OSW_FAIL",
+    "盘状态",
+    "机盘故障（光开关工作不正常）",
+    "→ 步骤 4-1（插拔/换盘）"
+   ],
+   [
+    "OSW_LOCK",
+    "主备通道",
+    "主备通道线路存在故障告警",
+    "→ 步骤 4-2（线路定位排除）"
+   ],
+   [
+    "OSW_LOCK",
+    "主备通道",
+    "线路正常/处理后仍存在",
+    "→ 步骤 4-3（OTU 类机盘核查）"
+   ]
+  ],
+  "record": [
+   "记录告警机盘、保护组主备通道",
+   "记录伴随告警（主备通道触发倒换的告警清单）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "OSW_FAIL / 盘状态 / 机盘故障（光开关工作不正常）",
+    "to": "4-1"
+   },
+   {
+    "cond": "OSW_LOCK / 主备通道 / 主备通道线路存在故障告警",
+    "to": "4-2"
+   },
+   {
+    "cond": "OSW_LOCK / 主备通道 / 线路正常/处理后仍存在",
+    "to": "4-3"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "OSW_FAIL——插拔/更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤2-3]",
+   "escalate": false,
+   "actions": [
+    "插拔告警机盘；如告警仍存在，确认告警机盘故障，更换该盘。"
+   ],
+   "criteria": [
+    "处理后告警消除 → 结束；仍存在 → 步骤 4-4。"
+   ],
+   "branches": [
+    {
+     "if": "处理后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-4"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "OSW_LOCK——主备通道线路故障排查",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "查看告警机盘形成保护的主备通道的线路是否故障；如果有故障，定位告警并排除线路故障。"
+   ],
+   "criteria": [
+    "线路故障排除后告警消除 → 结束；仍存在 → 步骤 4-3。"
+   ],
+   "branches": [
+    {
+     "if": "线路故障排除后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-3"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-3",
+   "title": "OSW_LOCK——OTU 类机盘核查",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤3-4]",
+   "escalate": false,
+   "actions": [
+    "检查本站 OTU 类机盘是否有告警产生，更换告警机盘；仍存在时检查对端站点相应的 OTU 类机盘是否有告警产生，更换告警机盘。"
+   ],
+   "criteria": [
+    "更换后告警消除 → 结束；仍存在 → 步骤 4-4。"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-4"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-4",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 末步]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "处理链执行完毕后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 末步]`",
+  "handoff": [
+   "网元名/ID、告警机盘（OCP 盘）、保护组主备通道",
+   "主备通道告警清单、插拔/换盘记录"
+  ]
+ },
+ "verification": [
+  "【网管】对应光开关告警已消除。",
+  "【网管】光开关可正常倒换（保护组恢复自动倒换能力）。",
+  "【网管】主备通道无触发倒换的告警，持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录场景；线路维度由步骤 4-2 承接。",
+ "stats": {
+  "steps": 4,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 17,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

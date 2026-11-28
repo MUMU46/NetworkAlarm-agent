@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-BKIP_ERR-备用IP地址非法",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "46d58707ae9d9bda",
+   "actions": [
+    "1. 按照组网规划文档调整IP地址，并重新下载管理配置。"
+   ]
+  }
+ }
+}

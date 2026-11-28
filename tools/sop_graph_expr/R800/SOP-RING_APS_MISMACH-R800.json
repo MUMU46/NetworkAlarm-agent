@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-RING_APS_MISMACH-R800",
+ "generated_at": "2026-09-13 17:12:56",
+ "units": {
+  "4-A": {
+   "hash": "ea61acb409a63bf9",
+   "actions": [
+    "1. 通过环上所有节点， 下发清除倒换控制的命令。"
+   ]
+  }
+ }
+}

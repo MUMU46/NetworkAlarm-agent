@@ -1,0 +1,287 @@
+{
+ "meta": {
+  "sop_id": "SOP-OSC中断类告警处理",
+  "alarms": [
+   "OSC_LOF",
+   "OSC_AIS",
+   "OSC_OOF"
+  ],
+  "title": "光监控信道中断类告警（收帧丢失 / 收上游告警指示 / 帧失步）",
+  "severity": "未标注",
+  "severity_raw": "",
+  "source": "6.178（p348）/ 6.176（p344）/ 6.179",
+  "flow_pages": [
+   "OSC 中断类告警-主流程",
+   "单盘脱管/通信异常排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管查看告警，确定产生告警的**机盘和端口**。\n2. 确认告警变体：OSC_LOF（帧丢失）/ OSC_OOF（帧失步）/ OSC_AIS（上游告警指示）。",
+  "routing": [
+   [
+    "告警",
+    "特殊分支",
+    "去向"
+   ],
+   [
+    "**OSC_AIS**",
+    "先检查**上游站点**相应机盘是否有光监控信道告警（OSC_LOF/LOF），处理上游告警",
+    "→ **步骤 4-A**（仅 OSC_AIS：处理上游告警后回检；仍存在 → 步骤 4-B）"
+   ],
+   [
+    "**OSC_LOF / OSC_OOF**",
+    "无上游特殊分支",
+    "→ **步骤 4-B**"
+   ]
+  ],
+  "record": [],
+  "routing_opts": [
+   {
+    "cond": "OSC_AIS / 先检查上游站点相应机盘是否有光监控信道告警（OSC_LOF/LOF），处理上游告警",
+    "to": "4-A"
+   },
+   {
+    "cond": "OSC_LOF / OSC_OOF / 无上游特殊分支",
+    "to": "4-B"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "（仅 OSC_AIS）：检查并处理上游站点告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 6.176 步骤2]",
+   "escalate": false,
+   "actions": [
+    "检查上游站点的相应机盘是否有光监控信道相关告警（OSC_LOS/LOF），**处理上游的告警**。"
+   ],
+   "criteria": [
+    "上游处理后本端告警是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "上游处理后本端告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "环回本端 OSC 盘收发光口",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 6.178 步骤2]",
+   "escalate": false,
+   "actions": [
+    "**环回告警 OSC 盘收发光口（注意增加合适的衰减器）**。"
+   ],
+   "criteria": [
+    "环回后告警是否消失。"
+   ],
+   "branches": [
+    {
+     "if": "环回后告警是否消失",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "告警未消失",
+     "action": "该 **OSC 盘故障**，更换 OSC 盘（高危）→ 回检",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    },
+    {
+     "if": "告警消失",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查 OSC 盘与 OSCAD 盘间跳线/衰减器",
+   "position": [
+    "下站"
+   ],
+   "risk": false,
+   "source": "[原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 检查 OSC 盘与 OSCAD 盘间的**光纤跳线是否劣化、弯折**，或 OSC/EOSC 盘与 OSCAD 盘间的**衰减器是否配置过大**。",
+    "2. 发现问题 → **清洁或更换跳线、调整衰减器**，处理后回检。"
+   ],
+   "criteria": [
+    "处理后告警是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "处理后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "处理后消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "告警仍在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "查本端接收方向放大盘 IOP_LOW",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤4]",
+   "escalate": false,
+   "actions": [
+    "通过网管检查本端接收方向放大盘是否有 **IOP_LOW**。"
+   ],
+   "criteria": [],
+   "branches": [
+    {
+     "if": "有 IOP_LOW",
+     "action": "OSCAD 盘故障或线路故障：",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    },
+    {
+     "if": "测试 OSCAD 盘的插损：插损过大",
+     "action": "可判断 OSCAD 盘故障，**更换 OSCAD 盘**（高危）",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    },
+    {
+     "if": "插损正常",
+     "action": "说明**线路故障**，参考线路故障排查（`公共-线路故障排查`）",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    },
+    {
+     "if": "无 IOP_LOW",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "环回对端 OSC 盘收发光口",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤5]",
+   "escalate": false,
+   "actions": [
+    "**环回对端 OSC 盘收发光口（注意增加合适的衰减器）**。"
+   ],
+   "criteria": [
+    "对端 OSC 盘对应光口是否出现本告警。"
+   ],
+   "branches": [
+    {
+     "if": "对端 OSC 盘对应光口是否出现本告警",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "出现本告警",
+     "action": "对端 **OSC 盘故障**，更换对端 OSC 盘（高危）",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    },
+    {
+     "if": "未出现本告警",
+     "action": "对端 OSC 盘无故障，可能是对端 **OSCAD 盘故障**，更换对端 OSCAD 盘（高危）",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 步骤6]`",
+  "handoff": [
+   "网元名/OSC 盘端口、组网方式（链形/环形）、是否脱管",
+   "已执行的排查步骤及结果（环回本端/对端、跳线/衰减器检查、OSCAD 插损测试、换盘结果）"
+  ]
+ },
+ "verification": [
+  "【网管】OSC_LOF/OSC_AIS/OSC_OOF 告警已消除。",
+  "【网管】伴随告警（上游 OSC 告警、FERF）同步消除。",
+  "【网管】网管与设备通信恢复，**脱管设备重新可见**。",
+  "`[运维补充]` 持续观察 15~30 分钟，确认无复发。"
+ ],
+ "side_paths": "### 5.1 线路故障排查 `[原文 步骤4 插损正常分支]`OSCAD 插损正常但监控信号异常 → 线路光纤故障，参考 [[D-线路故障排查]]（光纤中断/光功率异常等），按现象分流处理。- **流程图对应**：`公共-线路故障排查` / `公共-线路-光功率异常排查`。### 5.2 链形组网脱管提示 `[原文 影响]`链形组网下 OSC 中断导致设备脱管——排查期间该网元无法网管管理，需现场配合；环形组网不影响。`[运维补充]` 脱管网元的告警与状态通过 OSC 恢复后回读。",
+ "stats": {
+  "steps": 5,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 16,
+  "appendix_lines": 15,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

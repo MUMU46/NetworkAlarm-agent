@@ -1,0 +1,25 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PTP_LOS_ANNOUNCE_PACKET-R800",
+ "generated_at": "2026-09-13 17:12:56",
+ "units": {
+  "4-A": {
+   "hash": "74ad7519041902fe",
+   "actions": [
+    "1. 进入，查看 PTP_LOS_ANNOUNCE_PACKET 告警，确认产生该告警的机盘、网元等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "ff74ece505ba39ba",
+   "actions": [
+    "1. 检查 PTP 物理端口连接线是否正常。若正常，➔步骤 3。若不正常，排除 PTP 物理端口连接故障。操作后，若告警仍存在，➔步骤 3。"
+   ]
+  },
+  "4-C": {
+   "hash": "6000cda67927a92b",
+   "actions": [
+    "1. 在网元配置界面中，检查PTP逻辑端口的时钟配置参数，确认其配置正确。完成上述操作后，若告警仍未消除，➔步骤4。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,356 @@
+{
+ "meta": {
+  "sop_id": "SOP-SRV_INT_TE_DEGRADE-控制平面业务中断与链路降级告警处理",
+  "alarms": [
+   "SRV_INT",
+   "TE_DEGRADE"
+  ],
+  "title": "控制平面告警族（业务中断 / TE 链路降级）",
+  "severity": "紧急",
+  "severity_raw": "SRV_INT 紧急；TE_DEGRADE 次要",
+  "source": "6.285 / 6.302（源 PDF p496 / p516）",
+  "flow_pages": [
+   "业务中断排查-总入口",
+   "光路中断排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "进入网管查看告警，确认产生该告警的网元、机盘和定位信息（业务/链路）。`[原文 步骤1]`",
+  "routing": [
+   [
+    "告警",
+    "分叉",
+    "判断",
+    "去向"
+   ],
+   [
+    "SRV_INT",
+    "重路由状态",
+    "重路由功能被人工锁定",
+    "→ 步骤 4-1"
+   ],
+   [
+    "SRV_INT",
+    "路径告警",
+    "业务路径上存在线路告警",
+    "→ 步骤 4-2"
+   ],
+   [
+    "SRV_INT",
+    "机盘状态",
+    "机盘离线/状态不一致",
+    "→ 步骤 4-3"
+   ],
+   [
+    "TE_DEGRADE",
+    "信令/配置",
+    "信令故障或 WSS 盘配置异常",
+    "→ 步骤 4-4 / 4-5"
+   ],
+   [
+    "TE_DEGRADE",
+    "DLX 盘",
+    "DLX 盘状态异常或收光劣化",
+    "→ 步骤 4-6 / 4-7"
+   ]
+  ],
+  "record": [
+   "记录告警业务/链路、路径与机盘清单",
+   "记录伴随告警（线路告警、机盘离线类告警）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "SRV_INT / 重路由状态 / 重路由功能被人工锁定",
+    "to": "4-1"
+   },
+   {
+    "cond": "SRV_INT / 路径告警 / 业务路径上存在线路告警",
+    "to": "4-2"
+   },
+   {
+    "cond": "SRV_INT / 机盘状态 / 机盘离线/状态不一致",
+    "to": "4-3"
+   },
+   {
+    "cond": "TE_DEGRADE / 信令/配置 / 信令故障或 WSS 盘配置异常",
+    "to": "4-4"
+   },
+   {
+    "cond": "TE_DEGRADE / DLX 盘 / DLX 盘状态异常或收光劣化",
+    "to": "4-6"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "SRV_INT——检查重路由功能",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤1]",
+   "escalate": false,
+   "actions": [
+    "检查重路由功能是否被人工锁定，使其保持正常工作状态。"
+   ],
+   "criteria": [
+    "解锁后业务恢复、告警消除 → 结束；仍存在 → 步骤 4-2。"
+   ],
+   "branches": [
+    {
+     "if": "解锁后业务恢复、告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "SRV_INT——检查业务路径设备告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "检查该业务线路上各路径的设备告警；如果发现有线路告警上报，参照设备的线路告警处理。"
+   ],
+   "criteria": [
+    "线路告警处理后告警消除 → 结束；仍存在 → 步骤 4-3。"
+   ],
+   "branches": [
+    {
+     "if": "线路告警处理后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-3"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-3",
+   "title": "SRV_INT——核查机盘实际状态",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "检查机盘的实际状态和网管逻辑状态是否一致（包括机盘类型、在位状态等）；通过修改配置、插拔机盘等操作进行状态修复。"
+   ],
+   "criteria": [
+    "状态一致后告警消除 → 结束；仍存在 → 步骤 4-8。"
+   ],
+   "branches": [
+    {
+     "if": "状态一致后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-8"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-4",
+   "title": "TE_DEGRADE——检查信令",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤1]",
+   "escalate": false,
+   "actions": [
+    "检查信令，恢复信令到正常工作状态。"
+   ],
+   "criteria": [
+    "信令恢复后告警消除 → 结束；仍存在 → 步骤 4-5。"
+   ],
+   "branches": [
+    {
+     "if": "信令恢复后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-5"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-5",
+   "title": "TE_DEGRADE——检查 WSS 盘配置",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "检查 WSS 盘配置，确保配置正确。"
+   ],
+   "criteria": [
+    "配置修正后告警消除 → 结束；仍存在 → 步骤 4-6。"
+   ],
+   "branches": [
+    {
+     "if": "配置修正后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-6"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-6",
+   "title": "TE_DEGRADE——检查 DLX 盘工作状态",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "检查 DLX 盘的工作状态；若状态异常，请重启机盘或更换机盘，确保 DLX 盘正常工作。"
+   ],
+   "criteria": [
+    "处理后告警消除 → 结束；仍存在 → 步骤 4-7。"
+   ],
+   "branches": [
+    {
+     "if": "处理后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-7"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-7",
+   "title": "TE_DEGRADE——检查 DLX 盘收光",
+   "position": [
+    "下站"
+   ],
+   "risk": false,
+   "source": "[原文 步骤4]",
+   "escalate": false,
+   "actions": [
+    "检查 DLX 盘是否存在收光告警；若存在，排查收光问题，确保收光光功率正常。"
+   ],
+   "criteria": [
+    "收光恢复后告警消除 → 结束；仍存在 → 步骤 4-8。"
+   ],
+   "branches": [
+    {
+     "if": "收光恢复后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-8"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-8",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 TE_DEGRADE 步骤5]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "处理链执行完毕后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 末步]`",
+  "handoff": [
+   "网元名/ID、告警业务/链路、相关路径与机盘清单",
+   "重路由/信令状态、机盘状态核查与操作记录"
+  ]
+ },
+ "verification": [
+  "【网管】对应告警已消除。",
+  "【网管】SRV_INT：业务恢复（重路由完成/路径恢复）；TE_DEGRADE：TE 链路资源恢复可用。",
+  "【网管】持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录场景；线路维度由 SRV_INT 的路径告警处理承接。",
+ "stats": {
+  "steps": 8,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 14,
+  "appendix_lines": 17,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

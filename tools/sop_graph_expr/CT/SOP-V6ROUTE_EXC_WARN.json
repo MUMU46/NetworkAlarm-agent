@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-V6ROUTE_EXC_WARN",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "2dac05cf1eb14715",
+   "actions": [
+    "1. 进入查看 V6ROUTE_EXC_WARN 告警，确认该告警对应的**网元、机盘及定位信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "d34513a3a5cdeb83",
+   "actions": [
+    "1. **删除**部分路由条目,或者**将告警门限设置为更大的值**。"
+   ]
+  }
+ }
+}

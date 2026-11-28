@@ -1,0 +1,6 @@
+# 告警与性能知识库工具链依赖 (P0 工程化声明)
+# 运行时 (Web/诊断/向导/审查/流程图生成) 零第三方依赖, 仅 PDF 解析链需要 PyMuPDF:
+PyMuPDF>=1.24,<2
+
+# 开发/CI (可选, 见 pyproject.toml [project.optional-dependencies]):
+#   pytest, ruff

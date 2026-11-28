@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-IPV6_VRF_DOWN",
+ "generated_at": "2026-09-13 17:12:27",
+ "units": {
+  "4-A": {
+   "hash": "9fb88613e6693784",
+   "actions": [
+    "1. 确认 VRF 所绑定接口的 IPv6 protocol 状态为 Up。"
+   ]
+  }
+ }
+}

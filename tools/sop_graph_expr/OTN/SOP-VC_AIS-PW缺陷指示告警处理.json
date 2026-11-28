@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-VC_AIS-PW缺陷指示告警处理",
+ "generated_at": "2026-09-13 17:12:18",
+ "units": {
+  "4-A": {
+   "hash": "f3ed31138946e64f",
+   "actions": [
+    "**参考 LOC 告警的处理步骤（LOC 已有流程页：`LOC-主流程`），清除 MIP 站点 VP 层 LOC 告警**，随后确认本端 VC_AIS 告警应已消除。"
+   ]
+  }
+ }
+}

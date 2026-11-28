@@ -1,0 +1,8908 @@
+{
+ "alarms": {
+  "1PPS_LOS": [
+   "SOP-1PPS_LOS-R800"
+  ],
+  "ALN_ERR": [
+   "SOP-ALN_ERR-R800"
+  ],
+  "APS_MISMATCH": [
+   "SOP-APS_MISMATCH-R800"
+  ],
+  "ARP_BACKUP_FAIL": [
+   "SOP-ARP_BACKUP_FAIL-R800"
+  ],
+  "AU_AIS": [
+   "SOP-AU_AIS-R800"
+  ],
+  "AU_LOP": [
+   "SOP-AU_LOP-R800"
+  ],
+  "AU_NPJE_ALARM": [
+   "SOP-AU_NPJE_ALARM-R800"
+  ],
+  "AU_PPJE_ALARM": [
+   "SOP-AU_PPJE_ALARM-R800"
+  ],
+  "BACKUP_FAULT": [
+   "SOP-BACKUP_FAULT-R800"
+  ],
+  "BAK_5V_FAIL": [
+   "SOP-BAK_5V_FAIL"
+  ],
+  "BFD_DOWN": [
+   "SOP-BFD_DOWN-R800"
+  ],
+  "BFD_FULL": [
+   "SOP-BFD_FULL"
+  ],
+  "BFD_REMOTE_DOWN": [
+   "SOP-BFD_REMOTE_DOWN-R800"
+  ],
+  "BGP_BACKWARD_TRANSITION": [
+   "SOP-BGP_BACKWARD_TRANSITION-R800"
+  ],
+  "BGP_ROUTE_PREFIX_EXC": [
+   "SOP-BGP_ROUTE_PREFIX_EXC-R800"
+  ],
+  "BGP_ROUTE_PREFIX_EXC_WARN": [
+   "SOP-BGP_ROUTE_PREFIX_EXC_WARN-R800"
+  ],
+  "BKIP_ERR": [
+   "SOP-BKIP_ERR"
+  ],
+  "BMC_LOS": [
+   "SOP-BMC_LOS-R800"
+  ],
+  "BMC_SW": [
+   "SOP-BMC_SW-R800"
+  ],
+  "BRIDGE": [
+   "SOP-BRIDGE-R800"
+  ],
+  "CARD_ABSENT": [
+   "SOP-CARD_ABSENT-R800"
+  ],
+  "CARD_INACTIVE": [
+   "SOP-CARD_INACTIVE-R800"
+  ],
+  "CARD_MISMATCH": [
+   "SOP-CARD_MISMATCH-R800"
+  ],
+  "CARD_SWITCH": [
+   "SOP-CARD_SWITCH-R800"
+  ],
+  "CES_LOFS": [
+   "SOP-CES_LOFS-R800"
+  ],
+  "CES_PK_LOS": [
+   "SOP-CES_PK_LOS"
+  ],
+  "CFG_MISMATCH": [
+   "SOP-CFG_MISMATCH-R800"
+  ],
+  "CLKIN_LOS": [
+   "SOP-CLKIN_LOS-R800"
+  ],
+  "COMFAIL": [
+   "SOP-COMFAIL-R800"
+  ],
+  "CONTEXT_FAIL": [
+   "SOP-CONTEXT_FAIL-R800"
+  ],
+  "CONTEXT_PACKET_LOS": [
+   "SOP-CONTEXT_PACKET_LOS-R800"
+  ],
+  "CPU_USE_PER_OVER": [
+   "SOP-CPU_USE_PER_OVER-R800"
+  ],
+  "CRC_ERR": [
+   "SOP-CRC_ERR-R800"
+  ],
+  "CRC_PACKET_LIMIT": [
+   "SOP-CRC_PACKET_LIMIT"
+  ],
+  "CRITICAL_EVENT": [
+   "SOP-CRITICAL_EVENT-R800"
+  ],
+  "CUR_LOCK": [
+   "SOP-CUR_LOCK-R800"
+  ],
+  "DCVOLDOWN": [
+   "SOP-DCVOLDOWN-R800"
+  ],
+  "DCVOLOVER": [
+   "SOP-DCVOLOVER-R800"
+  ],
+  "DISK_USE_PER_OVER": [
+   "SOP-DISK_USE_PER_OVER-R800"
+  ],
+  "DYING_GASP": [
+   "SOP-DYING_GASP-R800"
+  ],
+  "E1_AIS": [
+   "SOP-E1_AIS-R800"
+  ],
+  "E1_CASMFL": [
+   "SOP-E1_CASMFL-R800"
+  ],
+  "E1_CRC": [
+   "SOP-E1_CRC-R800"
+  ],
+  "E1_ES_LIMIT": [
+   "SOP-E1_ES_LIMIT-R800"
+  ],
+  "E1_LOF": [
+   "SOP-E1_LOF-R800"
+  ],
+  "E1_LOMF": [
+   "SOP-E1_LOMF"
+  ],
+  "E1_LOOP": [
+   "SOP-E1_LOOP"
+  ],
+  "E1_LOOPL": [
+   "SOP-E1_LOOPL"
+  ],
+  "E1_LOS": [
+   "SOP-E1_LOS-R800"
+  ],
+  "E1_RAI_MF": [
+   "SOP-E1_RAI_MF"
+  ],
+  "E1_RDI": [
+   "SOP-E1_RDI-R800"
+  ],
+  "E1_RMFAI": [
+   "SOP-E1_RMFAI-R800"
+  ],
+  "EFM_LOS": [
+   "SOP-EFM_LOS-R800"
+  ],
+  "EOL": [
+   "SOP-EOL-R800"
+  ],
+  "ETHLB_LOS": [
+   "SOP-ETHLB_LOS-R800"
+  ],
+  "ETH_AIS": [
+   "SOP-ETH_AIS-R800"
+  ],
+  "ETH_LCK": [
+   "SOP-ETH_LCK-R800"
+  ],
+  "ETH_LOC": [
+   "SOP-ETH_LOC-R800"
+  ],
+  "ETH_MMG": [
+   "SOP-ETH_MMG-R800"
+  ],
+  "ETH_RDI": [
+   "SOP-ETH_RDI-R800"
+  ],
+  "ETH_UNL": [
+   "SOP-ETH_UNL-R800"
+  ],
+  "ETH_UNM": [
+   "SOP-ETH_UNM-R800"
+  ],
+  "ETH_UNP": [
+   "SOP-ETH_UNP-R800"
+  ],
+  "FAIL": [
+   "SOP-FAIL-R800"
+  ],
+  "FANALM": [
+   "SOP-FANALM"
+  ],
+  "FLEXE_CB_ERR": [
+   "SOP-FLEXE_CB_ERR"
+  ],
+  "FLEXE_CCM": [
+   "SOP-FLEXE_CCM"
+  ],
+  "FLEXE_CS_LF": [
+   "SOP-FLEXE_CS_LF"
+  ],
+  "FLEXE_CS_RF": [
+   "SOP-FLEXE_CS_RF"
+  ],
+  "FLEXE_CV_ERR": [
+   "SOP-FLEXE_CV_ERR"
+  ],
+  "FLEXE_GIDM": [
+   "SOP-FLEXE_GIDM"
+  ],
+  "FLEXE_INM": [
+   "SOP-FLEXE_INM"
+  ],
+  "FLEXE_LF": [
+   "SOP-FLEXE_LF"
+  ],
+  "FLEXE_LOC": [
+   "SOP-FLEXE_LOC"
+  ],
+  "FLEXE_LOF": [
+   "SOP-FLEXE_LOF"
+  ],
+  "FLEXE_LOGA": [
+   "SOP-FLEXE_LOGA"
+  ],
+  "FLEXE_LOM": [
+   "SOP-FLEXE_LOM"
+  ],
+  "FLEXE_MM": [
+   "SOP-FLEXE_MM"
+  ],
+  "FLEXE_OB_ERR": [
+   "SOP-FLEXE_OB_ERR"
+  ],
+  "FLEXE_RDI": [
+   "SOP-FLEXE_RDI"
+  ],
+  "FLEXE_RF": [
+   "SOP-FLEXE_RF"
+  ],
+  "FLEXE_RPF": [
+   "SOP-FLEXE_RPF"
+  ],
+  "FLEXE_UNP": [
+   "SOP-FLEXE_UNP"
+  ],
+  "FORCE_SWITCH": [
+   "SOP-FORCE_SWITCH-R800"
+  ],
+  "GFP_LOF": [
+   "SOP-GFP_LOF-R800"
+  ],
+  "GID_MISMATCH": [
+   "SOP-GID_MISMATCH-R800"
+  ],
+  "HP_AIS": [
+   "SOP-HP_AIS"
+  ],
+  "HP_BBE_LIMIT": [
+   "SOP-HP_BBE_LIMIT-R800"
+  ],
+  "HP_ES_LIMIT": [
+   "SOP-HP_ES_LIMIT-R800"
+  ],
+  "HP_EXC": [
+   "SOP-HP_EXC-R800"
+  ],
+  "HP_PLM": [
+   "SOP-HP_PLM_HP_SLM-R800"
+  ],
+  "HP_SLM": [
+   "SOP-HP_PLM_HP_SLM-R800"
+  ],
+  "HP_RDI": [
+   "SOP-HP_RDI-R800"
+  ],
+  "HP_SD": [
+   "SOP-HP_SD-R800"
+  ],
+  "HP_SES_LIMIT": [
+   "SOP-HP_SES_LIMIT-R800"
+  ],
+  "HP_TIM": [
+   "SOP-HP_TIM-R800"
+  ],
+  "HP_UNEQ": [
+   "SOP-HP_UNEQ-R800"
+  ],
+  "IOP_HIGH": [
+   "SOP-IOP_HIGH-R800"
+  ],
+  "IOP_LOW": [
+   "SOP-IOP_LOW-R800"
+  ],
+  "IPFRR_BACKUP_FAULT": [
+   "SOP-IPFRR_BACKUP_FAULT-R800"
+  ],
+  "IPFRR_FORCE_SWITCH": [
+   "SOP-IPFRR_FORCE_SWITCH-R800"
+  ],
+  "IPFRR_LOCK_MAIN": [
+   "SOP-IPFRR_LOCK_MAIN-R800"
+  ],
+  "IPFRR_MANUAL_SWITCH": [
+   "SOP-IPFRR_MANUAL_SWITCH-R800"
+  ],
+  "IPFRR_SWR": [
+   "SOP-IPFRR_SWR-R800"
+  ],
+  "IPFRR_SWTR": [
+   "SOP-IPFRR_SWTR-R800"
+  ],
+  "IPFRR_SW_FAIL": [
+   "SOP-IPFRR_SW_FAIL-R800"
+  ],
+  "ISIS_ADJACENCY_DOWN": [
+   "SOP-ISIS_ADJACENCY_DOWN-R800"
+  ],
+  "LACP_UNSELECTED": [
+   "SOP-LACP_UNSELECTED"
+  ],
+  "LAG_DOWN": [
+   "SOP-LAG_DOWN-R800"
+  ],
+  "LAG_MEMBER_DOWN": [
+   "SOP-LAG_MEMBER_DOWN-R800"
+  ],
+  "LASER_CCT": [
+   "SOP-LASER_CCT-R800"
+  ],
+  "LASER_OFF": [
+   "SOP-LASER_OFF-R800"
+  ],
+  "LASER_TCT": [
+   "SOP-LASER_TCT-R800"
+  ],
+  "LASER_TF": [
+   "SOP-LASER_TF-R800"
+  ],
+  "LINK_LOS": [
+   "SOP-LINK_LOS-R800"
+  ],
+  "LOCK_MAIN": [
+   "SOP-LOCK_MAIN-R800"
+  ],
+  "LOF": [
+   "SOP-LOF"
+  ],
+  "LOF_2M": [
+   "SOP-LOF_2M"
+  ],
+  "LOOP": [
+   "SOP-LOOP-R800"
+  ],
+  "LOOPL": [
+   "SOP-LOOPL-R800"
+  ],
+  "LOOPL_L": [
+   "SOP-LOOPL_L-R800"
+  ],
+  "LOOPL_T": [
+   "SOP-LOOPL_T-R800"
+  ],
+  "LOOP_DETECT_ALM": [
+   "SOP-LOOP_DETECT_ALM"
+  ],
+  "LOOP_L": [
+   "SOP-LOOP_L-R800"
+  ],
+  "LOOP_T": [
+   "SOP-LOOP_T-R800"
+  ],
+  "LP_AIS": [
+   "SOP-LP_AIS"
+  ],
+  "LP_BBE_LIMIT": [
+   "SOP-LP_BBE_LIMIT-R800"
+  ],
+  "LP_ES_LIMIT": [
+   "SOP-LP_ES_LIMIT-R800"
+  ],
+  "LP_EXC": [
+   "SOP-LP_EXC-R800"
+  ],
+  "LP_LOP": [
+   "SOP-LP_LOP"
+  ],
+  "LP_PLM": [
+   "SOP-LP_PLM-R800"
+  ],
+  "LP_RDI": [
+   "SOP-LP_RDI-R800"
+  ],
+  "LP_SD": [
+   "SOP-LP_SD-R800"
+  ],
+  "LP_SES_LIMIT": [
+   "SOP-LP_SES_LIMIT-R800"
+  ],
+  "LP_SLM": [
+   "SOP-LP_SLM"
+  ],
+  "LP_TIM": [
+   "SOP-LP_TIM-R800"
+  ],
+  "LP_UNEQ": [
+   "SOP-LP_UNEQ-R800"
+  ],
+  "LSYN_LOC": [
+   "SOP-LSYN_LOC"
+  ],
+  "LTI": [
+   "SOP-LTI-R800"
+  ],
+  "MAC_FLAPPING": [
+   "SOP-MAC_FLAPPING-R800"
+  ],
+  "MAC_LIMIT": [
+   "SOP-MAC_LIMIT"
+  ],
+  "MANUAL_SWITCH": [
+   "SOP-MANUAL_SWITCH-R800"
+  ],
+  "MCCABORT": [
+   "SOP-MCCABORT"
+  ],
+  "MCCCUTHROUGH": [
+   "SOP-MCCCUTHROUGH"
+  ],
+  "MCCDISABLE": [
+   "SOP-MCCDISABLE"
+  ],
+  "MCOMFAIL": [
+   "SOP-MCOMFAIL-R800"
+  ],
+  "MEM_USE_PER_OVER": [
+   "SOP-MEM_USE_PER_OVER-R800"
+  ],
+  "MODULE_ABSENT": [
+   "SOP-MODULE_ABSENT-R800"
+  ],
+  "MODULE_MISMATCH": [
+   "SOP-MODULE_MISMATCH-R800"
+  ],
+  "MODULE_UNAUTHENTICATED": [
+   "SOP-MODULE_UNAUTHENTICATED-R800"
+  ],
+  "MON1-n": [
+   "SOP-MON1-n-R800"
+  ],
+  "MPLS_LDP_SESSION_DOWN": [
+   "SOP-MPLS_LDP_SESSION_DOWN"
+  ],
+  "MS_AIS": [
+   "SOP-MS_AIS-R800"
+  ],
+  "MS_EXC": [
+   "SOP-MS_EXC-R800"
+  ],
+  "MS_RDI": [
+   "SOP-MS_RDI-R800"
+  ],
+  "MS_SD": [
+   "SOP-MS_SD-R800"
+  ],
+  "MS_误码越限类告警": [
+   "SOP-MS_误码越限类告警"
+  ],
+  "M_SWITCH": [
+   "SOP-M_SWITCH"
+  ],
+  "M_系列主备不同步告警": [
+   "SOP-M_系列主备不同步告警-R800"
+  ],
+  "NECOMFAIL": [
+   "SOP-NECOMFAIL-R800"
+  ],
+  "OOCR": [
+   "SOP-OOCR-R800"
+  ],
+  "OOP_HIGH": [
+   "SOP-OOP_HIGH-R800"
+  ],
+  "OOP_LOW": [
+   "SOP-OOP_LOW-R800"
+  ],
+  "OSPF_NBR_STATE_CHANGE": [
+   "SOP-OSPF_NBR_STATE_CHANGE-R800"
+  ],
+  "OTRX_ABSENT": [
+   "SOP-OTRX_ABSENT-R800"
+  ],
+  "OUTSIDE_PTP_OFFSET_OVERFLOW": [
+   "SOP-OUTSIDE_PTP_OFFSET_OVERFLOW-R800"
+  ],
+  "PK_LOS": [
+   "SOP-PK_LOS-R800"
+  ],
+  "PORT_MIRROR": [
+   "SOP-PORT_MIRROR-R800"
+  ],
+  "PORT_OFF": [
+   "SOP-PORT_OFF-R800"
+  ],
+  "POWERALM": [
+   "SOP-POWERALM-R800"
+  ],
+  "POWERINTERRUPTION": [
+   "SOP-POWERINTERRUPTION-R800"
+  ],
+  "POWER_LIGHTNING_FAIL": [
+   "SOP-POWER_LIGHTNING_FAIL"
+  ],
+  "POWER_LOW_48V": [
+   "SOP-POWER_LOW_48V-R800",
+   "SOP-VOLT_LOW_POWER_LOW_48V-R800"
+  ],
+  "PPI_LOS": [
+   "SOP-PPI_LOS-R800"
+  ],
+  "PPS_ALM": [
+   "SOP-PPS_ALM-R800"
+  ],
+  "PREFIX_CONFLICT": [
+   "SOP-PREFIX_CONFLICT-R800"
+  ],
+  "PROCESS_BLOCKING": [
+   "SOP-PROCESS_BLOCKING-R800"
+  ],
+  "PTP_1PPS_TOD_INPUT_DEGRADATION": [
+   "SOP-PTP_1PPS_TOD_INPUT_DEGRADATION-R800"
+  ],
+  "PTP_1PPS_TOD_INPUT_LOS": [
+   "SOP-PTP_1PPS_TOD_INPUT_LOS-R800"
+  ],
+  "PTP_ALM": [
+   "SOP-PTP_ALM-R800"
+  ],
+  "PTP_CLK_ALM": [
+   "SOP-PTP_CLK_ALM"
+  ],
+  "PTP_CLOCK_STATUS_SWITCH": [
+   "SOP-PTP_CLOCK_STATUS_SWITCH-R800"
+  ],
+  "PTP_CLOCK_UNLOCK": [
+   "SOP-PTP_CLOCK_UNLOCK-R800"
+  ],
+  "PTP_GM_CLOCK_SWITCH": [
+   "SOP-PTP_GM_CLOCK_SWITCH-R800"
+  ],
+  "PTP_HARDWARE_FAULT": [
+   "SOP-PTP_HARDWARE_FAULT-R800"
+  ],
+  "PTP_INPUT_DEGRADATION": [
+   "SOP-PTP_INPUT_DEGRADATION-R800"
+  ],
+  "PTP_LOS": [
+   "SOP-PTP_LOS-R800"
+  ],
+  "PTP_LOS_ANNOUNCE_PACKET": [
+   "SOP-PTP_LOS_ANNOUNCE_PACKET-R800"
+  ],
+  "PTP_LOS_DELAY_RESP_PACKET": [
+   "SOP-PTP_LOS_DELAY_RESP_PACKET-R800"
+  ],
+  "PTP_LOS_SYNC_PACKET": [
+   "SOP-PTP_LOS_SYNC_PACKET-R800"
+  ],
+  "PTP_OUTPUT_MODUAL_FAULT": [
+   "SOP-PTP_OUTPUT_MODUAL_FAULT-R800"
+  ],
+  "PTP_PASSIVE_OFFSET_OVERFLOW": [
+   "SOP-PTP_PASSIVE_OFFSET_OVERFLOW-R800"
+  ],
+  "PTP_PORT_ALM": [
+   "SOP-PTP_PORT_ALM"
+  ],
+  "PTP_PORT_LF": [
+   "SOP-PTP_PORT_LF-R800"
+  ],
+  "PTP_SLAVE_PORT_SWITCH": [
+   "SOP-PTP_SLAVE_PORT_SWITCH-R800"
+  ],
+  "PTP_TOTAL_OFFSET_OVERFLOW": [
+   "SOP-PTP_TOTAL_OFFSET_OVERFLOW-R800"
+  ],
+  "RCONTEXT_ACCESS_FAIL": [
+   "SOP-RCONTEXT_ACCESS_FAIL-R800"
+  ],
+  "RCONTEXT_PACKET_LOS": [
+   "SOP-RCONTEXT_PACKET_LOS-R800"
+  ],
+  "REF_CHANGE": [
+   "SOP-REF_CHANGE"
+  ],
+  "REF_SWITCH": [
+   "SOP-REF_SWITCH-R800"
+  ],
+  "RING_APS_MISMACH": [
+   "SOP-RING_APS_MISMACH-R800"
+  ],
+  "RLOS": [
+   "SOP-RLOS-R800"
+  ],
+  "RS_BBE_LIMIT": [
+   "SOP-RS_BBE_LIMIT-R800"
+  ],
+  "RS_ES_LIMIT": [
+   "SOP-RS_ES_LIMIT-R800"
+  ],
+  "RS_EXC": [
+   "SOP-RS_EXC-R800"
+  ],
+  "RS_LOF": [
+   "SOP-RS_LOF-R800"
+  ],
+  "RS_OOF": [
+   "SOP-RS_OOF-R800"
+  ],
+  "RS_SD": [
+   "SOP-RS_SD-R800"
+  ],
+  "RS_SES_LIMIT": [
+   "SOP-RS_SES_LIMIT-R800"
+  ],
+  "RS_TIM": [
+   "SOP-RS_TIM-R800"
+  ],
+  "RS_TIU": [
+   "SOP-RS_TIU"
+  ],
+  "RX_ERR": [
+   "SOP-RX_ERR-R800"
+  ],
+  "RX_FLOW_EWR": [
+   "SOP-RX_FLOW_EWR-R800"
+  ],
+  "RX_FLOW_TH": [
+   "SOP-RX_FLOW_TH-R800"
+  ],
+  "SCK_LOS": [
+   "SOP-SCK_LOS_SCLK_LOS-R800"
+  ],
+  "SCLK_LOS": [
+   "SOP-SCK_LOS_SCLK_LOS-R800"
+  ],
+  "SD": [
+   "SOP-SD-R800"
+  ],
+  "SHUT_DOWN_48V": [
+   "SOP-SHUT_DOWN_48V-R800"
+  ],
+  "SID_CONFLICT": [
+   "SOP-SID_CONFLICT-R800"
+  ],
+  "SPI_LOS": [
+   "SOP-SPI_LOS-R800"
+  ],
+  "SSM_SD": [
+   "SOP-SSM_SD-R800"
+  ],
+  "STORAGECARD_FAIL": [
+   "SOP-STORAGECARD_FAIL-R800"
+  ],
+  "SWITCH_LOOP": [
+   "SOP-SWITCH_LOOP"
+  ],
+  "SWR": [
+   "SOP-SWR-R800"
+  ],
+  "SWTR": [
+   "SOP-SWTR-R800"
+  ],
+  "SW_FAIL": [
+   "SOP-SW_FAIL-R800"
+  ],
+  "SYS_PORT_LOS": [
+   "SOP-SYS_PORT_LOS-R800"
+  ],
+  "TEMP_ABNORMAL": [
+   "SOP-TEMP_ABNORMAL"
+  ],
+  "TEMP_OVER": [
+   "SOP-TEMP_OVER"
+  ],
+  "TEMP_TCT": [
+   "SOP-TEMP_TCT-R800"
+  ],
+  "TF": [
+   "SOP-TF-R800"
+  ],
+  "TOD_CRC_ERR": [
+   "SOP-TOD_CRC_ERR-R800"
+  ],
+  "TOD_LOS": [
+   "SOP-TOD_LOS-R800"
+  ],
+  "TRAF_ONLOAD": [
+   "SOP-TRAF_ONLOAD"
+  ],
+  "TU_AIS": [
+   "SOP-TU_AIS-R800"
+  ],
+  "TU_LOM": [
+   "SOP-TU_LOM-R800"
+  ],
+  "TU_LOP": [
+   "SOP-TU_LOP-R800"
+  ],
+  "TX_ERR": [
+   "SOP-TX_ERR-R800"
+  ],
+  "TX_FLOW_EWR": [
+   "SOP-TX_FLOW_EWR-R800"
+  ],
+  "TX_FLOW_TH": [
+   "SOP-TX_FLOW_TH-R800"
+  ],
+  "UNCORR_MEM_ECC_ERR": [
+   "SOP-UNCORR_MEM_ECC_ERR-R800"
+  ],
+  "V4_ARP_EXC": [
+   "SOP-V4_ARP_EXC"
+  ],
+  "V4_ARP_IPCONFLICT": [
+   "SOP-V4_ARP_IPCONFLICT-R800"
+  ],
+  "V4_R_EXC": [
+   "SOP-V4_R_EXC"
+  ],
+  "V6_ARP_EXC": [
+   "SOP-V6_ARP_EXC"
+  ],
+  "V6_NDP_IPCONFLICT": [
+   "SOP-V6_NDP_IPCONFLICT-R800"
+  ],
+  "V6_R_EXC": [
+   "SOP-V6_R_EXC"
+  ],
+  "VCLB_LOS": [
+   "SOP-VCLB_LOS-R800"
+  ],
+  "VC_AIS": [
+   "SOP-VC_AIS-R800"
+  ],
+  "VC_CSF": [
+   "SOP-VC_CSF-R800"
+  ],
+  "VC_LCK": [
+   "SOP-VC_LCK-R800"
+  ],
+  "VC_LOC": [
+   "SOP-VC_LOC-R800"
+  ],
+  "VC_MMG": [
+   "SOP-VC_MMG-R800"
+  ],
+  "VC_RDI": [
+   "SOP-VC_RDI-R800"
+  ],
+  "VC_UNM": [
+   "SOP-VC_UNM-R800"
+  ],
+  "VC_UNP": [
+   "SOP-VC_UNP-R800"
+  ],
+  "VOLT_HIGH": [
+   "SOP-VOLT_HIGH_POWER_HIGH_48V-R800"
+  ],
+  "POWER_HIGH_48V": [
+   "SOP-VOLT_HIGH_POWER_HIGH_48V-R800"
+  ],
+  "VOLT_LOW": [
+   "SOP-VOLT_LOW_POWER_LOW_48V-R800"
+  ],
+  "VPLB_LOS": [
+   "SOP-VPLB_LOS-R800"
+  ],
+  "VPNFRR_BACKUP_FAULT": [
+   "SOP-VPNFRR_BACKUP_FAULT-R800"
+  ],
+  "VPNFRR_FORCE_SWITCH": [
+   "SOP-VPNFRR_FORCE_SWITCH-R800"
+  ],
+  "VPNFRR_LOCK_MAIN": [
+   "SOP-VPNFRR_LOCK_MAIN-R800"
+  ],
+  "VPNFRR_MANUAL_SWITCH": [
+   "SOP-VPNFRR_MANUAL_SWITCH-R800"
+  ],
+  "VPNFRR_SWR": [
+   "SOP-VPNFRR_SWR-R800"
+  ],
+  "VPNFRR_SWTR": [
+   "SOP-VPNFRR_SWTR-R800"
+  ],
+  "VPNFRR_SW_FAIL": [
+   "SOP-VPNFRR_SW_FAIL-R800"
+  ],
+  "VP_AIS": [
+   "SOP-VP_AIS-R800"
+  ],
+  "VP_LCK": [
+   "SOP-VP_LCK-R800"
+  ],
+  "VP_LOC": [
+   "SOP-VP_LOC-R800"
+  ],
+  "VP_MMG": [
+   "SOP-VP_MMG-R800"
+  ],
+  "VP_RDI": [
+   "SOP-VP_RDI-R800"
+  ],
+  "VP_SSF": [
+   "SOP-VP_SSF-R800"
+  ],
+  "VP_UNM": [
+   "SOP-VP_UNM-R800"
+  ],
+  "VP_UNP": [
+   "SOP-VP_UNP-R800"
+  ],
+  "VSLB_LOS": [
+   "SOP-VSLB_LOS-R800"
+  ],
+  "VS_AIS": [
+   "SOP-VS_AIS"
+  ],
+  "VS_LOC": [
+   "SOP-VS_LOC-R800"
+  ],
+  "VS_MMG": [
+   "SOP-VS_MMG-R800"
+  ],
+  "VS_RDI": [
+   "SOP-VS_RDI-R800"
+  ],
+  "VS_SD": [
+   "SOP-VS_SD"
+  ],
+  "VS_SF": [
+   "SOP-VS_SF"
+  ],
+  "VS_UNM": [
+   "SOP-VS_UNM-R800"
+  ],
+  "VS_UNP": [
+   "SOP-VS_UNP-R800"
+  ],
+  "fDISABLE": [
+   "SOP-fDISABLE-R800"
+  ],
+  "fONLY": [
+   "SOP-fONLY"
+  ],
+  "MMG": [
+   "SOP-ETH_MMG-R800"
+  ],
+  "UNM": [
+   "SOP-ETH_UNM-R800"
+  ],
+  "UNP": [
+   "SOP-ETH_UNP-R800"
+  ]
+ },
+ "sops": {
+  "SOP-1PPS_LOS-R800": {
+   "alarms": [
+    "1PPS_LOS"
+   ],
+   "title": "秒脉冲丢失告警",
+   "flow_pages": [
+    "R800-1PPS_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-ALN_ERR-R800": {
+   "alarms": [
+    "ALN_ERR"
+   ],
+   "title": "对齐错误过限告警",
+   "flow_pages": [
+    "R800-ALN_ERR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-APS_MISMATCH-R800": {
+   "alarms": [
+    "APS_MISMATCH"
+   ],
+   "title": "APS失配告警",
+   "flow_pages": [
+    "R800-APS_MISMATCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-ARP_BACKUP_FAIL-R800": {
+   "alarms": [
+    "ARP_BACKUP_FAIL"
+   ],
+   "title": "ARP热备份失败告警",
+   "flow_pages": [
+    "R800-ARP_BACKUP_FAIL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-AU_AIS-R800": {
+   "alarms": [
+    "AU_AIS"
+   ],
+   "title": "管理单元告警",
+   "flow_pages": [
+    "R800-AU_AIS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 12,
+   "entry_routing": []
+  },
+  "SOP-AU_LOP-R800": {
+   "alarms": [
+    "AU_LOP"
+   ],
+   "title": "管理单元指针丢失告警",
+   "flow_pages": [
+    "R800-AU_LOP-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 12,
+   "entry_routing": []
+  },
+  "SOP-AU_NPJE_ALARM-R800": {
+   "alarms": [
+    "AU_NPJE_ALARM"
+   ],
+   "title": "AU负指针调整越限告警",
+   "flow_pages": [
+    "R800-AU_NPJE_ALARM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-AU_PPJE_ALARM-R800": {
+   "alarms": [
+    "AU_PPJE_ALARM"
+   ],
+   "title": "AU正指针调整越限告警",
+   "flow_pages": [
+    "R800-AU_PPJE_ALARM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-BACKUP_FAULT-R800": {
+   "alarms": [
+    "BACKUP_FAULT"
+   ],
+   "title": "备用故障告警",
+   "flow_pages": [
+    "R800-BACKUP_FAULT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-BAK_5V_FAIL": {
+   "alarms": [
+    "BAK_5V_FAIL"
+   ],
+   "title": "备用5V电源告警",
+   "flow_pages": [
+    "R800-BAK_5V_FAIL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-BFD_DOWN-R800": {
+   "alarms": [
+    "BFD_DOWN"
+   ],
+   "title": "BFD会话状态DOWN告警",
+   "flow_pages": [
+    "R800-BFD_DOWN-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-BFD_FULL": {
+   "alarms": [
+    "BFD_FULL"
+   ],
+   "title": "BFD会话数已建满",
+   "flow_pages": [
+    "R800-BFD_FULL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-BFD_REMOTE_DOWN-R800": {
+   "alarms": [
+    "BFD_REMOTE_DOWN"
+   ],
+   "title": "BFD会话状态远端DOWN",
+   "flow_pages": [
+    "R800-BFD_REMOTE_DOWN-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-BGP_BACKWARD_TRANSITION-R800": {
+   "alarms": [
+    "BGP_BACKWARD_TRANSITION"
+   ],
+   "title": "BGP PEER状态丢失",
+   "flow_pages": [
+    "R800-BGP_BACKWARD_TRANSITION-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-BGP_ROUTE_PREFIX_EXC-R800": {
+   "alarms": [
+    "BGP_ROUTE_PREFIX_EXC"
+   ],
+   "title": "BGP路由超过最大前缀门限告警",
+   "flow_pages": [
+    "R800-BGP_ROUTE_PREFIX_EXC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-BGP_ROUTE_PREFIX_EXC_WARN-R800": {
+   "alarms": [
+    "BGP_ROUTE_PREFIX_EXC_WARN"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-BGP_ROUTE_PREFIX_EXC_WARN-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-BKIP_ERR": {
+   "alarms": [
+    "BKIP_ERR"
+   ],
+   "title": "备用IP地址非法告警",
+   "flow_pages": [
+    "R800-BKIP_ERR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-BMC_LOS-R800": {
+   "alarms": [
+    "BMC_LOS"
+   ],
+   "title": "时间源丢失告警",
+   "flow_pages": [
+    "R800-BMC_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-BMC_SW-R800": {
+   "alarms": [
+    "BMC_SW"
+   ],
+   "title": "时间同步路径切换告警",
+   "flow_pages": [
+    "R800-BMC_SW-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-BRIDGE-R800": {
+   "alarms": [
+    "BRIDGE"
+   ],
+   "title": "桥接告警",
+   "flow_pages": [
+    "R800-BRIDGE-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-CARD_ABSENT-R800": {
+   "alarms": [
+    "CARD_ABSENT"
+   ],
+   "title": "盘不在位告警",
+   "flow_pages": [
+    "R800-CARD_ABSENT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-CARD_INACTIVE-R800": {
+   "alarms": [
+    "CARD_INACTIVE"
+   ],
+   "title": "单盘未激活告警",
+   "flow_pages": [
+    "R800-CARD_INACTIVE-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-CARD_MISMATCH-R800": {
+   "alarms": [
+    "CARD_MISMATCH"
+   ],
+   "title": "单盘失配告警",
+   "flow_pages": [
+    "R800-CARD_MISMATCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-CARD_SWITCH-R800": {
+   "alarms": [
+    "CARD_SWITCH"
+   ],
+   "title": "盘主备切换告警",
+   "flow_pages": [
+    "R800-CARD_SWITCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-CES_LOFS-R800": {
+   "alarms": [
+    "CES_LOFS"
+   ],
+   "title": "CES帧丢失越限告警",
+   "flow_pages": [
+    "R800-CES_LOFS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-CES_PK_LOS": {
+   "alarms": [
+    "CES_PK_LOS"
+   ],
+   "title": "丢包越限告警",
+   "flow_pages": [
+    "R800-CES_PK_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-CFG_MISMATCH-R800": {
+   "alarms": [
+    "CFG_MISMATCH"
+   ],
+   "title": "配置失配告警",
+   "flow_pages": [
+    "R800-CFG_MISMATCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-CLKIN_LOS-R800": {
+   "alarms": [
+    "CLKIN_LOS"
+   ],
+   "title": "该告警为输入时钟丢失告警",
+   "flow_pages": [
+    "R800-CLKIN_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-COMFAIL-R800": {
+   "alarms": [
+    "COMFAIL"
+   ],
+   "title": "单盘通信中断告警",
+   "flow_pages": [
+    "R800-COMFAIL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-CONTEXT_FAIL-R800": {
+   "alarms": [
+    "CONTEXT_FAIL"
+   ],
+   "title": "建链失败告警",
+   "flow_pages": [
+    "R800-CONTEXT_FAIL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-CONTEXT_PACKET_LOS-R800": {
+   "alarms": [
+    "CONTEXT_PACKET_LOS"
+   ],
+   "title": "本端链路包丢失告警",
+   "flow_pages": [
+    "R800-CONTEXT_PACKET_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 7,
+   "entry_routing": []
+  },
+  "SOP-CPU_USE_PER_OVER-R800": {
+   "alarms": [
+    "CPU_USE_PER_OVER"
+   ],
+   "title": "CPU占用率过高告警",
+   "flow_pages": [
+    "R800-CPU_USE_PER_OVER-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 8,
+   "entry_routing": []
+  },
+  "SOP-CRC_ERR-R800": {
+   "alarms": [
+    "CRC_ERR"
+   ],
+   "title": "CRC校验错误告警",
+   "flow_pages": [
+    "R800-CRC_ERR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-CRC_PACKET_LIMIT": {
+   "alarms": [
+    "CRC_PACKET_LIMIT"
+   ],
+   "title": "CRC门限告警",
+   "flow_pages": [
+    "R800-CRC_PACKET_LIMIT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-CRITICAL_EVENT-R800": {
+   "alarms": [
+    "CRITICAL_EVENT"
+   ],
+   "title": "链路紧急事件",
+   "flow_pages": [
+    "R800-CRITICAL_EVENT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-CUR_LOCK-R800": {
+   "alarms": [
+    "CUR_LOCK"
+   ],
+   "title": "当前状态锁定告警",
+   "flow_pages": [
+    "R800-CUR_LOCK-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-DCVOLDOWN-R800": {
+   "alarms": [
+    "DCVOLDOWN"
+   ],
+   "title": "直流电压过低告警",
+   "flow_pages": [
+    "R800-DCVOLDOWN-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-DCVOLOVER-R800": {
+   "alarms": [
+    "DCVOLOVER"
+   ],
+   "title": "直流电压过高告警",
+   "flow_pages": [
+    "R800-DCVOLOVER-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-DISK_USE_PER_OVER-R800": {
+   "alarms": [
+    "DISK_USE_PER_OVER"
+   ],
+   "title": "磁盘占用率过高告警",
+   "flow_pages": [
+    "R800-DISK_USE_PER_OVER-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-DYING_GASP-R800": {
+   "alarms": [
+    "DYING_GASP"
+   ],
+   "title": "链路致命事件",
+   "flow_pages": [
+    "R800-DYING_GASP-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-E1_AIS-R800": {
+   "alarms": [
+    "E1_AIS"
+   ],
+   "title": "E1告警",
+   "flow_pages": [
+    "R800-E1_AIS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-E1_CASMFL-R800": {
+   "alarms": [
+    "E1_CASMFL"
+   ],
+   "title": "CAS MFL多帧丢失告警",
+   "flow_pages": [
+    "R800-E1_CASMFL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-E1_CRC-R800": {
+   "alarms": [
+    "E1_CRC"
+   ],
+   "title": "E1业务CRC误码越限告警",
+   "flow_pages": [
+    "R800-E1_CRC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-E1_ES_LIMIT-R800": {
+   "alarms": [
+    "E1_ES_LIMIT"
+   ],
+   "title": "误码秒超限告警",
+   "flow_pages": [
+    "R800-E1_ES_LIMIT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-E1_LOF-R800": {
+   "alarms": [
+    "E1_LOF"
+   ],
+   "title": "E1帧失步告警",
+   "flow_pages": [
+    "R800-E1_LOF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-E1_LOMF": {
+   "alarms": [
+    "E1_LOMF"
+   ],
+   "title": "E1复帧丢失指示告警",
+   "flow_pages": [
+    "R800-E1_LOMF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 7,
+   "entry_routing": []
+  },
+  "SOP-E1_LOOP": {
+   "alarms": [
+    "E1_LOOP"
+   ],
+   "title": "E1设备环回告警",
+   "flow_pages": [
+    "R800-E1_LOOP-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-E1_LOOPL": {
+   "alarms": [
+    "E1_LOOPL"
+   ],
+   "title": "E1线路环回告警",
+   "flow_pages": [
+    "R800-E1_LOOPL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-E1_LOS-R800": {
+   "alarms": [
+    "E1_LOS"
+   ],
+   "title": "E1输入信号丢失告警",
+   "flow_pages": [
+    "R800-E1_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 7,
+   "entry_routing": []
+  },
+  "SOP-E1_RAI_MF": {
+   "alarms": [
+    "E1_RAI_MF"
+   ],
+   "title": "E1远端复帧告警",
+   "flow_pages": [
+    "R800-E1_RAI_MF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-E1_RDI-R800": {
+   "alarms": [
+    "E1_RDI"
+   ],
+   "title": "E1远端缺陷指示告警",
+   "flow_pages": [
+    "R800-E1_RDI-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-E1_RMFAI-R800": {
+   "alarms": [
+    "E1_RMFAI"
+   ],
+   "title": "RMFAI远端多帧告警",
+   "flow_pages": [
+    "R800-E1_RMFAI-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-EFM_LOS-R800": {
+   "alarms": [
+    "EFM_LOS"
+   ],
+   "title": "EFM_OAM链路故障告警",
+   "flow_pages": [
+    "R800-EFM_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-EOL-R800": {
+   "alarms": [
+    "EOL"
+   ],
+   "title": "激光器寿命告警",
+   "flow_pages": [
+    "R800-EOL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-ETHLB_LOS-R800": {
+   "alarms": [
+    "ETHLB_LOS"
+   ],
+   "title": "以太网环回信号超时告警",
+   "flow_pages": [
+    "R800-ETHLB_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-ETH_AIS-R800": {
+   "alarms": [
+    "ETH_AIS"
+   ],
+   "title": "以太网告警",
+   "flow_pages": [
+    "R800-ETH_AIS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-ETH_LCK-R800": {
+   "alarms": [
+    "ETH_LCK"
+   ],
+   "title": "以太网锁定告警",
+   "flow_pages": [
+    "R800-ETH_LCK-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-ETH_LOC-R800": {
+   "alarms": [
+    "ETH_LOC"
+   ],
+   "title": "以太网连接确认信号丢失告警",
+   "flow_pages": [
+    "R800-ETH_LOC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-ETH_MMG-R800": {
+   "alarms": [
+    "ETH_MMG"
+   ],
+   "title": "以太网不期望的维护实体组告警",
+   "flow_pages": [
+    "R800-ETH_MMG-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-ETH_RDI-R800": {
+   "alarms": [
+    "ETH_RDI"
+   ],
+   "title": "以太网远端故障指示告警",
+   "flow_pages": [
+    "R800-ETH_RDI-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-ETH_UNL-R800": {
+   "alarms": [
+    "ETH_UNL"
+   ],
+   "title": "以太网不期望的维护实体组等级告警",
+   "flow_pages": [
+    "R800-ETH_UNL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-ETH_UNM-R800": {
+   "alarms": [
+    "ETH_UNM"
+   ],
+   "title": "以太网不期望的维护实体组端点告警",
+   "flow_pages": [
+    "R800-ETH_UNM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-ETH_UNP-R800": {
+   "alarms": [
+    "ETH_UNP"
+   ],
+   "title": "以太网时间间隔失配告警",
+   "flow_pages": [
+    "R800-ETH_UNP-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-FAIL-R800": {
+   "alarms": [
+    "FAIL"
+   ],
+   "title": "本盘失效告警",
+   "flow_pages": [
+    "R800-FAIL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-FANALM": {
+   "alarms": [
+    "FANALM"
+   ],
+   "title": "风扇告警",
+   "flow_pages": [
+    "R800-FANALM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_CB_ERR": {
+   "alarms": [
+    "FLEXE_CB_ERR"
+   ],
+   "title": "FlexE调度器指示错误告警",
+   "flow_pages": [
+    "R800-FLEXE_CB_ERR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_CCM": {
+   "alarms": [
+    "FLEXE_CCM"
+   ],
+   "title": "FLEXE时隙开销失配",
+   "flow_pages": [
+    "R800-FLEXE_CCM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_CS_LF": {
+   "alarms": [
+    "FLEXE_CS_LF"
+   ],
+   "title": "FlexE客户信号近端失效",
+   "flow_pages": [
+    "R800-FLEXE_CS_LF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_CS_RF": {
+   "alarms": [
+    "FLEXE_CS_RF"
+   ],
+   "title": "FlexE客户信号远端失效",
+   "flow_pages": [
+    "R800-FLEXE_CS_RF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_CV_ERR": {
+   "alarms": [
+    "FLEXE_CV_ERR"
+   ],
+   "title": "FlexE连通性验证错误告警",
+   "flow_pages": [
+    "R800-FLEXE_CV_ERR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_GIDM": {
+   "alarms": [
+    "FLEXE_GIDM"
+   ],
+   "title": "FlexE组编号失配告警",
+   "flow_pages": [
+    "R800-FLEXE_GIDM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_INM": {
+   "alarms": [
+    "FLEXE_INM"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-FLEXE_INM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_LF": {
+   "alarms": [
+    "FLEXE_LF"
+   ],
+   "title": "FLEXE网络信号近端失效",
+   "flow_pages": [
+    "R800-FLEXE_LF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_LOC": {
+   "alarms": [
+    "FLEXE_LOC"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-FLEXE_LOC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_LOF": {
+   "alarms": [
+    "FLEXE_LOF"
+   ],
+   "title": "FlexE开销帧丢失告警",
+   "flow_pages": [
+    "R800-FLEXE_LOF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_LOGA": {
+   "alarms": [
+    "FLEXE_LOGA"
+   ],
+   "title": "FlexE组对齐丢失告警",
+   "flow_pages": [
+    "R800-FLEXE_LOGA-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_LOM": {
+   "alarms": [
+    "FLEXE_LOM"
+   ],
+   "title": "FlexE开销复帧丢失告警",
+   "flow_pages": [
+    "R800-FLEXE_LOM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_MM": {
+   "alarms": [
+    "FLEXE_MM"
+   ],
+   "title": "FlexE Map失配告警",
+   "flow_pages": [
+    "R800-FLEXE_MM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_OB_ERR": {
+   "alarms": [
+    "FLEXE_OB_ERR"
+   ],
+   "title": "FlexE起始开销块错误",
+   "flow_pages": [
+    "R800-FLEXE_OB_ERR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_RDI": {
+   "alarms": [
+    "FLEXE_RDI"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-FLEXE_RDI-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_RF": {
+   "alarms": [
+    "FLEXE_RF"
+   ],
+   "title": "FLEXE网络信号远端失效",
+   "flow_pages": [
+    "R800-FLEXE_RF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_RPF": {
+   "alarms": [
+    "FLEXE_RPF"
+   ],
+   "title": "FlexE远端物理层故障指示",
+   "flow_pages": [
+    "R800-FLEXE_RPF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-FLEXE_UNP": {
+   "alarms": [
+    "FLEXE_UNP"
+   ],
+   "title": "FLEXE周期不匹配告警",
+   "flow_pages": [
+    "R800-FLEXE_UNP-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-FORCE_SWITCH-R800": {
+   "alarms": [
+    "FORCE_SWITCH"
+   ],
+   "title": "强制倒换告警",
+   "flow_pages": [
+    "R800-FORCE_SWITCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-GFP_LOF-R800": {
+   "alarms": [
+    "GFP_LOF"
+   ],
+   "title": "GFP帧失步告警",
+   "flow_pages": [
+    "R800-GFP_LOF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 7,
+   "entry_routing": []
+  },
+  "SOP-GID_MISMATCH-R800": {
+   "alarms": [
+    "GID_MISMATCH"
+   ],
+   "title": "单盘GID不匹配",
+   "flow_pages": [
+    "R800-GID_MISMATCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-HP_AIS": {
+   "alarms": [
+    "HP_AIS"
+   ],
+   "title": "高阶通道告警",
+   "flow_pages": [
+    "R800-HP_AIS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 7,
+   "entry_routing": []
+  },
+  "SOP-HP_BBE_LIMIT-R800": {
+   "alarms": [
+    "HP_BBE_LIMIT"
+   ],
+   "title": "高阶通道背景块误码越限告警",
+   "flow_pages": [
+    "R800-HP_BBE_LIMIT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 7,
+   "entry_routing": []
+  },
+  "SOP-HP_ES_LIMIT-R800": {
+   "alarms": [
+    "HP_ES_LIMIT"
+   ],
+   "title": "高阶通道误码秒越限告警",
+   "flow_pages": [
+    "R800-HP_ES_LIMIT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 7,
+   "entry_routing": []
+  },
+  "SOP-HP_EXC-R800": {
+   "alarms": [
+    "HP_EXC"
+   ],
+   "title": "高阶通道误码率越限告警",
+   "flow_pages": [
+    "R800-HP_EXC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 8,
+   "entry_routing": []
+  },
+  "SOP-HP_PLM_HP_SLM-R800": {
+   "alarms": [
+    "HP_PLM",
+    "HP_SLM"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-HP_PLM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-HP_RDI-R800": {
+   "alarms": [
+    "HP_RDI"
+   ],
+   "title": "高阶通道远端缺陷指示告警",
+   "flow_pages": [
+    "R800-HP_RDI-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-HP_SD-R800": {
+   "alarms": [
+    "HP_SD"
+   ],
+   "title": "高阶通道信号劣化告警",
+   "flow_pages": [
+    "R800-HP_SD-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-HP_SES_LIMIT-R800": {
+   "alarms": [
+    "HP_SES_LIMIT"
+   ],
+   "title": "高阶通道严重误码秒越限告警",
+   "flow_pages": [
+    "R800-HP_SES_LIMIT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 7,
+   "entry_routing": []
+  },
+  "SOP-HP_TIM-R800": {
+   "alarms": [
+    "HP_TIM"
+   ],
+   "title": "高阶通道踪迹标识失配告警",
+   "flow_pages": [
+    "R800-HP_TIM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-HP_UNEQ-R800": {
+   "alarms": [
+    "HP_UNEQ"
+   ],
+   "title": "高阶通道未装载告警",
+   "flow_pages": [
+    "R800-HP_UNEQ-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-IOP_HIGH-R800": {
+   "alarms": [
+    "IOP_HIGH"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-IOP_HIGH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-IOP_LOW-R800": {
+   "alarms": [
+    "IOP_LOW"
+   ],
+   "title": "输入光功率过低告警",
+   "flow_pages": [
+    "R800-IOP_LOW-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 11,
+   "entry_routing": []
+  },
+  "SOP-IPFRR_BACKUP_FAULT-R800": {
+   "alarms": [
+    "IPFRR_BACKUP_FAULT"
+   ],
+   "title": "IP FRR备用故障告警",
+   "flow_pages": [
+    "R800-IPFRR_BACKUP_FAULT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-IPFRR_FORCE_SWITCH-R800": {
+   "alarms": [
+    "IPFRR_FORCE_SWITCH"
+   ],
+   "title": "IP FRR强制倒换告警",
+   "flow_pages": [
+    "R800-IPFRR_FORCE_SWITCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-IPFRR_LOCK_MAIN-R800": {
+   "alarms": [
+    "IPFRR_LOCK_MAIN"
+   ],
+   "title": "IP FRR锁定主用告警",
+   "flow_pages": [
+    "R800-IPFRR_LOCK_MAIN-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-IPFRR_MANUAL_SWITCH-R800": {
+   "alarms": [
+    "IPFRR_MANUAL_SWITCH"
+   ],
+   "title": "IP FRR人工倒换告警",
+   "flow_pages": [
+    "R800-IPFRR_MANUAL_SWITCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-IPFRR_SWR-R800": {
+   "alarms": [
+    "IPFRR_SWR"
+   ],
+   "title": "IP FRR倒换告警",
+   "flow_pages": [
+    "R800-IPFRR_SWR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-IPFRR_SWTR-R800": {
+   "alarms": [
+    "IPFRR_SWTR"
+   ],
+   "title": "IP FRR等待恢复告警",
+   "flow_pages": [
+    "R800-IPFRR_SWTR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-IPFRR_SW_FAIL-R800": {
+   "alarms": [
+    "IPFRR_SW_FAIL"
+   ],
+   "title": "IP FRR倒换失败告警",
+   "flow_pages": [
+    "R800-IPFRR_SW_FAIL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-ISIS_ADJACENCY_DOWN-R800": {
+   "alarms": [
+    "ISIS_ADJACENCY_DOWN"
+   ],
+   "title": "ISIS邻居链接中断",
+   "flow_pages": [
+    "R800-ISIS_ADJACENCY_DOWN-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-LACP_UNSELECTED": {
+   "alarms": [
+    "LACP_UNSELECTED"
+   ],
+   "title": "LACP接口非选中告警",
+   "flow_pages": [
+    "R800-LACP_UNSELECTED-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-LAG_DOWN-R800": {
+   "alarms": [
+    "LAG_DOWN"
+   ],
+   "title": "聚合组不可用告警",
+   "flow_pages": [
+    "R800-LAG_DOWN-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 7,
+   "entry_routing": []
+  },
+  "SOP-LAG_MEMBER_DOWN-R800": {
+   "alarms": [
+    "LAG_MEMBER_DOWN"
+   ],
+   "title": "聚合组成员端口不可用告警",
+   "flow_pages": [
+    "R800-LAG_MEMBER_DOWN-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-LASER_CCT-R800": {
+   "alarms": [
+    "LASER_CCT"
+   ],
+   "title": "激光器偏流过限告警",
+   "flow_pages": [
+    "R800-LASER_CCT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-LASER_OFF-R800": {
+   "alarms": [
+    "LASER_OFF"
+   ],
+   "title": "激光器软关断告警",
+   "flow_pages": [
+    "R800-LASER_OFF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-LASER_TCT-R800": {
+   "alarms": [
+    "LASER_TCT"
+   ],
+   "title": "激光器温度过限告警",
+   "flow_pages": [
+    "R800-LASER_TCT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-LASER_TF-R800": {
+   "alarms": [
+    "LASER_TF"
+   ],
+   "title": "激光器发送失效告警",
+   "flow_pages": [
+    "R800-LASER_TF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-LINK_LOS-R800": {
+   "alarms": [
+    "LINK_LOS"
+   ],
+   "title": "连接信号丢失告警",
+   "flow_pages": [
+    "R800-LINK_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-LOCK_MAIN-R800": {
+   "alarms": [
+    "LOCK_MAIN"
+   ],
+   "title": "锁定到主用告警",
+   "flow_pages": [
+    "R800-LOCK_MAIN-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-LOF": {
+   "alarms": [
+    "LOF"
+   ],
+   "title": "帧丢失告警",
+   "flow_pages": [
+    "R800-LOF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-LOF_2M": {
+   "alarms": [
+    "LOF_2M"
+   ],
+   "title": "2M收失步",
+   "flow_pages": [
+    "R800-LOF_2M-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-LOOP-R800": {
+   "alarms": [
+    "LOOP"
+   ],
+   "title": "端口内环告警",
+   "flow_pages": [
+    "R800-LOOP-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-LOOPL-R800": {
+   "alarms": [
+    "LOOPL"
+   ],
+   "title": "线路环回告警",
+   "flow_pages": [
+    "R800-LOOPL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-LOOPL_L-R800": {
+   "alarms": [
+    "LOOPL_L"
+   ],
+   "title": "群路线路环回告警",
+   "flow_pages": [
+    "R800-LOOPL_L-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-LOOPL_T-R800": {
+   "alarms": [
+    "LOOPL_T"
+   ],
+   "title": "支路线路环回告警",
+   "flow_pages": [
+    "R800-LOOPL_T-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-LOOP_DETECT_ALM": {
+   "alarms": [
+    "LOOP_DETECT_ALM"
+   ],
+   "title": "环回检测告警",
+   "flow_pages": [
+    "R800-LOOP_DETECT_ALM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-LOOP_L-R800": {
+   "alarms": [
+    "LOOP_L"
+   ],
+   "title": "群路设备环回告警",
+   "flow_pages": [
+    "R800-LOOP_L-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-LOOP_T-R800": {
+   "alarms": [
+    "LOOP_T"
+   ],
+   "title": "支路设备环回告警",
+   "flow_pages": [
+    "R800-LOOP_T-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-LP_AIS": {
+   "alarms": [
+    "LP_AIS"
+   ],
+   "title": "低阶通道告警",
+   "flow_pages": [
+    "R800-LP_AIS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-LP_BBE_LIMIT-R800": {
+   "alarms": [
+    "LP_BBE_LIMIT"
+   ],
+   "title": "低阶通道背景块误码越限告警",
+   "flow_pages": [
+    "R800-LP_BBE_LIMIT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-LP_ES_LIMIT-R800": {
+   "alarms": [
+    "LP_ES_LIMIT"
+   ],
+   "title": "低阶通道误码秒越限告警",
+   "flow_pages": [
+    "R800-LP_ES_LIMIT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 8,
+   "entry_routing": []
+  },
+  "SOP-LP_EXC-R800": {
+   "alarms": [
+    "LP_EXC"
+   ],
+   "title": "低阶通道误码率越限告警",
+   "flow_pages": [
+    "R800-LP_EXC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 7,
+   "entry_routing": []
+  },
+  "SOP-LP_LOP": {
+   "alarms": [
+    "LP_LOP"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-LP_LOP-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-LP_PLM-R800": {
+   "alarms": [
+    "LP_PLM"
+   ],
+   "title": "低阶通道净负荷失配告警",
+   "flow_pages": [
+    "R800-LP_PLM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-LP_RDI-R800": {
+   "alarms": [
+    "LP_RDI"
+   ],
+   "title": "低阶通道远端缺陷指示告警",
+   "flow_pages": [
+    "R800-LP_RDI-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-LP_SD-R800": {
+   "alarms": [
+    "LP_SD"
+   ],
+   "title": "低阶通道信号劣化告警",
+   "flow_pages": [
+    "R800-LP_SD-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 7,
+   "entry_routing": []
+  },
+  "SOP-LP_SES_LIMIT-R800": {
+   "alarms": [
+    "LP_SES_LIMIT"
+   ],
+   "title": "低阶通道严重误码秒越限告警",
+   "flow_pages": [
+    "R800-LP_SES_LIMIT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-LP_SLM": {
+   "alarms": [
+    "LP_SLM"
+   ],
+   "title": "低阶通道信号标记失配告警",
+   "flow_pages": [
+    "R800-LP_SLM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-LP_TIM-R800": {
+   "alarms": [
+    "LP_TIM"
+   ],
+   "title": "低阶通道踪迹标识失配告警",
+   "flow_pages": [
+    "R800-LP_TIM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-LP_UNEQ-R800": {
+   "alarms": [
+    "LP_UNEQ"
+   ],
+   "title": "低阶通道未装载告警",
+   "flow_pages": [
+    "R800-LP_UNEQ-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-LSYN_LOC": {
+   "alarms": [
+    "LSYN_LOC"
+   ],
+   "title": "线路同步时钟丢失告警",
+   "flow_pages": [
+    "R800-LSYN_LOC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-LTI-R800": {
+   "alarms": [
+    "LTI"
+   ],
+   "title": "定时输入丢失告警",
+   "flow_pages": [
+    "R800-LTI-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-MAC_FLAPPING-R800": {
+   "alarms": [
+    "MAC_FLAPPING"
+   ],
+   "title": "MAC地址漂移",
+   "flow_pages": [
+    "R800-MAC_FLAPPING-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-MAC_LIMIT": {
+   "alarms": [
+    "MAC_LIMIT"
+   ],
+   "title": "MAC地址越限",
+   "flow_pages": [
+    "R800-MAC_LIMIT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-MANUAL_SWITCH-R800": {
+   "alarms": [
+    "MANUAL_SWITCH"
+   ],
+   "title": "人工倒换告警",
+   "flow_pages": [
+    "R800-MANUAL_SWITCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-MCCABORT": {
+   "alarms": [
+    "MCCABORT"
+   ],
+   "title": "MCC中断告警",
+   "flow_pages": [
+    "R800-MCCABORT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-MCCCUTHROUGH": {
+   "alarms": [
+    "MCCCUTHROUGH"
+   ],
+   "title": "MCC直通告警",
+   "flow_pages": [
+    "R800-MCCCUTHROUGH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-MCCDISABLE": {
+   "alarms": [
+    "MCCDISABLE"
+   ],
+   "title": "MCC关断告警",
+   "flow_pages": [
+    "R800-MCCDISABLE-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-MCOMFAIL-R800": {
+   "alarms": [
+    "MCOMFAIL"
+   ],
+   "title": "管理NE通信中断告警",
+   "flow_pages": [
+    "R800-MCOMFAIL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-MEM_USE_PER_OVER-R800": {
+   "alarms": [
+    "MEM_USE_PER_OVER"
+   ],
+   "title": "内存占用率过高告警",
+   "flow_pages": [
+    "R800-MEM_USE_PER_OVER-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-MODULE_ABSENT-R800": {
+   "alarms": [
+    "MODULE_ABSENT"
+   ],
+   "title": "电模块不在位告警",
+   "flow_pages": [
+    "R800-MODULE_ABSENT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-MODULE_MISMATCH-R800": {
+   "alarms": [
+    "MODULE_MISMATCH"
+   ],
+   "title": "模块（光电模块）不匹配告警",
+   "flow_pages": [
+    "R800-MODULE_MISMATCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-MODULE_UNAUTHENTICATED-R800": {
+   "alarms": [
+    "MODULE_UNAUTHENTICATED"
+   ],
+   "title": "模块未认证",
+   "flow_pages": [
+    "R800-MODULE_UNAUTHENTICATED-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-MON1-n-R800": {
+   "alarms": [
+    "MON1-n"
+   ],
+   "title": "外部监视事情告警",
+   "flow_pages": [
+    "R800-MON1-n-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-MPLS_LDP_SESSION_DOWN": {
+   "alarms": [
+    "MPLS_LDP_SESSION_DOWN"
+   ],
+   "title": "LDP会话状态丢失",
+   "flow_pages": [
+    "R800-MPLS_LDP_SESSION_DOWN-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-MS_AIS-R800": {
+   "alarms": [
+    "MS_AIS"
+   ],
+   "title": "复用段告警",
+   "flow_pages": [
+    "R800-MS_AIS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-MS_EXC-R800": {
+   "alarms": [
+    "MS_EXC"
+   ],
+   "title": "复用段误码率越限告警",
+   "flow_pages": [
+    "R800-MS_EXC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 11,
+   "entry_routing": []
+  },
+  "SOP-MS_RDI-R800": {
+   "alarms": [
+    "MS_RDI"
+   ],
+   "title": "复用段远端缺陷指示告警",
+   "flow_pages": [
+    "R800-MS_RDI-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-MS_SD-R800": {
+   "alarms": [
+    "MS_SD"
+   ],
+   "title": "复用段信号劣化告警",
+   "flow_pages": [
+    "R800-MS_SD-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 11,
+   "entry_routing": []
+  },
+  "SOP-MS_误码越限类告警": {
+   "alarms": [
+    "MS_误码越限类告警"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-MS_误码越限类告警-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 11,
+   "entry_routing": []
+  },
+  "SOP-M_SWITCH": {
+   "alarms": [
+    "M_SWITCH"
+   ],
+   "title": "主备管理盘切换告警",
+   "flow_pages": [
+    "R800-M_SWITCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-M_系列主备不同步告警-R800": {
+   "alarms": [
+    "M_系列主备不同步告警"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-M_系列主备不同步告警-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-NECOMFAIL-R800": {
+   "alarms": [
+    "NECOMFAIL"
+   ],
+   "title": "管理盘通信中断告警",
+   "flow_pages": [
+    "R800-NECOMFAIL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 7,
+   "entry_routing": []
+  },
+  "SOP-OOCR-R800": {
+   "alarms": [
+    "OOCR"
+   ],
+   "title": "锁定源频率超过锁定范围告警",
+   "flow_pages": [
+    "R800-OOCR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 7,
+   "entry_routing": []
+  },
+  "SOP-OOP_HIGH-R800": {
+   "alarms": [
+    "OOP_HIGH"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-OOP_HIGH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-OOP_LOW-R800": {
+   "alarms": [
+    "OOP_LOW"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-OOP_LOW-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-OSPF_NBR_STATE_CHANGE-R800": {
+   "alarms": [
+    "OSPF_NBR_STATE_CHANGE"
+   ],
+   "title": "OSPF邻居状态发生改变",
+   "flow_pages": [
+    "R800-OSPF_NBR_STATE_CHANGE-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-OTRX_ABSENT-R800": {
+   "alarms": [
+    "OTRX_ABSENT"
+   ],
+   "title": "光模块不在位告警",
+   "flow_pages": [
+    "R800-OTRX_ABSENT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-OUTSIDE_PTP_OFFSET_OVERFLOW-R800": {
+   "alarms": [
+    "OUTSIDE_PTP_OFFSET_OVERFLOW"
+   ],
+   "title": "外部参考时间和PTP时间差值越限",
+   "flow_pages": [
+    "R800-OUTSIDE_PTP_OFFSET_OVERFLOW-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-PK_LOS-R800": {
+   "alarms": [
+    "PK_LOS"
+   ],
+   "title": "丢包率过限告警",
+   "flow_pages": [
+    "R800-PK_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-PORT_MIRROR-R800": {
+   "alarms": [
+    "PORT_MIRROR"
+   ],
+   "title": "端口镜像告警",
+   "flow_pages": [
+    "R800-PORT_MIRROR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-PORT_OFF-R800": {
+   "alarms": [
+    "PORT_OFF"
+   ],
+   "title": "端口关断",
+   "flow_pages": [
+    "R800-PORT_OFF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-POWERALM-R800": {
+   "alarms": [
+    "POWERALM"
+   ],
+   "title": "电源故障告警",
+   "flow_pages": [
+    "R800-POWERALM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-POWERINTERRUPTION-R800": {
+   "alarms": [
+    "POWERINTERRUPTION"
+   ],
+   "title": "供电中断告警",
+   "flow_pages": [
+    "R800-POWERINTERRUPTION-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-POWER_LIGHTNING_FAIL": {
+   "alarms": [
+    "POWER_LIGHTNING_FAIL"
+   ],
+   "title": "电源盘防雷模块失效告警",
+   "flow_pages": [
+    "R800-POWER_LIGHTNING_FAIL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-POWER_LOW_48V-R800": {
+   "alarms": [
+    "POWER_LOW_48V"
+   ],
+   "title": "单盘-48V欠压",
+   "flow_pages": [
+    "R800-POWER_LOW_48V-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-PPI_LOS-R800": {
+   "alarms": [
+    "PPI_LOS"
+   ],
+   "title": "PDH物理接口信号丢失告警",
+   "flow_pages": [
+    "R800-PPI_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-PPS_ALM-R800": {
+   "alarms": [
+    "PPS_ALM"
+   ],
+   "title": "秒脉冲异常告警",
+   "flow_pages": [
+    "R800-PPS_ALM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-PREFIX_CONFLICT-R800": {
+   "alarms": [
+    "PREFIX_CONFLICT"
+   ],
+   "title": "前缀冲突",
+   "flow_pages": [
+    "R800-PREFIX_CONFLICT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-PROCESS_BLOCKING-R800": {
+   "alarms": [
+    "PROCESS_BLOCKING"
+   ],
+   "title": "进程阻塞告警",
+   "flow_pages": [
+    "R800-PROCESS_BLOCKING-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-PTP_1PPS_TOD_INPUT_DEGRADATION-R800": {
+   "alarms": [
+    "PTP_1PPS_TOD_INPUT_DEGRADATION"
+   ],
+   "title": "1PPS+TOD输入劣化",
+   "flow_pages": [
+    "R800-PTP_1PPS_TOD_INPUT_DEGRADATION-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-PTP_1PPS_TOD_INPUT_LOS-R800": {
+   "alarms": [
+    "PTP_1PPS_TOD_INPUT_LOS"
+   ],
+   "title": "1PPS+TOD输入丢失",
+   "flow_pages": [
+    "R800-PTP_1PPS_TOD_INPUT_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-PTP_ALM-R800": {
+   "alarms": [
+    "PTP_ALM"
+   ],
+   "title": "时间同步异常告警",
+   "flow_pages": [
+    "R800-PTP_ALM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-PTP_CLK_ALM": {
+   "alarms": [
+    "PTP_CLK_ALM"
+   ],
+   "title": "同步时钟异常告警",
+   "flow_pages": [
+    "R800-PTP_CLK_ALM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-PTP_CLOCK_STATUS_SWITCH-R800": {
+   "alarms": [
+    "PTP_CLOCK_STATUS_SWITCH"
+   ],
+   "title": "设备时间状态切换事件",
+   "flow_pages": [
+    "R800-PTP_CLOCK_STATUS_SWITCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-PTP_CLOCK_UNLOCK-R800": {
+   "alarms": [
+    "PTP_CLOCK_UNLOCK"
+   ],
+   "title": "PTP时间失锁",
+   "flow_pages": [
+    "R800-PTP_CLOCK_UNLOCK-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-PTP_GM_CLOCK_SWITCH-R800": {
+   "alarms": [
+    "PTP_GM_CLOCK_SWITCH"
+   ],
+   "title": "GM时钟切换事件",
+   "flow_pages": [
+    "R800-PTP_GM_CLOCK_SWITCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-PTP_HARDWARE_FAULT-R800": {
+   "alarms": [
+    "PTP_HARDWARE_FAULT"
+   ],
+   "title": "时间同步处理硬件故障",
+   "flow_pages": [
+    "R800-PTP_HARDWARE_FAULT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-PTP_INPUT_DEGRADATION-R800": {
+   "alarms": [
+    "PTP_INPUT_DEGRADATION"
+   ],
+   "title": "PTP输入劣化",
+   "flow_pages": [
+    "R800-PTP_INPUT_DEGRADATION-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-PTP_LOS-R800": {
+   "alarms": [
+    "PTP_LOS"
+   ],
+   "title": "精确时间同步丢失告警",
+   "flow_pages": [
+    "R800-PTP_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-PTP_LOS_ANNOUNCE_PACKET-R800": {
+   "alarms": [
+    "PTP_LOS_ANNOUNCE_PACKET"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-PTP_LOS_ANNOUNCE_PACKET-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-PTP_LOS_DELAY_RESP_PACKET-R800": {
+   "alarms": [
+    "PTP_LOS_DELAY_RESP_PACKET"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-PTP_LOS_DELAY_RESP_PACKET-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-PTP_LOS_SYNC_PACKET-R800": {
+   "alarms": [
+    "PTP_LOS_SYNC_PACKET"
+   ],
+   "title": "PTP端口Sync报文丢失",
+   "flow_pages": [
+    "R800-PTP_LOS_SYNC_PACKET-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-PTP_OUTPUT_MODUAL_FAULT-R800": {
+   "alarms": [
+    "PTP_OUTPUT_MODUAL_FAULT"
+   ],
+   "title": "时间输出模块失效",
+   "flow_pages": [
+    "R800-PTP_OUTPUT_MODUAL_FAULT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-PTP_PASSIVE_OFFSET_OVERFLOW-R800": {
+   "alarms": [
+    "PTP_PASSIVE_OFFSET_OVERFLOW"
+   ],
+   "title": "PASSIVE节点时间差值越限",
+   "flow_pages": [
+    "R800-PTP_PASSIVE_OFFSET_OVERFLOW-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-PTP_PORT_ALM": {
+   "alarms": [
+    "PTP_PORT_ALM"
+   ],
+   "title": "PTP端口异常告警",
+   "flow_pages": [
+    "R800-PTP_PORT_ALM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-PTP_PORT_LF-R800": {
+   "alarms": [
+    "PTP_PORT_LF"
+   ],
+   "title": "PTP端口连接失效",
+   "flow_pages": [
+    "R800-PTP_PORT_LF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-PTP_SLAVE_PORT_SWITCH-R800": {
+   "alarms": [
+    "PTP_SLAVE_PORT_SWITCH"
+   ],
+   "title": "SLAVE端口倒换事件",
+   "flow_pages": [
+    "R800-PTP_SLAVE_PORT_SWITCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-PTP_TOTAL_OFFSET_OVERFLOW-R800": {
+   "alarms": [
+    "PTP_TOTAL_OFFSET_OVERFLOW"
+   ],
+   "title": "PTP时间偏差累积和越限",
+   "flow_pages": [
+    "R800-PTP_TOTAL_OFFSET_OVERFLOW-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-RCONTEXT_ACCESS_FAIL-R800": {
+   "alarms": [
+    "RCONTEXT_ACCESS_FAIL"
+   ],
+   "title": "远端链路接入故障告警",
+   "flow_pages": [
+    "R800-RCONTEXT_ACCESS_FAIL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-RCONTEXT_PACKET_LOS-R800": {
+   "alarms": [
+    "RCONTEXT_PACKET_LOS"
+   ],
+   "title": "远端链路包丢失告警",
+   "flow_pages": [
+    "R800-RCONTEXT_PACKET_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-REF_CHANGE": {
+   "alarms": [
+    "REF_CHANGE"
+   ],
+   "title": "时钟参考源改变告警",
+   "flow_pages": [
+    "R800-REF_CHANGE-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-REF_SWITCH-R800": {
+   "alarms": [
+    "REF_SWITCH"
+   ],
+   "title": "参考源切换",
+   "flow_pages": [
+    "R800-REF_SWITCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-RING_APS_MISMACH-R800": {
+   "alarms": [
+    "RING_APS_MISMACH"
+   ],
+   "title": "环APS失配",
+   "flow_pages": [
+    "R800-RING_APS_MISMACH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-RLOS-R800": {
+   "alarms": [
+    "RLOS"
+   ],
+   "title": "输入光信号丢失告警",
+   "flow_pages": [
+    "R800-RLOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 7,
+   "entry_routing": []
+  },
+  "SOP-RS_BBE_LIMIT-R800": {
+   "alarms": [
+    "RS_BBE_LIMIT"
+   ],
+   "title": "再生段背景块误码越限告警",
+   "flow_pages": [
+    "R800-RS_BBE_LIMIT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 9,
+   "entry_routing": []
+  },
+  "SOP-RS_ES_LIMIT-R800": {
+   "alarms": [
+    "RS_ES_LIMIT"
+   ],
+   "title": "再生段误码秒越限告警",
+   "flow_pages": [
+    "R800-RS_ES_LIMIT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-RS_EXC-R800": {
+   "alarms": [
+    "RS_EXC"
+   ],
+   "title": "再生段误码率越限告警",
+   "flow_pages": [
+    "R800-RS_EXC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 7,
+   "entry_routing": []
+  },
+  "SOP-RS_LOF-R800": {
+   "alarms": [
+    "RS_LOF"
+   ],
+   "title": "再生段帧丢失告警",
+   "flow_pages": [
+    "R800-RS_LOF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-RS_OOF-R800": {
+   "alarms": [
+    "RS_OOF"
+   ],
+   "title": "再生段帧失步告警",
+   "flow_pages": [
+    "R800-RS_OOF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-RS_SD-R800": {
+   "alarms": [
+    "RS_SD"
+   ],
+   "title": "再生段信号劣化告警",
+   "flow_pages": [
+    "R800-RS_SD-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-RS_SES_LIMIT-R800": {
+   "alarms": [
+    "RS_SES_LIMIT"
+   ],
+   "title": "再生段严重误码秒越限告警",
+   "flow_pages": [
+    "R800-RS_SES_LIMIT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 8,
+   "entry_routing": []
+  },
+  "SOP-RS_TIM-R800": {
+   "alarms": [
+    "RS_TIM"
+   ],
+   "title": "再生段踪迹标识失配告警",
+   "flow_pages": [
+    "R800-RS_TIM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-RS_TIU": {
+   "alarms": [
+    "RS_TIU"
+   ],
+   "title": "再生段踪迹标识不稳定告警",
+   "flow_pages": [
+    "R800-RS_TIU-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-RX_ERR-R800": {
+   "alarms": [
+    "RX_ERR"
+   ],
+   "title": "收坏包过限告警",
+   "flow_pages": [
+    "R800-RX_ERR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-RX_FLOW_EWR-R800": {
+   "alarms": [
+    "RX_FLOW_EWR"
+   ],
+   "title": "接收流量预警",
+   "flow_pages": [
+    "R800-RX_FLOW_EWR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-RX_FLOW_TH-R800": {
+   "alarms": [
+    "RX_FLOW_TH"
+   ],
+   "title": "接收流量过限告警",
+   "flow_pages": [
+    "R800-RX_FLOW_TH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-SCK_LOS_SCLK_LOS-R800": {
+   "alarms": [
+    "SCK_LOS",
+    "SCLK_LOS"
+   ],
+   "title": "系统时钟丢失告警",
+   "flow_pages": [
+    "R800-SCK_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-SD-R800": {
+   "alarms": [
+    "SD"
+   ],
+   "title": "信号劣化告警",
+   "flow_pages": [
+    "R800-SD-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-SHUT_DOWN_48V-R800": {
+   "alarms": [
+    "SHUT_DOWN_48V"
+   ],
+   "title": "业务盘-48V电压关断告警",
+   "flow_pages": [
+    "R800-SHUT_DOWN_48V-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-SID_CONFLICT-R800": {
+   "alarms": [
+    "SID_CONFLICT"
+   ],
+   "title": "节点标签冲突",
+   "flow_pages": [
+    "R800-SID_CONFLICT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-SPI_LOS-R800": {
+   "alarms": [
+    "SPI_LOS"
+   ],
+   "title": "SDH物理接口信号丢失告警",
+   "flow_pages": [
+    "R800-SPI_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-SSM_SD-R800": {
+   "alarms": [
+    "SSM_SD"
+   ],
+   "title": "SSM等级劣化",
+   "flow_pages": [
+    "R800-SSM_SD-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-STORAGECARD_FAIL-R800": {
+   "alarms": [
+    "STORAGECARD_FAIL"
+   ],
+   "title": "存储卡失效告警",
+   "flow_pages": [
+    "R800-STORAGECARD_FAIL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-SWITCH_LOOP": {
+   "alarms": [
+    "SWITCH_LOOP"
+   ],
+   "title": "交换机环回告警",
+   "flow_pages": [
+    "R800-SWITCH_LOOP-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-SWR-R800": {
+   "alarms": [
+    "SWR"
+   ],
+   "title": "倒收告警",
+   "flow_pages": [
+    "R800-SWR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 6,
+   "entry_routing": []
+  },
+  "SOP-SWTR-R800": {
+   "alarms": [
+    "SWTR"
+   ],
+   "title": "等待恢复告警",
+   "flow_pages": [
+    "R800-SWTR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-SW_FAIL-R800": {
+   "alarms": [
+    "SW_FAIL"
+   ],
+   "title": "倒换失败告警",
+   "flow_pages": [
+    "R800-SW_FAIL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-SYS_PORT_LOS-R800": {
+   "alarms": [
+    "SYS_PORT_LOS"
+   ],
+   "title": "背板口连接信号丢失",
+   "flow_pages": [
+    "R800-SYS_PORT_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-TEMP_ABNORMAL": {
+   "alarms": [
+    "TEMP_ABNORMAL"
+   ],
+   "title": "温度异常告警",
+   "flow_pages": [
+    "R800-TEMP_ABNORMAL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-TEMP_OVER": {
+   "alarms": [
+    "TEMP_OVER"
+   ],
+   "title": "机盘温度过限告警",
+   "flow_pages": [
+    "R800-TEMP_OVER-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-TEMP_TCT-R800": {
+   "alarms": [
+    "TEMP_TCT"
+   ],
+   "title": "机盘温度过限告警",
+   "flow_pages": [
+    "R800-TEMP_TCT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-TF-R800": {
+   "alarms": [
+    "TF"
+   ],
+   "title": "激光器发送失效告警",
+   "flow_pages": [
+    "R800-TF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 11,
+   "entry_routing": []
+  },
+  "SOP-TOD_CRC_ERR-R800": {
+   "alarms": [
+    "TOD_CRC_ERR"
+   ],
+   "title": "日时间校验错误告警",
+   "flow_pages": [
+    "R800-TOD_CRC_ERR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-TOD_LOS-R800": {
+   "alarms": [
+    "TOD_LOS"
+   ],
+   "title": "日时间丢失告警",
+   "flow_pages": [
+    "R800-TOD_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-TRAF_ONLOAD": {
+   "alarms": [
+    "TRAF_ONLOAD"
+   ],
+   "title": "业务加载告警",
+   "flow_pages": [
+    "R800-TRAF_ONLOAD-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-TU_AIS-R800": {
+   "alarms": [
+    "TU_AIS"
+   ],
+   "title": "TU_AIS为支路单元告警",
+   "flow_pages": [
+    "R800-TU_AIS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 11,
+   "entry_routing": []
+  },
+  "SOP-TU_LOM-R800": {
+   "alarms": [
+    "TU_LOM"
+   ],
+   "title": "支路单元复帧丢失",
+   "flow_pages": [
+    "R800-TU_LOM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-TU_LOP-R800": {
+   "alarms": [
+    "TU_LOP"
+   ],
+   "title": "支路单元指针丢失告警",
+   "flow_pages": [
+    "R800-TU_LOP-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-TX_ERR-R800": {
+   "alarms": [
+    "TX_ERR"
+   ],
+   "title": "发坏包过限告警",
+   "flow_pages": [
+    "R800-TX_ERR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-TX_FLOW_EWR-R800": {
+   "alarms": [
+    "TX_FLOW_EWR"
+   ],
+   "title": "发送流量预警",
+   "flow_pages": [
+    "R800-TX_FLOW_EWR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-TX_FLOW_TH-R800": {
+   "alarms": [
+    "TX_FLOW_TH"
+   ],
+   "title": "发送流量过限告警",
+   "flow_pages": [
+    "R800-TX_FLOW_TH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-UNCORR_MEM_ECC_ERR-R800": {
+   "alarms": [
+    "UNCORR_MEM_ECC_ERR"
+   ],
+   "title": "存储单元不可恢复奇偶校验错误告警",
+   "flow_pages": [
+    "R800-UNCORR_MEM_ECC_ERR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-V4_ARP_EXC": {
+   "alarms": [
+    "V4_ARP_EXC"
+   ],
+   "title": "IPv4 ARP规格超出告警",
+   "flow_pages": [
+    "R800-V4_ARP_EXC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-V4_ARP_IPCONFLICT-R800": {
+   "alarms": [
+    "V4_ARP_IPCONFLICT"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-V4_ARP_IPCONFLICT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-V4_R_EXC": {
+   "alarms": [
+    "V4_R_EXC"
+   ],
+   "title": "IPv4 ROUTE规格超出告警",
+   "flow_pages": [
+    "R800-V4_R_EXC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-V6_ARP_EXC": {
+   "alarms": [
+    "V6_ARP_EXC"
+   ],
+   "title": "IPv6 ARP规格超出告警",
+   "flow_pages": [
+    "R800-V6_ARP_EXC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-V6_NDP_IPCONFLICT-R800": {
+   "alarms": [
+    "V6_NDP_IPCONFLICT"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-V6_NDP_IPCONFLICT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-V6_R_EXC": {
+   "alarms": [
+    "V6_R_EXC"
+   ],
+   "title": "IPv6 ROUTE规格超出告警",
+   "flow_pages": [
+    "R800-V6_R_EXC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-VCLB_LOS-R800": {
+   "alarms": [
+    "VCLB_LOS"
+   ],
+   "title": "MPLS-TP虚通道环回信号超时",
+   "flow_pages": [
+    "R800-VCLB_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-VC_AIS-R800": {
+   "alarms": [
+    "VC_AIS"
+   ],
+   "title": "MPLS-TP虚通道告警",
+   "flow_pages": [
+    "R800-VC_AIS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-VC_CSF-R800": {
+   "alarms": [
+    "VC_CSF"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VC_CSF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-VC_LCK-R800": {
+   "alarms": [
+    "VC_LCK"
+   ],
+   "title": "MPLS-TP虚通道锁定告警",
+   "flow_pages": [
+    "R800-VC_LCK-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-VC_LOC-R800": {
+   "alarms": [
+    "VC_LOC"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VC_LOC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-VC_MMG-R800": {
+   "alarms": [
+    "VC_MMG"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VC_MMG-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-VC_RDI-R800": {
+   "alarms": [
+    "VC_RDI"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VC_RDI-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-VC_UNM-R800": {
+   "alarms": [
+    "VC_UNM"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VC_UNM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-VC_UNP-R800": {
+   "alarms": [
+    "VC_UNP"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VC_UNP-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-VOLT_HIGH_POWER_HIGH_48V-R800": {
+   "alarms": [
+    "VOLT_HIGH",
+    "POWER_HIGH_48V"
+   ],
+   "title": "电压过高告警",
+   "flow_pages": [
+    "R800-VOLT_HIGH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-VOLT_LOW_POWER_LOW_48V-R800": {
+   "alarms": [
+    "VOLT_LOW",
+    "POWER_LOW_48V"
+   ],
+   "title": "电压过低告警",
+   "flow_pages": [
+    "R800-VOLT_LOW-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-VPLB_LOS-R800": {
+   "alarms": [
+    "VPLB_LOS"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VPLB_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-VPNFRR_BACKUP_FAULT-R800": {
+   "alarms": [
+    "VPNFRR_BACKUP_FAULT"
+   ],
+   "title": "VPN FRR备用故障告警",
+   "flow_pages": [
+    "R800-VPNFRR_BACKUP_FAULT-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-VPNFRR_FORCE_SWITCH-R800": {
+   "alarms": [
+    "VPNFRR_FORCE_SWITCH"
+   ],
+   "title": "VPN FRR强制倒换告警",
+   "flow_pages": [
+    "R800-VPNFRR_FORCE_SWITCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-VPNFRR_LOCK_MAIN-R800": {
+   "alarms": [
+    "VPNFRR_LOCK_MAIN"
+   ],
+   "title": "VPN FRR锁定主用告警",
+   "flow_pages": [
+    "R800-VPNFRR_LOCK_MAIN-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-VPNFRR_MANUAL_SWITCH-R800": {
+   "alarms": [
+    "VPNFRR_MANUAL_SWITCH"
+   ],
+   "title": "VPN FRR人工倒换告警",
+   "flow_pages": [
+    "R800-VPNFRR_MANUAL_SWITCH-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-VPNFRR_SWR-R800": {
+   "alarms": [
+    "VPNFRR_SWR"
+   ],
+   "title": "VPN FRR倒换告警",
+   "flow_pages": [
+    "R800-VPNFRR_SWR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-VPNFRR_SWTR-R800": {
+   "alarms": [
+    "VPNFRR_SWTR"
+   ],
+   "title": "VPN FRR等待恢复告警",
+   "flow_pages": [
+    "R800-VPNFRR_SWTR-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-VPNFRR_SW_FAIL-R800": {
+   "alarms": [
+    "VPNFRR_SW_FAIL"
+   ],
+   "title": "VPN FRR倒换失败告警",
+   "flow_pages": [
+    "R800-VPNFRR_SW_FAIL-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-VP_AIS-R800": {
+   "alarms": [
+    "VP_AIS"
+   ],
+   "title": "MPLS-TP虚通路告警",
+   "flow_pages": [
+    "R800-VP_AIS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-VP_LCK-R800": {
+   "alarms": [
+    "VP_LCK"
+   ],
+   "title": "MPLS-TP虚通路锁定告警",
+   "flow_pages": [
+    "R800-VP_LCK-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 1,
+   "entry_routing": []
+  },
+  "SOP-VP_LOC-R800": {
+   "alarms": [
+    "VP_LOC"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VP_LOC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-VP_MMG-R800": {
+   "alarms": [
+    "VP_MMG"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VP_MMG-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-VP_RDI-R800": {
+   "alarms": [
+    "VP_RDI"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VP_RDI-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-VP_SSF-R800": {
+   "alarms": [
+    "VP_SSF"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VP_SSF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 4,
+   "entry_routing": []
+  },
+  "SOP-VP_UNM-R800": {
+   "alarms": [
+    "VP_UNM"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VP_UNM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-VP_UNP-R800": {
+   "alarms": [
+    "VP_UNP"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VP_UNP-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-VSLB_LOS-R800": {
+   "alarms": [
+    "VSLB_LOS"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VSLB_LOS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-VS_AIS": {
+   "alarms": [
+    "VS_AIS"
+   ],
+   "title": "MPLS-TP虚段告警",
+   "flow_pages": [
+    "R800-VS_AIS-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 3,
+   "entry_routing": []
+  },
+  "SOP-VS_LOC-R800": {
+   "alarms": [
+    "VS_LOC"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VS_LOC-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-VS_MMG-R800": {
+   "alarms": [
+    "VS_MMG"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VS_MMG-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-VS_RDI-R800": {
+   "alarms": [
+    "VS_RDI"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VS_RDI-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-VS_SD": {
+   "alarms": [
+    "VS_SD"
+   ],
+   "title": "MPLS-TP虚段信号劣化告警",
+   "flow_pages": [
+    "R800-VS_SD-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-VS_SF": {
+   "alarms": [
+    "VS_SF"
+   ],
+   "title": "MPLS-TP虚段信号失效告警",
+   "flow_pages": [
+    "R800-VS_SF-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 5,
+   "entry_routing": []
+  },
+  "SOP-VS_UNM-R800": {
+   "alarms": [
+    "VS_UNM"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VS_UNM-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-VS_UNP-R800": {
+   "alarms": [
+    "VS_UNP"
+   ],
+   "title": "手册未给中文名",
+   "flow_pages": [
+    "R800-VS_UNP-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-fDISABLE-R800": {
+   "alarms": [
+    "fDISABLE"
+   ],
+   "title": "小f口关断告警",
+   "flow_pages": [
+    "R800-fDISABLE-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  },
+  "SOP-fONLY": {
+   "alarms": [
+    "fONLY"
+   ],
+   "title": "小f只读告警",
+   "flow_pages": [
+    "R800-fONLY-主流程"
+   ],
+   "first_step": "4-A",
+   "steps": 2,
+   "entry_routing": []
+  }
+ },
+ "notes": {
+  "BFD_FULL": "BFD_FULL",
+  "PTP_1PPS_TOD_INPUT_LOS": "PTP_1PPS_TOD_INPUT_LOS",
+  "VC_MMG": "VC_MMG",
+  "AU_PPJE_ALARM": "AU_PPJE_ALARM",
+  "MANUAL_SWITCH": "MANUAL_SWITCH",
+  "MS_误码越限类告警": "MS_误码越限类告警",
+  "MCCDISABLE": "MCCDISABLE",
+  "FLEXE_CCM": "FLEXE_CCM",
+  "OSPF_NBR_STATE_CHANGE": "OSPF_NBR_STATE_CHANGE",
+  "CRC_ERR": "CRC_ERR",
+  "IPFRR_SWTR": "IPFRR_SWTR",
+  "PTP_HARDWARE_FAULT": "PTP_HARDWARE_FAULT",
+  "PORT_MIRROR": "PORT_MIRROR",
+  "CRITICAL_EVENT": "CRITICAL_EVENT",
+  "E1_LOMF": "E1_LOMF",
+  "OOP_HIGH": "OOP_HIGH",
+  "PTP_PORT_LF": "PTP_PORT_LF",
+  "TU_LOP": "TU_LOP",
+  "LP_TIM": "LP_TIM",
+  "VP_RDI": "VP_RDI",
+  "VS_UNM": "VS_UNM",
+  "AU_LOP": "AU_LOP",
+  "V6_ARP_EXC": "V6_ARP_EXC",
+  "MCOMFAIL": "MCOMFAIL",
+  "E1_AIS": "E1_AIS",
+  "PTP_TOTAL_OFFSET_OVERFLOW": "PTP_TOTAL_OFFSET_OVERFLOW",
+  "FLEXE_LOM": "FLEXE_LOM",
+  "PTP_1PPS_TOD_INPUT_DEGRADATION": "PTP_1PPS_TOD_INPUT_DEGRADATION",
+  "E1_LOS": "E1_LOS",
+  "HP_AIS": "HP_AIS",
+  "CARD_SWITCH": "CARD_SWITCH",
+  "LOOP": "LOOP",
+  "BMC_LOS": "BMC_LOS",
+  "CLKIN_LOS": "CLKIN_LOS",
+  "LASER_TF": "LASER_TF",
+  "BGP_ROUTE_PREFIX_EXC": "BGP_ROUTE_PREFIX_EXC",
+  "ETH_RDI": "ETH_RDI",
+  "FLEXE_OB_ERR": "FLEXE_OB_ERR",
+  "SWTR": "SWTR",
+  "FAIL": "FAIL",
+  "TOD_LOS": "TOD_LOS",
+  "PTP_OUTPUT_MODUAL_FAULT": "PTP_OUTPUT_MODUAL_FAULT",
+  "FLEXE_UNP": "FLEXE_UNP",
+  "IPFRR_MANUAL_SWITCH": "IPFRR_MANUAL_SWITCH",
+  "VC_CSF": "VC_CSF",
+  "RS_EXC": "RS_EXC",
+  "PPI_LOS": "PPI_LOS",
+  "FORCE_SWITCH": "FORCE_SWITCH",
+  "LP_SD": "LP_SD",
+  "V6_NDP_IPCONFLICT": "V6_NDP_IPCONFLICT",
+  "CARD_MISMATCH": "CARD_MISMATCH",
+  "REF_SWITCH": "REF_SWITCH",
+  "VC_LOC": "VC_LOC",
+  "RS_BBE_LIMIT": "RS_BBE_LIMIT",
+  "POWERINTERRUPTION": "POWERINTERRUPTION",
+  "RS_SD": "RS_SD",
+  "MODULE_UNAUTHENTICATED": "MODULE_UNAUTHENTICATED",
+  "VS_LCK": "VS_LCK",
+  "VPNFRR_SWTR": "VPNFRR_SWTR",
+  "VSLB_LOS": "VSLB_LOS",
+  "LASER_OFF": "LASER_OFF",
+  "POWER_LIGHTNING_FAIL": "POWER_LIGHTNING_FAIL",
+  "MS_RDI": "MS_RDI",
+  "CARD_ABSENT": "CARD_ABSENT",
+  "GID_MISMATCH": "GID_MISMATCH",
+  "LTI": "LTI",
+  "LP_ES_LIMIT": "LP_ES_LIMIT",
+  "LAG_DOWN": "LAG_DOWN",
+  "IOP_HIGH": "IOP_HIGH",
+  "LSYN_LOC": "LSYN_LOC",
+  "EFM_LOS": "EFM_LOS",
+  "TX_ERR": "TX_ERR",
+  "LP_LOP": "LP_LOP",
+  "VS_UNP": "VS_UNP",
+  "HP_UNEQ": "HP_UNEQ",
+  "SCK_LOS_SCLK_LOS": "SCK_LOS/SCLK_LOS",
+  "HP_EXC": "HP_EXC",
+  "TU_LOM": "TU_LOM",
+  "FLEXE_LOC": "FLEXE_LOC",
+  "HP_SD": "HP_SD",
+  "HP_PLM_HP_SLM": "HP_PLM/HP_SLM",
+  "SWITCH_LOOP": "SWITCH_LOOP",
+  "DCVOLOVER": "DCVOLOVER",
+  "E1_LOOP": "E1_LOOP",
+  "BFD_REMOTE_DOWN": "BFD_REMOTE_DOWN",
+  "VP_SSF": "VP_SSF",
+  "MS_AIS": "MS_AIS",
+  "LP_SLM": "LP_SLM",
+  "RS_OOF": "RS_OOF",
+  "E1_RMFAI": "E1_RMFAI",
+  "ALN_ERR": "ALN_ERR",
+  "PROCESS_BLOCKING": "PROCESS_BLOCKING",
+  "PORT_OFF": "PORT_OFF",
+  "VC_LCK": "VC_LCK",
+  "FANALM": "FANALM",
+  "EOL": "EOL",
+  "VS_LOC": "VS_LOC",
+  "VPNFRR_SWR": "VPNFRR_SWR",
+  "E1_RAI_MF": "E1_RAI_MF",
+  "PTP_LOS_ANNOUNCE_PACKET": "PTP_LOS_ANNOUNCE_PACKET",
+  "PTP_PORT_ALM": "PTP_PORT_ALM",
+  "FLEXE_CS_RF": "FLEXE_CS_RF",
+  "LASER_CCT": "LASER_CCT",
+  "VC_UNP": "VC_UNP",
+  "DISK_USE_PER_OVER": "DISK_USE_PER_OVER",
+  "FLEXE_RF": "FLEXE_RF",
+  "LOCK_MAIN": "LOCK_MAIN",
+  "V4_ARP_EXC": "V4_ARP_EXC",
+  "ETH_AIS": "ETH_AIS",
+  "IPFRR_SW_FAIL": "IPFRR_SW_FAIL",
+  "RING_APS_MISMACH": "RING_APS_MISMACH",
+  "VS_SD": "VS_SD",
+  "RLOS": "RLOS",
+  "FLEXE_LOF": "FLEXE_LOF",
+  "VS_MMG": "VS_MMG",
+  "VPNFRR_BACKUP_FAULT": "VPNFRR_BACKUP_FAULT",
+  "TEMP_TCT": "TEMP_TCT",
+  "HP_RDI": "HP_RDI",
+  "E1_RDI": "E1_RDI",
+  "MS_EXC": "MS_EXC",
+  "MAC_FLAPPING": "MAC_FLAPPING",
+  "V4_R_EXC": "V4_R_EXC",
+  "MODULE_MISMATCH": "MODULE_MISMATCH",
+  "VPNFRR_MANUAL_SWITCH": "VPNFRR_MANUAL_SWITCH",
+  "PK_LOS": "PK_LOS",
+  "VP_AIS": "VP_AIS",
+  "CES_PK_LOS": "CES_PK_LOS",
+  "PTP_LOS": "PTP_LOS",
+  "LP_BBE_LIMIT": "LP_BBE_LIMIT",
+  "IPFRR_BACKUP_FAULT": "IPFRR_BACKUP_FAULT",
+  "TOD_CRC_ERR": "TOD_CRC_ERR",
+  "RCONTEXT_PACKET_LOS": "RCONTEXT_PACKET_LOS",
+  "OOCR": "OOCR",
+  "VC_UNM": "VC_UNM",
+  "RS_ES_LIMIT": "RS_ES_LIMIT",
+  "HP_BBE_LIMIT": "HP_BBE_LIMIT",
+  "POWER_LOW_48V": "POWER_LOW_48V",
+  "APS_MISMATCH": "APS_MISMATCH",
+  "SD": "SD",
+  "PREFIX_CONFLICT": "PREFIX_CONFLICT",
+  "CUR_LOCK": "CUR_LOCK",
+  "ISIS_ADJACENCY_DOWN": "ISIS_ADJACENCY_DOWN",
+  "TF": "TF",
+  "PTP_ALM": "PTP_ALM",
+  "VPLB_LOS": "VPLB_LOS",
+  "MODULE_ABSENT": "MODULE_ABSENT",
+  "M_SWITCH": "M_SWITCH",
+  "SWR": "SWR",
+  "VOLT_LOW_POWER_LOW_48V": "VOLT_LOW/POWER_LOW_48V",
+  "ARP_BACKUP_FAIL": "ARP_BACKUP_FAIL",
+  "IPFRR_FORCE_SWITCH": "IPFRR_FORCE_SWITCH",
+  "MEM_USE_PER_OVER": "MEM_USE_PER_OVER",
+  "MON1-n": "MON1-n",
+  "CES_LOFS": "CES_LOFS",
+  "VPNFRR_SW_FAIL": "VPNFRR_SW_FAIL",
+  "VS_SF": "VS_SF",
+  "TEMP_OVER": "TEMP_OVER",
+  "TRAF_ONLOAD": "TRAF_ONLOAD",
+  "ETH_UNM": "ETH_UNM",
+  "CARD_INACTIVE": "CARD_INACTIVE",
+  "VP_UNP": "VP_UNP",
+  "RX_ERR": "RX_ERR",
+  "RS_SES_LIMIT": "RS_SES_LIMIT",
+  "LOOPL_T": "LOOPL_T",
+  "IPFRR_LOCK_MAIN": "IPFRR_LOCK_MAIN",
+  "LASER_TCT": "LASER_TCT",
+  "FLEXE_CS_LF": "FLEXE_CS_LF",
+  "POWERALM": "POWERALM",
+  "SPI_LOS": "SPI_LOS",
+  "FLEXE_LF": "FLEXE_LF",
+  "PTP_LOS_SYNC_PACKET": "PTP_LOS_SYNC_PACKET",
+  "VPNFRR_FORCE_SWITCH": "VPNFRR_FORCE_SWITCH",
+  "VP_LCK": "VP_LCK",
+  "LOOPL_L": "LOOPL_L",
+  "SYS_PORT_LOS": "SYS_PORT_LOS",
+  "BAK_5V_FAIL": "BAK_5V_FAIL",
+  "fDISABLE": "fDISABLE",
+  "ETH_UNP": "ETH_UNP",
+  "LOF": "LOF",
+  "E1_LOF": "E1_LOF",
+  "TX_FLOW_TH": "TX_FLOW_TH",
+  "VC_AIS": "VC_AIS",
+  "STORAGECARD_FAIL": "STORAGECARD_FAIL",
+  "FLEXE_RDI": "FLEXE_RDI",
+  "MAC_LIMIT": "MAC_LIMIT",
+  "LP_RDI": "LP_RDI",
+  "ETHLB_LOS": "ETHLB_LOS",
+  "ETH_LCK": "ETH_LCK",
+  "SID_CONFLICT": "SID_CONFLICT",
+  "DYING_GASP": "DYING_GASP",
+  "SW_FAIL": "SW_FAIL",
+  "VPNFRR_LOCK_MAIN": "VPNFRR_LOCK_MAIN",
+  "E1_CRC": "E1_CRC",
+  "LOOP_L": "LOOP_L",
+  "IOP_LOW": "IOP_LOW",
+  "LOF_2M": "LOF_2M",
+  "1PPS_LOS": "1PPS_LOS",
+  "AU_NPJE_ALARM": "AU_NPJE_ALARM",
+  "E1_LOOPL": "E1_LOOPL",
+  "OTRX_ABSENT": "OTRX_ABSENT",
+  "FLEXE_INM": "FLEXE_INM",
+  "FLEXE_GIDM": "FLEXE_GIDM",
+  "COMFAIL": "COMFAIL",
+  "CPU_USE_PER_OVER": "CPU_USE_PER_OVER",
+  "SSM_SD": "SSM_SD",
+  "BMC_SW": "BMC_SW",
+  "PTP_SLAVE_PORT_SWITCH": "PTP_SLAVE_PORT_SWITCH",
+  "REF_CHANGE": "REF_CHANGE",
+  "ETH_UNL": "ETH_UNL",
+  "VP_UNM": "VP_UNM",
+  "LP_PLM": "LP_PLM",
+  "VS_RDI": "VS_RDI",
+  "RS_LOF": "RS_LOF",
+  "SHUT_DOWN_48V": "SHUT_DOWN_48V",
+  "LOOP_T": "LOOP_T",
+  "VS_AIS": "VS_AIS",
+  "LAG_MEMBER_DOWN": "LAG_MEMBER_DOWN",
+  "RS_TIU": "RS_TIU",
+  "FLEXE_CV_ERR": "FLEXE_CV_ERR",
+  "LACP_UNSELECTED": "LACP_UNSELECTED",
+  "UNCORR_MEM_ECC_ERR": "UNCORR_MEM_ECC_ERR",
+  "E1_ES_LIMIT": "E1_ES_LIMIT",
+  "RX_FLOW_EWR": "RX_FLOW_EWR",
+  "RS_TIM": "RS_TIM",
+  "PTP_GM_CLOCK_SWITCH": "PTP_GM_CLOCK_SWITCH",
+  "PTP_LOS_DELAY_RESP_PACKET": "PTP_LOS_DELAY_RESP_PACKET",
+  "VP_MMG": "VP_MMG",
+  "CONTEXT_PACKET_LOS": "CONTEXT_PACKET_LOS",
+  "ETH_LOC": "ETH_LOC",
+  "GFP_LOF": "GFP_LOF",
+  "PTP_INPUT_DEGRADATION": "PTP_INPUT_DEGRADATION",
+  "BRIDGE": "BRIDGE",
+  "FLEXE_CB_ERR": "FLEXE_CB_ERR",
+  "MPLS_LDP_SESSION_DOWN": "MPLS_LDP_SESSION_DOWN",
+  "VCLB_LOS": "VCLB_LOS",
+  "TEMP_ABNORMAL": "TEMP_ABNORMAL",
+  "BFD_DOWN": "BFD_DOWN",
+  "NECOMFAIL": "NECOMFAIL",
+  "fONLY": "fONLY",
+  "PTP_PASSIVE_OFFSET_OVERFLOW": "PTP_PASSIVE_OFFSET_OVERFLOW",
+  "LP_AIS": "LP_AIS",
+  "LP_SES_LIMIT": "LP_SES_LIMIT",
+  "BACKUP_FAULT": "BACKUP_FAULT",
+  "OOP_LOW": "OOP_LOW",
+  "LOOPL": "LOOPL",
+  "PTP_CLOCK_UNLOCK": "PTP_CLOCK_UNLOCK",
+  "VC_RDI": "VC_RDI",
+  "HP_SES_LIMIT": "HP_SES_LIMIT",
+  "HP_TIM": "HP_TIM",
+  "V6_R_EXC": "V6_R_EXC",
+  "VOLT_HIGH_POWER_HIGH_48V": "VOLT_HIGH/POWER_HIGH_48V",
+  "E1_CASMFL": "E1_CASMFL",
+  "CFG_MISMATCH": "CFG_MISMATCH",
+  "CRC_PACKET_LIMIT": "CRC_PACKET_LIMIT",
+  "FLEXE_RPF": "FLEXE_RPF",
+  "LINK_LOS": "LINK_LOS",
+  "BKIP_ERR": "BKIP_ERR",
+  "PTP_CLK_ALM": "PTP_CLK_ALM",
+  "PTP_TEST": "PTP_TEST",
+  "LOOP_DETECT_ALM": "LOOP_DETECT_ALM",
+  "FLEXE_MM": "FLEXE_MM",
+  "MCCABORT": "MCCABORT",
+  "PPS_ALM": "PPS_ALM",
+  "RCONTEXT_ACCESS_FAIL": "RCONTEXT_ACCESS_FAIL",
+  "M_系列主备不同步告警": "M_系列主备不同步告警",
+  "RX_FLOW_TH": "RX_FLOW_TH",
+  "CONTEXT_FAIL": "CONTEXT_FAIL",
+  "LP_UNEQ": "LP_UNEQ",
+  "MCCCUTHROUGH": "MCCCUTHROUGH",
+  "TX_FLOW_EWR": "TX_FLOW_EWR",
+  "BGP_ROUTE_PREFIX_EXC_WARN": "BGP_ROUTE_PREFIX_EXC_WARN",
+  "FLEXE_LOGA": "FLEXE_LOGA",
+  "V4_ARP_IPCONFLICT": "V4_ARP_IPCONFLICT",
+  "LP_EXC": "LP_EXC",
+  "IPFRR_SWR": "IPFRR_SWR",
+  "HP_ES_LIMIT": "HP_ES_LIMIT",
+  "DCVOLDOWN": "DCVOLDOWN",
+  "OUTSIDE_PTP_OFFSET_OVERFLOW": "OUTSIDE_PTP_OFFSET_OVERFLOW",
+  "ETH_MMG": "ETH_MMG",
+  "BGP_BACKWARD_TRANSITION": "BGP_BACKWARD_TRANSITION",
+  "PTP_CLOCK_STATUS_SWITCH": "PTP_CLOCK_STATUS_SWITCH",
+  "AU_AIS": "AU_AIS",
+  "VP_LOC": "VP_LOC",
+  "TU_AIS": "TU_AIS",
+  "MS_SD": "MS_SD"
+ },
+ "relations": {
+  "1PPS_LOS": {
+   "sop": "SOP-1PPS_LOS-R800",
+   "related": []
+  },
+  "ALN_ERR": {
+   "sop": "SOP-ALN_ERR-R800",
+   "related": []
+  },
+  "APS_MISMATCH": {
+   "sop": "SOP-APS_MISMATCH-R800",
+   "related": []
+  },
+  "ARP_BACKUP_FAIL": {
+   "sop": "SOP-ARP_BACKUP_FAIL-R800",
+   "related": []
+  },
+  "AU_AIS": {
+   "sop": "SOP-AU_AIS-R800",
+   "related": [
+    "AU_LOP",
+    "MS_AIS",
+    "MS_EXC",
+    "MS_SD",
+    "RLOS",
+    "RS_EXC",
+    "RS_LOF",
+    "RS_SD"
+   ]
+  },
+  "AU_LOP": {
+   "sop": "SOP-AU_LOP-R800",
+   "related": [
+    "MS_EXC",
+    "MS_SD",
+    "RS_EXC",
+    "RS_SD"
+   ]
+  },
+  "AU_NPJE_ALARM": {
+   "sop": "SOP-AU_NPJE_ALARM-R800",
+   "related": []
+  },
+  "AU_PPJE_ALARM": {
+   "sop": "SOP-AU_PPJE_ALARM-R800",
+   "related": []
+  },
+  "BACKUP_FAULT": {
+   "sop": "SOP-BACKUP_FAULT-R800",
+   "related": [
+    "LINK_LOS",
+    "RLOS",
+    "SD"
+   ]
+  },
+  "BAK_5V_FAIL": {
+   "sop": "SOP-BAK_5V_FAIL",
+   "related": []
+  },
+  "BFD_DOWN": {
+   "sop": "SOP-BFD_DOWN-R800",
+   "related": []
+  },
+  "BFD_FULL": {
+   "sop": "SOP-BFD_FULL",
+   "related": []
+  },
+  "BFD_REMOTE_DOWN": {
+   "sop": "SOP-BFD_REMOTE_DOWN-R800",
+   "related": []
+  },
+  "BGP_BACKWARD_TRANSITION": {
+   "sop": "SOP-BGP_BACKWARD_TRANSITION-R800",
+   "related": []
+  },
+  "BGP_ROUTE_PREFIX_EXC": {
+   "sop": "SOP-BGP_ROUTE_PREFIX_EXC-R800",
+   "related": []
+  },
+  "BGP_ROUTE_PREFIX_EXC_WARN": {
+   "sop": "SOP-BGP_ROUTE_PREFIX_EXC_WARN-R800",
+   "related": []
+  },
+  "BKIP_ERR": {
+   "sop": "SOP-BKIP_ERR",
+   "related": []
+  },
+  "BMC_LOS": {
+   "sop": "SOP-BMC_LOS-R800",
+   "related": []
+  },
+  "BMC_SW": {
+   "sop": "SOP-BMC_SW-R800",
+   "related": []
+  },
+  "BRIDGE": {
+   "sop": "SOP-BRIDGE-R800",
+   "related": [
+    "LINK_LOS",
+    "MS_AIS",
+    "MS_SD",
+    "RLOS",
+    "RS_LOF",
+    "VP_LOC"
+   ]
+  },
+  "CARD_ABSENT": {
+   "sop": "SOP-CARD_ABSENT-R800",
+   "related": []
+  },
+  "CARD_INACTIVE": {
+   "sop": "SOP-CARD_INACTIVE-R800",
+   "related": []
+  },
+  "CARD_MISMATCH": {
+   "sop": "SOP-CARD_MISMATCH-R800",
+   "related": []
+  },
+  "CARD_SWITCH": {
+   "sop": "SOP-CARD_SWITCH-R800",
+   "related": []
+  },
+  "CES_LOFS": {
+   "sop": "SOP-CES_LOFS-R800",
+   "related": [
+    "CONTEXT_PACKET_LOS",
+    "TEMP_TCT"
+   ]
+  },
+  "CES_PK_LOS": {
+   "sop": "SOP-CES_PK_LOS",
+   "related": [
+    "TEMP_ABNORMAL"
+   ]
+  },
+  "CFG_MISMATCH": {
+   "sop": "SOP-CFG_MISMATCH-R800",
+   "related": []
+  },
+  "CLKIN_LOS": {
+   "sop": "SOP-CLKIN_LOS-R800",
+   "related": []
+  },
+  "COMFAIL": {
+   "sop": "SOP-COMFAIL-R800",
+   "related": []
+  },
+  "CONTEXT_FAIL": {
+   "sop": "SOP-CONTEXT_FAIL-R800",
+   "related": []
+  },
+  "CONTEXT_PACKET_LOS": {
+   "sop": "SOP-CONTEXT_PACKET_LOS-R800",
+   "related": []
+  },
+  "CPU_USE_PER_OVER": {
+   "sop": "SOP-CPU_USE_PER_OVER-R800",
+   "related": []
+  },
+  "CRC_ERR": {
+   "sop": "SOP-CRC_ERR-R800",
+   "related": []
+  },
+  "CRC_PACKET_LIMIT": {
+   "sop": "SOP-CRC_PACKET_LIMIT",
+   "related": []
+  },
+  "CRITICAL_EVENT": {
+   "sop": "SOP-CRITICAL_EVENT-R800",
+   "related": []
+  },
+  "CUR_LOCK": {
+   "sop": "SOP-CUR_LOCK-R800",
+   "related": []
+  },
+  "DCVOLDOWN": {
+   "sop": "SOP-DCVOLDOWN-R800",
+   "related": []
+  },
+  "DCVOLOVER": {
+   "sop": "SOP-DCVOLOVER-R800",
+   "related": []
+  },
+  "DISK_USE_PER_OVER": {
+   "sop": "SOP-DISK_USE_PER_OVER-R800",
+   "related": []
+  },
+  "DYING_GASP": {
+   "sop": "SOP-DYING_GASP-R800",
+   "related": []
+  },
+  "E1_AIS": {
+   "sop": "SOP-E1_AIS-R800",
+   "related": []
+  },
+  "E1_CASMFL": {
+   "sop": "SOP-E1_CASMFL-R800",
+   "related": []
+  },
+  "E1_CRC": {
+   "sop": "SOP-E1_CRC-R800",
+   "related": []
+  },
+  "E1_ES_LIMIT": {
+   "sop": "SOP-E1_ES_LIMIT-R800",
+   "related": []
+  },
+  "E1_LOF": {
+   "sop": "SOP-E1_LOF-R800",
+   "related": []
+  },
+  "E1_LOMF": {
+   "sop": "SOP-E1_LOMF",
+   "related": []
+  },
+  "E1_LOOP": {
+   "sop": "SOP-E1_LOOP",
+   "related": []
+  },
+  "E1_LOOPL": {
+   "sop": "SOP-E1_LOOPL",
+   "related": []
+  },
+  "E1_LOS": {
+   "sop": "SOP-E1_LOS-R800",
+   "related": []
+  },
+  "E1_RAI_MF": {
+   "sop": "SOP-E1_RAI_MF",
+   "related": []
+  },
+  "E1_RDI": {
+   "sop": "SOP-E1_RDI-R800",
+   "related": []
+  },
+  "E1_RMFAI": {
+   "sop": "SOP-E1_RMFAI-R800",
+   "related": []
+  },
+  "EFM_LOS": {
+   "sop": "SOP-EFM_LOS-R800",
+   "related": []
+  },
+  "EOL": {
+   "sop": "SOP-EOL-R800",
+   "related": []
+  },
+  "ETHLB_LOS": {
+   "sop": "SOP-ETHLB_LOS-R800",
+   "related": []
+  },
+  "ETH_AIS": {
+   "sop": "SOP-ETH_AIS-R800",
+   "related": [
+    "VC_CSF"
+   ]
+  },
+  "ETH_LCK": {
+   "sop": "SOP-ETH_LCK-R800",
+   "related": []
+  },
+  "ETH_LOC": {
+   "sop": "SOP-ETH_LOC-R800",
+   "related": [
+    "ETHLB_LOS",
+    "ETH_MMG",
+    "ETH_RDI",
+    "ETH_UNM",
+    "ETH_UNP"
+   ]
+  },
+  "ETH_MMG": {
+   "sop": "SOP-ETH_MMG-R800",
+   "related": []
+  },
+  "ETH_RDI": {
+   "sop": "SOP-ETH_RDI-R800",
+   "related": []
+  },
+  "ETH_UNL": {
+   "sop": "SOP-ETH_UNL-R800",
+   "related": []
+  },
+  "ETH_UNM": {
+   "sop": "SOP-ETH_UNM-R800",
+   "related": []
+  },
+  "ETH_UNP": {
+   "sop": "SOP-ETH_UNP-R800",
+   "related": []
+  },
+  "FAIL": {
+   "sop": "SOP-FAIL-R800",
+   "related": [
+    "CARD_ABSENT"
+   ]
+  },
+  "FANALM": {
+   "sop": "SOP-FANALM",
+   "related": []
+  },
+  "FLEXE_CB_ERR": {
+   "sop": "SOP-FLEXE_CB_ERR",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW"
+   ]
+  },
+  "FLEXE_CCM": {
+   "sop": "SOP-FLEXE_CCM",
+   "related": []
+  },
+  "FLEXE_CS_LF": {
+   "sop": "SOP-FLEXE_CS_LF",
+   "related": [
+    "LINK_LOS",
+    "OTRX_ABSENT",
+    "RLOS"
+   ]
+  },
+  "FLEXE_CS_RF": {
+   "sop": "SOP-FLEXE_CS_RF",
+   "related": [
+    "LINK_LOS",
+    "OTRX_ABSENT",
+    "RLOS"
+   ]
+  },
+  "FLEXE_CV_ERR": {
+   "sop": "SOP-FLEXE_CV_ERR",
+   "related": []
+  },
+  "FLEXE_GIDM": {
+   "sop": "SOP-FLEXE_GIDM",
+   "related": []
+  },
+  "FLEXE_INM": {
+   "sop": "SOP-FLEXE_INM",
+   "related": []
+  },
+  "FLEXE_LF": {
+   "sop": "SOP-FLEXE_LF",
+   "related": [
+    "RLOS",
+    "SD"
+   ]
+  },
+  "FLEXE_LOC": {
+   "sop": "SOP-FLEXE_LOC",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW",
+    "RLOS"
+   ]
+  },
+  "FLEXE_LOF": {
+   "sop": "SOP-FLEXE_LOF",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW"
+   ]
+  },
+  "FLEXE_LOGA": {
+   "sop": "SOP-FLEXE_LOGA",
+   "related": []
+  },
+  "FLEXE_LOM": {
+   "sop": "SOP-FLEXE_LOM",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW"
+   ]
+  },
+  "FLEXE_MM": {
+   "sop": "SOP-FLEXE_MM",
+   "related": []
+  },
+  "FLEXE_OB_ERR": {
+   "sop": "SOP-FLEXE_OB_ERR",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW"
+   ]
+  },
+  "FLEXE_RDI": {
+   "sop": "SOP-FLEXE_RDI",
+   "related": []
+  },
+  "FLEXE_RF": {
+   "sop": "SOP-FLEXE_RF",
+   "related": [
+    "FLEXE_LF"
+   ]
+  },
+  "FLEXE_RPF": {
+   "sop": "SOP-FLEXE_RPF",
+   "related": [
+    "FLEXE_LOF",
+    "LINK_LOS"
+   ]
+  },
+  "FLEXE_UNP": {
+   "sop": "SOP-FLEXE_UNP",
+   "related": []
+  },
+  "FORCE_SWITCH": {
+   "sop": "SOP-FORCE_SWITCH-R800",
+   "related": []
+  },
+  "GFP_LOF": {
+   "sop": "SOP-GFP_LOF-R800",
+   "related": []
+  },
+  "GID_MISMATCH": {
+   "sop": "SOP-GID_MISMATCH-R800",
+   "related": []
+  },
+  "HP_AIS": {
+   "sop": "SOP-HP_AIS",
+   "related": [
+    "AU_AIS"
+   ]
+  },
+  "HP_BBE_LIMIT": {
+   "sop": "SOP-HP_BBE_LIMIT-R800",
+   "related": []
+  },
+  "HP_ES_LIMIT": {
+   "sop": "SOP-HP_ES_LIMIT-R800",
+   "related": []
+  },
+  "HP_EXC": {
+   "sop": "SOP-HP_EXC-R800",
+   "related": [
+    "MS_EXC",
+    "MS_SD",
+    "RS_EXC",
+    "RS_SD"
+   ]
+  },
+  "HP_PLM": {
+   "sop": "SOP-HP_PLM_HP_SLM-R800",
+   "related": []
+  },
+  "HP_SLM": {
+   "sop": "SOP-HP_PLM_HP_SLM-R800",
+   "related": []
+  },
+  "HP_RDI": {
+   "sop": "SOP-HP_RDI-R800",
+   "related": [
+    "AU_AIS",
+    "AU_LOP",
+    "HP_TIM",
+    "HP_UNEQ"
+   ]
+  },
+  "HP_SD": {
+   "sop": "SOP-HP_SD-R800",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW"
+   ]
+  },
+  "HP_SES_LIMIT": {
+   "sop": "SOP-HP_SES_LIMIT-R800",
+   "related": []
+  },
+  "HP_TIM": {
+   "sop": "SOP-HP_TIM-R800",
+   "related": []
+  },
+  "HP_UNEQ": {
+   "sop": "SOP-HP_UNEQ-R800",
+   "related": []
+  },
+  "IOP_HIGH": {
+   "sop": "SOP-IOP_HIGH-R800",
+   "related": []
+  },
+  "IOP_LOW": {
+   "sop": "SOP-IOP_LOW-R800",
+   "related": []
+  },
+  "IPFRR_BACKUP_FAULT": {
+   "sop": "SOP-IPFRR_BACKUP_FAULT-R800",
+   "related": [
+    "BFD_DOWN",
+    "LINK_LOS",
+    "RLOS",
+    "SD"
+   ]
+  },
+  "IPFRR_FORCE_SWITCH": {
+   "sop": "SOP-IPFRR_FORCE_SWITCH-R800",
+   "related": []
+  },
+  "IPFRR_LOCK_MAIN": {
+   "sop": "SOP-IPFRR_LOCK_MAIN-R800",
+   "related": []
+  },
+  "IPFRR_MANUAL_SWITCH": {
+   "sop": "SOP-IPFRR_MANUAL_SWITCH-R800",
+   "related": []
+  },
+  "IPFRR_SWR": {
+   "sop": "SOP-IPFRR_SWR-R800",
+   "related": [
+    "BFD_DOWN",
+    "LINK_LOS",
+    "RLOS",
+    "SD"
+   ]
+  },
+  "IPFRR_SWTR": {
+   "sop": "SOP-IPFRR_SWTR-R800",
+   "related": []
+  },
+  "IPFRR_SW_FAIL": {
+   "sop": "SOP-IPFRR_SW_FAIL-R800",
+   "related": [
+    "BFD_DOWN",
+    "LINK_LOS",
+    "RLOS",
+    "SD"
+   ]
+  },
+  "ISIS_ADJACENCY_DOWN": {
+   "sop": "SOP-ISIS_ADJACENCY_DOWN-R800",
+   "related": []
+  },
+  "LACP_UNSELECTED": {
+   "sop": "SOP-LACP_UNSELECTED",
+   "related": []
+  },
+  "LAG_DOWN": {
+   "sop": "SOP-LAG_DOWN-R800",
+   "related": [
+    "BFD_DOWN"
+   ]
+  },
+  "LAG_MEMBER_DOWN": {
+   "sop": "SOP-LAG_MEMBER_DOWN-R800",
+   "related": [
+    "BFD_DOWN"
+   ]
+  },
+  "LASER_CCT": {
+   "sop": "SOP-LASER_CCT-R800",
+   "related": []
+  },
+  "LASER_OFF": {
+   "sop": "SOP-LASER_OFF-R800",
+   "related": []
+  },
+  "LASER_TCT": {
+   "sop": "SOP-LASER_TCT-R800",
+   "related": []
+  },
+  "LASER_TF": {
+   "sop": "SOP-LASER_TF-R800",
+   "related": []
+  },
+  "LINK_LOS": {
+   "sop": "SOP-LINK_LOS-R800",
+   "related": []
+  },
+  "LOCK_MAIN": {
+   "sop": "SOP-LOCK_MAIN-R800",
+   "related": []
+  },
+  "LOF": {
+   "sop": "SOP-LOF",
+   "related": []
+  },
+  "LOF_2M": {
+   "sop": "SOP-LOF_2M",
+   "related": []
+  },
+  "LOOP": {
+   "sop": "SOP-LOOP-R800",
+   "related": []
+  },
+  "LOOPL": {
+   "sop": "SOP-LOOPL-R800",
+   "related": []
+  },
+  "LOOPL_L": {
+   "sop": "SOP-LOOPL_L-R800",
+   "related": []
+  },
+  "LOOPL_T": {
+   "sop": "SOP-LOOPL_T-R800",
+   "related": []
+  },
+  "LOOP_DETECT_ALM": {
+   "sop": "SOP-LOOP_DETECT_ALM",
+   "related": []
+  },
+  "LOOP_L": {
+   "sop": "SOP-LOOP_L-R800",
+   "related": []
+  },
+  "LOOP_T": {
+   "sop": "SOP-LOOP_T-R800",
+   "related": []
+  },
+  "LP_AIS": {
+   "sop": "SOP-LP_AIS",
+   "related": []
+  },
+  "LP_BBE_LIMIT": {
+   "sop": "SOP-LP_BBE_LIMIT-R800",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW"
+   ]
+  },
+  "LP_ES_LIMIT": {
+   "sop": "SOP-LP_ES_LIMIT-R800",
+   "related": []
+  },
+  "LP_EXC": {
+   "sop": "SOP-LP_EXC-R800",
+   "related": [
+    "MS_EXC",
+    "MS_SD",
+    "RS_EXC",
+    "RS_SD"
+   ]
+  },
+  "LP_LOP": {
+   "sop": "SOP-LP_LOP",
+   "related": []
+  },
+  "LP_PLM": {
+   "sop": "SOP-LP_PLM-R800",
+   "related": []
+  },
+  "LP_RDI": {
+   "sop": "SOP-LP_RDI-R800",
+   "related": [
+    "LP_PLM",
+    "LP_SLM",
+    "LP_UNEQ",
+    "TU_AIS",
+    "TU_LOP"
+   ]
+  },
+  "LP_SD": {
+   "sop": "SOP-LP_SD-R800",
+   "related": [
+    "HP_BBE_LIMIT",
+    "MS_误码越限类告警",
+    "RS_BBE_LIMIT"
+   ]
+  },
+  "LP_SES_LIMIT": {
+   "sop": "SOP-LP_SES_LIMIT-R800",
+   "related": []
+  },
+  "LP_SLM": {
+   "sop": "SOP-LP_SLM",
+   "related": []
+  },
+  "LP_TIM": {
+   "sop": "SOP-LP_TIM-R800",
+   "related": []
+  },
+  "LP_UNEQ": {
+   "sop": "SOP-LP_UNEQ-R800",
+   "related": []
+  },
+  "LSYN_LOC": {
+   "sop": "SOP-LSYN_LOC",
+   "related": []
+  },
+  "LTI": {
+   "sop": "SOP-LTI-R800",
+   "related": []
+  },
+  "MAC_FLAPPING": {
+   "sop": "SOP-MAC_FLAPPING-R800",
+   "related": []
+  },
+  "MAC_LIMIT": {
+   "sop": "SOP-MAC_LIMIT",
+   "related": []
+  },
+  "MANUAL_SWITCH": {
+   "sop": "SOP-MANUAL_SWITCH-R800",
+   "related": []
+  },
+  "MCCABORT": {
+   "sop": "SOP-MCCABORT",
+   "related": []
+  },
+  "MCCCUTHROUGH": {
+   "sop": "SOP-MCCCUTHROUGH",
+   "related": []
+  },
+  "MCCDISABLE": {
+   "sop": "SOP-MCCDISABLE",
+   "related": []
+  },
+  "MCOMFAIL": {
+   "sop": "SOP-MCOMFAIL-R800",
+   "related": [
+    "NECOMFAIL"
+   ]
+  },
+  "MEM_USE_PER_OVER": {
+   "sop": "SOP-MEM_USE_PER_OVER-R800",
+   "related": []
+  },
+  "MODULE_ABSENT": {
+   "sop": "SOP-MODULE_ABSENT-R800",
+   "related": []
+  },
+  "MODULE_MISMATCH": {
+   "sop": "SOP-MODULE_MISMATCH-R800",
+   "related": []
+  },
+  "MODULE_UNAUTHENTICATED": {
+   "sop": "SOP-MODULE_UNAUTHENTICATED-R800",
+   "related": []
+  },
+  "MON1-n": {
+   "sop": "SOP-MON1-n-R800",
+   "related": []
+  },
+  "MPLS_LDP_SESSION_DOWN": {
+   "sop": "SOP-MPLS_LDP_SESSION_DOWN",
+   "related": []
+  },
+  "MS_AIS": {
+   "sop": "SOP-MS_AIS-R800",
+   "related": [
+    "RLOS",
+    "RS_EXC",
+    "RS_LOF",
+    "RS_SD"
+   ]
+  },
+  "MS_EXC": {
+   "sop": "SOP-MS_EXC-R800",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW",
+    "RS_SD"
+   ]
+  },
+  "MS_RDI": {
+   "sop": "SOP-MS_RDI-R800",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW",
+    "RLOS",
+    "RS_SD"
+   ]
+  },
+  "MS_SD": {
+   "sop": "SOP-MS_SD-R800",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW",
+    "RS_SD"
+   ]
+  },
+  "MS_误码越限类告警": {
+   "sop": "SOP-MS_误码越限类告警",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW",
+    "RS_SD"
+   ]
+  },
+  "M_SWITCH": {
+   "sop": "SOP-M_SWITCH",
+   "related": []
+  },
+  "M_系列主备不同步告警": {
+   "sop": "SOP-M_系列主备不同步告警-R800",
+   "related": []
+  },
+  "NECOMFAIL": {
+   "sop": "SOP-NECOMFAIL-R800",
+   "related": [
+    "LINK_LOS",
+    "RLOS"
+   ]
+  },
+  "OOCR": {
+   "sop": "SOP-OOCR-R800",
+   "related": [
+    "RLOS"
+   ]
+  },
+  "OOP_HIGH": {
+   "sop": "SOP-OOP_HIGH-R800",
+   "related": []
+  },
+  "OOP_LOW": {
+   "sop": "SOP-OOP_LOW-R800",
+   "related": []
+  },
+  "OSPF_NBR_STATE_CHANGE": {
+   "sop": "SOP-OSPF_NBR_STATE_CHANGE-R800",
+   "related": []
+  },
+  "OTRX_ABSENT": {
+   "sop": "SOP-OTRX_ABSENT-R800",
+   "related": []
+  },
+  "OUTSIDE_PTP_OFFSET_OVERFLOW": {
+   "sop": "SOP-OUTSIDE_PTP_OFFSET_OVERFLOW-R800",
+   "related": []
+  },
+  "PK_LOS": {
+   "sop": "SOP-PK_LOS-R800",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW"
+   ]
+  },
+  "PORT_MIRROR": {
+   "sop": "SOP-PORT_MIRROR-R800",
+   "related": []
+  },
+  "PORT_OFF": {
+   "sop": "SOP-PORT_OFF-R800",
+   "related": []
+  },
+  "POWERALM": {
+   "sop": "SOP-POWERALM-R800",
+   "related": []
+  },
+  "POWERINTERRUPTION": {
+   "sop": "SOP-POWERINTERRUPTION-R800",
+   "related": []
+  },
+  "POWER_LIGHTNING_FAIL": {
+   "sop": "SOP-POWER_LIGHTNING_FAIL",
+   "related": []
+  },
+  "POWER_LOW_48V": {
+   "sop": "SOP-VOLT_LOW_POWER_LOW_48V-R800",
+   "related": []
+  },
+  "PPI_LOS": {
+   "sop": "SOP-PPI_LOS-R800",
+   "related": []
+  },
+  "PPS_ALM": {
+   "sop": "SOP-PPS_ALM-R800",
+   "related": []
+  },
+  "PREFIX_CONFLICT": {
+   "sop": "SOP-PREFIX_CONFLICT-R800",
+   "related": []
+  },
+  "PROCESS_BLOCKING": {
+   "sop": "SOP-PROCESS_BLOCKING-R800",
+   "related": [
+    "CPU_USE_PER_OVER"
+   ]
+  },
+  "PTP_1PPS_TOD_INPUT_DEGRADATION": {
+   "sop": "SOP-PTP_1PPS_TOD_INPUT_DEGRADATION-R800",
+   "related": []
+  },
+  "PTP_1PPS_TOD_INPUT_LOS": {
+   "sop": "SOP-PTP_1PPS_TOD_INPUT_LOS-R800",
+   "related": []
+  },
+  "PTP_ALM": {
+   "sop": "SOP-PTP_ALM-R800",
+   "related": []
+  },
+  "PTP_CLK_ALM": {
+   "sop": "SOP-PTP_CLK_ALM",
+   "related": []
+  },
+  "PTP_CLOCK_STATUS_SWITCH": {
+   "sop": "SOP-PTP_CLOCK_STATUS_SWITCH-R800",
+   "related": []
+  },
+  "PTP_CLOCK_UNLOCK": {
+   "sop": "SOP-PTP_CLOCK_UNLOCK-R800",
+   "related": []
+  },
+  "PTP_GM_CLOCK_SWITCH": {
+   "sop": "SOP-PTP_GM_CLOCK_SWITCH-R800",
+   "related": []
+  },
+  "PTP_HARDWARE_FAULT": {
+   "sop": "SOP-PTP_HARDWARE_FAULT-R800",
+   "related": []
+  },
+  "PTP_INPUT_DEGRADATION": {
+   "sop": "SOP-PTP_INPUT_DEGRADATION-R800",
+   "related": []
+  },
+  "PTP_LOS": {
+   "sop": "SOP-PTP_LOS-R800",
+   "related": []
+  },
+  "PTP_LOS_ANNOUNCE_PACKET": {
+   "sop": "SOP-PTP_LOS_ANNOUNCE_PACKET-R800",
+   "related": []
+  },
+  "PTP_LOS_DELAY_RESP_PACKET": {
+   "sop": "SOP-PTP_LOS_DELAY_RESP_PACKET-R800",
+   "related": []
+  },
+  "PTP_LOS_SYNC_PACKET": {
+   "sop": "SOP-PTP_LOS_SYNC_PACKET-R800",
+   "related": []
+  },
+  "PTP_OUTPUT_MODUAL_FAULT": {
+   "sop": "SOP-PTP_OUTPUT_MODUAL_FAULT-R800",
+   "related": []
+  },
+  "PTP_PASSIVE_OFFSET_OVERFLOW": {
+   "sop": "SOP-PTP_PASSIVE_OFFSET_OVERFLOW-R800",
+   "related": []
+  },
+  "PTP_PORT_ALM": {
+   "sop": "SOP-PTP_PORT_ALM",
+   "related": []
+  },
+  "PTP_PORT_LF": {
+   "sop": "SOP-PTP_PORT_LF-R800",
+   "related": []
+  },
+  "PTP_SLAVE_PORT_SWITCH": {
+   "sop": "SOP-PTP_SLAVE_PORT_SWITCH-R800",
+   "related": []
+  },
+  "PTP_TOTAL_OFFSET_OVERFLOW": {
+   "sop": "SOP-PTP_TOTAL_OFFSET_OVERFLOW-R800",
+   "related": []
+  },
+  "RCONTEXT_ACCESS_FAIL": {
+   "sop": "SOP-RCONTEXT_ACCESS_FAIL-R800",
+   "related": [
+    "E1_LOF",
+    "E1_LOS",
+    "RLOS",
+    "RS_LOF"
+   ]
+  },
+  "RCONTEXT_PACKET_LOS": {
+   "sop": "SOP-RCONTEXT_PACKET_LOS-R800",
+   "related": [
+    "CONTEXT_PACKET_LOS"
+   ]
+  },
+  "REF_CHANGE": {
+   "sop": "SOP-REF_CHANGE",
+   "related": []
+  },
+  "REF_SWITCH": {
+   "sop": "SOP-REF_SWITCH-R800",
+   "related": []
+  },
+  "RING_APS_MISMACH": {
+   "sop": "SOP-RING_APS_MISMACH-R800",
+   "related": []
+  },
+  "RLOS": {
+   "sop": "SOP-RLOS-R800",
+   "related": []
+  },
+  "RS_BBE_LIMIT": {
+   "sop": "SOP-RS_BBE_LIMIT-R800",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW"
+   ]
+  },
+  "RS_ES_LIMIT": {
+   "sop": "SOP-RS_ES_LIMIT-R800",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW"
+   ]
+  },
+  "RS_EXC": {
+   "sop": "SOP-RS_EXC-R800",
+   "related": [
+    "MS_EXC",
+    "RLOS"
+   ]
+  },
+  "RS_LOF": {
+   "sop": "SOP-RS_LOF-R800",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW"
+   ]
+  },
+  "RS_OOF": {
+   "sop": "SOP-RS_OOF-R800",
+   "related": []
+  },
+  "RS_SD": {
+   "sop": "SOP-RS_SD-R800",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW"
+   ]
+  },
+  "RS_SES_LIMIT": {
+   "sop": "SOP-RS_SES_LIMIT-R800",
+   "related": [
+    "IOP_HIGH",
+    "IOP_LOW"
+   ]
+  },
+  "RS_TIM": {
+   "sop": "SOP-RS_TIM-R800",
+   "related": []
+  },
+  "RS_TIU": {
+   "sop": "SOP-RS_TIU",
+   "related": [
+    "RS_BBE_LIMIT"
+   ]
+  },
+  "RX_ERR": {
+   "sop": "SOP-RX_ERR-R800",
+   "related": []
+  },
+  "RX_FLOW_EWR": {
+   "sop": "SOP-RX_FLOW_EWR-R800",
+   "related": []
+  },
+  "RX_FLOW_TH": {
+   "sop": "SOP-RX_FLOW_TH-R800",
+   "related": []
+  },
+  "SCK_LOS": {
+   "sop": "SOP-SCK_LOS_SCLK_LOS-R800",
+   "related": []
+  },
+  "SCLK_LOS": {
+   "sop": "SOP-SCK_LOS_SCLK_LOS-R800",
+   "related": []
+  },
+  "SD": {
+   "sop": "SOP-SD-R800",
+   "related": [
+    "CRC_ERR"
+   ]
+  },
+  "SHUT_DOWN_48V": {
+   "sop": "SOP-SHUT_DOWN_48V-R800",
+   "related": []
+  },
+  "SID_CONFLICT": {
+   "sop": "SOP-SID_CONFLICT-R800",
+   "related": []
+  },
+  "SPI_LOS": {
+   "sop": "SOP-SPI_LOS-R800",
+   "related": []
+  },
+  "SSM_SD": {
+   "sop": "SOP-SSM_SD-R800",
+   "related": [
+    "LINK_LOS"
+   ]
+  },
+  "STORAGECARD_FAIL": {
+   "sop": "SOP-STORAGECARD_FAIL-R800",
+   "related": []
+  },
+  "SWITCH_LOOP": {
+   "sop": "SOP-SWITCH_LOOP",
+   "related": []
+  },
+  "SWR": {
+   "sop": "SOP-SWR-R800",
+   "related": [
+    "FORCE_SWITCH",
+    "LINK_LOS",
+    "RLOS",
+    "SD"
+   ]
+  },
+  "SWTR": {
+   "sop": "SOP-SWTR-R800",
+   "related": []
+  },
+  "SW_FAIL": {
+   "sop": "SOP-SW_FAIL-R800",
+   "related": [
+    "LINK_LOS",
+    "RLOS",
+    "SD"
+   ]
+  },
+  "SYS_PORT_LOS": {
+   "sop": "SOP-SYS_PORT_LOS-R800",
+   "related": [
+    "FAIL"
+   ]
+  },
+  "TEMP_ABNORMAL": {
+   "sop": "SOP-TEMP_ABNORMAL",
+   "related": []
+  },
+  "TEMP_OVER": {
+   "sop": "SOP-TEMP_OVER",
+   "related": []
+  },
+  "TEMP_TCT": {
+   "sop": "SOP-TEMP_TCT-R800",
+   "related": []
+  },
+  "TF": {
+   "sop": "SOP-TF-R800",
+   "related": []
+  },
+  "TOD_CRC_ERR": {
+   "sop": "SOP-TOD_CRC_ERR-R800",
+   "related": []
+  },
+  "TOD_LOS": {
+   "sop": "SOP-TOD_LOS-R800",
+   "related": []
+  },
+  "TRAF_ONLOAD": {
+   "sop": "SOP-TRAF_ONLOAD",
+   "related": []
+  },
+  "TU_AIS": {
+   "sop": "SOP-TU_AIS-R800",
+   "related": [
+    "AU_AIS",
+    "AU_LOP",
+    "MS_AIS",
+    "MS_EXC",
+    "RS_EXC",
+    "RS_LOF"
+   ]
+  },
+  "TU_LOM": {
+   "sop": "SOP-TU_LOM-R800",
+   "related": []
+  },
+  "TU_LOP": {
+   "sop": "SOP-TU_LOP-R800",
+   "related": [
+    "AU_AIS",
+    "AU_LOP",
+    "MS_AIS",
+    "MS_EXC",
+    "RLOS",
+    "RS_EXC",
+    "RS_LOF"
+   ]
+  },
+  "TX_ERR": {
+   "sop": "SOP-TX_ERR-R800",
+   "related": []
+  },
+  "TX_FLOW_EWR": {
+   "sop": "SOP-TX_FLOW_EWR-R800",
+   "related": []
+  },
+  "TX_FLOW_TH": {
+   "sop": "SOP-TX_FLOW_TH-R800",
+   "related": []
+  },
+  "UNCORR_MEM_ECC_ERR": {
+   "sop": "SOP-UNCORR_MEM_ECC_ERR-R800",
+   "related": []
+  },
+  "V4_ARP_EXC": {
+   "sop": "SOP-V4_ARP_EXC",
+   "related": []
+  },
+  "V4_ARP_IPCONFLICT": {
+   "sop": "SOP-V4_ARP_IPCONFLICT-R800",
+   "related": []
+  },
+  "V4_R_EXC": {
+   "sop": "SOP-V4_R_EXC",
+   "related": []
+  },
+  "V6_ARP_EXC": {
+   "sop": "SOP-V6_ARP_EXC",
+   "related": []
+  },
+  "V6_NDP_IPCONFLICT": {
+   "sop": "SOP-V6_NDP_IPCONFLICT-R800",
+   "related": []
+  },
+  "V6_R_EXC": {
+   "sop": "SOP-V6_R_EXC",
+   "related": []
+  },
+  "VCLB_LOS": {
+   "sop": "SOP-VCLB_LOS-R800",
+   "related": []
+  },
+  "VC_AIS": {
+   "sop": "SOP-VC_AIS-R800",
+   "related": [
+    "VC_CSF"
+   ]
+  },
+  "VC_CSF": {
+   "sop": "SOP-VC_CSF-R800",
+   "related": [
+    "VC_LOC",
+    "VC_MMG",
+    "VC_UNM"
+   ]
+  },
+  "VC_LCK": {
+   "sop": "SOP-VC_LCK-R800",
+   "related": []
+  },
+  "VC_LOC": {
+   "sop": "SOP-VC_LOC-R800",
+   "related": [
+    "IOP_HIGH",
+    "LINK_LOS",
+    "PK_LOS"
+   ]
+  },
+  "VC_MMG": {
+   "sop": "SOP-VC_MMG-R800",
+   "related": []
+  },
+  "VC_RDI": {
+   "sop": "SOP-VC_RDI-R800",
+   "related": []
+  },
+  "VC_UNM": {
+   "sop": "SOP-VC_UNM-R800",
+   "related": []
+  },
+  "VC_UNP": {
+   "sop": "SOP-VC_UNP-R800",
+   "related": []
+  },
+  "VOLT_HIGH": {
+   "sop": "SOP-VOLT_HIGH_POWER_HIGH_48V-R800",
+   "related": []
+  },
+  "POWER_HIGH_48V": {
+   "sop": "SOP-VOLT_HIGH_POWER_HIGH_48V-R800",
+   "related": []
+  },
+  "VOLT_LOW": {
+   "sop": "SOP-VOLT_LOW_POWER_LOW_48V-R800",
+   "related": []
+  },
+  "VPLB_LOS": {
+   "sop": "SOP-VPLB_LOS-R800",
+   "related": []
+  },
+  "VPNFRR_BACKUP_FAULT": {
+   "sop": "SOP-VPNFRR_BACKUP_FAULT-R800",
+   "related": [
+    "LINK_LOS",
+    "RLOS",
+    "SD",
+    "VP_LOC"
+   ]
+  },
+  "VPNFRR_FORCE_SWITCH": {
+   "sop": "SOP-VPNFRR_FORCE_SWITCH-R800",
+   "related": []
+  },
+  "VPNFRR_LOCK_MAIN": {
+   "sop": "SOP-VPNFRR_LOCK_MAIN-R800",
+   "related": []
+  },
+  "VPNFRR_MANUAL_SWITCH": {
+   "sop": "SOP-VPNFRR_MANUAL_SWITCH-R800",
+   "related": []
+  },
+  "VPNFRR_SWR": {
+   "sop": "SOP-VPNFRR_SWR-R800",
+   "related": [
+    "LINK_LOS",
+    "RLOS",
+    "SD",
+    "VP_LOC"
+   ]
+  },
+  "VPNFRR_SWTR": {
+   "sop": "SOP-VPNFRR_SWTR-R800",
+   "related": []
+  },
+  "VPNFRR_SW_FAIL": {
+   "sop": "SOP-VPNFRR_SW_FAIL-R800",
+   "related": [
+    "LINK_LOS",
+    "RLOS",
+    "SD",
+    "VP_LOC"
+   ]
+  },
+  "VP_AIS": {
+   "sop": "SOP-VP_AIS-R800",
+   "related": [
+    "VP_LOC"
+   ]
+  },
+  "VP_LCK": {
+   "sop": "SOP-VP_LCK-R800",
+   "related": []
+  },
+  "VP_LOC": {
+   "sop": "SOP-VP_LOC-R800",
+   "related": [
+    "IOP_HIGH",
+    "LINK_LOS",
+    "PK_LOS"
+   ]
+  },
+  "VP_MMG": {
+   "sop": "SOP-VP_MMG-R800",
+   "related": []
+  },
+  "VP_RDI": {
+   "sop": "SOP-VP_RDI-R800",
+   "related": [
+    "VP_AIS",
+    "VP_MMG",
+    "VP_UNM"
+   ]
+  },
+  "VP_SSF": {
+   "sop": "SOP-VP_SSF-R800",
+   "related": []
+  },
+  "VP_UNM": {
+   "sop": "SOP-VP_UNM-R800",
+   "related": []
+  },
+  "VP_UNP": {
+   "sop": "SOP-VP_UNP-R800",
+   "related": []
+  },
+  "VSLB_LOS": {
+   "sop": "SOP-VSLB_LOS-R800",
+   "related": []
+  },
+  "VS_AIS": {
+   "sop": "SOP-VS_AIS",
+   "related": [
+    "VS_SD"
+   ]
+  },
+  "VS_LOC": {
+   "sop": "SOP-VS_LOC-R800",
+   "related": []
+  },
+  "VS_MMG": {
+   "sop": "SOP-VS_MMG-R800",
+   "related": []
+  },
+  "VS_RDI": {
+   "sop": "SOP-VS_RDI-R800",
+   "related": [
+    "VS_AIS",
+    "VS_MMG",
+    "VS_UNM"
+   ]
+  },
+  "VS_SD": {
+   "sop": "SOP-VS_SD",
+   "related": []
+  },
+  "VS_SF": {
+   "sop": "SOP-VS_SF",
+   "related": []
+  },
+  "VS_UNM": {
+   "sop": "SOP-VS_UNM-R800",
+   "related": []
+  },
+  "VS_UNP": {
+   "sop": "SOP-VS_UNP-R800",
+   "related": []
+  },
+  "fDISABLE": {
+   "sop": "SOP-fDISABLE-R800",
+   "related": []
+  },
+  "fONLY": {
+   "sop": "SOP-fONLY",
+   "related": []
+  }
+ },
+ "names": {
+  "full": {
+   "1PPS_LOS": [
+    "秒脉冲丢失",
+    "秒脉冲丢失告警"
+   ],
+   "ALN_ERR": [
+    "对齐错误过限",
+    "对齐错误过限告警"
+   ],
+   "APS_MISMATCH": [
+    "APS失配",
+    "APS失配告警"
+   ],
+   "ARP_BACKUP_FAIL": [
+    "ARP热备份失败",
+    "ARP热备份失败告警"
+   ],
+   "AU_AIS": [
+    "管理单元",
+    "管理单元告警"
+   ],
+   "AU_LOP": [
+    "管理单元指针丢失",
+    "管理单元指针丢失告警"
+   ],
+   "AU_NPJE_ALARM": [
+    "AU负指针调整越限",
+    "AU负指针调整越限告警"
+   ],
+   "AU_PPJE_ALARM": [
+    "AU正指针调整越限",
+    "AU正指针调整越限告警"
+   ],
+   "BACKUP_FAULT": [
+    "备用故障",
+    "备用故障告警"
+   ],
+   "BAK_5V_FAIL": [
+    "备用5V电源",
+    "备用5V电源告警"
+   ],
+   "BFD_DOWN": [
+    "BFD会话状态DOWN",
+    "BFD会话状态DOWN告警"
+   ],
+   "BFD_FULL": [
+    "BFD会话数已建满"
+   ],
+   "BFD_REMOTE_DOWN": [
+    "BFD会话状态远端DOWN"
+   ],
+   "BGP_BACKWARD_TRANSITION": [
+    "BGPPEER状态丢失"
+   ],
+   "BGP_ROUTE_PREFIX_EXC": [
+    "BGP路由超过最大前缀门限",
+    "BGP路由超过最大前缀门限告警"
+   ],
+   "BGP_ROUTE_PREFIX_EXC_WARN": [
+    "手册未给中文名"
+   ],
+   "BKIP_ERR": [
+    "备用IP地址非法",
+    "备用IP地址非法告警"
+   ],
+   "BMC_LOS": [
+    "时间源丢失",
+    "时间源丢失告警"
+   ],
+   "BMC_SW": [
+    "时间同步路径切换",
+    "时间同步路径切换告警"
+   ],
+   "BRIDGE": [
+    "桥接告警"
+   ],
+   "CARD_ABSENT": [
+    "盘不在位",
+    "盘不在位告警"
+   ],
+   "CARD_INACTIVE": [
+    "单盘未激活",
+    "单盘未激活告警"
+   ],
+   "CARD_MISMATCH": [
+    "单盘失配",
+    "单盘失配告警"
+   ],
+   "CARD_SWITCH": [
+    "盘主备切换",
+    "盘主备切换告警"
+   ],
+   "CES_LOFS": [
+    "CES帧丢失越限",
+    "CES帧丢失越限告警"
+   ],
+   "CES_PK_LOS": [
+    "丢包越限",
+    "丢包越限告警"
+   ],
+   "CFG_MISMATCH": [
+    "配置失配",
+    "配置失配告警"
+   ],
+   "CLKIN_LOS": [
+    "该告警为输入时钟丢失",
+    "该告警为输入时钟丢失告警"
+   ],
+   "COMFAIL": [
+    "单盘通信中断",
+    "单盘通信中断告警"
+   ],
+   "CONTEXT_FAIL": [
+    "建链失败",
+    "建链失败告警"
+   ],
+   "CONTEXT_PACKET_LOS": [
+    "本端链路包丢失",
+    "本端链路包丢失告警"
+   ],
+   "CPU_USE_PER_OVER": [
+    "CPU占用率过高",
+    "CPU占用率过高告警"
+   ],
+   "CRC_ERR": [
+    "CRC校验错误",
+    "CRC校验错误告警"
+   ],
+   "CRC_PACKET_LIMIT": [
+    "CRC门限",
+    "CRC门限告警"
+   ],
+   "CRITICAL_EVENT": [
+    "链路紧急事件"
+   ],
+   "CUR_LOCK": [
+    "当前状态锁定",
+    "当前状态锁定告警"
+   ],
+   "DCVOLDOWN": [
+    "直流电压过低",
+    "直流电压过低告警"
+   ],
+   "DCVOLOVER": [
+    "直流电压过高",
+    "直流电压过高告警"
+   ],
+   "DISK_USE_PER_OVER": [
+    "磁盘占用率过高",
+    "磁盘占用率过高告警"
+   ],
+   "DYING_GASP": [
+    "链路致命事件"
+   ],
+   "E1_AIS": [
+    "E1告警"
+   ],
+   "E1_CASMFL": [
+    "CASMFL多帧丢失",
+    "CASMFL多帧丢失告警"
+   ],
+   "E1_CRC": [
+    "E1业务CRC误码越限",
+    "E1业务CRC误码越限告警"
+   ],
+   "E1_ES_LIMIT": [
+    "误码秒超限",
+    "误码秒超限告警"
+   ],
+   "E1_LOF": [
+    "E1帧失步",
+    "E1帧失步告警"
+   ],
+   "E1_LOMF": [
+    "E1复帧丢失指示",
+    "E1复帧丢失指示告警"
+   ],
+   "E1_LOOP": [
+    "E1设备环回",
+    "E1设备环回告警"
+   ],
+   "E1_LOOPL": [
+    "E1线路环回",
+    "E1线路环回告警"
+   ],
+   "E1_LOS": [
+    "E1输入信号丢失",
+    "E1输入信号丢失告警"
+   ],
+   "E1_RAI_MF": [
+    "E1远端复帧",
+    "E1远端复帧告警"
+   ],
+   "E1_RDI": [
+    "E1远端缺陷指示",
+    "E1远端缺陷指示告警"
+   ],
+   "E1_RMFAI": [
+    "RMFAI远端多帧",
+    "RMFAI远端多帧告警"
+   ],
+   "EFM_LOS": [
+    "EFM_OAM链路故障",
+    "EFM_OAM链路故障告警"
+   ],
+   "EOL": [
+    "激光器寿命",
+    "激光器寿命告警"
+   ],
+   "ETHLB_LOS": [
+    "以太网环回信号超时",
+    "以太网环回信号超时告警"
+   ],
+   "ETH_AIS": [
+    "以太网",
+    "以太网告警"
+   ],
+   "ETH_LCK": [
+    "以太网锁定",
+    "以太网锁定告警"
+   ],
+   "ETH_LOC": [
+    "以太网连接确认信号丢失",
+    "以太网连接确认信号丢失告警"
+   ],
+   "ETH_MMG": [
+    "以太网不期望的维护实体组",
+    "以太网不期望的维护实体组告警"
+   ],
+   "ETH_RDI": [
+    "以太网远端故障指示",
+    "以太网远端故障指示告警"
+   ],
+   "ETH_UNL": [
+    "以太网不期望的维护实体组等级",
+    "以太网不期望的维护实体组等级告警"
+   ],
+   "ETH_UNM": [
+    "以太网不期望的维护实体组端点",
+    "以太网不期望的维护实体组端点告警"
+   ],
+   "ETH_UNP": [
+    "以太网时间间隔失配",
+    "以太网时间间隔失配告警"
+   ],
+   "FAIL": [
+    "本盘失效",
+    "本盘失效告警"
+   ],
+   "FANALM": [
+    "风扇告警"
+   ],
+   "FLEXE_CB_ERR": [
+    "FlexE调度器指示错误",
+    "FlexE调度器指示错误告警"
+   ],
+   "FLEXE_CCM": [
+    "FLEXE时隙开销失配"
+   ],
+   "FLEXE_CS_LF": [
+    "FlexE客户信号近端失效"
+   ],
+   "FLEXE_CS_RF": [
+    "FlexE客户信号远端失效"
+   ],
+   "FLEXE_CV_ERR": [
+    "FlexE连通性验证错误",
+    "FlexE连通性验证错误告警"
+   ],
+   "FLEXE_GIDM": [
+    "FlexE组编号失配",
+    "FlexE组编号失配告警"
+   ],
+   "FLEXE_INM": [
+    "手册未给中文名"
+   ],
+   "FLEXE_LF": [
+    "FLEXE网络信号近端失效"
+   ],
+   "FLEXE_LOC": [
+    "手册未给中文名"
+   ],
+   "FLEXE_LOF": [
+    "FlexE开销帧丢失",
+    "FlexE开销帧丢失告警"
+   ],
+   "FLEXE_LOGA": [
+    "FlexE组对齐丢失",
+    "FlexE组对齐丢失告警"
+   ],
+   "FLEXE_LOM": [
+    "FlexE开销复帧丢失",
+    "FlexE开销复帧丢失告警"
+   ],
+   "FLEXE_MM": [
+    "FlexEMap失配",
+    "FlexEMap失配告警"
+   ],
+   "FLEXE_OB_ERR": [
+    "FlexE起始开销块错误"
+   ],
+   "FLEXE_RDI": [
+    "手册未给中文名"
+   ],
+   "FLEXE_RF": [
+    "FLEXE网络信号远端失效"
+   ],
+   "FLEXE_RPF": [
+    "FlexE远端物理层故障指示"
+   ],
+   "FLEXE_UNP": [
+    "FLEXE周期不匹配",
+    "FLEXE周期不匹配告警"
+   ],
+   "FORCE_SWITCH": [
+    "强制倒换",
+    "强制倒换告警"
+   ],
+   "GFP_LOF": [
+    "GFP帧失步",
+    "GFP帧失步告警"
+   ],
+   "GID_MISMATCH": [
+    "单盘GID不匹配"
+   ],
+   "HP_AIS": [
+    "高阶通道",
+    "高阶通道告警"
+   ],
+   "HP_BBE_LIMIT": [
+    "高阶通道背景块误码越限",
+    "高阶通道背景块误码越限告警"
+   ],
+   "HP_ES_LIMIT": [
+    "高阶通道误码秒越限",
+    "高阶通道误码秒越限告警"
+   ],
+   "HP_EXC": [
+    "高阶通道误码率越限",
+    "高阶通道误码率越限告警"
+   ],
+   "HP_PLM": [
+    "手册未给中文名"
+   ],
+   "HP_SLM": [
+    "手册未给中文名"
+   ],
+   "HP_RDI": [
+    "高阶通道远端缺陷指示",
+    "高阶通道远端缺陷指示告警"
+   ],
+   "HP_SD": [
+    "高阶通道信号劣化",
+    "高阶通道信号劣化告警"
+   ],
+   "HP_SES_LIMIT": [
+    "高阶通道严重误码秒越限",
+    "高阶通道严重误码秒越限告警"
+   ],
+   "HP_TIM": [
+    "高阶通道踪迹标识失配",
+    "高阶通道踪迹标识失配告警"
+   ],
+   "HP_UNEQ": [
+    "高阶通道未装载",
+    "高阶通道未装载告警"
+   ],
+   "IOP_HIGH": [
+    "手册未给中文名"
+   ],
+   "IOP_LOW": [
+    "输入光功率过低",
+    "输入光功率过低告警"
+   ],
+   "IPFRR_BACKUP_FAULT": [
+    "IPFRR备用故障",
+    "IPFRR备用故障告警"
+   ],
+   "IPFRR_FORCE_SWITCH": [
+    "IPFRR强制倒换",
+    "IPFRR强制倒换告警"
+   ],
+   "IPFRR_LOCK_MAIN": [
+    "IPFRR锁定主用",
+    "IPFRR锁定主用告警"
+   ],
+   "IPFRR_MANUAL_SWITCH": [
+    "IPFRR人工倒换",
+    "IPFRR人工倒换告警"
+   ],
+   "IPFRR_SWR": [
+    "IPFRR倒换",
+    "IPFRR倒换告警"
+   ],
+   "IPFRR_SWTR": [
+    "IPFRR等待恢复",
+    "IPFRR等待恢复告警"
+   ],
+   "IPFRR_SW_FAIL": [
+    "IPFRR倒换失败",
+    "IPFRR倒换失败告警"
+   ],
+   "ISIS_ADJACENCY_DOWN": [
+    "ISIS邻居链接中断"
+   ],
+   "LACP_UNSELECTED": [
+    "LACP接口非选中",
+    "LACP接口非选中告警"
+   ],
+   "LAG_DOWN": [
+    "聚合组不可用",
+    "聚合组不可用告警"
+   ],
+   "LAG_MEMBER_DOWN": [
+    "聚合组成员端口不可用",
+    "聚合组成员端口不可用告警"
+   ],
+   "LASER_CCT": [
+    "激光器偏流过限",
+    "激光器偏流过限告警"
+   ],
+   "LASER_OFF": [
+    "激光器软关断",
+    "激光器软关断告警"
+   ],
+   "LASER_TCT": [
+    "激光器温度过限",
+    "激光器温度过限告警"
+   ],
+   "LASER_TF": [
+    "激光器发送失效",
+    "激光器发送失效告警"
+   ],
+   "LINK_LOS": [
+    "连接信号丢失",
+    "连接信号丢失告警"
+   ],
+   "LOCK_MAIN": [
+    "锁定到主用",
+    "锁定到主用告警"
+   ],
+   "LOF": [
+    "帧丢失",
+    "帧丢失告警"
+   ],
+   "LOF_2M": [
+    "2M收失步"
+   ],
+   "LOOP": [
+    "端口内环",
+    "端口内环告警"
+   ],
+   "LOOPL": [
+    "线路环回",
+    "线路环回告警"
+   ],
+   "LOOPL_L": [
+    "群路线路环回",
+    "群路线路环回告警"
+   ],
+   "LOOPL_T": [
+    "支路线路环回",
+    "支路线路环回告警"
+   ],
+   "LOOP_DETECT_ALM": [
+    "环回检测",
+    "环回检测告警"
+   ],
+   "LOOP_L": [
+    "群路设备环回",
+    "群路设备环回告警"
+   ],
+   "LOOP_T": [
+    "支路设备环回",
+    "支路设备环回告警"
+   ],
+   "LP_AIS": [
+    "低阶通道",
+    "低阶通道告警"
+   ],
+   "LP_BBE_LIMIT": [
+    "低阶通道背景块误码越限",
+    "低阶通道背景块误码越限告警"
+   ],
+   "LP_ES_LIMIT": [
+    "低阶通道误码秒越限",
+    "低阶通道误码秒越限告警"
+   ],
+   "LP_EXC": [
+    "低阶通道误码率越限",
+    "低阶通道误码率越限告警"
+   ],
+   "LP_LOP": [
+    "手册未给中文名"
+   ],
+   "LP_PLM": [
+    "低阶通道净负荷失配",
+    "低阶通道净负荷失配告警"
+   ],
+   "LP_RDI": [
+    "低阶通道远端缺陷指示",
+    "低阶通道远端缺陷指示告警"
+   ],
+   "LP_SD": [
+    "低阶通道信号劣化",
+    "低阶通道信号劣化告警"
+   ],
+   "LP_SES_LIMIT": [
+    "低阶通道严重误码秒越限",
+    "低阶通道严重误码秒越限告警"
+   ],
+   "LP_SLM": [
+    "低阶通道信号标记失配",
+    "低阶通道信号标记失配告警"
+   ],
+   "LP_TIM": [
+    "低阶通道踪迹标识失配",
+    "低阶通道踪迹标识失配告警"
+   ],
+   "LP_UNEQ": [
+    "低阶通道未装载",
+    "低阶通道未装载告警"
+   ],
+   "LSYN_LOC": [
+    "线路同步时钟丢失",
+    "线路同步时钟丢失告警"
+   ],
+   "LTI": [
+    "定时输入丢失",
+    "定时输入丢失告警"
+   ],
+   "MAC_FLAPPING": [
+    "MAC地址漂移"
+   ],
+   "MAC_LIMIT": [
+    "MAC地址越限"
+   ],
+   "MANUAL_SWITCH": [
+    "人工倒换",
+    "人工倒换告警"
+   ],
+   "MCCABORT": [
+    "MCC中断",
+    "MCC中断告警"
+   ],
+   "MCCCUTHROUGH": [
+    "MCC直通",
+    "MCC直通告警"
+   ],
+   "MCCDISABLE": [
+    "MCC关断",
+    "MCC关断告警"
+   ],
+   "MCOMFAIL": [
+    "管理NE通信中断",
+    "管理NE通信中断告警"
+   ],
+   "MEM_USE_PER_OVER": [
+    "内存占用率过高",
+    "内存占用率过高告警"
+   ],
+   "MODULE_ABSENT": [
+    "电模块不在位",
+    "电模块不在位告警"
+   ],
+   "MODULE_MISMATCH": [
+    "模块（光电模块）不匹配",
+    "模块（光电模块）不匹配告警"
+   ],
+   "MODULE_UNAUTHENTICATED": [
+    "模块未认证"
+   ],
+   "MON1-n": [
+    "外部监视事情",
+    "外部监视事情告警"
+   ],
+   "MPLS_LDP_SESSION_DOWN": [
+    "LDP会话状态丢失"
+   ],
+   "MS_AIS": [
+    "复用段",
+    "复用段告警"
+   ],
+   "MS_EXC": [
+    "复用段误码率越限",
+    "复用段误码率越限告警"
+   ],
+   "MS_RDI": [
+    "复用段远端缺陷指示",
+    "复用段远端缺陷指示告警"
+   ],
+   "MS_SD": [
+    "复用段信号劣化",
+    "复用段信号劣化告警"
+   ],
+   "MS_误码越限类告警": [
+    "手册未给中文名"
+   ],
+   "M_SWITCH": [
+    "主备管理盘切换",
+    "主备管理盘切换告警"
+   ],
+   "M_系列主备不同步告警": [
+    "手册未给中文名"
+   ],
+   "NECOMFAIL": [
+    "管理盘通信中断",
+    "管理盘通信中断告警"
+   ],
+   "OOCR": [
+    "锁定源频率超过锁定范围",
+    "锁定源频率超过锁定范围告警"
+   ],
+   "OOP_HIGH": [
+    "手册未给中文名"
+   ],
+   "OOP_LOW": [
+    "手册未给中文名"
+   ],
+   "OSPF_NBR_STATE_CHANGE": [
+    "OSPF邻居状态发生改变"
+   ],
+   "OTRX_ABSENT": [
+    "光模块不在位",
+    "光模块不在位告警"
+   ],
+   "OUTSIDE_PTP_OFFSET_OVERFLOW": [
+    "外部参考时间和PTP时间差值越限"
+   ],
+   "PK_LOS": [
+    "丢包率过限",
+    "丢包率过限告警"
+   ],
+   "PORT_MIRROR": [
+    "端口镜像",
+    "端口镜像告警"
+   ],
+   "PORT_OFF": [
+    "端口关断"
+   ],
+   "POWERALM": [
+    "电源故障",
+    "电源故障告警"
+   ],
+   "POWERINTERRUPTION": [
+    "供电中断",
+    "供电中断告警"
+   ],
+   "POWER_LIGHTNING_FAIL": [
+    "电源盘防雷模块失效",
+    "电源盘防雷模块失效告警"
+   ],
+   "POWER_LOW_48V": [
+    "单盘-48V欠压",
+    "电压过低",
+    "电压过低告警"
+   ],
+   "PPI_LOS": [
+    "PDH物理接口信号丢失",
+    "PDH物理接口信号丢失告警"
+   ],
+   "PPS_ALM": [
+    "秒脉冲异常",
+    "秒脉冲异常告警"
+   ],
+   "PREFIX_CONFLICT": [
+    "前缀冲突"
+   ],
+   "PROCESS_BLOCKING": [
+    "进程阻塞",
+    "进程阻塞告警"
+   ],
+   "PTP_1PPS_TOD_INPUT_DEGRADATION": [
+    "1PPS+TOD输入劣化"
+   ],
+   "PTP_1PPS_TOD_INPUT_LOS": [
+    "1PPS+TOD输入丢失"
+   ],
+   "PTP_ALM": [
+    "时间同步异常",
+    "时间同步异常告警"
+   ],
+   "PTP_CLK_ALM": [
+    "同步时钟异常",
+    "同步时钟异常告警"
+   ],
+   "PTP_CLOCK_STATUS_SWITCH": [
+    "设备时间状态切换事件"
+   ],
+   "PTP_CLOCK_UNLOCK": [
+    "PTP时间失锁"
+   ],
+   "PTP_GM_CLOCK_SWITCH": [
+    "GM时钟切换事件"
+   ],
+   "PTP_HARDWARE_FAULT": [
+    "时间同步处理硬件故障"
+   ],
+   "PTP_INPUT_DEGRADATION": [
+    "PTP输入劣化"
+   ],
+   "PTP_LOS": [
+    "精确时间同步丢失",
+    "精确时间同步丢失告警"
+   ],
+   "PTP_LOS_ANNOUNCE_PACKET": [
+    "手册未给中文名"
+   ],
+   "PTP_LOS_DELAY_RESP_PACKET": [
+    "手册未给中文名"
+   ],
+   "PTP_LOS_SYNC_PACKET": [
+    "PTP端口Sync报文丢失"
+   ],
+   "PTP_OUTPUT_MODUAL_FAULT": [
+    "时间输出模块失效"
+   ],
+   "PTP_PASSIVE_OFFSET_OVERFLOW": [
+    "PASSIVE节点时间差值越限"
+   ],
+   "PTP_PORT_ALM": [
+    "PTP端口异常",
+    "PTP端口异常告警"
+   ],
+   "PTP_PORT_LF": [
+    "PTP端口连接失效"
+   ],
+   "PTP_SLAVE_PORT_SWITCH": [
+    "SLAVE端口倒换事件"
+   ],
+   "PTP_TOTAL_OFFSET_OVERFLOW": [
+    "PTP时间偏差累积和越限"
+   ],
+   "RCONTEXT_ACCESS_FAIL": [
+    "远端链路接入故障",
+    "远端链路接入故障告警"
+   ],
+   "RCONTEXT_PACKET_LOS": [
+    "远端链路包丢失",
+    "远端链路包丢失告警"
+   ],
+   "REF_CHANGE": [
+    "时钟参考源改变",
+    "时钟参考源改变告警"
+   ],
+   "REF_SWITCH": [
+    "参考源切换"
+   ],
+   "RING_APS_MISMACH": [
+    "环APS失配"
+   ],
+   "RLOS": [
+    "输入光信号丢失",
+    "输入光信号丢失告警"
+   ],
+   "RS_BBE_LIMIT": [
+    "再生段背景块误码越限",
+    "再生段背景块误码越限告警"
+   ],
+   "RS_ES_LIMIT": [
+    "再生段误码秒越限",
+    "再生段误码秒越限告警"
+   ],
+   "RS_EXC": [
+    "再生段误码率越限",
+    "再生段误码率越限告警"
+   ],
+   "RS_LOF": [
+    "再生段帧丢失",
+    "再生段帧丢失告警"
+   ],
+   "RS_OOF": [
+    "再生段帧失步",
+    "再生段帧失步告警"
+   ],
+   "RS_SD": [
+    "再生段信号劣化",
+    "再生段信号劣化告警"
+   ],
+   "RS_SES_LIMIT": [
+    "再生段严重误码秒越限",
+    "再生段严重误码秒越限告警"
+   ],
+   "RS_TIM": [
+    "再生段踪迹标识失配",
+    "再生段踪迹标识失配告警"
+   ],
+   "RS_TIU": [
+    "再生段踪迹标识不稳定",
+    "再生段踪迹标识不稳定告警"
+   ],
+   "RX_ERR": [
+    "收坏包过限",
+    "收坏包过限告警"
+   ],
+   "RX_FLOW_EWR": [
+    "接收流量预警"
+   ],
+   "RX_FLOW_TH": [
+    "接收流量过限",
+    "接收流量过限告警"
+   ],
+   "SCK_LOS": [
+    "系统时钟丢失",
+    "系统时钟丢失告警"
+   ],
+   "SCLK_LOS": [
+    "系统时钟丢失",
+    "系统时钟丢失告警"
+   ],
+   "SD": [
+    "信号劣化",
+    "信号劣化告警"
+   ],
+   "SHUT_DOWN_48V": [
+    "业务盘-48V电压关断",
+    "业务盘-48V电压关断告警"
+   ],
+   "SID_CONFLICT": [
+    "节点标签冲突"
+   ],
+   "SPI_LOS": [
+    "SDH物理接口信号丢失",
+    "SDH物理接口信号丢失告警"
+   ],
+   "SSM_SD": [
+    "SSM等级劣化"
+   ],
+   "STORAGECARD_FAIL": [
+    "存储卡失效",
+    "存储卡失效告警"
+   ],
+   "SWITCH_LOOP": [
+    "交换机环回",
+    "交换机环回告警"
+   ],
+   "SWR": [
+    "倒收告警"
+   ],
+   "SWTR": [
+    "等待恢复",
+    "等待恢复告警"
+   ],
+   "SW_FAIL": [
+    "倒换失败",
+    "倒换失败告警"
+   ],
+   "SYS_PORT_LOS": [
+    "背板口连接信号丢失"
+   ],
+   "TEMP_ABNORMAL": [
+    "温度异常",
+    "温度异常告警"
+   ],
+   "TEMP_OVER": [
+    "机盘温度过限",
+    "机盘温度过限告警"
+   ],
+   "TEMP_TCT": [
+    "机盘温度过限",
+    "机盘温度过限告警"
+   ],
+   "TF": [
+    "激光器发送失效",
+    "激光器发送失效告警"
+   ],
+   "TOD_CRC_ERR": [
+    "日时间校验错误",
+    "日时间校验错误告警"
+   ],
+   "TOD_LOS": [
+    "日时间丢失",
+    "日时间丢失告警"
+   ],
+   "TRAF_ONLOAD": [
+    "业务加载",
+    "业务加载告警"
+   ],
+   "TU_AIS": [
+    "TU_AIS为支路单元",
+    "TU_AIS为支路单元告警"
+   ],
+   "TU_LOM": [
+    "支路单元复帧丢失"
+   ],
+   "TU_LOP": [
+    "支路单元指针丢失",
+    "支路单元指针丢失告警"
+   ],
+   "TX_ERR": [
+    "发坏包过限",
+    "发坏包过限告警"
+   ],
+   "TX_FLOW_EWR": [
+    "发送流量预警"
+   ],
+   "TX_FLOW_TH": [
+    "发送流量过限",
+    "发送流量过限告警"
+   ],
+   "UNCORR_MEM_ECC_ERR": [
+    "存储单元不可恢复奇偶校验错误",
+    "存储单元不可恢复奇偶校验错误告警"
+   ],
+   "V4_ARP_EXC": [
+    "IPv4ARP规格超出",
+    "IPv4ARP规格超出告警"
+   ],
+   "V4_ARP_IPCONFLICT": [
+    "手册未给中文名"
+   ],
+   "V4_R_EXC": [
+    "IPv4ROUTE规格超出",
+    "IPv4ROUTE规格超出告警"
+   ],
+   "V6_ARP_EXC": [
+    "IPv6ARP规格超出",
+    "IPv6ARP规格超出告警"
+   ],
+   "V6_NDP_IPCONFLICT": [
+    "手册未给中文名"
+   ],
+   "V6_R_EXC": [
+    "IPv6ROUTE规格超出",
+    "IPv6ROUTE规格超出告警"
+   ],
+   "VCLB_LOS": [
+    "MPLS-TP虚通道环回信号超时"
+   ],
+   "VC_AIS": [
+    "MPLS-TP虚通道",
+    "MPLS-TP虚通道告警"
+   ],
+   "VC_CSF": [
+    "手册未给中文名"
+   ],
+   "VC_LCK": [
+    "MPLS-TP虚通道锁定",
+    "MPLS-TP虚通道锁定告警"
+   ],
+   "VC_LOC": [
+    "手册未给中文名"
+   ],
+   "VC_MMG": [
+    "手册未给中文名"
+   ],
+   "VC_RDI": [
+    "手册未给中文名"
+   ],
+   "VC_UNM": [
+    "手册未给中文名"
+   ],
+   "VC_UNP": [
+    "手册未给中文名"
+   ],
+   "VOLT_HIGH": [
+    "电压过高",
+    "电压过高告警"
+   ],
+   "POWER_HIGH_48V": [
+    "电压过高",
+    "电压过高告警"
+   ],
+   "VOLT_LOW": [
+    "电压过低",
+    "电压过低告警"
+   ],
+   "VPLB_LOS": [
+    "手册未给中文名"
+   ],
+   "VPNFRR_BACKUP_FAULT": [
+    "VPNFRR备用故障",
+    "VPNFRR备用故障告警"
+   ],
+   "VPNFRR_FORCE_SWITCH": [
+    "VPNFRR强制倒换",
+    "VPNFRR强制倒换告警"
+   ],
+   "VPNFRR_LOCK_MAIN": [
+    "VPNFRR锁定主用",
+    "VPNFRR锁定主用告警"
+   ],
+   "VPNFRR_MANUAL_SWITCH": [
+    "VPNFRR人工倒换",
+    "VPNFRR人工倒换告警"
+   ],
+   "VPNFRR_SWR": [
+    "VPNFRR倒换",
+    "VPNFRR倒换告警"
+   ],
+   "VPNFRR_SWTR": [
+    "VPNFRR等待恢复",
+    "VPNFRR等待恢复告警"
+   ],
+   "VPNFRR_SW_FAIL": [
+    "VPNFRR倒换失败",
+    "VPNFRR倒换失败告警"
+   ],
+   "VP_AIS": [
+    "MPLS-TP虚通路",
+    "MPLS-TP虚通路告警"
+   ],
+   "VP_LCK": [
+    "MPLS-TP虚通路锁定",
+    "MPLS-TP虚通路锁定告警"
+   ],
+   "VP_LOC": [
+    "手册未给中文名"
+   ],
+   "VP_MMG": [
+    "手册未给中文名"
+   ],
+   "VP_RDI": [
+    "手册未给中文名"
+   ],
+   "VP_SSF": [
+    "手册未给中文名"
+   ],
+   "VP_UNM": [
+    "手册未给中文名"
+   ],
+   "VP_UNP": [
+    "手册未给中文名"
+   ],
+   "VSLB_LOS": [
+    "手册未给中文名"
+   ],
+   "VS_AIS": [
+    "MPLS-TP虚段",
+    "MPLS-TP虚段告警"
+   ],
+   "VS_LOC": [
+    "手册未给中文名"
+   ],
+   "VS_MMG": [
+    "手册未给中文名"
+   ],
+   "VS_RDI": [
+    "手册未给中文名"
+   ],
+   "VS_SD": [
+    "MPLS-TP虚段信号劣化",
+    "MPLS-TP虚段信号劣化告警"
+   ],
+   "VS_SF": [
+    "MPLS-TP虚段信号失效",
+    "MPLS-TP虚段信号失效告警"
+   ],
+   "VS_UNM": [
+    "手册未给中文名"
+   ],
+   "VS_UNP": [
+    "手册未给中文名"
+   ],
+   "fDISABLE": [
+    "小f口关断",
+    "小f口关断告警"
+   ],
+   "fONLY": [
+    "小f只读",
+    "小f只读告警"
+   ]
+  },
+  "short": {
+   "秒脉冲丢失": [
+    "1PPS_LOS"
+   ],
+   "对齐错误过限": [
+    "ALN_ERR"
+   ],
+   "热备份失败": [
+    "ARP_BACKUP_FAIL"
+   ],
+   "管理单元": [
+    "AU_AIS"
+   ],
+   "管理单元指针丢失": [
+    "AU_LOP"
+   ],
+   "负指针调整越限": [
+    "AU_NPJE_ALARM"
+   ],
+   "正指针调整越限": [
+    "AU_PPJE_ALARM"
+   ],
+   "备用故障": [
+    "BACKUP_FAULT",
+    "IPFRR_BACKUP_FAULT",
+    "VPNFRR_BACKUP_FAULT"
+   ],
+   "备用电源": [
+    "BAK_5V_FAIL"
+   ],
+   "会话状态": [
+    "BFD_DOWN"
+   ],
+   "会话数已建满": [
+    "BFD_FULL"
+   ],
+   "会话状态远端": [
+    "BFD_REMOTE_DOWN"
+   ],
+   "状态丢失": [
+    "BGP_BACKWARD_TRANSITION"
+   ],
+   "路由超过最大前缀门限": [
+    "BGP_ROUTE_PREFIX_EXC"
+   ],
+   "手册未给中文名": [
+    "BGP_ROUTE_PREFIX_EXC_WARN",
+    "FLEXE_INM",
+    "FLEXE_LOC",
+    "FLEXE_RDI",
+    "HP_PLM",
+    "HP_SLM",
+    "IOP_HIGH",
+    "LP_LOP",
+    "MS_误码越限类告警",
+    "M_系列主备不同步告警",
+    "OOP_HIGH",
+    "OOP_LOW",
+    "PTP_LOS_ANNOUNCE_PACKET",
+    "PTP_LOS_DELAY_RESP_PACKET",
+    "V4_ARP_IPCONFLICT",
+    "V6_NDP_IPCONFLICT",
+    "VC_CSF",
+    "VC_LOC",
+    "VC_MMG",
+    "VC_RDI",
+    "VC_UNM",
+    "VC_UNP",
+    "VPLB_LOS",
+    "VP_LOC",
+    "VP_MMG",
+    "VP_RDI",
+    "VP_SSF",
+    "VP_UNM",
+    "VP_UNP",
+    "VSLB_LOS",
+    "VS_LOC",
+    "VS_MMG",
+    "VS_RDI",
+    "VS_UNM",
+    "VS_UNP"
+   ],
+   "备用地址非法": [
+    "BKIP_ERR"
+   ],
+   "时间源丢失": [
+    "BMC_LOS"
+   ],
+   "时间同步路径切换": [
+    "BMC_SW"
+   ],
+   "盘不在位": [
+    "CARD_ABSENT"
+   ],
+   "单盘未激活": [
+    "CARD_INACTIVE"
+   ],
+   "单盘失配": [
+    "CARD_MISMATCH"
+   ],
+   "盘主备切换": [
+    "CARD_SWITCH"
+   ],
+   "帧丢失越限": [
+    "CES_LOFS"
+   ],
+   "丢包越限": [
+    "CES_PK_LOS"
+   ],
+   "配置失配": [
+    "CFG_MISMATCH"
+   ],
+   "该告警为输入时钟丢失": [
+    "CLKIN_LOS"
+   ],
+   "单盘通信中断": [
+    "COMFAIL"
+   ],
+   "建链失败": [
+    "CONTEXT_FAIL"
+   ],
+   "本端链路包丢失": [
+    "CONTEXT_PACKET_LOS"
+   ],
+   "占用率过高": [
+    "CPU_USE_PER_OVER"
+   ],
+   "校验错误": [
+    "CRC_ERR"
+   ],
+   "链路紧急事件": [
+    "CRITICAL_EVENT"
+   ],
+   "当前状态锁定": [
+    "CUR_LOCK"
+   ],
+   "直流电压过低": [
+    "DCVOLDOWN"
+   ],
+   "直流电压过高": [
+    "DCVOLOVER"
+   ],
+   "磁盘占用率过高": [
+    "DISK_USE_PER_OVER"
+   ],
+   "链路致命事件": [
+    "DYING_GASP"
+   ],
+   "多帧丢失": [
+    "E1_CASMFL"
+   ],
+   "业务误码越限": [
+    "E1_CRC"
+   ],
+   "误码秒超限": [
+    "E1_ES_LIMIT"
+   ],
+   "帧失步": [
+    "E1_LOF",
+    "GFP_LOF"
+   ],
+   "复帧丢失指示": [
+    "E1_LOMF"
+   ],
+   "设备环回": [
+    "E1_LOOP"
+   ],
+   "线路环回": [
+    "E1_LOOPL",
+    "LOOPL"
+   ],
+   "输入信号丢失": [
+    "E1_LOS"
+   ],
+   "远端复帧": [
+    "E1_RAI_MF"
+   ],
+   "远端缺陷指示": [
+    "E1_RDI"
+   ],
+   "远端多帧": [
+    "E1_RMFAI"
+   ],
+   "_链路故障": [
+    "EFM_LOS"
+   ],
+   "激光器寿命": [
+    "EOL"
+   ],
+   "以太网环回信号超时": [
+    "ETHLB_LOS"
+   ],
+   "以太网": [
+    "ETH_AIS"
+   ],
+   "以太网锁定": [
+    "ETH_LCK"
+   ],
+   "以太网连接确认信号丢失": [
+    "ETH_LOC"
+   ],
+   "以太网不期望的维护实体组": [
+    "ETH_MMG"
+   ],
+   "以太网远端故障指示": [
+    "ETH_RDI"
+   ],
+   "以太网不期望的维护实体组等级": [
+    "ETH_UNL"
+   ],
+   "以太网不期望的维护实体组端点": [
+    "ETH_UNM"
+   ],
+   "以太网时间间隔失配": [
+    "ETH_UNP"
+   ],
+   "本盘失效": [
+    "FAIL"
+   ],
+   "调度器指示错误": [
+    "FLEXE_CB_ERR"
+   ],
+   "时隙开销失配": [
+    "FLEXE_CCM"
+   ],
+   "客户信号近端失效": [
+    "FLEXE_CS_LF"
+   ],
+   "客户信号远端失效": [
+    "FLEXE_CS_RF"
+   ],
+   "连通性验证错误": [
+    "FLEXE_CV_ERR"
+   ],
+   "组编号失配": [
+    "FLEXE_GIDM"
+   ],
+   "网络信号近端失效": [
+    "FLEXE_LF"
+   ],
+   "开销帧丢失": [
+    "FLEXE_LOF"
+   ],
+   "组对齐丢失": [
+    "FLEXE_LOGA"
+   ],
+   "开销复帧丢失": [
+    "FLEXE_LOM"
+   ],
+   "起始开销块错误": [
+    "FLEXE_OB_ERR"
+   ],
+   "网络信号远端失效": [
+    "FLEXE_RF"
+   ],
+   "远端物理层故障指示": [
+    "FLEXE_RPF"
+   ],
+   "周期不匹配": [
+    "FLEXE_UNP"
+   ],
+   "强制倒换": [
+    "FORCE_SWITCH",
+    "IPFRR_FORCE_SWITCH",
+    "VPNFRR_FORCE_SWITCH"
+   ],
+   "单盘不匹配": [
+    "GID_MISMATCH"
+   ],
+   "高阶通道": [
+    "HP_AIS"
+   ],
+   "高阶通道背景块误码越限": [
+    "HP_BBE_LIMIT"
+   ],
+   "高阶通道误码秒越限": [
+    "HP_ES_LIMIT"
+   ],
+   "高阶通道误码率越限": [
+    "HP_EXC"
+   ],
+   "高阶通道远端缺陷指示": [
+    "HP_RDI"
+   ],
+   "高阶通道信号劣化": [
+    "HP_SD"
+   ],
+   "高阶通道严重误码秒越限": [
+    "HP_SES_LIMIT"
+   ],
+   "高阶通道踪迹标识失配": [
+    "HP_TIM"
+   ],
+   "高阶通道未装载": [
+    "HP_UNEQ"
+   ],
+   "输入光功率过低": [
+    "IOP_LOW"
+   ],
+   "锁定主用": [
+    "IPFRR_LOCK_MAIN",
+    "VPNFRR_LOCK_MAIN"
+   ],
+   "人工倒换": [
+    "IPFRR_MANUAL_SWITCH",
+    "MANUAL_SWITCH",
+    "VPNFRR_MANUAL_SWITCH"
+   ],
+   "等待恢复": [
+    "IPFRR_SWTR",
+    "SWTR",
+    "VPNFRR_SWTR"
+   ],
+   "倒换失败": [
+    "IPFRR_SW_FAIL",
+    "SW_FAIL",
+    "VPNFRR_SW_FAIL"
+   ],
+   "邻居链接中断": [
+    "ISIS_ADJACENCY_DOWN"
+   ],
+   "接口非选中": [
+    "LACP_UNSELECTED"
+   ],
+   "聚合组不可用": [
+    "LAG_DOWN"
+   ],
+   "聚合组成员端口不可用": [
+    "LAG_MEMBER_DOWN"
+   ],
+   "激光器偏流过限": [
+    "LASER_CCT"
+   ],
+   "激光器软关断": [
+    "LASER_OFF"
+   ],
+   "激光器温度过限": [
+    "LASER_TCT"
+   ],
+   "激光器发送失效": [
+    "LASER_TF",
+    "TF"
+   ],
+   "连接信号丢失": [
+    "LINK_LOS"
+   ],
+   "锁定到主用": [
+    "LOCK_MAIN"
+   ],
+   "帧丢失": [
+    "LOF"
+   ],
+   "收失步": [
+    "LOF_2M"
+   ],
+   "端口内环": [
+    "LOOP"
+   ],
+   "群路线路环回": [
+    "LOOPL_L"
+   ],
+   "支路线路环回": [
+    "LOOPL_T"
+   ],
+   "环回检测": [
+    "LOOP_DETECT_ALM"
+   ],
+   "群路设备环回": [
+    "LOOP_L"
+   ],
+   "支路设备环回": [
+    "LOOP_T"
+   ],
+   "低阶通道": [
+    "LP_AIS"
+   ],
+   "低阶通道背景块误码越限": [
+    "LP_BBE_LIMIT"
+   ],
+   "低阶通道误码秒越限": [
+    "LP_ES_LIMIT"
+   ],
+   "低阶通道误码率越限": [
+    "LP_EXC"
+   ],
+   "低阶通道净负荷失配": [
+    "LP_PLM"
+   ],
+   "低阶通道远端缺陷指示": [
+    "LP_RDI"
+   ],
+   "低阶通道信号劣化": [
+    "LP_SD"
+   ],
+   "低阶通道严重误码秒越限": [
+    "LP_SES_LIMIT"
+   ],
+   "低阶通道信号标记失配": [
+    "LP_SLM"
+   ],
+   "低阶通道踪迹标识失配": [
+    "LP_TIM"
+   ],
+   "低阶通道未装载": [
+    "LP_UNEQ"
+   ],
+   "线路同步时钟丢失": [
+    "LSYN_LOC"
+   ],
+   "定时输入丢失": [
+    "LTI"
+   ],
+   "地址漂移": [
+    "MAC_FLAPPING"
+   ],
+   "地址越限": [
+    "MAC_LIMIT"
+   ],
+   "管理通信中断": [
+    "MCOMFAIL"
+   ],
+   "内存占用率过高": [
+    "MEM_USE_PER_OVER"
+   ],
+   "电模块不在位": [
+    "MODULE_ABSENT"
+   ],
+   "模块（光电模块）不匹配": [
+    "MODULE_MISMATCH"
+   ],
+   "模块未认证": [
+    "MODULE_UNAUTHENTICATED"
+   ],
+   "外部监视事情": [
+    "MON1-n"
+   ],
+   "会话状态丢失": [
+    "MPLS_LDP_SESSION_DOWN"
+   ],
+   "复用段": [
+    "MS_AIS"
+   ],
+   "复用段误码率越限": [
+    "MS_EXC"
+   ],
+   "复用段远端缺陷指示": [
+    "MS_RDI"
+   ],
+   "复用段信号劣化": [
+    "MS_SD"
+   ],
+   "主备管理盘切换": [
+    "M_SWITCH"
+   ],
+   "管理盘通信中断": [
+    "NECOMFAIL"
+   ],
+   "锁定源频率超过锁定范围": [
+    "OOCR"
+   ],
+   "邻居状态发生改变": [
+    "OSPF_NBR_STATE_CHANGE"
+   ],
+   "光模块不在位": [
+    "OTRX_ABSENT"
+   ],
+   "外部参考时间和时间差值越限": [
+    "OUTSIDE_PTP_OFFSET_OVERFLOW"
+   ],
+   "丢包率过限": [
+    "PK_LOS"
+   ],
+   "端口镜像": [
+    "PORT_MIRROR"
+   ],
+   "端口关断": [
+    "PORT_OFF"
+   ],
+   "电源故障": [
+    "POWERALM"
+   ],
+   "供电中断": [
+    "POWERINTERRUPTION"
+   ],
+   "电源盘防雷模块失效": [
+    "POWER_LIGHTNING_FAIL"
+   ],
+   "单盘-欠压": [
+    "POWER_LOW_48V"
+   ],
+   "物理接口信号丢失": [
+    "PPI_LOS",
+    "SPI_LOS"
+   ],
+   "秒脉冲异常": [
+    "PPS_ALM"
+   ],
+   "前缀冲突": [
+    "PREFIX_CONFLICT"
+   ],
+   "进程阻塞": [
+    "PROCESS_BLOCKING"
+   ],
+   "+输入劣化": [
+    "PTP_1PPS_TOD_INPUT_DEGRADATION"
+   ],
+   "+输入丢失": [
+    "PTP_1PPS_TOD_INPUT_LOS"
+   ],
+   "时间同步异常": [
+    "PTP_ALM"
+   ],
+   "同步时钟异常": [
+    "PTP_CLK_ALM"
+   ],
+   "设备时间状态切换事件": [
+    "PTP_CLOCK_STATUS_SWITCH"
+   ],
+   "时间失锁": [
+    "PTP_CLOCK_UNLOCK"
+   ],
+   "时钟切换事件": [
+    "PTP_GM_CLOCK_SWITCH"
+   ],
+   "时间同步处理硬件故障": [
+    "PTP_HARDWARE_FAULT"
+   ],
+   "输入劣化": [
+    "PTP_INPUT_DEGRADATION"
+   ],
+   "精确时间同步丢失": [
+    "PTP_LOS"
+   ],
+   "端口报文丢失": [
+    "PTP_LOS_SYNC_PACKET"
+   ],
+   "时间输出模块失效": [
+    "PTP_OUTPUT_MODUAL_FAULT"
+   ],
+   "节点时间差值越限": [
+    "PTP_PASSIVE_OFFSET_OVERFLOW"
+   ],
+   "端口异常": [
+    "PTP_PORT_ALM"
+   ],
+   "端口连接失效": [
+    "PTP_PORT_LF"
+   ],
+   "端口倒换事件": [
+    "PTP_SLAVE_PORT_SWITCH"
+   ],
+   "时间偏差累积和越限": [
+    "PTP_TOTAL_OFFSET_OVERFLOW"
+   ],
+   "远端链路接入故障": [
+    "RCONTEXT_ACCESS_FAIL"
+   ],
+   "远端链路包丢失": [
+    "RCONTEXT_PACKET_LOS"
+   ],
+   "时钟参考源改变": [
+    "REF_CHANGE"
+   ],
+   "参考源切换": [
+    "REF_SWITCH"
+   ],
+   "环失配": [
+    "RING_APS_MISMACH"
+   ],
+   "输入光信号丢失": [
+    "RLOS"
+   ],
+   "再生段背景块误码越限": [
+    "RS_BBE_LIMIT"
+   ],
+   "再生段误码秒越限": [
+    "RS_ES_LIMIT"
+   ],
+   "再生段误码率越限": [
+    "RS_EXC"
+   ],
+   "再生段帧丢失": [
+    "RS_LOF"
+   ],
+   "再生段帧失步": [
+    "RS_OOF"
+   ],
+   "再生段信号劣化": [
+    "RS_SD"
+   ],
+   "再生段严重误码秒越限": [
+    "RS_SES_LIMIT"
+   ],
+   "再生段踪迹标识失配": [
+    "RS_TIM"
+   ],
+   "再生段踪迹标识不稳定": [
+    "RS_TIU"
+   ],
+   "收坏包过限": [
+    "RX_ERR"
+   ],
+   "接收流量预": [
+    "RX_FLOW_EWR"
+   ],
+   "接收流量过限": [
+    "RX_FLOW_TH"
+   ],
+   "系统时钟丢失": [
+    "SCK_LOS",
+    "SCLK_LOS"
+   ],
+   "信号劣化": [
+    "SD"
+   ],
+   "业务盘-电压关断": [
+    "SHUT_DOWN_48V"
+   ],
+   "节点标签冲突": [
+    "SID_CONFLICT"
+   ],
+   "等级劣化": [
+    "SSM_SD"
+   ],
+   "存储卡失效": [
+    "STORAGECARD_FAIL"
+   ],
+   "交换机环回": [
+    "SWITCH_LOOP"
+   ],
+   "背板口连接信号丢失": [
+    "SYS_PORT_LOS"
+   ],
+   "温度异常": [
+    "TEMP_ABNORMAL"
+   ],
+   "机盘温度过限": [
+    "TEMP_OVER",
+    "TEMP_TCT"
+   ],
+   "日时间校验错误": [
+    "TOD_CRC_ERR"
+   ],
+   "日时间丢失": [
+    "TOD_LOS"
+   ],
+   "业务加载": [
+    "TRAF_ONLOAD"
+   ],
+   "_为支路单元": [
+    "TU_AIS"
+   ],
+   "支路单元复帧丢失": [
+    "TU_LOM"
+   ],
+   "支路单元指针丢失": [
+    "TU_LOP"
+   ],
+   "发坏包过限": [
+    "TX_ERR"
+   ],
+   "发送流量预": [
+    "TX_FLOW_EWR"
+   ],
+   "发送流量过限": [
+    "TX_FLOW_TH"
+   ],
+   "存储单元不可恢复奇偶校验错误": [
+    "UNCORR_MEM_ECC_ERR"
+   ],
+   "规格超出": [
+    "V4_ARP_EXC",
+    "V4_R_EXC",
+    "V6_ARP_EXC",
+    "V6_R_EXC"
+   ],
+   "-虚通道环回信号超时": [
+    "VCLB_LOS"
+   ],
+   "-虚通道": [
+    "VC_AIS"
+   ],
+   "-虚通道锁定": [
+    "VC_LCK"
+   ],
+   "电压过高": [
+    "POWER_HIGH_48V",
+    "VOLT_HIGH"
+   ],
+   "电压过低": [
+    "POWER_LOW_48V",
+    "VOLT_LOW"
+   ],
+   "-虚通路": [
+    "VP_AIS"
+   ],
+   "-虚通路锁定": [
+    "VP_LCK"
+   ],
+   "-虚段": [
+    "VS_AIS"
+   ],
+   "-虚段信号劣化": [
+    "VS_SD"
+   ],
+   "-虚段信号失效": [
+    "VS_SF"
+   ],
+   "小口关断": [
+    "fDISABLE"
+   ],
+   "小只读": [
+    "fONLY"
+   ]
+  }
+ },
+ "lookup": {
+  "1PPSLOS": [
+   "1PPS_LOS"
+  ],
+  "ALNERR": [
+   "ALN_ERR"
+  ],
+  "APSMISMATCH": [
+   "APS_MISMATCH"
+  ],
+  "ARPBACKUPFAIL": [
+   "ARP_BACKUP_FAIL"
+  ],
+  "AUAIS": [
+   "AU_AIS"
+  ],
+  "AULOP": [
+   "AU_LOP"
+  ],
+  "AUNPJEALARM": [
+   "AU_NPJE_ALARM"
+  ],
+  "AUPPJEALARM": [
+   "AU_PPJE_ALARM"
+  ],
+  "BACKUPFAULT": [
+   "BACKUP_FAULT"
+  ],
+  "BAK5VFAIL": [
+   "BAK_5V_FAIL"
+  ],
+  "BFDDOWN": [
+   "BFD_DOWN"
+  ],
+  "BFDFULL": [
+   "BFD_FULL"
+  ],
+  "BFDREMOTEDOWN": [
+   "BFD_REMOTE_DOWN"
+  ],
+  "BGPBACKWARDTRANSITION": [
+   "BGP_BACKWARD_TRANSITION"
+  ],
+  "BGPROUTEPREFIXEXC": [
+   "BGP_ROUTE_PREFIX_EXC"
+  ],
+  "BGPROUTEPREFIXEXCWARN": [
+   "BGP_ROUTE_PREFIX_EXC_WARN"
+  ],
+  "BKIPERR": [
+   "BKIP_ERR"
+  ],
+  "BMCLOS": [
+   "BMC_LOS"
+  ],
+  "BMCSW": [
+   "BMC_SW"
+  ],
+  "BRIDGE": [
+   "BRIDGE"
+  ],
+  "CARDABSENT": [
+   "CARD_ABSENT"
+  ],
+  "CARDINACTIVE": [
+   "CARD_INACTIVE"
+  ],
+  "CARDMISMATCH": [
+   "CARD_MISMATCH"
+  ],
+  "CARDSWITCH": [
+   "CARD_SWITCH"
+  ],
+  "CESLOFS": [
+   "CES_LOFS"
+  ],
+  "CESPKLOS": [
+   "CES_PK_LOS"
+  ],
+  "CFGMISMATCH": [
+   "CFG_MISMATCH"
+  ],
+  "CLKINLOS": [
+   "CLKIN_LOS"
+  ],
+  "COMFAIL": [
+   "COMFAIL"
+  ],
+  "CONTEXTFAIL": [
+   "CONTEXT_FAIL"
+  ],
+  "CONTEXTPACKETLOS": [
+   "CONTEXT_PACKET_LOS"
+  ],
+  "CPUUSEPEROVER": [
+   "CPU_USE_PER_OVER"
+  ],
+  "CRCERR": [
+   "CRC_ERR"
+  ],
+  "CRCPACKETLIMIT": [
+   "CRC_PACKET_LIMIT"
+  ],
+  "CRITICALEVENT": [
+   "CRITICAL_EVENT"
+  ],
+  "CURLOCK": [
+   "CUR_LOCK"
+  ],
+  "DCVOLDOWN": [
+   "DCVOLDOWN"
+  ],
+  "DCVOLOVER": [
+   "DCVOLOVER"
+  ],
+  "DISKUSEPEROVER": [
+   "DISK_USE_PER_OVER"
+  ],
+  "DYINGGASP": [
+   "DYING_GASP"
+  ],
+  "E1AIS": [
+   "E1_AIS"
+  ],
+  "E1CASMFL": [
+   "E1_CASMFL"
+  ],
+  "E1CRC": [
+   "E1_CRC"
+  ],
+  "E1ESLIMIT": [
+   "E1_ES_LIMIT"
+  ],
+  "E1LOF": [
+   "E1_LOF"
+  ],
+  "E1LOMF": [
+   "E1_LOMF"
+  ],
+  "E1LOOP": [
+   "E1_LOOP"
+  ],
+  "E1LOOPL": [
+   "E1_LOOPL"
+  ],
+  "E1LOS": [
+   "E1_LOS"
+  ],
+  "E1RAIMF": [
+   "E1_RAI_MF"
+  ],
+  "E1RDI": [
+   "E1_RDI"
+  ],
+  "E1RMFAI": [
+   "E1_RMFAI"
+  ],
+  "EFMLOS": [
+   "EFM_LOS"
+  ],
+  "EOL": [
+   "EOL"
+  ],
+  "ETHLBLOS": [
+   "ETHLB_LOS"
+  ],
+  "ETHAIS": [
+   "ETH_AIS"
+  ],
+  "ETHLCK": [
+   "ETH_LCK"
+  ],
+  "ETHLOC": [
+   "ETH_LOC"
+  ],
+  "ETHMMG": [
+   "ETH_MMG"
+  ],
+  "ETHRDI": [
+   "ETH_RDI"
+  ],
+  "ETHUNL": [
+   "ETH_UNL"
+  ],
+  "ETHUNM": [
+   "ETH_UNM"
+  ],
+  "ETHUNP": [
+   "ETH_UNP"
+  ],
+  "FAIL": [
+   "FAIL"
+  ],
+  "FANALM": [
+   "FANALM"
+  ],
+  "FLEXECBERR": [
+   "FLEXE_CB_ERR"
+  ],
+  "FLEXECCM": [
+   "FLEXE_CCM"
+  ],
+  "FLEXECSLF": [
+   "FLEXE_CS_LF"
+  ],
+  "FLEXECSRF": [
+   "FLEXE_CS_RF"
+  ],
+  "FLEXECVERR": [
+   "FLEXE_CV_ERR"
+  ],
+  "FLEXEGIDM": [
+   "FLEXE_GIDM"
+  ],
+  "FLEXEINM": [
+   "FLEXE_INM"
+  ],
+  "FLEXELF": [
+   "FLEXE_LF"
+  ],
+  "FLEXELOC": [
+   "FLEXE_LOC"
+  ],
+  "FLEXELOF": [
+   "FLEXE_LOF"
+  ],
+  "FLEXELOGA": [
+   "FLEXE_LOGA"
+  ],
+  "FLEXELOM": [
+   "FLEXE_LOM"
+  ],
+  "FLEXEMM": [
+   "FLEXE_MM"
+  ],
+  "FLEXEOBERR": [
+   "FLEXE_OB_ERR"
+  ],
+  "FLEXERDI": [
+   "FLEXE_RDI"
+  ],
+  "FLEXERF": [
+   "FLEXE_RF"
+  ],
+  "FLEXERPF": [
+   "FLEXE_RPF"
+  ],
+  "FLEXEUNP": [
+   "FLEXE_UNP"
+  ],
+  "FORCESWITCH": [
+   "FORCE_SWITCH"
+  ],
+  "GFPLOF": [
+   "GFP_LOF"
+  ],
+  "GIDMISMATCH": [
+   "GID_MISMATCH"
+  ],
+  "HPAIS": [
+   "HP_AIS"
+  ],
+  "HPBBELIMIT": [
+   "HP_BBE_LIMIT"
+  ],
+  "HPESLIMIT": [
+   "HP_ES_LIMIT"
+  ],
+  "HPEXC": [
+   "HP_EXC"
+  ],
+  "HPPLM": [
+   "HP_PLM"
+  ],
+  "HPSLM": [
+   "HP_SLM"
+  ],
+  "HPRDI": [
+   "HP_RDI"
+  ],
+  "HPSD": [
+   "HP_SD"
+  ],
+  "HPSESLIMIT": [
+   "HP_SES_LIMIT"
+  ],
+  "HPTIM": [
+   "HP_TIM"
+  ],
+  "HPUNEQ": [
+   "HP_UNEQ"
+  ],
+  "IOPHIGH": [
+   "IOP_HIGH"
+  ],
+  "IOPLOW": [
+   "IOP_LOW"
+  ],
+  "IPFRRBACKUPFAULT": [
+   "IPFRR_BACKUP_FAULT"
+  ],
+  "IPFRRFORCESWITCH": [
+   "IPFRR_FORCE_SWITCH"
+  ],
+  "IPFRRLOCKMAIN": [
+   "IPFRR_LOCK_MAIN"
+  ],
+  "IPFRRMANUALSWITCH": [
+   "IPFRR_MANUAL_SWITCH"
+  ],
+  "IPFRRSWR": [
+   "IPFRR_SWR"
+  ],
+  "IPFRRSWTR": [
+   "IPFRR_SWTR"
+  ],
+  "IPFRRSWFAIL": [
+   "IPFRR_SW_FAIL"
+  ],
+  "ISISADJACENCYDOWN": [
+   "ISIS_ADJACENCY_DOWN"
+  ],
+  "LACPUNSELECTED": [
+   "LACP_UNSELECTED"
+  ],
+  "LAGDOWN": [
+   "LAG_DOWN"
+  ],
+  "LAGMEMBERDOWN": [
+   "LAG_MEMBER_DOWN"
+  ],
+  "LASERCCT": [
+   "LASER_CCT"
+  ],
+  "LASEROFF": [
+   "LASER_OFF"
+  ],
+  "LASERTCT": [
+   "LASER_TCT"
+  ],
+  "LASERTF": [
+   "LASER_TF"
+  ],
+  "LINKLOS": [
+   "LINK_LOS"
+  ],
+  "LOCKMAIN": [
+   "LOCK_MAIN"
+  ],
+  "LOF": [
+   "LOF"
+  ],
+  "LOF2M": [
+   "LOF_2M"
+  ],
+  "LOOP": [
+   "LOOP"
+  ],
+  "LOOPL": [
+   "LOOPL",
+   "LOOP_L"
+  ],
+  "LOOPLL": [
+   "LOOPL_L"
+  ],
+  "LOOPLT": [
+   "LOOPL_T"
+  ],
+  "LOOPDETECTALM": [
+   "LOOP_DETECT_ALM"
+  ],
+  "LOOPT": [
+   "LOOP_T"
+  ],
+  "LPAIS": [
+   "LP_AIS"
+  ],
+  "LPBBELIMIT": [
+   "LP_BBE_LIMIT"
+  ],
+  "LPESLIMIT": [
+   "LP_ES_LIMIT"
+  ],
+  "LPEXC": [
+   "LP_EXC"
+  ],
+  "LPLOP": [
+   "LP_LOP"
+  ],
+  "LPPLM": [
+   "LP_PLM"
+  ],
+  "LPRDI": [
+   "LP_RDI"
+  ],
+  "LPSD": [
+   "LP_SD"
+  ],
+  "LPSESLIMIT": [
+   "LP_SES_LIMIT"
+  ],
+  "LPSLM": [
+   "LP_SLM"
+  ],
+  "LPTIM": [
+   "LP_TIM"
+  ],
+  "LPUNEQ": [
+   "LP_UNEQ"
+  ],
+  "LSYNLOC": [
+   "LSYN_LOC"
+  ],
+  "LTI": [
+   "LTI"
+  ],
+  "MACFLAPPING": [
+   "MAC_FLAPPING"
+  ],
+  "MACLIMIT": [
+   "MAC_LIMIT"
+  ],
+  "MANUALSWITCH": [
+   "MANUAL_SWITCH"
+  ],
+  "MCCABORT": [
+   "MCCABORT"
+  ],
+  "MCCCUTHROUGH": [
+   "MCCCUTHROUGH"
+  ],
+  "MCCDISABLE": [
+   "MCCDISABLE"
+  ],
+  "MCOMFAIL": [
+   "MCOMFAIL"
+  ],
+  "MEMUSEPEROVER": [
+   "MEM_USE_PER_OVER"
+  ],
+  "MODULEABSENT": [
+   "MODULE_ABSENT"
+  ],
+  "MODULEMISMATCH": [
+   "MODULE_MISMATCH"
+  ],
+  "MODULEUNAUTHENTICATED": [
+   "MODULE_UNAUTHENTICATED"
+  ],
+  "MON1-N": [
+   "MON1-n"
+  ],
+  "MPLSLDPSESSIONDOWN": [
+   "MPLS_LDP_SESSION_DOWN"
+  ],
+  "MSAIS": [
+   "MS_AIS"
+  ],
+  "MSEXC": [
+   "MS_EXC"
+  ],
+  "MSRDI": [
+   "MS_RDI"
+  ],
+  "MSSD": [
+   "MS_SD"
+  ],
+  "MS误码越限类告警": [
+   "MS_误码越限类告警"
+  ],
+  "MSWITCH": [
+   "M_SWITCH"
+  ],
+  "M系列主备不同步告警": [
+   "M_系列主备不同步告警"
+  ],
+  "NECOMFAIL": [
+   "NECOMFAIL"
+  ],
+  "OOCR": [
+   "OOCR"
+  ],
+  "OOPHIGH": [
+   "OOP_HIGH"
+  ],
+  "OOPLOW": [
+   "OOP_LOW"
+  ],
+  "OSPFNBRSTATECHANGE": [
+   "OSPF_NBR_STATE_CHANGE"
+  ],
+  "OTRXABSENT": [
+   "OTRX_ABSENT"
+  ],
+  "OUTSIDEPTPOFFSETOVERFLOW": [
+   "OUTSIDE_PTP_OFFSET_OVERFLOW"
+  ],
+  "PKLOS": [
+   "PK_LOS"
+  ],
+  "PORTMIRROR": [
+   "PORT_MIRROR"
+  ],
+  "PORTOFF": [
+   "PORT_OFF"
+  ],
+  "POWERALM": [
+   "POWERALM"
+  ],
+  "POWERINTERRUPTION": [
+   "POWERINTERRUPTION"
+  ],
+  "POWERLIGHTNINGFAIL": [
+   "POWER_LIGHTNING_FAIL"
+  ],
+  "POWERLOW48V": [
+   "POWER_LOW_48V"
+  ],
+  "PPILOS": [
+   "PPI_LOS"
+  ],
+  "PPSALM": [
+   "PPS_ALM"
+  ],
+  "PREFIXCONFLICT": [
+   "PREFIX_CONFLICT"
+  ],
+  "PROCESSBLOCKING": [
+   "PROCESS_BLOCKING"
+  ],
+  "PTP1PPSTODINPUTDEGRADATION": [
+   "PTP_1PPS_TOD_INPUT_DEGRADATION"
+  ],
+  "PTP1PPSTODINPUTLOS": [
+   "PTP_1PPS_TOD_INPUT_LOS"
+  ],
+  "PTPALM": [
+   "PTP_ALM"
+  ],
+  "PTPCLKALM": [
+   "PTP_CLK_ALM"
+  ],
+  "PTPCLOCKSTATUSSWITCH": [
+   "PTP_CLOCK_STATUS_SWITCH"
+  ],
+  "PTPCLOCKUNLOCK": [
+   "PTP_CLOCK_UNLOCK"
+  ],
+  "PTPGMCLOCKSWITCH": [
+   "PTP_GM_CLOCK_SWITCH"
+  ],
+  "PTPHARDWAREFAULT": [
+   "PTP_HARDWARE_FAULT"
+  ],
+  "PTPINPUTDEGRADATION": [
+   "PTP_INPUT_DEGRADATION"
+  ],
+  "PTPLOS": [
+   "PTP_LOS"
+  ],
+  "PTPLOSANNOUNCEPACKET": [
+   "PTP_LOS_ANNOUNCE_PACKET"
+  ],
+  "PTPLOSDELAYRESPPACKET": [
+   "PTP_LOS_DELAY_RESP_PACKET"
+  ],
+  "PTPLOSSYNCPACKET": [
+   "PTP_LOS_SYNC_PACKET"
+  ],
+  "PTPOUTPUTMODUALFAULT": [
+   "PTP_OUTPUT_MODUAL_FAULT"
+  ],
+  "PTPPASSIVEOFFSETOVERFLOW": [
+   "PTP_PASSIVE_OFFSET_OVERFLOW"
+  ],
+  "PTPPORTALM": [
+   "PTP_PORT_ALM"
+  ],
+  "PTPPORTLF": [
+   "PTP_PORT_LF"
+  ],
+  "PTPSLAVEPORTSWITCH": [
+   "PTP_SLAVE_PORT_SWITCH"
+  ],
+  "PTPTOTALOFFSETOVERFLOW": [
+   "PTP_TOTAL_OFFSET_OVERFLOW"
+  ],
+  "RCONTEXTACCESSFAIL": [
+   "RCONTEXT_ACCESS_FAIL"
+  ],
+  "RCONTEXTPACKETLOS": [
+   "RCONTEXT_PACKET_LOS"
+  ],
+  "REFCHANGE": [
+   "REF_CHANGE"
+  ],
+  "REFSWITCH": [
+   "REF_SWITCH"
+  ],
+  "RINGAPSMISMACH": [
+   "RING_APS_MISMACH"
+  ],
+  "RLOS": [
+   "RLOS"
+  ],
+  "RSBBELIMIT": [
+   "RS_BBE_LIMIT"
+  ],
+  "RSESLIMIT": [
+   "RS_ES_LIMIT"
+  ],
+  "RSEXC": [
+   "RS_EXC"
+  ],
+  "RSLOF": [
+   "RS_LOF"
+  ],
+  "RSOOF": [
+   "RS_OOF"
+  ],
+  "RSSD": [
+   "RS_SD"
+  ],
+  "RSSESLIMIT": [
+   "RS_SES_LIMIT"
+  ],
+  "RSTIM": [
+   "RS_TIM"
+  ],
+  "RSTIU": [
+   "RS_TIU"
+  ],
+  "RXERR": [
+   "RX_ERR"
+  ],
+  "RXFLOWEWR": [
+   "RX_FLOW_EWR"
+  ],
+  "RXFLOWTH": [
+   "RX_FLOW_TH"
+  ],
+  "SCKLOS": [
+   "SCK_LOS"
+  ],
+  "SCLKLOS": [
+   "SCLK_LOS"
+  ],
+  "SD": [
+   "SD"
+  ],
+  "SHUTDOWN48V": [
+   "SHUT_DOWN_48V"
+  ],
+  "SIDCONFLICT": [
+   "SID_CONFLICT"
+  ],
+  "SPILOS": [
+   "SPI_LOS"
+  ],
+  "SSMSD": [
+   "SSM_SD"
+  ],
+  "STORAGECARDFAIL": [
+   "STORAGECARD_FAIL"
+  ],
+  "SWITCHLOOP": [
+   "SWITCH_LOOP"
+  ],
+  "SWR": [
+   "SWR"
+  ],
+  "SWTR": [
+   "SWTR"
+  ],
+  "SWFAIL": [
+   "SW_FAIL"
+  ],
+  "SYSPORTLOS": [
+   "SYS_PORT_LOS"
+  ],
+  "TEMPABNORMAL": [
+   "TEMP_ABNORMAL"
+  ],
+  "TEMPOVER": [
+   "TEMP_OVER"
+  ],
+  "TEMPTCT": [
+   "TEMP_TCT"
+  ],
+  "TF": [
+   "TF"
+  ],
+  "TODCRCERR": [
+   "TOD_CRC_ERR"
+  ],
+  "TODLOS": [
+   "TOD_LOS"
+  ],
+  "TRAFONLOAD": [
+   "TRAF_ONLOAD"
+  ],
+  "TUAIS": [
+   "TU_AIS"
+  ],
+  "TULOM": [
+   "TU_LOM"
+  ],
+  "TULOP": [
+   "TU_LOP"
+  ],
+  "TXERR": [
+   "TX_ERR"
+  ],
+  "TXFLOWEWR": [
+   "TX_FLOW_EWR"
+  ],
+  "TXFLOWTH": [
+   "TX_FLOW_TH"
+  ],
+  "UNCORRMEMECCERR": [
+   "UNCORR_MEM_ECC_ERR"
+  ],
+  "V4ARPEXC": [
+   "V4_ARP_EXC"
+  ],
+  "V4ARPIPCONFLICT": [
+   "V4_ARP_IPCONFLICT"
+  ],
+  "V4REXC": [
+   "V4_R_EXC"
+  ],
+  "V6ARPEXC": [
+   "V6_ARP_EXC"
+  ],
+  "V6NDPIPCONFLICT": [
+   "V6_NDP_IPCONFLICT"
+  ],
+  "V6REXC": [
+   "V6_R_EXC"
+  ],
+  "VCLBLOS": [
+   "VCLB_LOS"
+  ],
+  "VCAIS": [
+   "VC_AIS"
+  ],
+  "VCCSF": [
+   "VC_CSF"
+  ],
+  "VCLCK": [
+   "VC_LCK"
+  ],
+  "VCLOC": [
+   "VC_LOC"
+  ],
+  "VCMMG": [
+   "VC_MMG"
+  ],
+  "VCRDI": [
+   "VC_RDI"
+  ],
+  "VCUNM": [
+   "VC_UNM"
+  ],
+  "VCUNP": [
+   "VC_UNP"
+  ],
+  "VOLTHIGH": [
+   "VOLT_HIGH"
+  ],
+  "POWERHIGH48V": [
+   "POWER_HIGH_48V"
+  ],
+  "VOLTLOW": [
+   "VOLT_LOW"
+  ],
+  "VPLBLOS": [
+   "VPLB_LOS"
+  ],
+  "VPNFRRBACKUPFAULT": [
+   "VPNFRR_BACKUP_FAULT"
+  ],
+  "VPNFRRFORCESWITCH": [
+   "VPNFRR_FORCE_SWITCH"
+  ],
+  "VPNFRRLOCKMAIN": [
+   "VPNFRR_LOCK_MAIN"
+  ],
+  "VPNFRRMANUALSWITCH": [
+   "VPNFRR_MANUAL_SWITCH"
+  ],
+  "VPNFRRSWR": [
+   "VPNFRR_SWR"
+  ],
+  "VPNFRRSWTR": [
+   "VPNFRR_SWTR"
+  ],
+  "VPNFRRSWFAIL": [
+   "VPNFRR_SW_FAIL"
+  ],
+  "VPAIS": [
+   "VP_AIS"
+  ],
+  "VPLCK": [
+   "VP_LCK"
+  ],
+  "VPLOC": [
+   "VP_LOC"
+  ],
+  "VPMMG": [
+   "VP_MMG"
+  ],
+  "VPRDI": [
+   "VP_RDI"
+  ],
+  "VPSSF": [
+   "VP_SSF"
+  ],
+  "VPUNM": [
+   "VP_UNM"
+  ],
+  "VPUNP": [
+   "VP_UNP"
+  ],
+  "VSLBLOS": [
+   "VSLB_LOS"
+  ],
+  "VSAIS": [
+   "VS_AIS"
+  ],
+  "VSLOC": [
+   "VS_LOC"
+  ],
+  "VSMMG": [
+   "VS_MMG"
+  ],
+  "VSRDI": [
+   "VS_RDI"
+  ],
+  "VSSD": [
+   "VS_SD"
+  ],
+  "VSSF": [
+   "VS_SF"
+  ],
+  "VSUNM": [
+   "VS_UNM"
+  ],
+  "VSUNP": [
+   "VS_UNP"
+  ],
+  "FDISABLE": [
+   "fDISABLE"
+  ],
+  "FONLY": [
+   "fONLY"
+  ],
+  "MMG": [
+   "MMG"
+  ],
+  "UNM": [
+   "UNM"
+  ],
+  "UNP": [
+   "UNP"
+  ]
+ },
+ "severity": {
+  "BFD_FULL": "主要",
+  "PTP_1PPS_TOD_INPUT_LOS": "紧急",
+  "VC_MMG": "次要",
+  "AU_PPJE_ALARM": "主要",
+  "MANUAL_SWITCH": "提示",
+  "MS_误码越限类告警": "提示",
+  "MCCDISABLE": "提示",
+  "FLEXE_CCM": "紧急",
+  "OSPF_NBR_STATE_CHANGE": "提示",
+  "CRC_ERR": "次要",
+  "IPFRR_SWTR": "提示",
+  "PTP_HARDWARE_FAULT": "紧急",
+  "PORT_MIRROR": "提示",
+  "CRITICAL_EVENT": "紧急",
+  "E1_LOMF": "紧急",
+  "OOP_HIGH": "主要",
+  "PTP_PORT_LF": "主要",
+  "TU_LOP": "紧急",
+  "LP_TIM": "紧急",
+  "VP_RDI": "次要",
+  "VS_UNM": "次要",
+  "AU_LOP": "紧急",
+  "V6_ARP_EXC": "提示",
+  "MCOMFAIL": "通信中断",
+  "E1_AIS": "次要",
+  "PTP_TOTAL_OFFSET_OVERFLOW": "次要",
+  "FLEXE_LOM": "紧急",
+  "PTP_1PPS_TOD_INPUT_DEGRADATION": "主要",
+  "E1_LOS": "紧急",
+  "HP_AIS": "次要",
+  "CARD_SWITCH": "提示",
+  "LOOP": "提示",
+  "BMC_LOS": "提示",
+  "CLKIN_LOS": "紧急",
+  "LASER_TF": "紧急",
+  "BGP_ROUTE_PREFIX_EXC": "主要",
+  "ETH_RDI": "次要",
+  "FLEXE_OB_ERR": "紧急",
+  "SWTR": "次要",
+  "FAIL": "紧急",
+  "TOD_LOS": "主要",
+  "PTP_OUTPUT_MODUAL_FAULT": "紧急",
+  "FLEXE_UNP": "次要",
+  "IPFRR_MANUAL_SWITCH": "提示",
+  "VC_CSF": "次要",
+  "RS_EXC": "紧急",
+  "PPI_LOS": "紧急",
+  "FORCE_SWITCH": "提示",
+  "LP_SD": "次要",
+  "V6_NDP_IPCONFLICT": "次要",
+  "CARD_MISMATCH": "紧急",
+  "REF_SWITCH": "提示",
+  "VC_LOC": "紧急",
+  "RS_BBE_LIMIT": "提示",
+  "POWERINTERRUPTION": "紧急",
+  "RS_SD": "紧急",
+  "MODULE_UNAUTHENTICATED": "提示",
+  "VS_LCK": "紧急",
+  "VPNFRR_SWTR": "提示",
+  "VSLB_LOS": "提示",
+  "LASER_OFF": "紧急",
+  "POWER_LIGHTNING_FAIL": "紧急",
+  "MS_RDI": "次要",
+  "CARD_ABSENT": "通信中断",
+  "GID_MISMATCH": "紧急",
+  "LTI": "紧急",
+  "LP_ES_LIMIT": "提示",
+  "LAG_DOWN": "紧急",
+  "IOP_HIGH": "主要",
+  "LSYN_LOC": "紧急",
+  "EFM_LOS": "紧急",
+  "TX_ERR": "次要",
+  "LP_LOP": "紧急",
+  "VS_UNP": "次要",
+  "HP_UNEQ": "次要",
+  "SCK_LOS_SCLK_LOS": "紧急",
+  "SCK_LOS": "紧急",
+  "SCLK_LOS": "紧急",
+  "HP_EXC": "主要",
+  "TU_LOM": "紧急",
+  "FLEXE_LOC": "紧急",
+  "HP_SD": "紧急",
+  "HP_PLM_HP_SLM": "紧急",
+  "HP_PLM": "紧急",
+  "HP_SLM": "紧急",
+  "SWITCH_LOOP": "提示",
+  "DCVOLOVER": "紧急",
+  "E1_LOOP": "提示",
+  "BFD_REMOTE_DOWN": "主要",
+  "VP_SSF": "紧急",
+  "MS_AIS": "次要",
+  "LP_SLM": "紧急",
+  "RS_OOF": "紧急",
+  "E1_RMFAI": "次要",
+  "ALN_ERR": "次要",
+  "PROCESS_BLOCKING": "提示",
+  "PORT_OFF": "提示",
+  "VC_LCK": "提示",
+  "FANALM": "紧急",
+  "EOL": "提示",
+  "VS_LOC": "紧急",
+  "VPNFRR_SWR": "次要",
+  "E1_RAI_MF": "次要",
+  "PTP_LOS_ANNOUNCE_PACKET": "主要",
+  "PTP_PORT_ALM": "主要",
+  "FLEXE_CS_RF": "次要",
+  "LASER_CCT": "次要",
+  "VC_UNP": "次要",
+  "DISK_USE_PER_OVER": "紧急",
+  "FLEXE_RF": "紧急",
+  "LOCK_MAIN": "提示",
+  "V4_ARP_EXC": "提示",
+  "ETH_AIS": "次要",
+  "IPFRR_SW_FAIL": "紧急",
+  "RING_APS_MISMACH": "紧急",
+  "VS_SD": "主要",
+  "RLOS": "紧急",
+  "FLEXE_LOF": "紧急",
+  "VS_MMG": "次要",
+  "VPNFRR_BACKUP_FAULT": "提示",
+  "TEMP_TCT": "紧急",
+  "HP_RDI": "次要",
+  "E1_RDI": "次要",
+  "MS_EXC": "紧急",
+  "MAC_FLAPPING": "提示",
+  "V4_R_EXC": "提示",
+  "MODULE_MISMATCH": "提示",
+  "VPNFRR_MANUAL_SWITCH": "提示",
+  "PK_LOS": "紧急",
+  "VP_AIS": "次要",
+  "CES_PK_LOS": "主要",
+  "PTP_LOS": "紧急",
+  "LP_BBE_LIMIT": "提示",
+  "IPFRR_BACKUP_FAULT": "提示",
+  "TOD_CRC_ERR": "主要",
+  "RCONTEXT_PACKET_LOS": "次要",
+  "OOCR": "紧急",
+  "VC_UNM": "次要",
+  "RS_ES_LIMIT": "提示",
+  "HP_BBE_LIMIT": "提示",
+  "POWER_LOW_48V": "紧急",
+  "APS_MISMATCH": "紧急",
+  "SD": "主要",
+  "PREFIX_CONFLICT": "主要",
+  "CUR_LOCK": "提示",
+  "ISIS_ADJACENCY_DOWN": "主要",
+  "TF": "紧急",
+  "PTP_ALM": "次要",
+  "VPLB_LOS": "提示",
+  "MODULE_ABSENT": "提示",
+  "M_SWITCH": "提示",
+  "SWR": "次要",
+  "VOLT_LOW_POWER_LOW_48V": "紧急",
+  "VOLT_LOW": "紧急",
+  "ARP_BACKUP_FAIL": "主要",
+  "IPFRR_FORCE_SWITCH": "提示",
+  "MEM_USE_PER_OVER": "提示",
+  "MON1-n": "紧急",
+  "CES_LOFS": "主要",
+  "VPNFRR_SW_FAIL": "提示",
+  "VS_SF": "主要",
+  "TEMP_OVER": "紧急",
+  "TRAF_ONLOAD": "提示",
+  "ETH_UNM": "次要",
+  "CARD_INACTIVE": "提示",
+  "VP_UNP": "次要",
+  "RX_ERR": "次要",
+  "RS_SES_LIMIT": "提示",
+  "LOOPL_T": "提示",
+  "IPFRR_LOCK_MAIN": "提示",
+  "LASER_TCT": "次要",
+  "FLEXE_CS_LF": "次要",
+  "POWERALM": "紧急",
+  "SPI_LOS": "紧急",
+  "FLEXE_LF": "紧急",
+  "PTP_LOS_SYNC_PACKET": "主要",
+  "VPNFRR_FORCE_SWITCH": "提示",
+  "VP_LCK": "提示",
+  "LOOPL_L": "提示",
+  "SYS_PORT_LOS": "紧急",
+  "BAK_5V_FAIL": "紧急",
+  "fDISABLE": "提示",
+  "ETH_UNP": "次要",
+  "LOF": "紧急",
+  "E1_LOF": "紧急",
+  "TX_FLOW_TH": "主要",
+  "VC_AIS": "次要",
+  "STORAGECARD_FAIL": "紧急",
+  "FLEXE_RDI": "紧急",
+  "MAC_LIMIT": "提示",
+  "LP_RDI": "次要",
+  "ETHLB_LOS": "提示",
+  "ETH_LCK": "提示",
+  "SID_CONFLICT": "主要",
+  "DYING_GASP": "紧急",
+  "SW_FAIL": "紧急",
+  "VPNFRR_LOCK_MAIN": "提示",
+  "E1_CRC": "主要",
+  "LOOP_L": "提示",
+  "IOP_LOW": "主要",
+  "LOF_2M": "紧急",
+  "1PPS_LOS": "紧急",
+  "AU_NPJE_ALARM": "主要",
+  "E1_LOOPL": "提示",
+  "OTRX_ABSENT": "紧急",
+  "FLEXE_INM": "紧急",
+  "FLEXE_GIDM": "提示",
+  "COMFAIL": "通信中断",
+  "CPU_USE_PER_OVER": "提示",
+  "SSM_SD": "紧急",
+  "BMC_SW": "提示",
+  "PTP_SLAVE_PORT_SWITCH": "提示",
+  "REF_CHANGE": "提示",
+  "ETH_UNL": "次要",
+  "VP_UNM": "次要",
+  "LP_PLM": "次要",
+  "VS_RDI": "次要",
+  "RS_LOF": "紧急",
+  "SHUT_DOWN_48V": "紧急",
+  "LOOP_T": "提示",
+  "VS_AIS": "次要",
+  "LAG_MEMBER_DOWN": "主要",
+  "RS_TIU": "紧急",
+  "FLEXE_CV_ERR": "次要",
+  "LACP_UNSELECTED": "紧急",
+  "UNCORR_MEM_ECC_ERR": "紧急",
+  "E1_ES_LIMIT": "提示",
+  "RX_FLOW_EWR": "提示",
+  "RS_TIM": "紧急",
+  "PTP_GM_CLOCK_SWITCH": "提示",
+  "PTP_LOS_DELAY_RESP_PACKET": "主要",
+  "VP_MMG": "次要",
+  "CONTEXT_PACKET_LOS": "紧急",
+  "ETH_LOC": "紧急",
+  "GFP_LOF": "次要",
+  "PTP_INPUT_DEGRADATION": "主要",
+  "BRIDGE": "次要",
+  "FLEXE_CB_ERR": "提示",
+  "MPLS_LDP_SESSION_DOWN": "提示",
+  "VCLB_LOS": "提示",
+  "TEMP_ABNORMAL": "紧急",
+  "BFD_DOWN": "紧急",
+  "NECOMFAIL": "通信中断",
+  "fONLY": "提示",
+  "PTP_PASSIVE_OFFSET_OVERFLOW": "次要",
+  "LP_AIS": "次要",
+  "LP_SES_LIMIT": "提示",
+  "BACKUP_FAULT": "提示",
+  "OOP_LOW": "主要",
+  "LOOPL": "提示",
+  "PTP_CLOCK_UNLOCK": "紧急",
+  "VC_RDI": "次要",
+  "HP_SES_LIMIT": "提示",
+  "HP_TIM": "紧急",
+  "V6_R_EXC": "提示",
+  "VOLT_HIGH_POWER_HIGH_48V": "紧急",
+  "VOLT_HIGH": "紧急",
+  "POWER_HIGH_48V": "紧急",
+  "E1_CASMFL": "紧急",
+  "CFG_MISMATCH": "提示",
+  "CRC_PACKET_LIMIT": "紧急",
+  "FLEXE_RPF": "次要",
+  "LINK_LOS": "紧急",
+  "BKIP_ERR": "提示",
+  "PTP_CLK_ALM": "主要",
+  "PTP_TEST": "提示",
+  "LOOP_DETECT_ALM": "提示",
+  "FLEXE_MM": "紧急",
+  "MCCABORT": "提示",
+  "PPS_ALM": "主要",
+  "RCONTEXT_ACCESS_FAIL": "次要",
+  "M_系列主备不同步告警": "紧急",
+  "RX_FLOW_TH": "主要",
+  "CONTEXT_FAIL": "紧急",
+  "LP_UNEQ": "次要",
+  "MCCCUTHROUGH": "提示",
+  "TX_FLOW_EWR": "提示",
+  "BGP_ROUTE_PREFIX_EXC_WARN": "次要",
+  "FLEXE_LOGA": "紧急",
+  "V4_ARP_IPCONFLICT": "主要",
+  "LP_EXC": "主要",
+  "IPFRR_SWR": "次要",
+  "HP_ES_LIMIT": "提示",
+  "DCVOLDOWN": "紧急",
+  "OUTSIDE_PTP_OFFSET_OVERFLOW": "次要",
+  "ETH_MMG": "次要",
+  "BGP_BACKWARD_TRANSITION": "提示",
+  "PTP_CLOCK_STATUS_SWITCH": "提示",
+  "AU_AIS": "次要",
+  "VP_LOC": "紧急",
+  "TU_AIS": "次要",
+  "MS_SD": "次要"
+ },
+ "coverage": {
+  "alarm_codes": 289,
+  "sops": 283
+ }
+}

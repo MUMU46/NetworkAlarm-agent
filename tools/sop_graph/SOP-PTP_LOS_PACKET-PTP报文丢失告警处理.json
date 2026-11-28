@@ -1,0 +1,218 @@
+{
+ "meta": {
+  "sop_id": "SOP-PTP_LOS_PACKET-PTP报文丢失告警处理",
+  "alarms": [
+   "PTP_LOS_SYNC_PACKET",
+   "PTP_LOS_ANNOUNCE_PACKET",
+   "PTP_LOS_DELAY_RESP_PACKET"
+  ],
+  "title": "PTP 端口 Sync / Announce / Delay_Resp 报文丢失",
+  "severity": "主要",
+  "severity_raw": "三告警均为主要",
+  "source": "6.250 / 6.248 / 6.249(源 PDF p439/p438/p439)",
+  "flow_pages": [
+   "PTP_LOS_SYNC/ANNOUNCE/DELAY_RESP-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看告警，确认产生该告警的**网元、机盘和定位信息**，并确认丢失的报文类型（Sync / Announce / Delay_Resp）。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查上游发送侧",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2(SYNC/ANNOUNCE)]",
+   "escalate": false,
+   "actions": [
+    "- **适用报文**：Sync / Announce（**DELAY_RESP 原文处理步骤无此步**——其请求-响应机理下先查端口连接）。",
+    "【网管】检查**上游时间服务器或设备是否正常发送 Sync（Announce）报文**；异常则处理上游（维护/更换上游设备 `[运维补充]`）。"
+   ],
+   "criteria": [
+    "上游恢复正常发送后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "上游恢复正常发送后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查 PTP 端口连接",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": false,
+   "source": "[原文 3(SYNC/ANNOUNCE) / 2(DELAY_RESP)]",
+   "escalate": false,
+   "actions": [
+    "【网管+下站】检查 **PTP 端口连接是否正常**（含 Delay_Req 报文转发链路 `[运维补充, DELAY_RESP 原因1]`）。"
+   ],
+   "criteria": [
+    "连接恢复正常后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "连接恢复正常后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查报文超时配置",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 4(SYNC/ANNOUNCE) / 3(DELAY_RESP)]",
+   "escalate": false,
+   "actions": [
+    "【网管】检查报文超时配置是否正确：",
+    "- Sync：**Sync 报文超时检测时间**配置是否正确。",
+    "- Announce：**Announce 报文超时系数**配置是否正确。",
+    "- Delay_Resp：**Delay_Resp 报文超时检测时间**配置是否正确。"
+   ],
+   "criteria": [
+    "配置修正后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "配置修正后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 5(SYNC/ANNOUNCE) / 4(DELAY_RESP)]",
+   "escalate": false,
+   "actions": [
+    "【下站】**更换告警机盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "更换后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换告警机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 6/5]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、丢失报文类型",
+   "上游发送/端口连接/超时配置核查结果、换盘情况（备件型号）"
+  ]
+ },
+ "verification": [
+  "【网管】对应报文丢失告警已消除。",
+  "【网管】PTP 报文接收恢复正常。",
+  "`[运维补充]` 无 PTP_CLOCK_UNLOCK 等衍生告警，持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 4,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 12,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

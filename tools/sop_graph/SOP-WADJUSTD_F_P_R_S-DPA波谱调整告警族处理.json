@@ -1,0 +1,284 @@
+{
+ "meta": {
+  "sop_id": "SOP-WADJUSTD_F_P_R_S-DPA波谱调整告警族处理",
+  "alarms": [
+   "WADJUSTD",
+   "WADJUSTF",
+   "WADJUSTP",
+   "WADJUSTR",
+   "WADJUSTS"
+  ],
+  "title": "DPA 波谱调整告警族（通信中断 / 调整失败 / 调整处理中 / 门限越界 / 调整成功）",
+  "severity": "紧急",
+  "severity_raw": "WADJUSTD/F/R 紧急；WADJUSTP/S 提示",
+  "source": "6.294~6.298（源 PDF p534~537）",
+  "flow_pages": [
+   "光路中断排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "进入网管查看对应告警，确定产生该告警的网元、机盘和定位信息（WADJUSTD 定位**第一个**产生该告警的网元、机盘）。`[原文 步骤1]`",
+  "routing": [
+   [
+    "告警",
+    "判断",
+    "去向"
+   ],
+   [
+    "WADJUSTP",
+    "调整进行中",
+    "→ 步骤 4-1（等待结束，看 S/F 结果）"
+   ],
+   [
+    "WADJUSTS",
+    "调整成功",
+    "→ 步骤 4-2（关闭并重启 DPA）"
+   ],
+   [
+    "WADJUSTF / WADJUSTR",
+    "调整失败/门限越界",
+    "→ 步骤 4-3（线路段光纤/放大盘排查）"
+   ],
+   [
+    "WADJUSTD",
+    "通信中断",
+    "→ 步骤 4-5（故障节点专项）"
+   ]
+  ],
+  "record": [
+   "记录首节点、故障节点（WADJUSTD）、DPA 链路各线路段",
+   "记录伴随告警（[[ILS]]、[[EYESAFE]] 等）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "WADJUSTP / 调整进行中",
+    "to": "4-1"
+   },
+   {
+    "cond": "WADJUSTS / 调整成功",
+    "to": "4-2"
+   },
+   {
+    "cond": "WADJUSTF / WADJUSTR / 调整失败/门限越界",
+    "to": "4-3"
+   },
+   {
+    "cond": "WADJUSTD / 通信中断",
+    "to": "4-5"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "WADJUSTP——等待波谱调整结束",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "等待波谱调整结束，观察首节点网管盘后续告警：",
+    "- 上报 [[WADJUSTS]]（成功）→ 无需处理，转步骤 4-2；",
+    "- 上报 [[WADJUSTF]]（失败）→ 转步骤 4-3。"
+   ],
+   "criteria": [],
+   "branches": [
+    {
+     "if": "上报 [[WADJUSTS]]（成功）",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": [
+      "WADJUSTS"
+     ]
+    },
+    {
+     "if": "上报 [[WADJUSTF]]（失败）",
+     "to": [
+      "4-3"
+     ],
+     "to_sop": [
+      "WADJUSTF"
+     ]
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "WADJUSTS——关闭并重启 DPA",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "当 DPA 调整成功后，需**关闭 DPA，并重启 DPA**，此时系统将以上一次调整后的数据，作为 DPA 下一次调整时各放大盘的基准数据。"
+   ],
+   "criteria": [
+    "操作完成后无异常 → 结束；仍存在 → 步骤 4-6。"
+   ],
+   "branches": [
+    {
+     "if": "操作完成后无异常",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-6"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-3",
+   "title": "WADJUSTF/R——逐段核查线路光纤",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": false,
+   "source": "[原文 步骤1-3]",
+   "escalate": false,
+   "actions": [
+    "1. 进入光功率智能调整界面，获取各节点放大盘的性能值，依次检查各线路段放大盘输入、输出功率是否有异常，**找出线路光纤劣化严重的线路段**（WADJUSTF）`[原文 步骤1]`；",
+    "2. 检查该段线路光纤是否满足要求：光纤折弯半径不小于 38mm；光纤连接器与光口连接良好；光纤连接器清洁；光缆完好。若不满足，清洁光纤连接器或更换光纤（WADJUSTR 原文直接检查光纤要求）`[原文 步骤2]`。"
+   ],
+   "criteria": [
+    "定位劣化段并处理后告警消除 → 结束；仍存在 → 步骤 4-4。"
+   ],
+   "branches": [
+    {
+     "if": "定位劣化段并处理后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-4"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-4",
+   "title": "WADJUSTF/R——各段放大盘排查",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": false,
+   "source": "[原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "查看各段线路的放大盘是否有异常告警和性能，根据相关告警处理步骤排除故障或更换放大盘。"
+   ],
+   "criteria": [
+    "处理后告警消除 → 结束；仍存在 → 步骤 4-6。"
+   ],
+   "branches": [
+    {
+     "if": "处理后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-6"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-5",
+   "title": "WADJUSTD——故障节点专项排查",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤2-5]",
+   "escalate": false,
+   "actions": [
+    "1. 检查故障节点的放大盘是否存在 [[ILS]]、[[EYESAFE]] 等告警，根据相应的告警处理步骤进行处理；",
+    "2. 检查首节点与故障节点之间是否有光纤连接错误、光纤接口虚接或断纤等问题；如果是，重新连接光纤或更换故障光纤；",
+    "3. 插拔故障节点的网管盘；若告警仍存在，更换故障节点的网管盘。"
+   ],
+   "criteria": [
+    "处理后告警消除 → 结束；仍存在 → 步骤 4-6。"
+   ],
+   "branches": [
+    {
+     "if": "处理后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-6"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-6",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 末步]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "处理链执行完毕后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 末步]`",
+  "handoff": [
+   "网元名/ID、首节点/故障节点、DPA 链路各线路段性能值",
+   "光纤检查/更换记录、放大盘/网管盘处理记录、DPA 重启记录"
+  ]
+ },
+ "verification": [
+  "【网管】对应 DPA 告警已消除。",
+  "【网管】WADJUSTP 已收敛为 S/F 终态；调整后各段功率在门限内。",
+  "【网管】各放大盘功率正常，持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录场景；线路段维度由各步骤的逐段核查承接。",
+ "stats": {
+  "steps": 6,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 10,
+  "appendix_lines": 21,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

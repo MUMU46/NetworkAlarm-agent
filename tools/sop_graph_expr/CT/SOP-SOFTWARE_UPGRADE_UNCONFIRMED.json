@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-SOFTWARE_UPGRADE_UNCONFIRMED",
+ "generated_at": "2026-09-13 17:12:42",
+ "units": {
+  "4-A": {
+   "hash": "917fcc56660ae43d",
+   "actions": [
+    "1. 收到此告警后，**立即执行**软件包升级确认操作。"
+   ]
+  }
+ }
+}

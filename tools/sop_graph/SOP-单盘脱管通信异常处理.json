@@ -1,0 +1,643 @@
+{
+ "meta": {
+  "sop_id": "SOP-单盘脱管通信异常处理",
+  "alarms": [],
+  "title": "",
+  "severity": "未标注",
+  "severity_raw": "",
+  "source": "各通信类告警笔记（6.27/6.19/6.28/6.328/6.24/6.15/6.238/6.305/6.178/6.176/6.179/6.68）",
+  "flow_pages": [
+   "BMU_ABNORMAL-主流程",
+   "CARD_ABSENT-主流程",
+   "CC_FAIL-主流程",
+   "COMFAIL-主流程",
+   "COMMUN_FAIL-主流程",
+   "FERF-主流程",
+   "OSC 中断类告警-主流程",
+   "PRIMARY_DOWN-主流程",
+   "TEL_FAIL-主流程",
+   "XC_ABSENT-主流程",
+   "单盘脱管-CPE上管排查",
+   "单盘脱管/通信异常排查-总入口",
+   "单盘脱管/通信异常排查-管理面告警收集与降噪"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】确认现象来源：网管上**单盘脱管** / **网元脱管** / 通信中断类告警（COMFAIL/CARD_ABSENT/COMMUN_FAIL/XC_ABSENT/CC_FAIL/BMU_ABNORMAL/PRIMARY_DOWN/TEL_FAIL/OSC_*）。`[原文 6.27 等]`\n2. 【网管】确认范围：**单盘、多盘、还是整个网元**脱管；组网方式是**链形还是环形**（决定 OSC 中断后果）。",
+  "routing": [
+   [
+    "现象",
+    "判定",
+    "去向"
+   ],
+   [
+    "**单盘脱管**（单盘通信中断/不在位）",
+    "单盘脱管类",
+    "→ **步骤 4-C**（单盘通信告警收集）→ COMFAIL/CARD_ABSENT 等"
+   ],
+   [
+    "**多盘/控制平面异常**（CC_FAIL/PRIMARY_DOWN/TEL_FAIL/BMU_ABNORMAL）",
+    "网元级管控失效",
+    "→ **步骤 4-D**（网元级定位）"
+   ],
+   [
+    "**整个网元脱管**（OSC_LOF/OSC_AIS/OSC_OOF/FERF，链形组网）",
+    "OSC 监控信道根因",
+    "→ **步骤 4-E**（OSC 根因定位）"
+   ],
+   [
+    "**整网元脱管且非 OSC 根因**（光纤中断致上游全网元脱管等线路性原因）",
+    "线路兜底",
+    "→ 转入 **[[光路中断]] / 公共-线路故障排查**（对应流程图「分层定位与分发」页线路兜底分支）`[运维补充]`"
+   ],
+   [
+    "网管**无**通信类告警",
+    "网管到设备通信链路问题",
+    "→ **步骤 4-F**（网管侧检查）"
+   ]
+  ],
+  "record": [],
+  "routing_opts": [
+   {
+    "cond": "单盘脱管（单盘通信中断/不在位） / 单盘脱管类",
+    "to": "4-C"
+   },
+   {
+    "cond": "多盘/控制平面异常（CC_FAIL/PRIMARY_DOWN/TEL_FAIL/BMU_ABNORMAL） / 网元级管控失效",
+    "to": "4-D"
+   },
+   {
+    "cond": "整个网元脱管（OSC_LOF/OSC_AIS/OSC_OOF/FERF，链形组网） / OSC 监控信道根因",
+    "to": "4-E"
+   },
+   {
+    "cond": "网管无通信类告警 / 网管到设备通信链路问题",
+    "to": "4-F"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "确认脱管范围",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[运维补充]",
+   "escalate": false,
+   "actions": [
+    "确认脱管的是单盘、多盘还是整个网元；确认组网方式（链形/环形）。"
+   ],
+   "criteria": [],
+   "branches": [
+    {
+     "if": "单盘",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "网元级",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "整网元脱管",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "管理面告警收集与降噪",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 6.24/6.178]",
+   "escalate": false,
+   "actions": [
+    "1. 按网元/机盘归类通信类告警。",
+    "2. 判断是否存在 **OSC 监控信道告警**（OSC_LOF/AIS/OOF/FERF）——若存在，优先按 OSC 根因处理（它会导致链形组网整网元脱管）。",
+    "3. 判断是否存在**对端/上游关联告警**（CC_FAIL 查对端控制平面、OSC_AIS 查上游 OSC 告警）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "单盘脱管排查",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": true,
+   "source": "[原文 6.27/6.19/6.28/6.328]",
+   "escalate": false,
+   "actions": [
+    "适用：单盘通信中断/不在位（COMFAIL/CARD_ABSENT/COMMUN_FAIL/XC_ABSENT）。",
+    "通用链：定位 → 按 **Devcfg 物理配置**核对对应槽位是否插盘（未插→插入；已插→检查插放并重新插拔·高危）→ 仍存在→更换告警机盘（高危）→ 仍存在→更换 CCU 机盘（高危，COMFAIL/COMMUN_FAIL）→ 仍存在→售后。",
+    "各告警差异：",
+    "[[COMFAIL]]：6 步链（含换 CCU 盘、子框背板故障可能）；",
+    "[[CARD_ABSENT]]：3 步链（插盘/拔插 → 换机盘 → 售后）；",
+    "[[COMMUN_FAIL]]：主备切换 CCU 盘 → 换槽位 → 换机盘 → 售后；",
+    "[[XC_ABSENT]]：插盘/拔插 → 换告警机盘（交叉盘，影响控制平面）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "网元级管控失效排查",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": true,
+   "source": "[原文 6.24/6.15/6.238/6.305]",
+   "escalate": false,
+   "actions": [
+    "适用：CC_FAIL/BMU_ABNORMAL/PRIMARY_DOWN/TEL_FAIL。",
+    "各告警链：",
+    "[[CC_FAIL]]：定位 → 查对端控制平面是否在位（其他节点同告警→对端孤立→启动对端控制平面/连接对端光纤）→ 仍存在→更换对端主控盘（高危）→ 仍存在→更换本端告警机盘（高危）→ 售后；",
+    "[[BMU_ABNORMAL]]：定位 → 造成业务中断时网管「单盘开关电」重启告警单盘 → 仍存在→更换告警机盘（高危）→ 售后；",
+    "[[PRIMARY_DOWN]]：定位 → 拔插主用 ASCU/CCU 盘（高危）→ 仍存在→更换主用 ASCU/CCU 盘（高危）→ 售后（注意主备切换过程告警演变的提示）；",
+    "[[TEL_FAIL]]：定位 → 查 TE 链路光纤连接，错误则更正 → 仍存在→查数据链路光纤传输（断纤/功率过低/色散）→ 仍存在→更换告警机盘（高危）→ 售后。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "OSC 光监控信道根因排查",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": true,
+   "source": "[原文 6.178/6.176/6.179/6.68]",
+   "escalate": false,
+   "actions": [
+    "适用：整个网元脱管且存在 OSC_LOF/OSC_AIS/OSC_OOF/FERF（链形组网）。",
+    "通用链：定位 → **环回本端 OSC 盘收发光口（串接合适衰减器·高危）** → 告警未消失→本端 OSC 盘故障，更换 OSC 盘；告警消失→查 OSC↔OSCAD 跳线劣化/弯折/衰减器过大 → 查本端接收方向放大盘 IOP_LOW（有→测 OSCAD 插损：插损大→换 OSCAD 盘；插损正常→线路故障，参考线路故障排查）→ 环回对端 OSC 盘（对端出现同告警→换对端 OSC 盘；未出现→换对端 OSCAD 盘）→ 售后。",
+    "变体差异：[[OSC_AIS]] 先查**上游站点** OSC 告警（OSC_LOS/LOF）处理上游；[[FERF]] 查对端「人工设置发 FERF」是否误设为发送（设置为「不发送」），或对端 OSC_LOF/RLOS（转 [[OSC_LOF]]/[[RLOS]] 处理）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  },
+  {
+   "id": "4-F",
+   "title": "网管侧通信链路检查",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[运维补充]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】检查网管服务器与设备之间的**通信链路**（网络连通、EMS/网管服务状态）。",
+    "2. 【网管】确认网管自身正常（服务器/数据库/采集服务），排除网管侧故障。"
+   ],
+   "criteria": [
+    "链路初查后是否需进一步定位网管服务与设备间通信路由。"
+   ],
+   "branches": [
+    {
+     "if": "链路初查后是否需进一步定位网管服务与设备间通信路由",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "需进一步定位",
+     "to": [
+      "4-F-1"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已恢复",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-G",
+   "title": "处理后回检",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": null,
+   "escalate": false,
+   "actions": [
+    "各项处置（更换脱管网元/机盘、代报网元 CPE 排查等）完成后，回检脱管单盘/网元在网管上是否重新可见、通信告警是否消除。"
+   ],
+   "criteria": [
+    "脱管单盘/网元在网管上重新可见、通信告警是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "脱管单盘/网元在网管上重新可见、通信告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "VERIFY"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-H",
+   "title": "代报网元CPE上管排查（DHCP 报文分流入口）",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[运维补充 2026-08]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】确认 DHCPServer 是否为 CPE 正常分配 IP；已分配 → 进入**子流程 4-H-1**（IP 已分配链路检查）。",
+    "2. 【网管】IP 未正常分配 → **抓包分析 DHCP 报文**（需人工，范围：网管服务 DHCPServer 节点 IP），按报文现象进入对应子流程。"
+   ],
+   "criteria": [
+    "IP 是否正常分配；DHCP 报文现象（discover/offer/request/ack 四级）。"
+   ],
+   "branches": [
+    {
+     "if": "IP 是否正常分配",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "DHCP 报文现象（discover/offer/request/ack 四级）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "IP 已正常分配",
+     "to": [
+      "4-H-1"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "无任何报文（discover/offer/request/ack 均无）",
+     "to": [
+      "4-H-2"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仅连续 discover，无 offer/request/ack",
+     "to": [
+      "4-H-3"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "有 discover/offer，无 request/ack",
+     "to": [
+      "4-H-4"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "有 discover/offer/request，无 ack",
+     "to": [
+      "4-H-5"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {
+  "4-F-1": {
+   "id": "4-F-1",
+   "title": "网管服务与设备通信链路排查（ping 分流）",
+   "position": [],
+   "risk": false,
+   "source": "[运维补充 2026-08]",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "网管"
+     ],
+     "action": "ping 设备网元，确认网管到设备的网络连通性",
+     "branch": "**不通**（网络侧）→ 进入**子流程 4-F-2**（网络侧链路检查）；**通**（设备侧）→ 进入**子流程 4-F-3**（设备侧配置检查）"
+    }
+   ]
+  },
+  "4-F-2": {
+   "id": "4-F-2",
+   "title": "网络侧链路检查（ping 不通）",
+   "position": [],
+   "risk": false,
+   "source": "[运维补充 2026-08]",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "网管"
+     ],
+     "action": "检查防火墙端口是否放行（如 7889 等网管通信端口）；未放行则放行",
+     "branch": "→ 第 2 项"
+    },
+    {
+     "no": "2",
+     "position": [
+      "网管"
+     ],
+     "action": "检查静态路由/GRE 隧道配置",
+     "branch": "→ 第 3 项"
+    },
+    {
+     "no": "3",
+     "position": [
+      "网管"
+     ],
+     "action": "检查 GNE 配置（如 NAT 地址转换、IP 配置等）",
+     "branch": "处置后 → 返回步骤 4-G 回检；仍存在 → **第 7 节升级兜底**"
+    }
+   ]
+  },
+  "4-F-3": {
+   "id": "4-F-3",
+   "title": "设备侧配置检查（ping 通）",
+   "position": [],
+   "risk": false,
+   "source": "[运维补充 2026-08]",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "网管"
+     ],
+     "action": "检查设备框拨号与网管框号一致性；排查代报网元上管引起的路由分割",
+     "branch": "→ 第 2 项"
+    },
+    {
+     "no": "2",
+     "position": [
+      "网管"
+     ],
+     "action": "判断故障点是否为代报网元 CPE",
+     "branch": "**是** → 进入**步骤 4-H**（代报网元CPE上管排查）；**否** → 返回步骤 4-G 回检"
+    }
+   ]
+  },
+  "4-H-1": {
+   "id": "4-H-1",
+   "title": "IP 已正常分配（DHCPServer→CPE 链路检查）",
+   "position": [],
+   "risk": false,
+   "source": "[运维补充 2026-08]",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "网管"
+     ],
+     "action": "从 DHCPServer 节点 ping CPE 设备 IP",
+     "branch": "**通** → 第 2 项；**不通** → 第 3 项"
+    },
+    {
+     "no": "2",
+     "position": [
+      "网管"
+     ],
+     "action": "确认分配 IP 后等待时长大于 3 分钟，回检上管是否成功",
+     "branch": "**成功** → 处理结束；**未成功** → 第 3 项"
+    },
+    {
+     "no": "3",
+     "position": [
+      "网管"
+     ],
+     "action": "检查代报网元（如 U5）与 CPE 之间双向通信是否正常",
+     "branch": "→ 第 4 项"
+    },
+    {
+     "no": "4",
+     "position": [
+      "网管"
+     ],
+     "action": "检查路由重新发布配置",
+     "branch": "→ 第 5 项"
+    },
+    {
+     "no": "5",
+     "position": [
+      "网管"
+     ],
+     "action": "检查 OSPF 域一致性（设备管理域，ZTE 自研 CPE 问题突出）",
+     "branch": "**成功** → 处理结束；**未成功** → 联系 CPE 厂家售后维护"
+    }
+   ]
+  },
+  "4-H-2": {
+   "id": "4-H-2",
+   "title": "无任何报文（discover/offer/request/ack 均无）",
+   "position": [],
+   "risk": false,
+   "source": "[运维补充 2026-08]",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "网管"
+     ],
+     "action": "检查网管节点放行 UDP 端口 67/68",
+     "branch": "→ 第 2 项"
+    },
+    {
+     "no": "2",
+     "position": [
+      "网管"
+     ],
+     "action": "检查代报网元正确配置 DHCPserver 的 IP",
+     "branch": "→ 第 3 项"
+    },
+    {
+     "no": "3",
+     "position": [
+      "网管"
+     ],
+     "action": "检查 CPE 厂家正常使能 DHCPC client",
+     "branch": "→ 第 4 项"
+    },
+    {
+     "no": "4",
+     "position": [
+      "网管"
+     ],
+     "action": "检查代报网元可否收到 CPE 转发包（需人工抓包工具）",
+     "branch": "**成功** → 处理结束；**未成功** → 联系 CPE 厂家售后维护"
+    }
+   ]
+  },
+  "4-H-3": {
+   "id": "4-H-3",
+   "title": "仅连续 discover，无 offer/request/ack",
+   "position": [],
+   "risk": false,
+   "source": "[运维补充 2026-08]",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "网管"
+     ],
+     "action": "检查网管节点放行 UDP 端口 67/68",
+     "branch": "→ 第 2 项"
+    },
+    {
+     "no": "2",
+     "position": [
+      "网管"
+     ],
+     "action": "检查 DHCPserver 的服务状态正常（含端口监听等）",
+     "branch": "→ 第 3 项"
+    },
+    {
+     "no": "3",
+     "position": [
+      "网管"
+     ],
+     "action": "检查 DHCPserver 的 IP 地址池配置正常",
+     "branch": "**成功** → 处理结束；**未成功** → 联系 CPE 厂家售后维护"
+    }
+   ]
+  },
+  "4-H-4": {
+   "id": "4-H-4",
+   "title": "有 discover/offer，无 request/ack",
+   "position": [],
+   "risk": false,
+   "source": "[运维补充 2026-08]",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "网管"
+     ],
+     "action": "检查 discover 报文是否携带 option82 字段；offer 报文是否有字段与之匹配",
+     "branch": "→ 第 2 项"
+    },
+    {
+     "no": "2",
+     "position": [
+      "网管"
+     ],
+     "action": "检查 discover 报文携带 option82 字段值与 offer 报文字段一致",
+     "branch": "→ 第 3 项"
+    },
+    {
+     "no": "3",
+     "position": [
+      "网管"
+     ],
+     "action": "联系烽火总部获取解决补丁（高危：加载补丁前评估业务影响）",
+     "branch": "**成功** → 处理结束；**未成功** → 联系 CPE 厂家售后维护"
+    }
+   ]
+  },
+  "4-H-5": {
+   "id": "4-H-5",
+   "title": "有 discover/offer/request，无 ack",
+   "position": [],
+   "risk": false,
+   "source": "[运维补充 2026-08]",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "网管"
+     ],
+     "action": "检查 DHCPserver 的 IP 地址池配置正常；中继是否匹配了多个地址池",
+     "branch": "→ 第 2 项"
+    },
+    {
+     "no": "2",
+     "position": [
+      "网管"
+     ],
+     "action": "确认代报关系变更后强制回收该 MAC 设备的 IP（高危：回收将中断该设备管理会话）",
+     "branch": "**成功** → 处理结束；**未成功** → 联系 CPE 厂家售后维护"
+    }
+   ]
+  }
+ },
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、脱管/通信异常**仍未恢复** → 联系**烽火通信售后维护工程师**。`[原文 各告警末步]`",
+  "handoff": [
+   "网元名/机盘槽位、组网方式（链形/环形）、脱管范围（单盘/多盘/整网元）",
+   "通信告警清单及演变、Devcfg 配置对照结果",
+   "已执行的排查步骤及结果（插盘/拔插/换盘/环回/OSCAD 插损测试结果）"
+  ]
+ },
+ "verification": [
+  "【网管】通信类告警（COMFAIL/CARD_ABSENT/CC_FAIL/OSC_LOF 等）已消除。",
+  "【网管】脱管单盘/网元在网管上**重新可见**、可正常下发配置。",
+  "【网管】相关机盘/网元通信恢复正常，无告警复发。",
+  "`[运维补充]` 持续观察 15~30 分钟，确认无瞬断/复发。"
+ ],
+ "side_paths": "### 5.1 线路故障引起全网元脱管 `[附录D]`> 子网中所有网元脱管时，根因可能是**光纤中断**（此时主信道同时产生大量告警、业务全部中断）。参考附录 D「线路故障排查」现象1（光纤中断）处理：检查光纤/光缆，清洁或更换；否则处理光缆故障（外线抢修）。- **流程图对应**：`公共-线路故障排查`（pub_linefault）。### 5.2 DCC/MCC 管理通道中断（透明帧测试引起）`[原文 6.35/6.37/6.139/6.141]`- 告警：DCCABORT/DCCDISABLE/MCCABORT/MCCDISABLE（提示级）。- 原因：透明帧测试命令引起管理通道中断/关断。- 处理：取消透明帧测试命令，通道恢复。- 注：本批未建独立流程页，按上述要点处理即可。",
+ "stats": {
+  "steps": 8,
+  "subflows": 8,
+  "table_rows": 23,
+  "branches": 17,
+  "appendix_lines": 28,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

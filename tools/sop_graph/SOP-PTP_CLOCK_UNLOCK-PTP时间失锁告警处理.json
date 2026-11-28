@@ -1,0 +1,130 @@
+{
+ "meta": {
+  "sop_id": "SOP-PTP_CLOCK_UNLOCK-PTP时间失锁告警处理",
+  "alarms": [
+   "PTP_CLOCK_UNLOCK"
+  ],
+  "title": "PTP 时间失锁",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.244(源 PDF p435)",
+  "flow_pages": [
+   "PTP_CLOCK_UNLOCK-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 PTP_CLOCK_UNLOCK 告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查线路连接及 Master 节点状态",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【网管】检查**线路连接及 Master 节点状态是否正常**。",
+    "> `[运维补充]` 若伴随 PTP_LOS / 报文丢失告警，先按对应 SOP 处理上游（根因消除后失锁多自行恢复）。"
+   ],
+   "criteria": [
+    "线路/Master 恢复正常且告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "线路/Master 恢复正常且告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【下站】**更换告警机盘**（时间锁相环工作异常场景；备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "更换后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换告警机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 4]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、Master 节点与线路检查结果、伴随告警清单、换盘情况（备件型号）"
+  ]
+ },
+ "verification": [
+  "【网管】PTP_CLOCK_UNLOCK 告警已消除。",
+  "【网管】时间锁相环恢复正常锁定（脱离保持状态）。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 14,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

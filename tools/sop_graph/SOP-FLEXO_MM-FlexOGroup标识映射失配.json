@@ -1,0 +1,165 @@
+{
+ "meta": {
+  "sop_id": "SOP-FLEXO_MM-FlexOGroup标识映射失配",
+  "alarms": [
+   "FLEXO_GIDM",
+   "FLEXO_MM"
+  ],
+  "title": "FlexO Group 标识/映射失配",
+  "severity": "主要",
+  "severity_raw": "FLEXO_GIDM 提示 / FLEXO_MM 主要",
+  "source": "FLEXO_GIDM 6.70（源 PDF p216）/ FLEXO_MM 6.74（源 PDF p224）",
+  "flow_pages": [
+   "FLEXO_GIDM/MM-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看告警，确认产生该告警的**网元、机盘和定位信息**。`[原文 步骤1]`\n2. 确认告警为当前持续告警（排除历史告警），记录告警时间、网元与定位信息。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "核对本端发送值与接收值是否一致，不一致则修改配置",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "**① 查看本端接收的 GID/IID 值**（核对基准）`[原文 步骤2-查看]`",
+    "> 操作入口和界面（原文，两变体一致路径，仅查看字段不同）：",
+    "> 进入网元管理器 → 在「设备树」中选择**单盘** → 在「操作树」中单击「高级」→「单盘状态」，打开「单盘状态」选项卡 → 选择「FlexO_Group状态」选项卡：",
+    "> - **FLEXO_GIDM**：查看「**接收 GroupId**」",
+    "> - **FLEXO_MM**：查看「**接收 IID**」",
+    "**② 核对本端发送值与接收值是否一致**：",
+    "- **FLEXO_GIDM**：核对本端**发送的 FlexO GID 值**与**接收的 FlexO GID 值**是否一致。`[原文 步骤2]`",
+    "- **FLEXO_MM**：核对本端 FlexO Group 端口**发送的 IID 值**与**接收的 IID 值**是否一致。`[原文 步骤2]`",
+    "**③ 不一致则修改发送值使两端一致**（如一致则跳过修改）`[原文 步骤2-设置]`",
+    "> 设置发送值的操作入口和界面（原文）：",
+    "> 进入网元管理器 → 在「设备树」中选择**网元** → 在「操作树」中单击「业务管理」→「FlexO Group」，打开「FlexO Group」选项卡：",
+    "> - **FLEXO_GIDM**：设置「**GId**」",
+    "> - **FLEXO_MM**：选择一条 FlexO Group 条目 → 在「端口信息」选项卡中选择端口 → 设置「**物理标志 PID**」。修改后，两端 FlexO MAP 值会**自动更新**保持一致（见 1.1 机制）。"
+   ],
+   "criteria": [
+    "修改后本端发送值（GID/PID）与接收值一致；两端 FlexO Group 配置对齐。"
+   ],
+   "branches": [
+    {
+     "if": "修改后本端发送值（GID/PID）与接收值一致",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "两端 FlexO Group 配置对齐",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "修改后回检告警已消除",
+     "to": [
+      "VERIFY"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "FLEXO_GIDM 修改后仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "FLEXO_MM 修改后仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "核对一个 FlexO Group 中发送的 IID 是否唯一，不唯一则改唯一值",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[仅 FLEXO_MM / 原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】检查**一个 FlexO Group 中发送的 IID 是否唯一**（是否存在重复 IID）。`[原文 步骤3]`",
+    "2. 若不唯一 → 修改**本端和对端**的 IID 值为**唯一值**，并使两端一致。`[原文 步骤3]`",
+    "- （修改 IID 的操作入口同步骤 4-A ③，设置「物理标志 PID」；IID 变更后 MAP 自动更新。）"
+   ],
+   "criteria": [
+    "FlexO Group 内各 IID 唯一、无重复，且两端一致。"
+   ],
+   "branches": [
+    {
+     "if": "FlexO Group 内各 IID 唯一、无重复，且两端一致",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "告警消除",
+     "to": [
+      "VERIFY"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "告警仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "**FLEXO_GIDM**：步骤 4-A 修改 GID 值使两端一致后，告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 步骤3]`\n**FLEXO_MM**：步骤 4-A（IID 一致）+ 步骤 4-B（IID 唯一）均处理后，告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 步骤4]`\n> **流程图对应**：`FLEXO_GIDM/MM-主流程` 页「告警是否消除?」判断的「否」分支 →「联系烽火通信售后维护工程师」结束节点。",
+  "handoff": [
+   "网元名/ID、告警机盘与定位信息；变体（FLEXO_GIDM 或 FLEXO_MM）、告警级别（提示/主要）",
+   "本端与对端网元的 FlexO Group 配置现状：**发送值（GId / PID）与接收值（接收 GroupId / 接收 IID）**及不一致情况",
+   "（仅 FLEXO_MM）FlexO Group 内 IID 列表及唯一性核查结果（是否存在重复）",
+   "已执行处理：4-A / 4-B 修改的具体值与修改前后对比、修改后 MAP 自动更新情况",
+   "告警截图、操作时间、业务影响情况"
+  ]
+ },
+ "verification": [
+  "【网管】FLEXO_GIDM / FLEXO_MM 告警已消除（当前告警中无此条）。",
+  "【网管】本端发送值与接收值一致（GIDM：GID 一致；MM：IID 一致）。",
+  "`[运维补充]` 【网管】（仅 FLEXO_MM）FlexO Group 内 IID 唯一、无重复。",
+  "【网管】对照「业务不通」的影响，确认该 FlexO Group 承载的**业务已恢复配通**。",
+  "`[运维补充]` 持续观察 15~30 分钟，确认无复发、无瞬断。"
+ ],
+ "side_paths": "> **本族告警不适用。** FLEXO_GIDM / FLEXO_MM 为 FlexO 层配置不匹配，原文无多波/线路故障分支，不涉及附录 D 线路排查，也无光功率/色散/保护倒换等旁路环节。若同一 FlexO Group 反复出现两端配置不一致且排除人为配置错误，应结合网管配置同步/数据一致性判断，并联系售后（见第 7 节）。> **流程图对应**：`FLEXO_GIDM/MM-主流程` 页无旁路分支（纯线性，无引用公共子流程页）。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 8,
+  "appendix_lines": 15,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

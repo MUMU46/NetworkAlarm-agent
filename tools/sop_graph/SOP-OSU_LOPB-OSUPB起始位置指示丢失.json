@@ -1,0 +1,250 @@
+{
+ "meta": {
+  "sop_id": "SOP-OSU_LOPB-OSUPB起始位置指示丢失",
+  "alarms": [
+   "OSU_LOPB"
+  ],
+  "title": "OSU PB 起始位置指示丢失",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.188（源 PDF p366）",
+  "flow_pages": [
+   "OSU_LOPB-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】登录网管，在当前告警中查看 OSU_LOPB。\n2. 确认产生告警的**网元、机盘和定位信息**，完成定位。`[原文 步骤1]`\n3. 确认告警为**当前持续告警**（排除历史告警/瞬态），记录告警产生时间。",
+  "routing": [],
+  "record": [
+   "- 本端：上报 OSU_LOPB 的网元、机盘、定位信息、OSU 通道",
+   "- 对接：对接两端设备对应关系、两端映射模式配置",
+   "- 上游观察对象：**ODUk 通道 LOS、LOF 等异常告警**（按原文步骤 4 查询）"
+  ],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管定位告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管系统查看告警。",
+    "2. 确认产生该告警的**网元、机盘和定位信息**。"
+   ],
+   "criteria": [
+    "已完成 OSU_LOPB 的网元/机盘/定位信息确认。"
+   ],
+   "branches": [
+    {
+     "if": "已完成 OSU_LOPB 的网元/机盘/定位信息确认",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "定位完成",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查业务配置",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 检查**业务配置是否错误**。",
+    "2. **若错误，修改业务配置**（配置变更，谨慎执行并记录）。`[原文 步骤2]`"
+   ],
+   "criteria": [
+    "业务配置是否正确（无错误）。"
+   ],
+   "branches": [
+    {
+     "if": "业务配置是否正确（无错误）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "业务配置错误",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "业务配置正确",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查对接两端设备映射模式",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 检查**对接的两端设备的映射模式是否一致**。",
+    "2. **若不一致，修改为一致**（配置变更，谨慎执行并记录）。`[原文 步骤3]`"
+   ],
+   "criteria": [
+    "对接两端设备映射模式是否一致。"
+   ],
+   "branches": [
+    {
+     "if": "对接两端设备映射模式是否一致",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "不一致",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "一致",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "检查 ODUk 通道异常告警（含子流程）",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": false,
+   "source": "[原文 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 检查 **ODUk 通道是否存在 LOS、LOF 等异常告警**。`[原文 步骤4]`",
+    "2. **若存在异常告警，参考对应告警处理步骤清除异常告警**（见子流程 4-D-1）。`[原文 步骤4]`"
+   ],
+   "criteria": [
+    "ODUk 通道是否存在 LOS/LOF 等异常告警。"
+   ],
+   "branches": [
+    {
+     "if": "ODUk 通道是否存在 LOS/LOF 等异常告警",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "存在异常告警",
+     "to": [
+      "4-D-1"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "不存在异常告警",
+     "action": "直接进入「回检」",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {
+  "4-D-1": {
+   "id": "4-D-1",
+   "title": "参考 ODUk 异常告警处理",
+   "position": [],
+   "risk": false,
+   "source": "[[OSU_LOPB]] 步骤 4「参考对应告警处理步骤清除异常告警」。原文为泛指引用，未内联具体步骤；此处给出可执行入口，**具体排查步骤按对应告警的 SOP/流程图执行**（流程图跳转目标为 `ODU_LOM-主流程`；ODUk 层 LOS/LOF 帧丢失类对应 [[ODU_LOF]] / [[ODU_LOM]]，OTU 层帧丢失对应 [[OTN_LOF_OTU_LOF|OTU_LOF]] 等，以网管实际上报告警为准）。每步后回检。",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "网管"
+     ],
+     "action": "在 ODUk 通道定位实际存在的 LOS/LOF 等异常告警，确认其网元/机盘/定位信息",
+     "branch": "确认具体 ODUk/OTU 异常告警类型"
+    },
+    {
+     "no": "2",
+     "position": [
+      "网管+下站"
+     ],
+     "action": "转入该对应告警的处理 SOP/流程图（如 [[ODU_LOF]] / [[ODU_LOM]] / [[OTN_LOF_OTU_LOF|OTU_LOF]] 等）逐项排查清除",
+     "branch": "按对应告警流程执行；若涉及换盘/环回属高危，见 8.3"
+    },
+    {
+     "no": "3",
+     "position": [
+      "网管"
+     ],
+     "action": "回检 ODUk 通道异常告警是否消除",
+     "branch": "消除→回 OSU_LOPB 回检；未消除→继续对应告警流程，仍未消除则第 7 节升级兜底"
+    }
+   ]
+  }
+ },
+ "escalate": {
+  "condition": "4-A、4-B、4-C、4-D 全部排查完毕（已检查/修正业务配置、映射模式，并检查 ODUk 通道异常告警、对存在的异常告警参考对应告警处理清除），OSU_LOPB 告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 步骤5]`",
+  "handoff": [
+   "本端：网元名/ID、机盘槽位、定位信息、OSU 通道",
+   "对接：对接两端设备对应关系、两端映射模式配置",
+   "已执行排查：业务配置检查/修改记录、映射模式检查/修改记录、ODUk 通道异常告警查询结果及对应告警处理结论",
+   "相关配置变更记录、相关告警清单及演变、告警截图"
+  ]
+ },
+ "verification": [
+  "【网管】OSU_LOPB 告警已消除（当前告警中无此条）。",
+  "【网管】步骤 4-D 排查的 ODUk 通道 LOS/LOF 等异常告警已消除（若曾存在）。",
+  "【网管】查询对应 OSU 业务性能恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务无瞬断。"
+ ],
+ "side_paths": "> **本告警不适用。** OSU_LOPB 是 OSU 层帧定位/配置类告警，原文仅三类根因（业务配置错误、映射模式配置错误、ODUk 通道异常），无多波/线路故障分支，不涉及附录D 线路排查、无光功率测量步骤。若同一网元多波道/多业务同时出现物理类告警（如 [[RLOS]]/[[OTN_LOF_OTU_LOF|OTU_LOF]] 等），应转 [[SOP-OTU_LOF-OTU帧丢失告警处理]] 或线路故障排查（附录D）。",
+ "stats": {
+  "steps": 4,
+  "subflows": 1,
+  "table_rows": 3,
+  "branches": 11,
+  "appendix_lines": 17,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

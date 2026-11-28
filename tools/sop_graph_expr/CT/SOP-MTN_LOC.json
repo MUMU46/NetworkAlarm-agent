@@ -1,0 +1,31 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-MTN_LOC",
+ "generated_at": "2026-09-13 17:12:31",
+ "units": {
+  "4-A": {
+   "hash": "534ff3d74f5f1a22",
+   "actions": [
+    "1. 进入网管查看MTN_LOC告警，确认该告警对应的**网元、机盘及定位信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "600b477afb4971ce",
+   "actions": [
+    "1. 检查远端设备的 MTN Channel OAM 中 **BAS** 功能是否处于使能状态。若发现未使能，需将“**BAS使能**”项设置为使能。"
+   ]
+  },
+  "4-C": {
+   "hash": "1b0fbb9563135b31",
+   "actions": [
+    "1. **检查**MTN Channel沿线各站点机盘是否存在 IOP_LOW、IOP_HIGH、RLOS、LINK_DOWN 等告警。**若存在**上述告警，请参考对应告警的处理步骤进行**清除**。"
+   ]
+  },
+  "4-D": {
+   "hash": "7f6aa9c1b3772fd5",
+   "actions": [
+    "1. 检查该告警所涉及的机盘或线路故障，并进行处理。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-VOLT_LOW_POWER_LOW_48V-R800",
+ "generated_at": "2026-09-13 17:13:00",
+ "units": {
+  "4-A": {
+   "hash": "b85c52d120423575",
+   "actions": [
+    "1. 进入查看 VOLT_LOW/POWER_LOW_48V 告警，**确定该告警机盘所在的网元、机盘和定位信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "2e909bada6fd27dc",
+   "actions": [
+    "1. 若告警依然存在，则检查外部供电电源电压是否存在偏低情况；若确认电压过低，应将其调整至符合要求的范围内。"
+   ]
+  }
+ }
+}

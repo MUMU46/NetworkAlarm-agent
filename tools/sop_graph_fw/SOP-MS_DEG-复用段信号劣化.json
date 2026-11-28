@@ -1,0 +1,376 @@
+{
+ "meta": {
+  "sop_id": "SOP-MS_DEG-复用段信号劣化",
+  "alarms": [
+   "MS_DEG"
+  ],
+  "title": "复用段信号劣化",
+  "severity": "次要",
+  "severity_raw": "次要",
+  "source": "3.107(源 PDF p189)",
+  "flow_pages": [
+   "FW-MS_DEG-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看MS_DEG告警，确认产生告警的网元、线路等信息。 `[手册 步骤定位]`",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管查看MS_DEG告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管查看MS_DEG告警，确认产生告警的网元、线路等信息。"
+   ],
+   "criteria": [
+    "执行该步操作后回检告警是否消除 `[运维补充]`"
+   ],
+   "branches": [
+    {
+     "if": "执行该步操作后回检告警是否消除 `[运维补充]`",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查告警光接口是否有B1误码",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 检查告警光接口是否有B1误码。有，请参照RS_BBE_LIMIT处理，先消除B1误码。没有B1误码，➔步骤3。"
+   ],
+   "criteria": [
+    "告警光接口是否有B1误码"
+   ],
+   "branches": [
+    {
+     "if": "告警光接口是否有B1误码",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "按RS_BBE_LIMIT处理",
+     "to": [],
+     "to_sop": [
+      "RS_BBE_LIMIT"
+     ]
+    },
+    {
+     "if": "处理后本告警已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "处理后本告警仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查告警光接口的接收光功率是否在正常范围内",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 检查告警光接口的接收光功率是否在正常范围内。 不在正常范围内，参照IOP_LOW/IOP_LOW和IOP_HIGH/IOP_HIGH的告警处理。 在正常范围内，➔步骤4。"
+   ],
+   "criteria": [
+    "告警光接口的接收光功率是否在正常范围内"
+   ],
+   "branches": [
+    {
+     "if": "告警光接口的接收光功率是否在正常范围内",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "在正常范围内",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "按IOP_LOW等处理",
+     "to": [],
+     "to_sop": [
+      "IOP_LOW",
+      "IOP_HIGH"
+     ]
+    },
+    {
+     "if": "处理后本告警已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "处理后本告警仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "将对端线路侧光接口用光纤自环…",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 将对端线路侧光接口用光纤自环（光纤自环时，可根据需要使用光衰减器，保证接收光功率在正常范围内），查看当前性能中是否有新增加的B2误码。 无新增误码：说明本站设备故障，➔步骤5。 有新增误码：可能是上游站故障，请根据业务流向，结合环回法，定位触发此告警的上游站点及具体的故障点，通过重新拔插或者更换光盘、交叉盘的方式消除故障。"
+   ],
+   "criteria": [
+    "环回/自环后按操作内容原文判定（是/否两向的后续处置见操作内容原文）"
+   ],
+   "branches": [
+    {
+     "if": "环回/自环后按操作内容原文判定（是/否两向的后续处置见操作内容原文）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "无新增误码：说明本站设备故障",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "环回后告警消失（本端自洽）",
+     "action": "解除环回并按操作内容原文继续定位/排查，完成后回检 `[运维补充]`",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    },
+    {
+     "if": "有新增误码（按操作内容原文处置）",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "更换光盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[手册 步骤5]",
+   "escalate": false,
+   "actions": [
+    "1. 更换光盘。若告警仍存在，➔步骤6。"
+   ],
+   "criteria": [
+    "该步执行后按操作内容原文条件判断"
+   ],
+   "branches": [
+    {
+     "if": "该步执行后按操作内容原文条件判断",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "若告警仍存在",
+     "to": [
+      "4-F"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-F",
+   "title": "查看激光器温度、设备温度是否正常",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤6]",
+   "escalate": false,
+   "actions": [
+    "1. 查看激光器温度、设备温度是否正常。温度正常而若告警仍存在，➔步骤7。"
+   ],
+   "criteria": [
+    "激光器温度、设备温度是否正常"
+   ],
+   "branches": [
+    {
+     "if": "激光器温度、设备温度是否正常",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "温度正常而若告警仍存在",
+     "to": [
+      "4-G"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-G",
+   "title": "检查设备接地是否良好",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[手册 步骤7]",
+   "escalate": false,
+   "actions": [
+    "1. 检查设备接地是否良好，设备附近有无大的干扰源，电源是否工作正常。电源正常而若告警仍存在，➔步骤8。"
+   ],
+   "criteria": [
+    "设备接地是否良好"
+   ],
+   "branches": [
+    {
+     "if": "设备接地是否良好",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "电源正常而若告警仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "该侧告警消失（按原文完成该侧处置后）",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述步骤排查完毕后告警**仍存在** → 若告警仍存在，联系烽火通信售后维护工程师。 `[手册原文]`",
+  "handoff": [
+   "网元名/ID、单盘/槽位、线路号、MS_DEG 告警上报与处理时间线、已执行步骤及结果"
+  ]
+ },
+ "verification": [
+  "【网管】MS_DEG 告警已消除。 `[运维补充]`",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务正常。"
+ ],
+ "side_paths": "**不适用。** 手册未给出旁路排查场景。",
+ "stats": {
+  "steps": 7,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 27,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PTP_GM_CLOCK_SWITCH",
+ "generated_at": "2026-09-13 17:12:33",
+ "units": {
+  "4-A": {
+   "hash": "53fb13758ceb0808",
+   "actions": [
+    "1. 进入网管，查看 **PTP_GM_CLOCK_SWITCH** 告警，确认产生该告警的机盘、网元等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "3fae1819e48932d9",
+   "actions": [
+    "1. 查看当前的时间跟踪GM时间源情况，确认其状态正常。操作完成后，若告警仍然存在，➔步骤 3。"
+   ]
+  }
+ }
+}

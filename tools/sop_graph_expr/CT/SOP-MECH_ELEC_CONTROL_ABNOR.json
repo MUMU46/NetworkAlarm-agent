@@ -1,0 +1,25 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-MECH_ELEC_CONTROL_ABNOR",
+ "generated_at": "2026-09-13 17:12:29",
+ "units": {
+  "4-A": {
+   "hash": "1989a65e154e8736",
+   "actions": [
+    "1. 登录**网管**，确认产生该告警的**机盘**。"
+   ]
+  },
+  "4-B": {
+   "hash": "5c149fe92d097f8f",
+   "actions": [
+    "1. 尝试对机盘进行插拔操作。"
+   ]
+  },
+  "4-C": {
+   "hash": "3f6a394ae7288ede",
+   "actions": [
+    "1. 若告警仍未消除，则更换机盘，并及时将故障机盘送修。"
+   ]
+  }
+ }
+}

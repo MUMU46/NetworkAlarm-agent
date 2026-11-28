@@ -1,0 +1,31 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-FLEXE_LOC",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "9e9d3c49a222215d",
+   "actions": [
+    "1. 进入查看 FLEXE_LOC 告警，确认产生该告警的机盘所属网元、机盘及其定位信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "55bfd0782a086583",
+   "actions": [
+    "1. 检查远端设备的 FlexE Channel OAM 中 BAS 功能是否已处于**使能**状态。若发现未使能，请将“BAS 使能”一项设置为**使能**。"
+   ]
+  },
+  "4-C": {
+   "hash": "e8873aa45bcfb8f7",
+   "actions": [
+    "1. 逐站检查 FlexE Channel 沿线各站点的单盘是否存在 IOP_LOW、IOP_HIGH、RLOS、LINK_DOWN 等告警。若存在，请参考对应的告警处理步骤将这些告警清除。"
+   ]
+  },
+  "4-D": {
+   "hash": "7f6aa9c1b3772fd5",
+   "actions": [
+    "1. 查看该告警所涉及的机盘或线路故障，并进行处理。"
+   ]
+  }
+ }
+}

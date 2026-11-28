@@ -1,0 +1,449 @@
+---
+类型: 索引
+标题: MOC 首页
+tags: [#MOC, #索引]
+---
+
+# 📊 CiTRANS 600 告警与性能知识库
+
+> Map of Content — 本知识库的导航中枢。
+> 源文档：《CiTRANS 600系列产品 告警与性能参考 D05》（595 页，318 个告警 + 6 个事件 + 178 个性能）
+
+## 🔍 快速入口
+
+- **[[README|📖 知识库说明]]** — 如何使用本知识库
+- **按业务类型**：[[#CES/E1电路仿真|CES/E1电路仿真]] · [[#MPLS-TP/分组|MPLS-TP/分组]] · [[#OTN/OTU/ODU|OTN/OTU/ODU]] · [[#SDH/VC|SDH/VC]] · [[#SDH扩展|SDH扩展]] · [[#SPN/MTN|SPN/MTN]] · [[#以太网/GE|以太网/GE]] · [[#保护倒换操作|保护倒换操作]] · [[#光层/光监控|光层/光监控]] · [[#其他|其他]] · [[#分组/MPLS-TP扩展|分组/MPLS-TP扩展]] · [[#性能计数器|性能计数器]] · [[#时钟/同步|时钟/同步]] · [[#时钟/同步补充|时钟/同步补充]] · [[#电源/风扇|电源/风扇]] · [[#设备/资源|设备/资源]] · [[#路由/L3|路由/L3]]
+- **按告警级别**：[[#紧急告警|紧急]] · [[#主要告警|主要]] · [[#次要告警|次要]] · [[#提示告警|提示]] · [[#通信中断告警|通信中断]]
+- **按首字母**：[[#1|1]] · [[#A|A]] · [[#B|B]] · [[#C|C]] · [[#D|D]] · [[#E|E]] · [[#F|F]] · [[#G|G]] · [[#H|H]] · [[#I|I]] · [[#L|L]] · [[#M|M]] · [[#N|N]] · [[#O|O]] · [[#P|P]] · [[#R|R]] · [[#S|S]] · [[#T|T]] · [[#U|U]] · [[#V|V]] · [[#W|W]]
+- **[[告警基础概念]]** · [[告警定位]] · [[保护倒换触发条件]] · [[告警性能基本操作]]
+- **[[A-缩略语]]** — 缩略语速查表
+
+---
+
+## 📁 知识库结构
+
+| 目录 | 内容 | 数量 |
+|------|------|------|
+| `00-概述` | 第1/2/3/5章基础概念 | 4 篇 |
+| `01-告警信号流` | 第4章各业务信号流 | 4 篇 |
+| `02-告警处理` | 第6章全部告警 | 318 篇 |
+| `03-性能处理` | 第8章全部性能 | 178 篇 |
+| `07-事件处理` | 第7章全部事件 | 6 篇 |
+| `04-附录` | 附录 A/B | 2 篇 |
+
+---
+
+## 🏷️ 按业务类型
+
+### CES/E1电路仿真（14 告警 / 21 性能）
+
+**告警：** [[CES_LOFS]] · [[CONTEXT_FAIL]] · [[CONTEXT_PACKET_LOS]] · [[E1_AIS]] · [[E1_CASMFL]] · [[E1_CRC]] · [[E1_ES_LIMIT]] · [[E1_FREQ_LIMIT]] · [[E1_LOF]] · [[E1_LOS]] · [[E1_RDI]] · [[E1_RMFAI]] · [[RCONTEXT_ACCESS_FAIL]] · [[RCONTEXT_PACKET_LOS]]
+
+**性能：** [[CONTEXT_EARLY_PKTS]] · [[CONTEXT_LATE_PKTS]] · [[CONTEXT_LOSS_PKTS]] · [[CONTEXT_MALFORMED_PKTS]] · [[CONTEXT_MISORDERDROP_PKTS]] · [[CONTEXT_OVERRUN_PKTS]] · [[CONTEXT_REORDER_PKTS]] · [[CONTEXT_RXLBIT_PKTS]] · [[CONTEXT_RXRBIT_PKTS]] · [[CONTEXT_RX_PKTS]] · [[CONTEXT_TXLBIT_PKTS]] · [[CONTEXT_TXRBIT_PKTS]] · [[CONTEXT_TX_PKTS]] · [[CONTEXT_UNDERRUN_PKTS]] · [[CSES_HP]] · [[CSES_MS]] · [[CSES_RS]] · [[E1_BBE]] · [[E1_ES]] · [[E1_SES]] · [[E1_UAS]]
+
+### MPLS-TP/分组（3 告警）
+
+**告警：** [[APS_MISMATCH]] · [[LOCK_MAIN]] · [[OAM_CFG_EXC]]
+
+### OTN/OTU/ODU（1 告警）
+
+**告警：** [[FEC_C_SD]]
+
+### SDH/VC（40 告警 / 2 性能）
+
+**告警：** [[AU_AIS]] · [[AU_LOP]] · [[AU_NPJE_ALARM]] · [[AU_PPJE_ALARM]] · [[HP_BBE_LIMIT]] · [[HP_ES_LIMIT]] · [[HP_EXC]] · [[HP_PLM/HP_SLM]] · [[HP_RDI]] · [[HP_SD]] · [[HP_SES_LIMIT]] · [[HP_TIM]] · [[HP_UNEQ]] · [[MS_AIS]] · [[MS_EXC]] · [[MS_RDI]] · [[MS_SD]] · [[MS_SES_LIMIT/MS_ES_LIMIT/MS_BBE_LIMIT/MS_UAS_LIMIT]] · [[RLOS]] · [[RS_BBE_LIMIT]] · [[RS_ES_LIMIT]] · [[RS_EXC]] · [[RS_LOF]] · [[RS_OOF]] · [[RS_SD]] · [[RS_SES_LIMIT]] · [[RS_TIM]] · [[TU_AIS]] · [[TU_LOM]] · [[TU_LOP]] · [[TU_NPJE_ALARM]] · [[TU_PPJE_ALARM]] · [[VC_AIS]] · [[VC_CSF]] · [[VC_LCK]] · [[VC_LOC]] · [[VC_MMG]] · [[VC_RDI]] · [[VC_UNM]] · [[VC_UNP]]
+
+**性能：** [[VC_RX_CV]] · [[VC_TX_CV]]
+
+### SDH扩展（9 告警 / 28 性能）
+
+**告警：** [[LP_BBE_LIMIT]] · [[LP_ES_LIMIT]] · [[LP_EXC]] · [[LP_PLM/LP_SLM]] · [[LP_RDI]] · [[LP_SD]] · [[LP_SES_LIMIT]] · [[LP_TIM]] · [[LP_UNEQ]]
+
+**性能：** [[BBE_HP]] · [[BBE_LP]] · [[BBE_MS]] · [[BBE_RS]] · [[ES_HP]] · [[ES_LP]] · [[ES_MS]] · [[ES_RS]] · [[FE_CSES_HP]] · [[FE_CSES_LP]] · [[FE_CSES_MS]] · [[FE_ES_HP]] · [[FE_ES_LP]] · [[FE_ES_MS]] · [[FE_SES_HP]] · [[FE_SES_LP]] · [[FE_SES_MS]] · [[REI_HP]] · [[REI_LP]] · [[REI_MS]] · [[SES_HP]] · [[SES_LP]] · [[SES_MS]] · [[SES_RS]] · [[UAS_HP]] · [[UAS_LP]] · [[UAS_MS]] · [[UAS_RS]]
+
+### SPN/MTN（37 告警 / 2 性能）
+
+**告警：** [[GID_MISMATCH]] · [[MTN_CABM]] · [[MTN_CA_TIMEOUT]] · [[MTN_CB_ERR]] · [[MTN_CCM]] · [[MTN_CSTM]] · [[MTN_CS_LF]] · [[MTN_CS_RF]] · [[MTN_CV_ERR]] · [[MTN_C_TIMEOUT]] · [[MTN_GIDM]] · [[MTN_GNM]] · [[MTN_INM]] · [[MTN_LF]] · [[MTN_LOC]] · [[MTN_LOF]] · [[MTN_LOGA]] · [[MTN_LOM]] · [[MTN_MM]] · [[MTN_OB_ERR]] · [[MTN_RDI]] · [[MTN_RF]] · [[MTN_RPF]] · [[MTN_SD]] · [[MTN_UNP]] · [[RING_APS_MISMACH]] · [[RING_FORCE_SW_W/E]] · [[RING_LOCK_MAIN_W/E]] · [[RING_MANUAL_SW_W/E]] · [[RING_OAM_LOC_W/E]] · [[RING_OAM_MMG_W/E]] · [[RING_OAM_RDI_W/E]] · [[RING_OAM_UNM_W/E]] · [[RING_OAM_UNP_W/E]] · [[RING_SWR_W/E]] · [[RING_SWTR_W/E]] · [[RING_SW_FAIL]]
+
+**性能：** [[MTN_BIP]] · [[MTN_REI]]
+
+### 以太网/GE（13 告警 / 3 性能）
+
+**告警：** [[CRC_ERR]] · [[ETHLB_LOS]] · [[ETH_AIS]] · [[ETH_LCK]] · [[ETH_LOC]] · [[ETH_MMG]] · [[ETH_RDI]] · [[ETH_UNL]] · [[ETH_UNM]] · [[ETH_UNP]] · [[LINK_FAULT]] · [[LINK_LOS]] · [[MAC_FLAPPING]]
+
+**性能：** [[CRC_ERR]] · [[ETH_RX_CV]] · [[ETH_TX_CV]]
+
+### 保护倒换操作（3 告警）
+
+**告警：** [[CUR_LOCK]] · [[FORCE_SWITCH]] · [[MANUAL_SWITCH]]
+
+### 光层/光监控（5 告警 / 2 性能）
+
+**告警：** [[LASER_CCT]] · [[LASER_CUT]] · [[LASER_OFF]] · [[LASER_TCT]] · [[LASER_TF]]
+
+**性能：** [[LASER_BIAS]] · [[LASER_TEMP]]
+
+### 其他（36 告警 / 1 事件 / 7 性能）
+
+**告警：** [[CRITICAL_EVENT]] · [[EFM_LOS]] · [[EOL]] · [[FAIL]] · [[FIBER_DISLOCATION_ALM]] · [[M_系列主备不同步告警]] · [[OOCR]] · [[OOP_HIGH]] · [[OOP_LOW]] · [[OTRX_ABSENT]] · [[PK_LOS]] · [[PPI_LOS]] · [[PPS_ALM]] · [[PROCESS_BLOCKING]] · [[PROTOCOL_ATTACK_ALARM]] · [[REF_SWITCH]] · [[SCK_LOS/SCLK_LOS]] · [[SD]] · [[SHUT_DOWN_48V]] · [[SOFTWARE_UPGRADE_UNCONFIRMED]] · [[SPI_LOS]] · [[SSM_SD]] · [[STORAGECARD_FAIL]] · [[SWR]] · [[SWTR]] · [[SW_FAIL]] · [[SYS_PORT_LOS]] · [[TF]] · [[TPOAM_CFG_INVALID]] · [[UNCORR_MEM_ECC_ERR]] · [[V4ROUTE_EXC_WARN]] · [[V4_ARP_IPCONFLICT]] · [[V6ROUTE_EXC_WARN]] · [[V6_NDP_IPCONFLICT]] · [[WRG_BD_TYPE]] · [[fDISABLE]]
+
+**事件：** [[SPN保护倒换事件]]
+
+**性能：** [[FRAGMENT]] · [[IOP]] · [[JABBER]] · [[OOP]] · [[RACK_POWER]] · [[RAM_UTILIZATION_CURRENT]] · [[SPEED]]
+
+### 分组/MPLS-TP扩展（18 告警 / 8 性能）
+
+**告警：** [[VCLB_LOS]] · [[VPLB_LOS]] · [[VPWS_EXC_WARN]] · [[VP_AIS]] · [[VP_LCK]] · [[VP_LOC]] · [[VP_MMG]] · [[VP_RDI]] · [[VP_SSF]] · [[VP_UNM]] · [[VP_UNP]] · [[VSLB_LOS]] · [[VS_LCK]] · [[VS_LOC]] · [[VS_MMG]] · [[VS_RDI]] · [[VS_UNM]] · [[VS_UNP]]
+
+**性能：** [[PJEN_TU]] · [[PJEP_TU]] · [[RPJEN_AU]] · [[RPJEP_AU]] · [[VP_RX_CV]] · [[VP_TX_CV]] · [[VS_RX_CV]] · [[VS_TX_CV]]
+
+### 性能计数器（12 告警 / 57 性能）
+
+**告警：** [[RX_ERR]] · [[RX_FLOW_EWR]] · [[RX_FLOW_TH]] · [[RX_FORCE_SWITCH]] · [[RX_LOCK_MAIN]] · [[RX_MANUAL_SWITCH]] · [[RX_SWTR]] · [[RX_SW_FAIL]] · [[RX_W_TO_P]] · [[TX_ERR]] · [[TX_FLOW_EWR]] · [[TX_FLOW_TH]]
+
+**性能：** [[FOLLOW_UP_RX]] · [[FOLLOW_UP_TX]] · [[PACKDELAYVAR_NS]] · [[PACKDELAYVAR_S]] · [[PACKDELAY_NS]] · [[PACKDELAY_S]] · [[PDELAY_RESP_FOLLOW_UP_RX]] · [[PDELAY_RESP_FOLLOW_UP_TX]] · [[PDELAY_RESP_RX]] · [[PDELAY_RESP_TX]] · [[PDELY_REQ_RX]] · [[PDELY_REQ_TX]] · [[RX_BAD_BYTES]] · [[RX_BCAST]] · [[RX_BDPK]] · [[RX_BW_UTILIZATION]] · [[RX_BYTES]] · [[RX_DROP]] · [[RX_DROP_BYTES]] · [[RX_FLOW]] · [[RX_GDPK]] · [[RX_LOSPC]] · [[RX_MCAST]] · [[RX_OK_BYTES]] · [[RX_PACKS]] · [[RX_PACKS128TO255]] · [[RX_PACKS256TO511]] · [[RX_PACKS64]] · [[RX_PACKS65TO127]] · [[RX_PACKS_1024_TO_1518]] · [[RX_PACKS_1519_TO_MAX]] · [[RX_PACKS_512_TO_1023]] · [[RX_PAUSE]] · [[RX_PPS]] · [[RX_UCAST]] · [[STAT_OSZ]] · [[STAT_USZ]] · [[TX_BAD_BYTES]] · [[TX_BCAST]] · [[TX_BDPK]] · [[TX_BW_UTILIZATION]] · [[TX_BYTES]] · [[TX_FLOW]] · [[TX_GDPK]] · [[TX_MCAST]] · [[TX_OK_BYTES]] · [[TX_PACKS]] · [[TX_PACKS128TO255]] · [[TX_PACKS256TO511]] · [[TX_PACKS64]] · [[TX_PACKS65TO127]] · [[TX_PACKS_1024_TO_1518]] · [[TX_PACKS_1519_TO_MAX]] · [[TX_PACKS_512_TO_1023]] · [[TX_PAUSE]] · [[TX_PPS]] · [[TX_UCAST]]
+
+### 时钟/同步（25 告警 / 32 性能）
+
+**告警：** [[1PPS_LOS]] · [[CLKIN_LOS]] · [[FREQ_OFFSET_LIMIT]] · [[PTP_1PPS_TOD_INPUT_DEGRADATION]] · [[PTP_1PPS_TOD_INPUT_LOS]] · [[PTP_ALM]] · [[PTP_CLOCK_STATUS_SWITCH]] · [[PTP_CLOCK_UNLOCK]] · [[PTP_GM_CLOCK_SWITCH]] · [[PTP_GNSS1588_OFFSET_OVERFLOW]] · [[PTP_HARDWARE_FAULT]] · [[PTP_INPUT_DEGRADATION]] · [[PTP_LOS]] · [[PTP_LOS_ANNOUNCE_PACKET]] · [[PTP_LOS_DELAY_RESP_PACKET]] · [[PTP_LOS_SIGNALING_PACKET]] · [[PTP_LOS_SYNC_PACKET]] · [[PTP_OUTPUT_MODUAL_FAULT]] · [[PTP_PASSIVE_OFFSET_OVERFLOW]] · [[PTP_PORT_LF]] · [[PTP_PORT_PASV_OFFSET_OVERFLOW]] · [[PTP_SIGNALING_PACKET_INVALID]] · [[PTP_SLAVE_PORT_SWITCH]] · [[PTP_TEST]] · [[PTP_TOTAL_OFFSET_OVERFLOW]]
+
+**性能：** [[ANNOUNCE_RX]] · [[ANNOUNCE_TX]] · [[DELAY_REQ_RX]] · [[DELAY_REQ_TX]] · [[DELAY_RESP_RX]] · [[DELAY_RESP_TX]] · [[PTP_MEAN_PATH_DELAY_MAX]] · [[PTP_MEAN_PATH_DELAY_MEAN]] · [[PTP_MEAN_PATH_DELAY_MIN]] · [[PTP_MEAN_PATH_DELAY_VALUE]] · [[PTP_MTS_PATH_DELAY_MAX]] · [[PTP_MTS_PATH_DELAY_MEAN]] · [[PTP_MTS_PATH_DELAY_MIN]] · [[PTP_MTS_PATH_DELAY_VALUE]] · [[PTP_OFFSET_MAX]] · [[PTP_OFFSET_MEAN]] · [[PTP_OFFSET_MIN]] · [[PTP_OFFSET_VALUE]] · [[PTP_PASSIVE_OFFSET_MAX]] · [[PTP_PASSIVE_OFFSET_MEAN]] · [[PTP_PASSIVE_OFFSET_MIN]] · [[PTP_PASSIVE_OFFSET_VALUE]] · [[PTP_STM_PATH_DELAY_MAX]] · [[PTP_STM_PATH_DELAY_MEAN]] · [[PTP_STM_PATH_DELAY_MIN]] · [[PTP_STM_PATH_DELAY_VALUE]] · [[PTP_TOTAL_OFFSET_END]] · [[PTP_TOTAL_OFFSET_MEAN]] · [[PTP_TOTAL_OFFSET_PTOP]] · [[PTP_TOTAL_OFFSET_VALUE]] · [[SYNC_RX]] · [[SYNC_TX]]
+
+### 时钟/同步补充（5 告警）
+
+**告警：** [[CLOCK_HARDWARE_FAIL]] · [[CLOCK_OUTPUT_MODULE_FAIL]] · [[CLOCK_STATUS_SWITCH]] · [[ESMC_PACKET_LOS]] · [[FPLL]]
+
+### 电源/风扇（7 告警 / 3 性能）
+
+**告警：** [[BACKUP_FAULT]] · [[FANALAM]] · [[FAN_FAIL]] · [[POWERALM]] · [[POWERINTERRUPTION]] · [[POWER_LOW_48V]] · [[TEMP_TCT]]
+
+**性能：** [[BOARD_POWER]] · [[ENV_TEMP]] · [[POWER_VALUE]]
+
+### 设备/资源（51 告警 / 13 性能）
+
+**告警：** [[ACCESS_CAPACITY_ALARM]] · [[ALN_ERR]] · [[BMC_LOS]] · [[BMC_SW]] · [[BOARD_MECH_ELEC_ABNOR]] · [[BOARD_PWR_EXC_THR]] · [[CARD_ABSENT]] · [[CARD_INACTIVE]] · [[CARD_MISMATCH]] · [[CARD_SWITCH]] · [[CFG_EXC_WARN]] · [[CFG_MISMATCH]] · [[CFG_NOT_SAVE]] · [[CFG_RECOVERY_FAIL]] · [[CFMOAM_CFG_INVALID]] · [[COMFAIL]] · [[CPU_USE_PER_OVER]] · [[DCVOLDOWN]] · [[DCVOLOVER]] · [[DISK_USE_PER_OVER]] · [[DYING_GASP]] · [[IOP_HIGH]] · [[IOP_LOW]] · [[LAG_DOWN]] · [[LAG_MEMBER_DOWN]] · [[LOOP]] · [[LOOPL]] · [[LOOPL_L]] · [[LOOPL_T]] · [[LOOP_L]] · [[LOOP_T]] · [[LTI]] · [[LTIE1_LOS]] · [[LTIE_HDB3]] · [[MAIN_STANDBY_HW_MISMATCH]] · [[MCOMFAIL]] · [[MECH_ELEC_CONTROL_ABNOR]] · [[MEM_USE_PER_OVER]] · [[MODULE_ABSENT]] · [[MODULE_MISMATCH]] · [[MODULE_UNAUTHENTICATED]] · [[MON1-n]] · [[NECOMFAIL]] · [[NE_ISOLATED]] · [[OUTSIDE_PTP_OFFSET_OVERFLOW]] · [[PORT_MIRROR]] · [[PORT_OFF]] · [[TOD_CRC_ERR]] · [[TOD_LOS]] · [[VOLT_HIGH/POWER_HIGH_48V]] · [[VOLT_LOW/POWER_LOW_48V]]
+
+**性能：** [[BOARD_TEMP]] · [[CPU_UTILIZATION]] · [[DISK_UTILIZATION]] · [[MEMORY_FREE]] · [[MEMORY_TOTAL]] · [[MEMORY_USED]] · [[MODULE_TEMP]] · [[MODULE_WORK_VOL]] · [[NE_POWER]] · [[OUTSIDE_PTP_OFFSET_MAX]] · [[OUTSIDE_PTP_OFFSET_MEAN]] · [[OUTSIDE_PTP_OFFSET_MIN]] · [[OUTSIDE_PTP_OFFSET_VALUE]]
+
+### 路由/L3（39 告警 / 5 事件）
+
+**告警：** [[ARP_BACKUP_FAIL]] · [[BFD_DOWN]] · [[BFD_REMOTE_DOWN]] · [[BGP_BACKWARD_TRANSITION]] · [[BGP_PEER_DOWN]] · [[BGP_ROUTE_PREFIX_EXC]] · [[BGP_ROUTE_PREFIX_EXC_WARN]] · [[BRIDGE]] · [[ECMP_DOWN]] · [[ECMP_MEMBER_DOWN]] · [[HYFRR_BACKUP_FAULT]] · [[HYFRR_FORCE_SWITCH]] · [[HYFRR_LOCK_MAIN]] · [[HYFRR_MANUAL_SWITCH]] · [[HYFRR_SWR]] · [[HYFRR_SWTR]] · [[HYFRR_SW_FAIL]] · [[IPFRR_BACKUP_FAULT]] · [[IPFRR_FORCE_SWITCH]] · [[IPFRR_LOCK_MAIN]] · [[IPFRR_MANUAL_SWITCH]] · [[IPFRR_SWR]] · [[IPFRR_SWTR]] · [[IPFRR_SW_FAIL]] · [[IPV4_VRF_DOWN]] · [[IPV6_VRF_DOWN]] · [[ISIS_ADJACENCY_DOWN]] · [[ISIS_SYSTEMID_CONFLICT]] · [[OSPF_NBR_STATE_CHANGE]] · [[PCC_DOWN]] · [[PREFIX_CONFLICT]] · [[SID_CONFLICT]] · [[VPNFRR_BACKUP_FAULT]] · [[VPNFRR_FORCE_SWITCH]] · [[VPNFRR_LOCK_MAIN]] · [[VPNFRR_MANUAL_SWITCH]] · [[VPNFRR_SWR]] · [[VPNFRR_SWTR]] · [[VPNFRR_SW_FAIL]]
+
+**事件：** [[ISIS_AREA_MISMATCH]] · [[ISIS_LSPERROR_DETECTED]] · [[ISIS_ORIGLSP_BUFFSIZE_MISMATCH]] · [[ISIS_REJECTED_ADJACENCY]] · [[L3_ECMP_PROTECT_SWITCH]]
+
+---
+
+## ⚠️ 按告警级别
+
+> 建议优先处理高级别告警。
+
+### 🔴 紧急（88）
+
+[[1PPS_LOS]] · [[APS_MISMATCH]] · [[AU_LOP]] · [[BFD_DOWN]] · [[BGP_PEER_DOWN]] · [[CARD_MISMATCH]]
+
+[[CLKIN_LOS]] · [[CLOCK_HARDWARE_FAIL]] · [[CLOCK_OUTPUT_MODULE_FAIL]] · [[CONTEXT_FAIL]] · [[CONTEXT_PACKET_LOS]] · [[CRITICAL_EVENT]]
+
+[[DCVOLDOWN]] · [[DCVOLOVER]] · [[DISK_USE_PER_OVER]] · [[DYING_GASP]] · [[E1_CASMFL]] · [[E1_LOF]]
+
+[[E1_LOS]] · [[ECMP_DOWN]] · [[EFM_LOS]] · [[ETH_LOC]] · [[FAIL]] · [[FANALAM]]
+
+[[FAN_FAIL]] · [[FPLL]] · [[GID_MISMATCH]] · [[HP_SD]] · [[HP_TIM]] · [[LAG_DOWN]]
+
+[[LASER_CUT]] · [[LASER_OFF]] · [[LASER_TF]] · [[LINK_LOS]] · [[LP_TIM]] · [[LTI]]
+
+[[LTIE1_LOS]] · [[MON1-n]] · [[MS_EXC]] · [[MTN_CCM]] · [[MTN_INM]] · [[MTN_LF]]
+
+[[MTN_LOC]] · [[MTN_LOF]] · [[MTN_LOGA]] · [[MTN_LOM]] · [[MTN_MM]] · [[MTN_OB_ERR]]
+
+[[MTN_RDI]] · [[MTN_RF]] · [[MTN_RPF]] · [[OOCR]] · [[OTRX_ABSENT]] · [[PK_LOS]]
+
+[[POWERALM]] · [[POWERINTERRUPTION]] · [[POWER_LOW_48V]] · [[PPI_LOS]] · [[PTP_1PPS_TOD_INPUT_LOS]] · [[PTP_CLOCK_UNLOCK]]
+
+[[PTP_HARDWARE_FAULT]] · [[PTP_LOS]] · [[PTP_OUTPUT_MODUAL_FAULT]] · [[RING_APS_MISMACH]] · [[RING_OAM_LOC_W/E]] · [[RING_SW_FAIL]]
+
+[[RLOS]] · [[RS_EXC]] · [[RS_LOF]] · [[RS_OOF]] · [[RS_SD]] · [[RS_TIM]]
+
+[[SHUT_DOWN_48V]] · [[SPI_LOS]] · [[SSM_SD]] · [[STORAGECARD_FAIL]] · [[SW_FAIL]] · [[SYS_PORT_LOS]]
+
+[[TEMP_TCT]] · [[TF]] · [[TU_LOM]] · [[TU_LOP]] · [[UNCORR_MEM_ECC_ERR]] · [[VC_LOC]]
+
+[[VP_LOC]] · [[VP_SSF]] · [[VS_LCK]] · [[VS_LOC]]
+
+### 🟠 主要（43）
+
+[[ARP_BACKUP_FAIL]] · [[AU_NPJE_ALARM]] · [[AU_PPJE_ALARM]] · [[BFD_REMOTE_DOWN]] · [[BGP_ROUTE_PREFIX_EXC]] · [[CES_LOFS]]
+
+[[E1_CRC]] · [[E1_FREQ_LIMIT]] · [[ESMC_PACKET_LOS]] · [[HP_EXC]] · [[IOP_HIGH]] · [[IOP_LOW]]
+
+[[IPV4_VRF_DOWN]] · [[IPV6_VRF_DOWN]] · [[ISIS_ADJACENCY_DOWN]] · [[ISIS_SYSTEMID_CONFLICT]] · [[LAG_MEMBER_DOWN]] · [[LINK_FAULT]]
+
+[[LP_EXC]] · [[MECH_ELEC_CONTROL_ABNOR]] · [[MTN_SD]] · [[OOP_HIGH]] · [[OOP_LOW]] · [[PPS_ALM]]
+
+[[PREFIX_CONFLICT]] · [[PTP_1PPS_TOD_INPUT_DEGRADATION]] · [[PTP_INPUT_DEGRADATION]] · [[PTP_LOS_ANNOUNCE_PACKET]] · [[PTP_LOS_DELAY_RESP_PACKET]] · [[PTP_LOS_SYNC_PACKET]]
+
+[[PTP_PORT_LF]] · [[RX_FLOW_TH]] · [[SD]] · [[SID_CONFLICT]] · [[TOD_CRC_ERR]] · [[TOD_LOS]]
+
+[[TU_NPJE_ALARM]] · [[TU_PPJE_ALARM]] · [[TX_FLOW_TH]] · [[V4_ARP_IPCONFLICT]] · [[V6_NDP_IPCONFLICT]] · [[VOLT_HIGH/POWER_HIGH_48V]]
+
+[[VOLT_LOW/POWER_LOW_48V]]
+
+### 🟡 次要（82）
+
+[[ALN_ERR]] · [[AU_AIS]] · [[BGP_ROUTE_PREFIX_EXC_WARN]] · [[BRIDGE]] · [[CFG_RECOVERY_FAIL]] · [[CRC_ERR]]
+
+[[E1_AIS]] · [[E1_RDI]] · [[E1_RMFAI]] · [[ECMP_MEMBER_DOWN]] · [[ETH_AIS]] · [[ETH_MMG]]
+
+[[ETH_RDI]] · [[ETH_UNL]] · [[ETH_UNM]] · [[ETH_UNP]] · [[FEC_C_SD]] · [[HP_RDI]]
+
+[[HP_UNEQ]] · [[HYFRR_SWR]] · [[IPFRR_SWR]] · [[ISIS_AREA_MISMATCH]] · [[ISIS_LSPERROR_DETECTED]] · [[ISIS_ORIGLSP_BUFFSIZE_MISMATCH]]
+
+[[ISIS_REJECTED_ADJACENCY]] · [[LASER_CCT]] · [[LASER_TCT]] · [[LP_RDI]] · [[LP_SD]] · [[LP_UNEQ]]
+
+[[LTIE_HDB3]] · [[MS_AIS]] · [[MS_RDI]] · [[MS_SD]] · [[MTN_CABM]] · [[MTN_CA_TIMEOUT]]
+
+[[MTN_CSTM]] · [[MTN_CS_LF]] · [[MTN_CS_RF]] · [[MTN_CV_ERR]] · [[MTN_C_TIMEOUT]] · [[MTN_UNP]]
+
+[[NE_ISOLATED]] · [[OUTSIDE_PTP_OFFSET_OVERFLOW]] · [[PCC_DOWN]] · [[PTP_ALM]] · [[PTP_GNSS1588_OFFSET_OVERFLOW]] · [[PTP_LOS_SIGNALING_PACKET]]
+
+[[PTP_PASSIVE_OFFSET_OVERFLOW]] · [[PTP_PORT_PASV_OFFSET_OVERFLOW]] · [[PTP_SIGNALING_PACKET_INVALID]] · [[PTP_TOTAL_OFFSET_OVERFLOW]] · [[RCONTEXT_ACCESS_FAIL]] · [[RCONTEXT_PACKET_LOS]]
+
+[[RING_OAM_MMG_W/E]] · [[RING_OAM_RDI_W/E]] · [[RING_OAM_UNM_W/E]] · [[RING_OAM_UNP_W/E]] · [[RING_SWR_W/E]] · [[RING_SWTR_W/E]]
+
+[[RX_ERR]] · [[RX_SWTR]] · [[SWR]] · [[SWTR]] · [[TU_AIS]] · [[TX_ERR]]
+
+[[VC_AIS]] · [[VC_CSF]] · [[VC_MMG]] · [[VC_RDI]] · [[VC_UNM]] · [[VC_UNP]]
+
+[[VPNFRR_SWR]] · [[VP_AIS]] · [[VP_MMG]] · [[VP_RDI]] · [[VP_UNM]] · [[VP_UNP]]
+
+[[VS_MMG]] · [[VS_RDI]] · [[VS_UNM]] · [[VS_UNP]]
+
+### 🔵 提示（103）
+
+[[ACCESS_CAPACITY_ALARM]] · [[BACKUP_FAULT]] · [[BGP_BACKWARD_TRANSITION]] · [[BMC_LOS]] · [[BMC_SW]] · [[BOARD_MECH_ELEC_ABNOR]]
+
+[[BOARD_PWR_EXC_THR]] · [[CARD_INACTIVE]] · [[CARD_SWITCH]] · [[CFG_EXC_WARN]] · [[CFG_MISMATCH]] · [[CFG_NOT_SAVE]]
+
+[[CFMOAM_CFG_INVALID]] · [[CLOCK_STATUS_SWITCH]] · [[CPU_USE_PER_OVER]] · [[CUR_LOCK]] · [[E1_ES_LIMIT]] · [[EOL]]
+
+[[ETHLB_LOS]] · [[ETH_LCK]] · [[FIBER_DISLOCATION_ALM]] · [[FORCE_SWITCH]] · [[FREQ_OFFSET_LIMIT]] · [[HP_BBE_LIMIT]]
+
+[[HP_ES_LIMIT]] · [[HP_SES_LIMIT]] · [[HYFRR_BACKUP_FAULT]] · [[HYFRR_FORCE_SWITCH]] · [[HYFRR_LOCK_MAIN]] · [[HYFRR_MANUAL_SWITCH]]
+
+[[HYFRR_SWTR]] · [[HYFRR_SW_FAIL]] · [[IPFRR_BACKUP_FAULT]] · [[IPFRR_FORCE_SWITCH]] · [[IPFRR_LOCK_MAIN]] · [[IPFRR_MANUAL_SWITCH]]
+
+[[IPFRR_SWTR]] · [[IPFRR_SW_FAIL]] · [[L3_ECMP_PROTECT_SWITCH]] · [[LOCK_MAIN]] · [[LOOP]] · [[LOOPL]]
+
+[[LOOPL_L]] · [[LOOPL_T]] · [[LOOP_L]] · [[LOOP_T]] · [[LP_BBE_LIMIT]] · [[LP_ES_LIMIT]]
+
+[[LP_SES_LIMIT]] · [[MAC_FLAPPING]] · [[MAIN_STANDBY_HW_MISMATCH]] · [[MANUAL_SWITCH]] · [[MEM_USE_PER_OVER]] · [[MODULE_ABSENT]]
+
+[[MODULE_MISMATCH]] · [[MODULE_UNAUTHENTICATED]] · [[MS_SES_LIMIT/MS_ES_LIMIT/MS_BBE_LIMIT/MS_UAS_LIMIT]] · [[MTN_CB_ERR]] · [[MTN_GIDM]] · [[MTN_GNM]]
+
+[[OAM_CFG_EXC]] · [[OSPF_NBR_STATE_CHANGE]] · [[PORT_MIRROR]] · [[PORT_OFF]] · [[PROCESS_BLOCKING]] · [[PROTOCOL_ATTACK_ALARM]]
+
+[[PTP_CLOCK_STATUS_SWITCH]] · [[PTP_GM_CLOCK_SWITCH]] · [[PTP_SLAVE_PORT_SWITCH]] · [[PTP_TEST]] · [[REF_SWITCH]] · [[RING_FORCE_SW_W/E]]
+
+[[RING_LOCK_MAIN_W/E]] · [[RING_MANUAL_SW_W/E]] · [[RS_BBE_LIMIT]] · [[RS_ES_LIMIT]] · [[RS_SES_LIMIT]] · [[RX_FLOW_EWR]]
+
+[[RX_FORCE_SWITCH]] · [[RX_LOCK_MAIN]] · [[RX_MANUAL_SWITCH]] · [[RX_SW_FAIL]] · [[RX_W_TO_P]] · [[SOFTWARE_UPGRADE_UNCONFIRMED]]
+
+[[SPN保护倒换事件]] · [[TPOAM_CFG_INVALID]] · [[TX_FLOW_EWR]] · [[V4ROUTE_EXC_WARN]] · [[V6ROUTE_EXC_WARN]] · [[VCLB_LOS]]
+
+[[VC_LCK]] · [[VPLB_LOS]] · [[VPNFRR_BACKUP_FAULT]] · [[VPNFRR_FORCE_SWITCH]] · [[VPNFRR_LOCK_MAIN]] · [[VPNFRR_MANUAL_SWITCH]]
+
+[[VPNFRR_SWTR]] · [[VPNFRR_SW_FAIL]] · [[VPWS_EXC_WARN]] · [[VP_LCK]] · [[VSLB_LOS]] · [[WRG_BD_TYPE]]
+
+[[fDISABLE]]
+
+### ⚪ 通信中断（4）
+
+[[CARD_ABSENT]] · [[COMFAIL]] · [[MCOMFAIL]] · [[NECOMFAIL]]
+
+---
+
+## 🔤 按首字母（告警/事件）
+
+### 1（1）
+
+[[1PPS_LOS]]
+
+### A（8）
+
+[[ACCESS_CAPACITY_ALARM]] · [[ALN_ERR]] · [[APS_MISMATCH]] · [[ARP_BACKUP_FAIL]] · [[AU_AIS]] · [[AU_LOP]]
+
+[[AU_NPJE_ALARM]] · [[AU_PPJE_ALARM]]
+
+### B（12）
+
+[[BACKUP_FAULT]] · [[BFD_DOWN]] · [[BFD_REMOTE_DOWN]] · [[BGP_BACKWARD_TRANSITION]] · [[BGP_PEER_DOWN]] · [[BGP_ROUTE_PREFIX_EXC]]
+
+[[BGP_ROUTE_PREFIX_EXC_WARN]] · [[BMC_LOS]] · [[BMC_SW]] · [[BOARD_MECH_ELEC_ABNOR]] · [[BOARD_PWR_EXC_THR]] · [[BRIDGE]]
+
+### C（21）
+
+[[CARD_ABSENT]] · [[CARD_INACTIVE]] · [[CARD_MISMATCH]] · [[CARD_SWITCH]] · [[CES_LOFS]] · [[CFG_EXC_WARN]]
+
+[[CFG_MISMATCH]] · [[CFG_NOT_SAVE]] · [[CFG_RECOVERY_FAIL]] · [[CFMOAM_CFG_INVALID]] · [[CLKIN_LOS]] · [[CLOCK_HARDWARE_FAIL]]
+
+[[CLOCK_OUTPUT_MODULE_FAIL]] · [[CLOCK_STATUS_SWITCH]] · [[COMFAIL]] · [[CONTEXT_FAIL]] · [[CONTEXT_PACKET_LOS]] · [[CPU_USE_PER_OVER]]
+
+[[CRC_ERR]] · [[CRITICAL_EVENT]] · [[CUR_LOCK]]
+
+### D（4）
+
+[[DCVOLDOWN]] · [[DCVOLOVER]] · [[DISK_USE_PER_OVER]] · [[DYING_GASP]]
+
+### E（23）
+
+[[E1_AIS]] · [[E1_CASMFL]] · [[E1_CRC]] · [[E1_ES_LIMIT]] · [[E1_FREQ_LIMIT]] · [[E1_LOF]]
+
+[[E1_LOS]] · [[E1_RDI]] · [[E1_RMFAI]] · [[ECMP_DOWN]] · [[ECMP_MEMBER_DOWN]] · [[EFM_LOS]]
+
+[[EOL]] · [[ESMC_PACKET_LOS]] · [[ETHLB_LOS]] · [[ETH_AIS]] · [[ETH_LCK]] · [[ETH_LOC]]
+
+[[ETH_MMG]] · [[ETH_RDI]] · [[ETH_UNL]] · [[ETH_UNM]] · [[ETH_UNP]]
+
+### F（9）
+
+[[FAIL]] · [[FANALAM]] · [[FAN_FAIL]] · [[FEC_C_SD]] · [[FIBER_DISLOCATION_ALM]] · [[FORCE_SWITCH]]
+
+[[FPLL]] · [[FREQ_OFFSET_LIMIT]] · [[fDISABLE]]
+
+### G（1）
+
+[[GID_MISMATCH]]
+
+### H（16）
+
+[[HP_BBE_LIMIT]] · [[HP_ES_LIMIT]] · [[HP_EXC]] · [[HP_PLM/HP_SLM]] · [[HP_RDI]] · [[HP_SD]]
+
+[[HP_SES_LIMIT]] · [[HP_TIM]] · [[HP_UNEQ]] · [[HYFRR_BACKUP_FAULT]] · [[HYFRR_FORCE_SWITCH]] · [[HYFRR_LOCK_MAIN]]
+
+[[HYFRR_MANUAL_SWITCH]] · [[HYFRR_SWR]] · [[HYFRR_SWTR]] · [[HYFRR_SW_FAIL]]
+
+### I（17）
+
+[[IOP_HIGH]] · [[IOP_LOW]] · [[IPFRR_BACKUP_FAULT]] · [[IPFRR_FORCE_SWITCH]] · [[IPFRR_LOCK_MAIN]] · [[IPFRR_MANUAL_SWITCH]]
+
+[[IPFRR_SWR]] · [[IPFRR_SWTR]] · [[IPFRR_SW_FAIL]] · [[IPV4_VRF_DOWN]] · [[IPV6_VRF_DOWN]] · [[ISIS_ADJACENCY_DOWN]]
+
+[[ISIS_AREA_MISMATCH]] · [[ISIS_LSPERROR_DETECTED]] · [[ISIS_ORIGLSP_BUFFSIZE_MISMATCH]] · [[ISIS_REJECTED_ADJACENCY]] · [[ISIS_SYSTEMID_CONFLICT]]
+
+### L（29）
+
+[[L3_ECMP_PROTECT_SWITCH]] · [[LAG_DOWN]] · [[LAG_MEMBER_DOWN]] · [[LASER_CCT]] · [[LASER_CUT]] · [[LASER_OFF]]
+
+[[LASER_TCT]] · [[LASER_TF]] · [[LINK_FAULT]] · [[LINK_LOS]] · [[LOCK_MAIN]] · [[LOOP]]
+
+[[LOOPL]] · [[LOOPL_L]] · [[LOOPL_T]] · [[LOOP_L]] · [[LOOP_T]] · [[LP_BBE_LIMIT]]
+
+[[LP_ES_LIMIT]] · [[LP_EXC]] · [[LP_PLM/LP_SLM]] · [[LP_RDI]] · [[LP_SD]] · [[LP_SES_LIMIT]]
+
+[[LP_TIM]] · [[LP_UNEQ]] · [[LTI]] · [[LTIE1_LOS]] · [[LTIE_HDB3]]
+
+### M（40）
+
+[[MAC_FLAPPING]] · [[MAIN_STANDBY_HW_MISMATCH]] · [[MANUAL_SWITCH]] · [[MCOMFAIL]] · [[MECH_ELEC_CONTROL_ABNOR]] · [[MEM_USE_PER_OVER]]
+
+[[MODULE_ABSENT]] · [[MODULE_MISMATCH]] · [[MODULE_UNAUTHENTICATED]] · [[MON1-n]] · [[MS_AIS]] · [[MS_EXC]]
+
+[[MS_RDI]] · [[MS_SD]] · [[MS_SES_LIMIT/MS_ES_LIMIT/MS_BBE_LIMIT/MS_UAS_LIMIT]] · [[MTN_CABM]] · [[MTN_CA_TIMEOUT]] · [[MTN_CB_ERR]]
+
+[[MTN_CCM]] · [[MTN_CSTM]] · [[MTN_CS_LF]] · [[MTN_CS_RF]] · [[MTN_CV_ERR]] · [[MTN_C_TIMEOUT]]
+
+[[MTN_GIDM]] · [[MTN_GNM]] · [[MTN_INM]] · [[MTN_LF]] · [[MTN_LOC]] · [[MTN_LOF]]
+
+[[MTN_LOGA]] · [[MTN_LOM]] · [[MTN_MM]] · [[MTN_OB_ERR]] · [[MTN_RDI]] · [[MTN_RF]]
+
+[[MTN_RPF]] · [[MTN_SD]] · [[MTN_UNP]] · [[M_系列主备不同步告警]]
+
+### N（2）
+
+[[NECOMFAIL]] · [[NE_ISOLATED]]
+
+### O（7）
+
+[[OAM_CFG_EXC]] · [[OOCR]] · [[OOP_HIGH]] · [[OOP_LOW]] · [[OSPF_NBR_STATE_CHANGE]] · [[OTRX_ABSENT]]
+
+[[OUTSIDE_PTP_OFFSET_OVERFLOW]]
+
+### P（34）
+
+[[PCC_DOWN]] · [[PK_LOS]] · [[PORT_MIRROR]] · [[PORT_OFF]] · [[POWERALM]] · [[POWERINTERRUPTION]]
+
+[[POWER_LOW_48V]] · [[PPI_LOS]] · [[PPS_ALM]] · [[PREFIX_CONFLICT]] · [[PROCESS_BLOCKING]] · [[PROTOCOL_ATTACK_ALARM]]
+
+[[PTP_1PPS_TOD_INPUT_DEGRADATION]] · [[PTP_1PPS_TOD_INPUT_LOS]] · [[PTP_ALM]] · [[PTP_CLOCK_STATUS_SWITCH]] · [[PTP_CLOCK_UNLOCK]] · [[PTP_GM_CLOCK_SWITCH]]
+
+[[PTP_GNSS1588_OFFSET_OVERFLOW]] · [[PTP_HARDWARE_FAULT]] · [[PTP_INPUT_DEGRADATION]] · [[PTP_LOS]] · [[PTP_LOS_ANNOUNCE_PACKET]] · [[PTP_LOS_DELAY_RESP_PACKET]]
+
+[[PTP_LOS_SIGNALING_PACKET]] · [[PTP_LOS_SYNC_PACKET]] · [[PTP_OUTPUT_MODUAL_FAULT]] · [[PTP_PASSIVE_OFFSET_OVERFLOW]] · [[PTP_PORT_LF]] · [[PTP_PORT_PASV_OFFSET_OVERFLOW]]
+
+[[PTP_SIGNALING_PACKET_INVALID]] · [[PTP_SLAVE_PORT_SWITCH]] · [[PTP_TEST]] · [[PTP_TOTAL_OFFSET_OVERFLOW]]
+
+### R（33）
+
+[[RCONTEXT_ACCESS_FAIL]] · [[RCONTEXT_PACKET_LOS]] · [[REF_SWITCH]] · [[RING_APS_MISMACH]] · [[RING_FORCE_SW_W/E]] · [[RING_LOCK_MAIN_W/E]]
+
+[[RING_MANUAL_SW_W/E]] · [[RING_OAM_LOC_W/E]] · [[RING_OAM_MMG_W/E]] · [[RING_OAM_RDI_W/E]] · [[RING_OAM_UNM_W/E]] · [[RING_OAM_UNP_W/E]]
+
+[[RING_SWR_W/E]] · [[RING_SWTR_W/E]] · [[RING_SW_FAIL]] · [[RLOS]] · [[RS_BBE_LIMIT]] · [[RS_ES_LIMIT]]
+
+[[RS_EXC]] · [[RS_LOF]] · [[RS_OOF]] · [[RS_SD]] · [[RS_SES_LIMIT]] · [[RS_TIM]]
+
+[[RX_ERR]] · [[RX_FLOW_EWR]] · [[RX_FLOW_TH]] · [[RX_FORCE_SWITCH]] · [[RX_LOCK_MAIN]] · [[RX_MANUAL_SWITCH]]
+
+[[RX_SWTR]] · [[RX_SW_FAIL]] · [[RX_W_TO_P]]
+
+### S（13）
+
+[[SCK_LOS/SCLK_LOS]] · [[SD]] · [[SHUT_DOWN_48V]] · [[SID_CONFLICT]] · [[SOFTWARE_UPGRADE_UNCONFIRMED]] · [[SPI_LOS]]
+
+[[SPN保护倒换事件]] · [[SSM_SD]] · [[STORAGECARD_FAIL]] · [[SWR]] · [[SWTR]] · [[SW_FAIL]]
+
+[[SYS_PORT_LOS]]
+
+### T（13）
+
+[[TEMP_TCT]] · [[TF]] · [[TOD_CRC_ERR]] · [[TOD_LOS]] · [[TPOAM_CFG_INVALID]] · [[TU_AIS]]
+
+[[TU_LOM]] · [[TU_LOP]] · [[TU_NPJE_ALARM]] · [[TU_PPJE_ALARM]] · [[TX_ERR]] · [[TX_FLOW_EWR]]
+
+[[TX_FLOW_TH]]
+
+### U（1）
+
+[[UNCORR_MEM_ECC_ERR]]
+
+### V（39）
+
+[[V4ROUTE_EXC_WARN]] · [[V4_ARP_IPCONFLICT]] · [[V6ROUTE_EXC_WARN]] · [[V6_NDP_IPCONFLICT]] · [[VCLB_LOS]] · [[VC_AIS]]
+
+[[VC_CSF]] · [[VC_LCK]] · [[VC_LOC]] · [[VC_MMG]] · [[VC_RDI]] · [[VC_UNM]]
+
+[[VC_UNP]] · [[VOLT_HIGH/POWER_HIGH_48V]] · [[VOLT_LOW/POWER_LOW_48V]] · [[VPLB_LOS]] · [[VPNFRR_BACKUP_FAULT]] · [[VPNFRR_FORCE_SWITCH]]
+
+[[VPNFRR_LOCK_MAIN]] · [[VPNFRR_MANUAL_SWITCH]] · [[VPNFRR_SWR]] · [[VPNFRR_SWTR]] · [[VPNFRR_SW_FAIL]] · [[VPWS_EXC_WARN]]
+
+[[VP_AIS]] · [[VP_LCK]] · [[VP_LOC]] · [[VP_MMG]] · [[VP_RDI]] · [[VP_SSF]]
+
+[[VP_UNM]] · [[VP_UNP]] · [[VSLB_LOS]] · [[VS_LCK]] · [[VS_LOC]] · [[VS_MMG]]
+
+[[VS_RDI]] · [[VS_UNM]] · [[VS_UNP]]
+
+### W（1）
+
+[[WRG_BD_TYPE]]
+
+---
+
+## 📈 统计概览
+
+- 告警条目：**318**
+- 事件条目：**6**
+- 性能条目：**178**
+- 缩略语：**148**
+- 有"告警级别"标注的告警：**318** / 318
+
+---
+> 最后更新：由 `build_kb.py --manual CT600-D05` + `generate_kb.py` 自动生成。

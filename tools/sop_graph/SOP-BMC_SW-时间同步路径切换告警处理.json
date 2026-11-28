@@ -1,0 +1,90 @@
+{
+ "meta": {
+  "sop_id": "SOP-BMC_SW-时间同步路径切换告警处理",
+  "alarms": [
+   "BMC_SW"
+  ],
+  "title": "时间同步路径切换",
+  "severity": "提示",
+  "severity_raw": "提示",
+  "source": "6.14(源 PDF p160)",
+  "flow_pages": [
+   "BMC_SW-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看 BMC_SW 告警，确定产生该告警的**单盘**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "判断切换是否正常需求",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【网管】检查**时间同步路径切换是否是正常需求**：",
+    "- **如果是**（规划内时间源/路径调整）：**无需处理**。",
+    "- **如果不是**：可能是时钟源故障，**参照 [[BMC_LOS]] 处理步骤处理**（外部时间源 → 输入电缆 → 换盘，见 [[SOP-BMC_LOS-时间源丢失告警处理]]）。"
+   ],
+   "criteria": [
+    "切换性质 + 处理后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "切换性质 + 处理后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "正常需求",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "非正常需求",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "非正常需求分支走完 BMC_LOS 处理链后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 3]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、切换性质判断依据、BMC_LOS 链执行情况"
+  ]
+ },
+ "verification": [
+  "【网管】BMC_SW 告警已消除（正常需求场景切换完成后告警不再上报）。",
+  "【网管】时间同步路径/时间源状态正常。",
+  "`[运维补充]` 持续观察 15~30 分钟无反复切换。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 1,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 3,
+  "appendix_lines": 14,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

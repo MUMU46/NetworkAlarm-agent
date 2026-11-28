@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-POWER_LIGHTING_FAIL-电源盘防雷模块失效",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "0eb5f99eabeb909f",
+   "actions": [
+    "1. 对相应的电源盘进行更换。"
+   ]
+  }
+ }
+}

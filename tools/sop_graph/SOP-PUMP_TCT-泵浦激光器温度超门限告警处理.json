@@ -1,0 +1,175 @@
+{
+ "meta": {
+  "sop_id": "SOP-PUMP_TCT-泵浦激光器温度超门限告警处理",
+  "alarms": [
+   "PUMP_TCT"
+  ],
+  "title": "EDFA泵浦激光器温度超门限告警",
+  "severity": "次要",
+  "severity_raw": "次要",
+  "source": "6.256（源 PDF p445）",
+  "flow_pages": [
+   "PUMP_TCT-主流程",
+   "公共-环境温度/制冷检查",
+   "公共-风扇健康检查",
+   "电源/风扇/温度排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看PUMP_TCT告警。\n2. 确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "查机房环境温度",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【网管+下站】检查**机房的环境温度是否正常**，如果环境温度不正常，改善设备运行的环境温度。   > 详见公共子流程 `公共-环境温度/制冷检查`。"
+   ],
+   "criteria": [
+    "机房环境温度是否正常"
+   ],
+   "branches": [
+    {
+     "if": "机房环境温度是否正常",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "查 FANALM 排风扇故障",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【网管】检查机盘所在设备的中央处理盘是否上报了 [[FANALM]] 告警，如果有，进行相应处理（转 FANALM SOP）。   > 详见公共子流程 `公共-风扇健康检查`。"
+   ],
+   "criteria": [
+    "是否排除风扇故障"
+   ],
+   "branches": [
+    {
+     "if": "是否排除风扇故障",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "【下站】**更换告警机盘**（放大盘，备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "换盘后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "换盘后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 步骤5]`",
+  "handoff": [
+   "网元名/机盘槽位",
+   "已执行的排查步骤及结果（机房温度/风扇/换盘结果）"
+  ]
+ },
+ "verification": [
+  "【网管】PUMP_TCT告警已消除。",
+  "【网管】泵浦激光器温度回到门限内",
+  "【网管】相关单盘/风扇状态恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟（温度类回落有滞后），确认无复发。"
+ ],
+ "side_paths": "**不适用**。`[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

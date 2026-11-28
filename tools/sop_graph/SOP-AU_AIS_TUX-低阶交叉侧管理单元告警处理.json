@@ -1,0 +1,245 @@
+{
+ "meta": {
+  "sop_id": "SOP-AU_AIS_TUX-低阶交叉侧管理单元告警处理",
+  "alarms": [
+   "AU_AIS_TUX"
+  ],
+  "title": "低阶交叉侧管理单元告警指示",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.7(源 PDF p152)",
+  "flow_pages": [
+   "AU_AIS_TUX-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看告警，确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查对端交叉盘和业务盘",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "检查**对端交叉盘和业务盘是否正常**；如果不是，排除相应故障。"
+   ],
+   "criteria": [
+    "对端处理后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "对端处理后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查本端伴随告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "检查本端是否有 [[RLOS]]、[[RS_LOF]]、[[MS_AIS]]、[[AU_AIS]] 告警；如果有，**按相应告警的处理步骤**优先处理（四个告警均有已有流程页）。"
+   ],
+   "criteria": [],
+   "branches": [
+    {
+     "if": "伴随告警处理后本告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查本端业务盘",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "检查本端**业务盘配置是否正确，面板侧接收和系统侧发送是否正常**；如果不是，排除相应故障。"
+   ],
+   "criteria": [],
+   "branches": [
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "检查本端高阶交叉盘",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 5]",
+   "escalate": false,
+   "actions": [
+    "检查本端**高阶交叉盘配置是否正确，系统侧转发是否正常**；如果不是，排除相应故障。"
+   ],
+   "criteria": [],
+   "branches": [
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "检查本端低阶交叉盘",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 6]",
+   "escalate": false,
+   "actions": [
+    "检查本端**低阶交叉盘配置是否正确，系统侧接收是否正常**；如果不是，排除相应故障。"
+   ],
+   "criteria": [],
+   "branches": [
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-F"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-F",
+   "title": "交叉盘主备切换",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 7]",
+   "escalate": false,
+   "actions": [
+    "对**交叉盘进行主备切换**。"
+   ],
+   "criteria": [],
+   "branches": [
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "交叉盘主备切换后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 8]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、对端检查结果、伴随告警处理记录",
+   "三层盘配置核查与修正记录、主备切换执行情况"
+  ]
+ },
+ "verification": [
+  "【网管】AU_AIS_TUX 告警已消除。",
+  "`[运维补充]` 伴随的 RLOS/RS_LOF/MS_AIS/AU_AIS 一并确认消除。",
+  "【网管】低阶交叉侧 VC4 业务恢复。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 6,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 13,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

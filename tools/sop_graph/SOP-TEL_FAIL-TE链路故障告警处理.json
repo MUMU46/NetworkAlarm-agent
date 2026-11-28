@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "sop_id": "SOP-TEL_FAIL-TE链路故障告警处理",
+  "alarms": [
+   "TEL_FAIL"
+  ],
+  "title": "TE链路故障告警",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.305（源 PDF p518）",
+  "flow_pages": [
+   "TEL_FAIL-主流程",
+   "单盘脱管/通信异常排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 TEL_FAIL 告警。\n2. 确认产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查 TE 链路光纤连接",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "1. 查看告警站点相关的 **TE 链路状态**。",
+    "2. 检查 TE 链路的**光纤连接是否有误**；如果有误，**更正光纤连接**。"
+   ],
+   "criteria": [
+    "更正后告警是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "更正后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查 TE 链路内数据链路的光纤传输",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "查看 TE 链路内所有数据链路的**光纤传输线路是否正常**，排除由于**断纤、功率过低、色散**等因素导致的 TE 链路故障。"
+   ],
+   "criteria": [
+    "处理后告警是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "处理后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "更换告警机盘（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "换盘后告警是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "换盘后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "上述全部步骤排查完毕、告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 5]`",
+  "handoff": [
+   "网元名/机盘槽位、TE 链路状态与数据链路清单",
+   "已执行的排查步骤及结果（光纤连接更正/传输排查/换盘）"
+  ]
+ },
+ "verification": [
+  "【网管】TEL_FAIL 告警已消除。",
+  "【网管】TE 链路状态恢复正常。",
+  "【网管】控制平面路由恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟，确认无复发。"
+ ],
+ "side_paths": "**不适用**。`[原文]` 原文无附录/旁路场景；数据链路传输劣化（断纤/功率/色散）的处理手段可参照线路故障排查（`公共-线路故障排查`）。`[运维补充]`",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 8,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

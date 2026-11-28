@@ -1,0 +1,31 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-PCEP_SESSION_DOWN-PCEP会话丢失告警处理",
+ "generated_at": "2026-09-13 17:12:18",
+ "units": {
+  "4-A": {
+   "hash": "5d8c30d122c486e7",
+   "actions": [
+    "检查 **PCE 与 PCC 之间的网络连接状况，确认设备网线连接正常无误**。"
+   ]
+  },
+  "4-B": {
+   "hash": "b66d8b171a90fdca",
+   "actions": [
+    "**执行 PCE 服务器重启操作**，重启完成后确认 PCE 服务器运行状态正常。"
+   ]
+  },
+  "4-C": {
+   "hash": "f6a742effaa50b7c",
+   "actions": [
+    "检查 **PCE 与 PCC 之间的通讯状态**，确保**信令交互正常**。"
+   ]
+  },
+  "4-D": {
+   "hash": "0b7fe0368fadb92f",
+   "actions": [
+    "检查 **PCE 进程**，确认其**工作状态正常**（若异常则恢复该进程 `[运维补充]`）。"
+   ]
+  }
+ }
+}

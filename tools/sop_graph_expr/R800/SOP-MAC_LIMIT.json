@@ -1,0 +1,25 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-MAC_LIMIT",
+ "generated_at": "2026-09-13 17:12:56",
+ "units": {
+  "4-A": {
+   "hash": "f0c27ff69ee07b1a",
+   "actions": [
+    "1. 通过查看 MAC_LIMIT 告警，确认上报该告警的网元、单盘等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "cf3f18a3f940bee2",
+   "actions": [
+    "1. 依据 MAC 地址记录，**核查超过门限值的具体原因**。"
+   ]
+  },
+  "4-C": {
+   "hash": "b6ecd4f5efe6ec67",
+   "actions": [
+    "1. 增加或修改**MAC地址条目门限值**配置。操作完成后，若告警仍然存在，转➔步骤4。"
+   ]
+  }
+ }
+}

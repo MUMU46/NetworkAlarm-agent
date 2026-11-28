@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-V6_R_EXC",
+ "generated_at": "2026-09-13 17:13:00",
+ "units": {
+  "4-A": {
+   "hash": "869dbdc28e5d190a",
+   "actions": [
+    "1. **删除**部分IPv6 ROUTE配置，**或更换为大容量的业务板卡**。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-V4_R_EXC",
+ "generated_at": "2026-09-13 17:13:00",
+ "units": {
+  "4-A": {
+   "hash": "ec027474dc22a330",
+   "actions": [
+    "1. 删除部分IPv4 ROUTE配置，或更换为大容量的业务板卡。"
+   ]
+  }
+ }
+}

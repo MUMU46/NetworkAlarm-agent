@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-VC_LCK",
+ "generated_at": "2026-09-13 17:12:44",
+ "units": {
+  "4-A": {
+   "hash": "3479f75aabd954ad",
+   "actions": [
+    "1. **LCK帧**用于MEP向相邻的客户层MEP主动通告其存在计划中的**管理或诊断行为**，因此本告警**无需处理**。"
+   ]
+  }
+ }
+}

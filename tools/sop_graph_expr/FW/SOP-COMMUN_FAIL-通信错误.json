@@ -1,0 +1,25 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-COMMUN_FAIL-通信错误",
+ "generated_at": "2026-09-13 17:12:22",
+ "units": {
+  "4-A": {
+   "hash": "75aac6f9baf9a321",
+   "actions": [
+    "1. 在上查看 **COMMUN_FAIL 告警**，确定 **产生该告警的网元、单盘** 等信息。"
+   ]
+  },
+  "4-B": {
+   "hash": "9d395194b372dafb",
+   "actions": [
+    "1. **重新插拔**告警机盘，若告警仍存在，➔**步骤3**。"
+   ]
+  },
+  "4-C": {
+   "hash": "d7fe4ed4b482a329",
+   "actions": [
+    "1. 执行**更换告警机盘**操作。"
+   ]
+  }
+ }
+}

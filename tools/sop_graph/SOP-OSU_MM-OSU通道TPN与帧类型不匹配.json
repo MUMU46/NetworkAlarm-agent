@@ -1,0 +1,308 @@
+{
+ "meta": {
+  "sop_id": "SOP-OSU_MM-OSU通道TPN与帧类型不匹配",
+  "alarms": [
+   "OSU_TPNM",
+   "OSU_FTM"
+  ],
+  "title": "OSU 通道 TPN/帧类型不匹配（OSU_TPNM 陌生 TPN 不匹配 / OSU_FTM 帧类型不匹配）",
+  "severity": "主要",
+  "severity_raw": "主要",
+  "source": "OSU_TPNM 6.190（源 PDF p367）/ OSU_FTM 6.186（源 PDF p362）",
+  "flow_pages": [
+   "OSU_TPNM/FTM-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】登录网管，在当前告警中查看 OSU_TPNM 或 OSU_FTM。\n2. 确认产生告警的**网元、机盘和定位信息**，完成定位。`[两变体 原文 步骤1]`\n3. 确认告警为**当前持续告警**（排除历史告警/瞬态），记录告警产生时间。\n4. 确认当前上报的**变体类型**（OSU_TPNM / OSU_FTM），以决定 4-C 的第二项检查内容与是否进入硬件更换尾段。`[运维补充]`",
+  "routing": [],
+  "record": [
+   "- 本端：上报告警的网元、机盘、定位信息、OSU 通道、变体类型",
+   "- 对接：对接两端设备对应关系、两端业务配置 / 第二项配置（TPNM：高阶通道交叉/光纤连接；FTM：映射模式、OSU 帧类型）",
+   "- 回检对象：**本告警（OSU_TPNM / OSU_FTM）是否消除**"
+  ],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "进入网管定位告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[两变体 原文 步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 进入网管系统查看告警。",
+    "2. 确认产生该告警的**网元、机盘和定位信息**。",
+    "3. 确认当前上报的变体类型（OSU_TPNM / OSU_FTM）。"
+   ],
+   "criteria": [
+    "已完成 OSU_TPNM/OSU_FTM 的网元/机盘/定位信息确认及变体识别。"
+   ],
+   "branches": [
+    {
+     "if": "已完成 OSU_TPNM/OSU_FTM 的网元/机盘/定位信息确认及变体识别",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "定位完成",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "检查业务配置",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[两变体 原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 检查**业务配置是否错误**。",
+    "2. **若错误，修改业务配置**（OSU_TPNM）/「修改配置」（OSU_FTM，原文措辞）（配置变更，谨慎执行并记录）。`[TPNM 原文 步骤2 / FTM 原文 步骤2]`"
+   ],
+   "criteria": [
+    "业务配置是否正确（无错误）。"
+   ],
+   "branches": [
+    {
+     "if": "业务配置是否正确（无错误）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "业务配置错误",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "业务配置正确",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "检查第二项配置（变体分叉）",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[TPNM 原文 步骤3 / FTM 原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "| 变体 | 第二项检查内容（原文步骤 3） | 处理动作（错误时） |",
+    "| **OSU_TPNM** | 检查**高阶通道交叉或光纤连接是否错误** | 若错误，**修改错误交叉连接或光纤连接** |",
+    "| **OSU_FTM** | 检查**对接的两端设备的映射模式、OSU 帧类型配置是否错误** | 若错误，**修改配置** |"
+   ],
+   "criteria": [
+    "变体对应第二项配置是否正确（TPNM：高阶通道交叉/光纤连接无误；FTM：对接两端映射模式、OSU 帧类型配置一致且正确）。"
+   ],
+   "branches": [
+    {
+     "if": "变体对应第二项配置是否正确（TPNM：高阶通道交叉/光纤连接无误；FTM：对接两端映射模式、OSU 帧类型配置一致且正确）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "存在错误",
+     "to": [
+      "4-C-1"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "无误",
+     "to": [
+      "4-C-1"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C-1",
+   "title": "回检与变体去向分叉",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[TPNM 原文 步骤4 / FTM 原文 步骤4]",
+   "escalate": false,
+   "actions": [],
+   "criteria": [
+    "完成 4-B、4-C 的配置检查与修改后，回检 OSU_TPNM / OSU_FTM 告警是否消除？"
+   ],
+   "branches": [
+    {
+     "if": "完成 4-B、4-C 的配置检查与修改后，回检 OSU_TPNM / OSU_FTM 告警是否消除？",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "VERIFY"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在且为 OSU_TPNM 变体",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在且为 OSU_FTM 变体",
+     "to": [
+      "4-D"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-D",
+   "title": "更换本端或对端机盘光模块",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[OSU_FTM 原文 步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 【下站】更换**本端或对端机盘的光模块**（备件型号/版本需与在用一致、兼容）。`[FTM 原文 步骤4]`",
+    "2. 更换后【网管】回检 OSU_FTM 告警是否消除。"
+   ],
+   "criteria": [
+    "更换光模块后告警是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "更换光模块后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "VERIFY"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-E"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E",
+   "title": "更换本端或对端机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[OSU_FTM 原文 步骤5]",
+   "escalate": false,
+   "actions": [
+    "1. 【下站】更换**本端或对端机盘**（备件型号/版本需与在用一致、兼容）。`[FTM 原文 步骤5]`",
+    "2. 更换后【网管】回检 OSU_FTM 告警是否消除。"
+   ],
+   "criteria": [
+    "更换机盘后告警是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "更换机盘后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "VERIFY"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "按变体判断升级条件：\n**OSU_TPNM**：4-A、4-B、4-C 全部排查完毕（已检查/修正业务配置、高阶通道交叉/光纤连接），告警**仍存在** → 联系**烽火通信售后维护工程师**。`[TPNM 原文 步骤4]`\n**OSU_FTM**：4-A、4-B、4-C、4-D、4-E 全部排查完毕（已检查/修正业务配置、映射模式/帧类型，并已更换光模块、机盘），告警**仍存在** → 联系**烽火通信售后维护工程师**。`[FTM 原文 步骤6]`",
+  "handoff": [
+   "本端：网元名/ID、机盘槽位、定位信息、OSU 通道、**变体类型（OSU_TPNM / OSU_FTM）**",
+   "对接：对接两端设备对应关系、两端业务配置 / 第二项配置（TPNM：高阶交叉/光纤连接；FTM：映射模式、OSU 帧类型）",
+   "已执行排查：业务配置检查/修改记录、第二项配置检查/修改记录；OSU_FTM 另附光模块/机盘更换记录（更换部位、备件型号/版本）",
+   "相关配置变更记录、相关告警清单及演变、告警截图"
+  ]
+ },
+ "verification": [
+  "【网管】OSU_TPNM / OSU_FTM 告警已消除（当前告警中无此条）。",
+  "【网管】对照变体核实：OSU_TPNM 的业务配置/高阶交叉/光纤连接，或 OSU_FTM 的业务配置/映射模式/帧类型配置均已正确一致。",
+  "`[运维补充]` 若 OSU_FTM 曾更换光模块/机盘，确认更换后设备状态正常、无新增硬件类告警。",
+  "【网管】查询对应 OSU 业务性能恢复正常（对照变体影响：OSU_TPNM「业务中断」、OSU_FTM「业务可能中断」）。",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务无瞬断。"
+ ],
+ "side_paths": "> **本族告警不适用。** OSU_TPNM / OSU_FTM 是 OSU 层配置不匹配类告警，原文仅含配置错误类原因（业务配置错误；TPNM 的光纤链路异常对应高阶交叉/光纤连接检查；FTM 的映射模式/帧类型；FTM 的光模块或机盘故障），**无多波/线路故障分支**，不涉及附录D 线路排查、无光功率/色散/保护倒换测量步骤。若同一网元多波道/多业务同时出现物理类告警（如 [[RLOS]]/[[OTN_LOF_OTU_LOF|OTU_LOF]] 等），应转 [[SOP-OTU_LOF-OTU帧丢失告警处理]] 或线路故障排查（附录D）。> **流程图对应**：`OSU_TPNM/FTM-主流程` 页无旁路分支（纯线性，无多波/线路分叉）。",
+ "stats": {
+  "steps": 6,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 18,
+  "appendix_lines": 19,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

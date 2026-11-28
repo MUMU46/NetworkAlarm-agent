@@ -1,0 +1,19 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-MTN_LF",
+ "generated_at": "2026-09-13 17:12:31",
+ "units": {
+  "4-A": {
+   "hash": "00a68575764ff6c7",
+   "actions": [
+    "1. 在中查看 MTN_LF 告警，确认该告警对应的**网元、机盘及定位信息**。"
+   ]
+  },
+  "4-B": {
+   "hash": "0febe4cfaf1017de",
+   "actions": [
+    "1. 检查上游站点线路侧是否存在 RLOS、LINK_DOWN、SD 类告警。若存在，则参考对应告警的处理步骤，清除上述告警。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "sop_id": "SOP-ETH_LCK",
+ "generated_at": "2026-09-13 17:12:24",
+ "units": {
+  "4-A": {
+   "hash": "82106d4b4702a92c",
+   "actions": [
+    "1. ETH-LCK 帧由 MEP 用于向其相邻的客户层 MEP 通告自身存在**计划内的管理或诊断行为**，因此本告警**无需处理**。"
+   ]
+  }
+ }
+}

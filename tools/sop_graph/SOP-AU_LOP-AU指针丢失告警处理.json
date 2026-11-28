@@ -1,0 +1,637 @@
+{
+ "meta": {
+  "sop_id": "SOP-AU_LOP-AU指针丢失告警处理",
+  "alarms": [
+   "AU_LOP"
+  ],
+  "title": "AU 指针丢失告警（管理单元指针丢失）",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.8（源 PDF p153）",
+  "flow_pages": [
+   "AU_LOP-支路口排查",
+   "AU_LOP-线路盘排查"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】登录网管，在当前告警中查看 AU_LOP。\n2. 确认产生告警的**网元、机盘槽位**，完成定位。`[原文 处理步骤 入口]`\n3. 确认告警为**当前持续告警**（排除历史告警/瞬态抖动），记录告警产生时间。\n4. 复核当前网络为 VC 交叉体系（见 1.1 排查前提）。",
+  "routing": [
+   [
+    "上报位置",
+    "判定",
+    "去向"
+   ],
+   [
+    "支路盘 **Client 口**上报 AU_LOP",
+    "**支路口故障**",
+    "→ **第 4 节（支路口排查）**"
+   ]
+  ],
+  "record": [
+   "- 上报位置：**支路盘 Client 口** 还是 **线路盘 VSDH 端口**",
+   "- 伴随告警清单（按 1.4 节对照）：",
+   "- 支路盘 Client 口上报 → 记录对端 **HP_RDI** 是否存在、下游 HP/TU 层告警",
+   "- 线路盘 VSDH 端口上报 → 记录对端（A 站）**HP_RDI**、客户侧 HP/TU 层告警"
+  ],
+  "routing_opts": [
+   {
+    "cond": "支路盘 Client 口上报 AU_LOP / 支路口故障",
+    "to": "4-A"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "本端误码类告警检查",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 支路口步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】查询本端是否存在**误码类告警**：RS_EXC、[[RS_SD]]、[[MS_EXC]]、[[MS_SD]]。",
+    "2. 若存在任一误码类告警 → 执行 **子流程 4-A-1（误码类告警处理）**，**优先消除误码类告警**。"
+   ],
+   "criteria": [
+    "本端是否存在误码类告警。"
+   ],
+   "branches": [
+    {
+     "if": "本端是否存在误码类告警",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "存在误码类告警",
+     "to": [
+      "4-A-1"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "不存在误码类告警（或处理后 AU_LOP 仍在）",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "尾纤环回 Client 口",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 支路口步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 【下站】用**尾纤环回 Client 口业务信号**（原文图 6-7 中 1 所示）。`[运维补充]` 环回前预估/实测 Client 口接收功率，**按需串接衰减器**，确保接收功率在正常范围内，避免烧毁光模块。",
+    "2. 【网管】观察 **AU_LOP 告警是否消失**。"
+   ],
+   "criteria": [
+    "环回后 AU_LOP 是否消失。"
+   ],
+   "branches": [
+    {
+     "if": "环回后 AU_LOP 是否消失",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "告警消失",
+     "action": "故障在客户侧 → 【下站】**排除客户侧设备以及客户侧设备至支路口之间的连接故障**（清洁/紧固/更换连接尾纤、排查客户侧设备）→ 回检 `[原文 支路口步骤2]`",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    },
+    {
+     "if": "告警未消失",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换支路盘光模块 / 支路盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 支路口步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 【下站】**更换本端支路盘光模块**（如机盘支持可插拔光模块）；若不支持可插拔或换模块无效 → **更换支路盘**。"
+   ],
+   "criteria": [
+    "更换后 AU_LOP 是否消除。"
+   ],
+   "branches": [
+    {
+     "if": "更换后 AU_LOP 是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "VERIFY"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除",
+     "action": "返回主流程汇聚判断",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    },
+    {
+     "if": "仍无解",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E-A",
+   "title": "OCH/OTU/ODUk 层告警检查",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 线路盘步骤1]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】检查是否存在 **OCH 层、OTU 层、ODUk 层告警**：[[FEC_C_SD]]、[[FEC_D_SD]]、[[SM_BIP8_SD]]、[[PM_BIP8_SD]] 等。",
+    "2. 若存在任一层告警 → 执行 **子流程 4-E-A-1（层告警处理）**。"
+   ],
+   "criteria": [
+    "是否存在 OCH/OTU/ODUk 层告警。"
+   ],
+   "branches": [
+    {
+     "if": "是否存在 OCH/OTU/ODUk 层告警",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "存在层告警",
+     "to": [
+      "4-E-A-1"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除继续下一步",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "不存在（或处理后 AU_LOP 仍在）",
+     "to": [
+      "4-E-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E-B",
+   "title": "本端误码类告警检查",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 线路盘步骤2]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】查询本端是否存在**误码类告警**：RS_EXC、[[RS_SD]]、[[MS_EXC]]、[[MS_SD]]。",
+    "2. 若存在任一误码类告警 → 执行 **子流程 4-E-B-1（误码类告警处理）**。"
+   ],
+   "criteria": [
+    "本端是否存在误码类告警。"
+   ],
+   "branches": [
+    {
+     "if": "本端是否存在误码类告警",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "存在误码类告警",
+     "to": [
+      "4-E-B-1"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "未消除继续下一步",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "不存在（或处理后 AU_LOP 仍在）",
+     "to": [
+      "4-E-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E-C",
+   "title": "尾纤环回本端线路盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 线路盘步骤3]",
+   "escalate": false,
+   "actions": [
+    "1. 【下站】用**尾纤环回本端线路盘信号**（原文图 6-7 中 2 所示）。`[运维补充]` 环回前预估/实测光口接收功率，**按需串接衰减器**，确保接收功率在正常范围内。",
+    "2. 【网管】观察**告警是否消失**。",
+    "3. **告警未消失** → **本端线路盘故障** → 【下站】**更换本端光模块**（如该盘支持可插拔光模块）或**更换机盘**（高危），更换后回检。`[原文 线路盘步骤3]`"
+   ],
+   "criteria": [
+    "本端环回后 AU_LOP 是否消失。"
+   ],
+   "branches": [
+    {
+     "if": "本端环回后 AU_LOP 是否消失",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "告警消失",
+     "to": [
+      "4-E-D"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "告警未消失 （按操作内容第 3 项更换本端光模块/机盘后回检：更换后消除）",
+     "to": [
+      "VERIFY"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "更换后未消除",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E-D",
+   "title": "尾纤环回对端线路盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 线路盘步骤4]",
+   "escalate": false,
+   "actions": [
+    "1. 【下站】用**尾纤环回对端线路盘信号**（原文图 6-7 中 3 所示）。`[运维补充]` 同样按需串接衰减器，确保接收功率在正常范围内。",
+    "2. 【网管】观察**告警是否消失**。"
+   ],
+   "criteria": [
+    "对端环回后 AU_LOP 是否消失。"
+   ],
+   "branches": [
+    {
+     "if": "对端环回后 AU_LOP 是否消失",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "告警消失",
+     "action": "**对端线路盘故障** → 【下站】**更换对端线路盘光模块**（如该盘支持可插拔光模块）或**更换机盘**（高危）→ 回检 `[原文 线路盘步骤4]`",
+     "to": [],
+     "to_sop": [],
+     "fallback": null
+    },
+    {
+     "if": "告警未消失",
+     "to": [
+      "4-E-E"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-E-E",
+   "title": "线路故障排查（pub_linefault 子流程展开）",
+   "position": [],
+   "risk": false,
+   "source": "[附录D 现象1]",
+   "escalate": false,
+   "actions": [
+    "按子流程 4-E-E-1 执行线路故障排查（pub_linefault），每步后回检 AU_LOP。"
+   ],
+   "criteria": [
+    "按子流程 4-E-E-1 逐项排查（每步后回检 AU_LOP）"
+   ],
+   "branches": [
+    {
+     "if": "按子流程 4-E-E-1 逐项排查（每步后回检 AU_LOP）",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "进入子流程 4-E-E-1（线路故障排查，处理后回检）",
+     "to": [
+      "4-E-E-1"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "子流程处理完毕 AU_LOP 仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {
+  "4-A-1": {
+   "id": "4-A-1",
+   "title": "误码类告警处理（RS_EXC / RS_SD / MS_EXC / MS_SD）",
+   "position": [],
+   "risk": false,
+   "source": "[[RS_SD]]、[[MS_EXC]]、[[MS_SD]] 等告警笔记。原文要求「参照相关告警的处理方法优先消除误码类告警」。存在任一即按其对应 SOP/笔记处理，处理后再回检 AU_LOP。",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "网管"
+     ],
+     "action": "RS_EXC；再生段误码越限（再生段层）",
+     "branch": "上报该告警 → 按再生段误码越限排查（当前知识库暂无独立笔记）；排查后回检"
+    },
+    {
+     "no": "2",
+     "position": [
+      "网管"
+     ],
+     "action": "[[RS_SD]]；再生段信号劣化",
+     "branch": "上报该告警 → 转入 [[RS_SD]] 处理；处理后回检"
+    },
+    {
+     "no": "3",
+     "position": [
+      "网管"
+     ],
+     "action": "[[MS_EXC]]；复用段误码越限",
+     "branch": "上报该告警 → 转入 [[MS_EXC]] 处理；处理后回检"
+    },
+    {
+     "no": "4",
+     "position": [
+      "网管"
+     ],
+     "action": "[[MS_SD]]；复用段信号劣化",
+     "branch": "上报该告警 → 转入 [[MS_SD]] 处理；处理后回检"
+    },
+    {
+     "no": "5",
+     "position": [
+      "网管"
+     ],
+     "action": "—；全部处理后回检 AU_LOP",
+     "branch": "AU_LOP 消除 → 第 6 节；未消除 → 步骤 4-B"
+    }
+   ]
+  },
+  "4-E-A-1": {
+   "id": "4-E-A-1",
+   "title": "层告警处理（FEC_C_SD / FEC_D_SD / SM_BIP8_SD / PM_BIP8_SD）",
+   "position": [],
+   "risk": false,
+   "source": "[[FEC_C_SD]]、[[FEC_D_SD]]、[[SM_BIP8_SD]]、[[PM_BIP8_SD]] 笔记。原文要求「请参照相关告警的处理步骤进行处理」。存在任一即按其对应 SOP/笔记处理，处理后再回检 AU_LOP。",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "网管"
+     ],
+     "action": "[[FEC_C_SD]]；FEC 编码信号劣化（OCH/OTU 层）",
+     "branch": "参照 [[FEC_C_SD]] 笔记处理"
+    },
+    {
+     "no": "2",
+     "position": [
+      "网管"
+     ],
+     "action": "[[FEC_D_SD]]；FEC 解码信号劣化（OCH/OTU 层）",
+     "branch": "参照 [[FEC_D_SD]] 笔记处理"
+    },
+    {
+     "no": "3",
+     "position": [
+      "网管"
+     ],
+     "action": "[[SM_BIP8_SD]]；SM 层 BIP8 信号劣化（OTU 层）",
+     "branch": "参照 [[SM_BIP8_SD]] 笔记处理"
+    },
+    {
+     "no": "4",
+     "position": [
+      "网管"
+     ],
+     "action": "[[PM_BIP8_SD]]；PM 层 BIP8 信号劣化（ODUk 层）",
+     "branch": "参照 [[PM_BIP8_SD]] 笔记处理"
+    },
+    {
+     "no": "5",
+     "position": [
+      "网管"
+     ],
+     "action": "—；处理后回检",
+     "branch": "AU_LOP 消除 → 第 6 节；未消除 → 步骤 4-E-B"
+    }
+   ]
+  },
+  "4-E-B-1": {
+   "id": "4-E-B-1",
+   "title": "误码类告警处理（RS_EXC / RS_SD / MS_EXC / MS_SD）",
+   "position": [],
+   "risk": false,
+   "source": "[原文 线路盘步骤2]",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "网管"
+     ],
+     "action": "RS_EXC；再生段误码越限",
+     "branch": "参照 RS_EXC 处理方法（暂无独立笔记）"
+    },
+    {
+     "no": "2",
+     "position": [
+      "网管"
+     ],
+     "action": "[[RS_SD]]；再生段信号劣化",
+     "branch": "参照 [[RS_SD]] 笔记处理"
+    },
+    {
+     "no": "3",
+     "position": [
+      "网管"
+     ],
+     "action": "[[MS_EXC]]；复用段误码越限",
+     "branch": "参照 [[MS_EXC]] 笔记处理"
+    },
+    {
+     "no": "4",
+     "position": [
+      "网管"
+     ],
+     "action": "[[MS_SD]]；复用段信号劣化",
+     "branch": "参照 [[MS_SD]] 笔记处理"
+    },
+    {
+     "no": "5",
+     "position": [
+      "网管"
+     ],
+     "action": "—；处理后回检",
+     "branch": "AU_LOP 消除 → 第 6 节；未消除 → 步骤 4-E-C"
+    }
+   ]
+  },
+  "4-E-E-1": {
+   "id": "4-E-E-1",
+   "title": "线路故障排查（pub_linefault）",
+   "position": [],
+   "risk": false,
+   "source": "附录D「线路中断」现象1 + 公共页 `公共-线路故障排查`。按序执行，每步后回检。",
+   "rows": [
+    {
+     "no": "1",
+     "position": [
+      "下站"
+     ],
+     "action": "检查光纤是否满足：①折弯半径 ≥ 40mm；②光接头接触良好；③光缆连接器清洁；④光缆完好",
+     "branch": "—"
+    },
+    {
+     "no": "2",
+     "position": [
+      "下站·高危"
+     ],
+     "action": "不满足上述要求 → **清洁光纤连接器或更换光纤**；处理后回到判断「光纤是否满足 4 项要求」",
+     "branch": "满足 → 下一步；仍不满足 → 重复清洁/更换"
+    },
+    {
+     "no": "3",
+     "position": [
+      "下站/外线"
+     ],
+     "action": "光纤无问题 → **处理光缆故障**（定位断点/损耗点，外线抢修/换缆）",
+     "branch": "—"
+    },
+    {
+     "no": "4",
+     "position": [
+      "网管"
+     ],
+     "action": "处理后回检 AU_LOP 及伴随告警是否消除",
+     "branch": "消除 → 第 6 节；未消除 → 第 7 节升级兜底"
+    }
+   ]
+  }
+ },
+ "escalate": {
+  "condition": "上述全部步骤排查完毕，AU_LOP 告警**仍存在** → 联系**烽火通信售后维护工程师**。对应主流程页 `AU_LOP-主流程` 的「联系烽火通信 售后维护工程师」终态节点。`[运维补充]`（原文两套处理步骤均以环回/换盘/线路处理收尾，未达消除即升级售后）",
+  "handoff": [
+   "网元名/ID、机盘槽位、上报位置（Client 口 / VSDH 端口）",
+   "当前交叉体系确认（VC 交叉）",
+   "已执行的排查步骤及结果：",
+   "误码类告警检查结果、层告警检查结果",
+   "环回结果（Client 口 / 本端线路盘 / 对端线路盘，各环回点告警是否消失）",
+   "是否换盘/换光模块、是否处理线路",
+   "伴随告警清单及演变（HP_RDI、HP/TU 层告警）",
+   "相关光功率/性能测试数据截图"
+  ]
+ },
+ "verification": [
+  "【网管】AU_LOP 告警已消除（当前告警中无此条）。",
+  "【网管】伴随告警消除：对端 **HP_RDI** 已消除；下游/客户侧 HP、TU 层告警已消除。",
+  "【网管】若曾处理误码类/层告警（4-A / 4-E-A / 4-E-B），确认 RS_EXC/RS_SD/MS_EXC/MS_SD、FEC_C_SD/FEC_D_SD/SM_BIP8_SD/PM_BIP8_SD 均已消除。",
+  "【网管】查询相关 VC4 通道业务性能恢复正常。",
+  "`[运维补充]` 持续观察 15~30 分钟，确认告警无复发、业务无瞬断。"
+ ],
+ "side_paths": "",
+ "stats": {
+  "steps": 8,
+  "subflows": 4,
+  "table_rows": 19,
+  "branches": 29,
+  "appendix_lines": 26,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

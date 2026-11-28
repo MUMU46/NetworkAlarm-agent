@@ -1,0 +1,172 @@
+{
+ "meta": {
+  "sop_id": "SOP-FLAT_EXC-平坦度过限告警处理",
+  "alarms": [
+   "FLAT_EXC"
+  ],
+  "title": "平坦度过限",
+  "severity": "次要",
+  "severity_raw": "次要",
+  "source": "6.69(源 PDF p215)",
+  "flow_pages": [
+   "FLAT_EXC-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】通过网管系统查看告警，确定产生该告警的**机盘**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "核对「平坦度劣化门限」",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【网管】查看告警单盘网管配置项**「平坦度劣化门限」设置是否正确**（不正确则修改）。"
+   ],
+   "criteria": [
+    "门限修改后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "门限修改后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "处理平坦度劣化引起的紧急告警",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "【网管】检查由平坦度劣化可能引起的其他紧急告警，如 **[[FEC_C_SD]]** 相关等，参照 FEC_C_SD 的处理方法处理。"
+   ],
+   "criteria": [
+    "伴随告警处理后本告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "伴随告警处理后本告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "在线光谱调节各波输入光功率",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】使用**在线光谱测试**方法，在网管上查看各波的输入光功率。",
+    "2. 判断各波输入光功率差异是否过大；如果是，**调节发送端各波长的光信号输入合波盘的光功率，直至各波输入光功率基本一致**。"
+   ],
+   "criteria": [
+    "各波功率一致后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "各波功率一致后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "在线光谱调节后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 5]`",
+  "handoff": [
+   "网元名/ID、告警机盘、平坦度门限、各波输入光功率、调节情况"
+  ]
+ },
+ "verification": [
+  "【网管】FLAT_EXC 告警已消除。",
+  "`[运维补充]` FEC_C_SD 等伴随告警一并确认消除。",
+  "【网管】各通道功率最大差值回到门限以内，系统性能恢复。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

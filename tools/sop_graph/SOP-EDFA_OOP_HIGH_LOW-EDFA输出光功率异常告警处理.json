@@ -1,0 +1,172 @@
+{
+ "meta": {
+  "sop_id": "SOP-EDFA_OOP_HIGH_LOW-EDFA输出光功率异常告警处理",
+  "alarms": [
+   "EDFA_OOP_HIGH",
+   "EDFA_OOP_LOW"
+  ],
+  "title": "EDFA 输出光功率过高/不足",
+  "severity": "主要",
+  "severity_raw": "主要",
+  "source": "6.42 / 6.43(源 PDF p188 / p189)",
+  "flow_pages": [
+   "EDFA_OOP_HIGH/LOW-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】进入网管查看 EDFA_OOP_HIGH / EDFA_OOP_LOW 告警，确定产生该告警的**网元、机盘和定位信息**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "检查输入光功率",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "【网管】查询告警机盘的**输入光功率**是否在正常范围内（具体机盘光功率指标请参见《产品描述》）；如果不在正常范围内，**适当调整输入光功率**。"
+   ],
+   "criteria": [
+    "调整后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "调整后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "核对「OA 输出光功率预置值」",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 3]",
+   "escalate": false,
+   "actions": [
+    "1. 【网管】查询告警机盘的网管配置项**「OA 输出光功率预置值」**是否有误。",
+    "2. 如果是，**根据当前波道数和单波输出光功率设置合适的门限值**。"
+   ],
+   "criteria": [
+    "配置修改后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "配置修改后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-C"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-C",
+   "title": "更换告警机盘",
+   "position": [
+    "下站"
+   ],
+   "risk": true,
+   "source": "[原文 4]",
+   "escalate": false,
+   "actions": [
+    "【下站】**更换告警机盘**（备件与在用型号一致）。"
+   ],
+   "criteria": [
+    "换盘后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "换盘后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "已消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "更换告警机盘后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 5]`",
+  "handoff": [
+   "网元名/ID、告警机盘槽位、输入光功率、预置值设置、换盘情况"
+  ]
+ },
+ "verification": [
+  "【网管】EDFA_OOP_HIGH/LOW 告警已消除。",
+  "【网管】输出光功率恢复至预置值附近，业务误码/中断消失。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 9,
+  "appendix_lines": 10,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

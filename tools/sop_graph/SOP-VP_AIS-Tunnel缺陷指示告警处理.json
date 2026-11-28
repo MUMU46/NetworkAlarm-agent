@@ -1,0 +1,163 @@
+{
+ "meta": {
+  "sop_id": "SOP-VP_AIS-Tunnel缺陷指示告警处理",
+  "alarms": [
+   "VP_AIS"
+  ],
+  "title": "Tunnel 缺陷指示",
+  "severity": "次要",
+  "severity_raw": "次要",
+  "source": "6.303（源 PDF p529）",
+  "flow_pages": [
+   "业务中断排查-总入口"
+  ]
+ },
+ "entry": {
+  "confirm": "进入网管查看故障网元告警，确认故障网元是否存在端口、光模块或单盘相关的告警。`[原文 步骤1]`",
+  "routing": [
+   [
+    "分支",
+    "判断",
+    "去向"
+   ],
+   [
+    "存在线路类告警",
+    "本端线路盘存在表 6-19 所列告警",
+    "→ 步骤 4-1（线路告警处理）"
+   ],
+   [
+    "无线路类告警",
+    "故障可能在上游",
+    "→ 步骤 4-2（上游核查）"
+   ]
+  ],
+  "record": [
+   "记录告警网元（MEP/MIP）、业务流向",
+   "记录伴随告警（表 6-19 所列线路告警）"
+  ],
+  "routing_opts": [
+   {
+    "cond": "存在线路类告警 / 本端线路盘存在表 6-19 所列告警",
+    "to": "4-1"
+   },
+   {
+    "cond": "无线路类告警 / 故障可能在上游",
+    "to": "4-2"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "4-1",
+   "title": "线路故障告警处理",
+   "position": [
+    "网管"
+   ],
+   "risk": false,
+   "source": "[原文 步骤2]",
+   "escalate": false,
+   "actions": [
+    "本端线路盘出现光接口、OTU、SM、PM 如下相关告警时（表 6-19），参考对应告警处理步骤，清除告警，确认本端 AIS 告警应消除：",
+    "| 类别 | 告警 |",
+    "| 光接口告警 | IOP_LOW、IOP_HIGH |",
+    "| OTUk 引导的告警 | OTUk_AIS、OTUk_LOF、OTUk_LOM、OTUk_SSF |",
+    "| SM 引导的告警 | SM_BIP8_SD、SM_BDI、SM_BEI_SD、SM_TIM |",
+    "| FEC 告警 | FEC_C_SD、FEC_D_SD |",
+    "| ODU 引导的告警 | ODUk_AIS/OCI/LCK/LOF |",
+    "| PM 引导的告警 | PM_AIS/OCI/LCK/SSF/TIM、PM_BIP8_SD |"
+   ],
+   "criteria": [
+    "对应告警清除后 VP_AIS 消除 → 结束；无此类告警/处理后仍存在 → 步骤 4-2。"
+   ],
+   "branches": [
+    {
+     "if": "对应告警清除后 VP_AIS 消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "无此类告警/处理后仍存在",
+     "to": [
+      "4-2"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-2",
+   "title": "上游站点机盘核查",
+   "position": [
+    "网管 + 下站"
+   ],
+   "risk": true,
+   "source": "[原文 步骤3]",
+   "escalate": false,
+   "actions": [
+    "检查上游站点对应的机盘，可能是其故障引发告警，更换该盘。"
+   ],
+   "criteria": [
+    "更换后告警消除 → 结束；仍存在 → 步骤 4-3。"
+   ],
+   "branches": [
+    {
+     "if": "更换后告警消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-3"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-3",
+   "title": "升级兜底",
+   "position": [],
+   "risk": false,
+   "source": "[原文 步骤4]",
+   "escalate": true,
+   "actions": [
+    "告警仍存在，联系烽火通信售后维护工程师（见第 7 节）。"
+   ],
+   "criteria": [],
+   "branches": [],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "处理链执行完毕后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[原文 步骤4]`",
+  "handoff": [
+   "网元名/ID、告警网元（MEP/MIP）、业务流向",
+   "伴随线路告警清单与处理记录、换盘记录"
+  ]
+ },
+ "verification": [
+  "【网管】VP_AIS 告警已消除。",
+  "【网管】故障网元线路告警已清除（表 6-19 所列）。",
+  "【网管】Tunnel 业务恢复，持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录场景；线路维度由步骤 4-1 的表 6-19 承接。",
+ "stats": {
+  "steps": 3,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 4,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}

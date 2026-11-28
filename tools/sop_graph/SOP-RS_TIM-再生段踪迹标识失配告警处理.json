@@ -1,0 +1,132 @@
+{
+ "meta": {
+  "sop_id": "SOP-RS_TIM-再生段踪迹标识失配告警处理",
+  "alarms": [
+   "RS_TIM"
+  ],
+  "title": "再生段踪迹标识失配",
+  "severity": "紧急",
+  "severity_raw": "紧急",
+  "source": "6.271(源 PDF p473)",
+  "flow_pages": [
+   "RS_TIM-主流程"
+  ]
+ },
+ "entry": {
+  "confirm": "1. 【网管】查看产生 RS_TIM 告警的**网元、机盘配置信息**，包括 **J0 期望接收值和 J0 期望长度**。",
+  "routing": [],
+  "record": [],
+  "routing_opts": []
+ },
+ "steps": [
+  {
+   "id": "4-A",
+   "title": "J0 期望值核对与修改",
+   "position": [
+    "网管"
+   ],
+   "risk": true,
+   "source": "[原文 1]",
+   "escalate": false,
+   "actions": [
+    "核对本端 J0 期望接收值/J0 期望长度与**对端机盘或客户侧设备要求的期望值**；如不一致，**更改成一致**。配置入口（原文给全路径）：",
+    "- **ODUk 交叉的支路盘**：「主拓扑」→「网元」→「机盘操作树」→「开销管理」→「SDH 业务」。",
+    "- **VC 交叉的支路盘**：「主拓扑」→「网元」→「机盘操作树」→「开销管理」→「SDH 开销管理」→「再生段开销配置」。"
+   ],
+   "criteria": [
+    "J0 一致后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "J0 一致后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "4-B"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "4-B",
+   "title": "光纤连接核对",
+   "position": [
+    "网管+下站"
+   ],
+   "risk": false,
+   "source": "[原文 2]",
+   "escalate": false,
+   "actions": [
+    "检查**本端和对端的光纤连接是否有误**，如果有误，**更正光纤连接**。"
+   ],
+   "criteria": [
+    "纤序更正后告警是否消除"
+   ],
+   "branches": [
+    {
+     "if": "纤序更正后告警是否消除",
+     "yn": true,
+     "to": [
+      "NEXT"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "消除",
+     "to": [
+      "END_OK"
+     ],
+     "to_sop": []
+    },
+    {
+     "if": "仍存在",
+     "to": [
+      "END_ESCALATE"
+     ],
+     "to_sop": []
+    }
+   ],
+   "tables": []
+  }
+ ],
+ "subflows": {},
+ "escalate": {
+  "condition": "J0 一致化+纤序更正后告警**仍存在** → 联系**烽火通信售后维护工程师**。`[运维补充, 原文无显式售后步骤]`",
+  "handoff": [
+   "网元名/ID、告警机盘、交叉体系类型",
+   "J0 修改前后值、纤序核对结果"
+  ]
+ },
+ "verification": [
+  "【网管】RS_TIM 告警已消除。",
+  "【网管】VC 交叉体系下业务恢复（脱离下插全 1 码状态）。",
+  "`[运维补充]` 持续观察 15~30 分钟无复发。"
+ ],
+ "side_paths": "**不适用。** `[原文]` 原文无附录/旁路场景。",
+ "stats": {
+  "steps": 2,
+  "subflows": 0,
+  "table_rows": 0,
+  "branches": 6,
+  "appendix_lines": 13,
+  "unresolved_clauses": [],
+  "dangling_targets": [],
+  "same_id_conflicts": [],
+  "ambiguous_branches": []
+ }
+}
