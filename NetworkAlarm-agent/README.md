@@ -1,8 +1,10 @@
-# NetOps Agent · Context Engineering 与 GPU RAG
+# NetOps Agent · 模拟网管与诊断评估
 
 基于 v0.3 设计的网络故障诊断工作台：React + TypeScript + FastAPI + LangGraph StateGraph + PostgreSQL。诊断在独立 Worker 中执行；现场检查通过原会话反馈恢复同一个 Run。当前网管连接对象为本地有状态模拟器。
 
 **当前本机已启用真实 DeepSeek `deepseek-flash`；工具侧仍是模拟网管。** Fake 保留为明确的工程测试模式，默认模板仍可在无 Key 时演示。真实运行发现的问题、修复、轨迹与已实现功能清单见 [真实模型复核与功能验收](docs/phase2a-acceptance.md)。HTTP Stub 和 Fake 的测试结果不能代替真实模型效果。
+
+最新增量：[模拟网管与诊断可靠性交付](docs/phase2d-simulator-evaluation-delivery.md)、[数据格式与运行说明](evals/README.md)。当前为 14 类 / 48 场景、200 条新版检索候选、60 个诊断任务；160 项测试通过。真实开发组在 36 次调用上限内未完成 FINALIZE，固定诊断测试集未运行，阶段整体不判通过。以下 131 项及 3/3 流程数字为上一阶段历史记录。
 
 初始工程交付记录保留于 [第二阶段 A 交付记录](docs/phase2a-delivery.md)；第一阶段结果保留于 [第一阶段交付记录](docs/phase1-delivery.md)。本期增量见 [Context 交付](docs/phase2b-context-delivery.md) 与 [GPU RAG 交付及验收限制](docs/phase2c-rag-delivery.md)。2026-12-03 账户恢复后已完成真实复验：131 项工程测试通过，最终 20K 配置下普通报障流程 3/3 通过，附加知识问题组 0/3 完成全部验收；模型报告仍有质量缺陷，阶段整体不判通过。完整结果、修复、204 次真实调用用量及全部失败记录见 [账户恢复后的复验](docs/phase2c-real-model-revalidation.md)。
 
@@ -232,7 +234,7 @@ conda run -n netops-agent python scripts/evaluate_retrieval.py
 conda run -n netops-agent python scripts/real_model_acceptance.py --knowledge-gap --partial-feedback
 ```
 
-候选集 `evals/retrieval-candidates.json` 未经领域专家复核。短文档大多 Child=Parent，不能据此宣称父子切分普遍优于整篇检索。长文档按完整流程回取；超预算时展示结构目录，显式回取章节。完整最低必要上下文仍放不下时安全退出，不按字符截断。
+原 20 条候选集 `evals/retrieval-candidates.json` 与新版 200 条 `evals/retrieval-candidates-v2.json` 均未经领域专家复核。短文档大多 Child=Parent，不能据此宣称父子切分普遍优于整篇检索。长文档按完整流程回取；超预算时展示结构目录，显式回取章节。完整最低必要上下文仍放不下时安全退出，不按字符截断。
 
 ## 核心代码
 
@@ -242,7 +244,7 @@ conda run -n netops-agent python scripts/real_model_acceptance.py --knowledge-ga
 | `agent/actions.py`、`planner.py`、`context.py`、`model.py` | 结构化决策、计划依赖/证据/SOP 校验、上下文与模型适配 |
 | `domain/observations.py`、`diagnosis.py` | 带原文来源的自然反馈抽取、未知/冲突保护与保守报告门禁 |
 | `knowledge/service.py` | 复用原 `kb_registry.py`、`alarm_index.json`、`sop_diagnose.py`；完整图/步骤/跨 SOP 引用 |
-| `tools/gateway.py`、`simulator/` | 五个只读查询、有状态设备与链路、明确隔离的 Fake Model |
+| `tools/gateway.py`、`simulator/` | 六个只读查询、数据驱动多设备/端口快照、明确隔离的 Fake Model |
 | `runtime/service.py`、`worker.py`、`recovery.py` | 事务式接入、PostgreSQL 队列、单 Worker、Interrupt/Resume 与对账 |
 | `storage/models.py`、`repository.py`、`migrations/` | 业务持久化、稳定逻辑键及迁移；不写官方 checkpoint 内部表 |
 | `api/app.py`、`web/src/` | 异步 API 和三栏 React 工作台 |
@@ -281,8 +283,8 @@ conda run -n netops-agent python scripts/browser_smoke.py
 
 ## 范围与后续
 
-测试数据的格式、覆盖范围、样本示例及结果文件位置见 [测试集与评估数据说明](evals/README.md)。现有检索集为 20 条待领域审核的候选样本，与三类模拟诊断输入及真实模型运行轨迹分别记录。
+测试数据的格式、覆盖范围、样本示例及结果文件位置见 [测试集与评估数据说明](evals/README.md)。原 20 条保留，新增 200 条检索候选与独立的 60 个诊断任务；48 个网管场景及现场观测分开保存，均待领域审核。
 
 保留七节点、官方 PostgreSQL Saver、单 Worker、幂等与版本校验。新增完整请求输入预算、L0–L4 视图压缩、时效复用、版本化知识单元，以及 BM25/BGE-M3/RRF/Reranker/父块回取。SOP Markdown 和 JSON 不参与混合索引，JSON 按结构访问。原知识、Evidence、消息与 Checkpoint 不被压缩结果覆盖。
 
-本期工程测试、GPU 实测和真实模型失败轨迹见 [GPU RAG 交付](docs/phase2c-rag-delivery.md)。当前真实端到端结果见账户恢复后的复验记录，领域评审仍待完成。未实施真实设备写操作、MCP、Multi-Agent、多 Worker、独立 Memory、FAISS、GraphRAG 或经验演进模块；到此停止扩展。
+历史 GPU 实测见 [GPU RAG 交付](docs/phase2c-rag-delivery.md)；当前工程、数据、36 次真实开发调用及未通过项见 [阶段 2D 交付](docs/phase2d-simulator-evaluation-delivery.md)，领域评审仍待完成。未实施真实设备写操作、MCP、Multi-Agent、多 Worker、独立 Memory、FAISS、GraphRAG 或经验演进模块；到此停止扩展。

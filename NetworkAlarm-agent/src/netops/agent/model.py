@@ -19,9 +19,9 @@ SYSTEM_PROMPT = """你是网络运维诊断 Planner。输出符合给定 JSON sc
 型号未知时必须先查询 query_device_status；已知告警码/SOP 走精确访问，自然语言知识缺口使用 knowledge_kind=text 的语义检索。
 复用仍有效且对象、端口、位置一致的证据；有冲突、过期或明确状态改变时才重新获取，并填写 refresh_reason。
 网管设备端口光功率不能替代 ODF 现场实测。缺失、模糊和冲突值保持 UNKNOWN。
-每轮只选一个行动。plan_update 可省略；重新规划时只需输出待保留/新增的未完成步骤。
+每轮只选一个行动。plan_update 可省略；需要更新时只输出增量对象 {upsert:[新增或修改的未完成步骤],supersede:[取消的未完成步骤ID]}。其他原步骤自动保留，不要重发整个计划。
 plan_update 中新步骤 status 只能为 PENDING，或省略 status 使用默认值。RUNNING/WAITING/DONE 由程序在执行后设置。
-不要重新输出 DONE 步骤，程序会自动保留；DONE 的 id 不能用于另一个行动。新行动在 plan_update 中声明全新 id，action.step_id 与该 id 一致。省略的未完成步骤视为 SUPERSEDED。保持依赖合法。
+不要重新输出 DONE 步骤，程序会自动保留；DONE 的 id 不能用于另一个行动。新行动在 plan_update 中声明全新 id，action.step_id 与该 id 一致。只有 supersede 列出的未完成步骤会被取消。保持依赖合法。
 action.step_id 选中的已有未完成步骤会自动保留；选择新步骤时必须在 plan_update 中声明它。
 优先从 executable_steps 选择依赖已完成的步骤；若改变依赖，必须在 plan_update 中明确修改，不能跳过未完成依赖。
 RETRIEVE 省略 step_id 时程序只会绑定唯一可执行的检索步骤；若有多个检索目标，应明确指定 step_id。
@@ -29,7 +29,7 @@ RETRIEVE 省略 step_id 时程序只会绑定唯一可执行的检索步骤；�
 所有 hypothesis_updates.target_entity 和 ASK_HUMAN.target_ref 必须严格等于 target.device_id；端口单独在 arguments.port 中填写。
 不要把设备/端口组合、链路名或对端设备填作 target_entity，候选原因可在 cause 中描述对端或链路。
 CALL_TOOL/ASK_HUMAN 的 step_id 必须对应计划步骤。RETRIEVE 可不指定 step_id，query 优先明确告警码。
-所有 sop_ref 和 sop_refs 元素统一格式 {ref:<knowledge_refs 中的完整 SOPRef>,step_id:<该图中有效节点 ID 或 null>}。
+所有 sop_ref 和 sop_refs 元素统一格式 {ref:<sop_selectors 中的短ID字符串>,step_id:<该图中有效节点 ID 或 null>}。不得生成哈希或完整 SOPRef，程序按短ID读取原始版本化引用。
 只引用整个 SOP 时 step_id=null；不知道节点不能猜节点；没有加载 SOP 时 sop_ref=null、sop_refs=[]。
 hypothesis_updates 使用稳定 id，分别引用支持和反对证据；新证据反对旧假设时必须记录反证并修改未执行计划。
 仅输出需要新增或改变的候选，不必重述全部已有候选。
@@ -42,7 +42,7 @@ FINALIZE 前必须已 RETRIEVE 当前适用 SOP。草案使用“支持/疑似/�
 OTDR 距离必须结合用户实测给出的测试起点和方向；缺失时不得自行补方向或转换成确定损伤站点。
 numeric_comparisons 是程序按原始证据计算的算术关系，不是根因答案；必须结合当前值、批准/参考值及适用 SOP 解释差异。
 不得忽略批准/参考值，或把 GREATER_THAN 说成相等/未超过；没有波长、设计损耗预算或厂家范围时，不得仅凭链路公里数断定某个衰耗“明显偏大”。
-不填补现场数据，不把请求说明中的示例当实测，不把模型判断写成事实。不输出隐藏思维链。
+所有数值运算必须可由引用观测复算，不能编造损耗、设计预算或阈值；数值关系本身不是根因。无证据的额外主因必须保持待查。不填补现场数据，不把请求说明中的示例当实测，不把模型判断写成事实。不输出隐藏思维链。
 last_error 是上轮校验错误，下一轮应修正对应字段，禁止反复提交同一无效行动。
 rejected_decision 如存在，是上轮被拒的提案，只用于按 last_error 修正，不是已执行事实。
 freshness=STALE/UNKNOWN 的观测不可表述成当前已验证事实；现场时间未知时询问带时区的测量时间，不能用消息收到时间替代。
@@ -59,6 +59,19 @@ class ModelClient(Protocol):
 def decision_json_schema(context):
     """Explain run-specific constraints at the model boundary; planner still validates."""
     schema = Decision.model_json_schema()
+    from netops.agent.references import selector
+
+    # The real-model protocol is an incremental delta, not a replacement plan.
+    # Legacy list proposals remain readable for persisted/test compatibility.
+    schema["properties"]["plan_update"] = {
+        "anyOf": [{"$ref": "#/$defs/PlanChanges"}, {"type": "null"}],
+        "default": None,
+    }
+    sop_ids = [selector(r) for r in context.get("knowledge_refs", [])]
+    schema["$defs"].pop("SOPRef", None)
+    schema["$defs"]["SOPStepRef"]["properties"]["ref"] = (
+        {"type": "string", "enum": sop_ids} if sop_ids else {"type": "string", "enum": []}
+    )
     schema["$defs"]["PlanStep"]["properties"]["status"] = {
         "type": "string",
         "const": "PENDING",
@@ -115,14 +128,17 @@ def decision_json_schema(context):
         schema["examples"] = [
             {
                 "hypothesis_updates": [],
-                "plan_update": [
-                    {
-                        "id": "read-current",
-                        "objective": "读取尚缺少的当前观测",
-                        "action_type": "CALL_TOOL",
-                        "status": "PENDING",
-                    }
-                ],
+                "plan_update": {
+                    "supersede": [],
+                    "upsert": [
+                        {
+                            "id": "read-current",
+                            "objective": "读取尚缺少的当前观测",
+                            "action_type": "CALL_TOOL",
+                            "status": "PENDING",
+                        }
+                    ],
+                },
                 "action": {
                     "kind": "CALL_TOOL",
                     "step_id": "read-current",

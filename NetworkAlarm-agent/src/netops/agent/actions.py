@@ -11,7 +11,7 @@ class StrictModel(BaseModel):
 
 
 class SOPStepRef(StrictModel):
-    ref: SOPRef
+    ref: SOPRef | str
     step_id: str | None = Field(
         default=None, description="已知的 SOP 节点 ID；引用整个 SOP 时为 null，不得猜节点。"
     )
@@ -109,8 +109,16 @@ Action = Annotated[
 
 class Decision(StrictModel):
     hypothesis_updates: list[HypothesisUpdate] = Field(default_factory=list)
-    plan_update: list[PlanStep] | None = None
+    plan_update: "PlanChanges | list[PlanStep] | None" = None
     action: Action
+
+
+class PlanChanges(StrictModel):
+    upsert: list[PlanStep] = Field(default_factory=list, max_length=6)
+    supersede: list[str] = Field(default_factory=list, max_length=6)
+
+
+Decision.model_rebuild()
 
 
 class PendingObservation(StrictModel):

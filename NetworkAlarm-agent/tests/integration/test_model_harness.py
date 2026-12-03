@@ -2,6 +2,7 @@
 
 import json
 import uuid
+from datetime import UTC, datetime
 
 import httpx
 import pytest
@@ -170,13 +171,24 @@ async def test_openai_mode_stub_different_paths_replan_and_same_run_resume(cfg, 
         assert (await app.runtime.run_view(ids["run_id"]))["pending_observation"]["request_id"] == request_id
         await app.runtime.submit(
             ids["session_id"],
-            UserMessage(content=feedback, request_id=request_id, client_message_id=str(uuid.uuid4())),
+            UserMessage(
+                content=feedback,
+                request_id=request_id,
+                client_message_id=str(uuid.uuid4()),
+                observed_at=datetime.now(UTC),
+            ),
         )
         worker, job = await next_job(app)
         await worker.execute(job)
         completed = await app.runtime.run_view(ids["run_id"])
         assert completed["id"] == ids["run_id"] and completed["status"] == "SUCCEEDED"
         assert completed["report"]["outcome"] == "SUSPECTED" and completed["model_mode"] == "openai"
+        # Explicit simulated measurement time makes this a genuine FINALIZE test;
+        # legacy program hints must not mask a budget-stopped stub.
+        assert any(
+            e["kind"] == "decision" and e["payload"]["action"]["kind"] == "FINALIZE"
+            for e in await app.runtime.events(ids["run_id"])
+        )
         assert completed["model_usage"]["calls"] > calls_before
         assert completed["model_usage"]["total_tokens"] == completed["model_usage"]["calls"] * 280
         human = next(e for e in completed["evidence"] if e["source_type"] == "human")

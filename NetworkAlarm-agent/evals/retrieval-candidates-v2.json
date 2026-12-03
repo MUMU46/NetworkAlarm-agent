@@ -1,0 +1,6124 @@
+{
+  "schema_version": 2,
+  "status": "DRAFT_REQUIRES_DOMAIN_HUMAN_REVIEW",
+  "label_origin": "deterministic_stratified_source_candidates_not_expert_labels",
+  "notes": [
+    "Original 20 candidates and historical results are unchanged.",
+    "Source-linked graded labels are candidates, not exhaustive judgments.",
+    "Within-library model applicability lacks complete source tags; library mismatch is only a proxy.",
+    "Unknown scope abstains; negative queries test retrieval rejection, not answer generation."
+  ],
+  "queries": [
+    {
+      "id": "retrieval-v2-001",
+      "query": "以太网不期望的维护实体组告警。可能原因和检查步骤是什么？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "b8f1b65878bde7d4",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/ETH_MMG.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "433d0332757f7f30cb91757a493a00f3d778429354a6f0fc39c88ee1db1221de"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-002",
+      "query": "现场报障描述为“以太网不期望的维护实体组告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "b8f1b65878bde7d4",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/ETH_MMG.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "433d0332757f7f30cb91757a493a00f3d778429354a6f0fc39c88ee1db1221de"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-003",
+      "query": "激光器温度过限。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "6e566ff4b82c7d10",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/LASER_TCT.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "c7c12170d1928e0f9e60a6d41bb1b34b2197d23be87396359143b322541cc388"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-004",
+      "query": "现场报障描述为“激光器温度过限”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "6e566ff4b82c7d10",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/LASER_TCT.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "c7c12170d1928e0f9e60a6d41bb1b34b2197d23be87396359143b322541cc388"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-005",
+      "query": "FEC线路信号劣化告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/FEC_C_SD.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "8a964488febf94f07264804bc028a82734027790a757ecd7b60310e787d30fd1"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/CARD_TCT.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "e13eddfc619de03cb4a2a39cd40fdcf1e1ea9d34b0c789d00f74763305dc965a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-006",
+      "query": "现场报障描述为“FEC线路信号劣化告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/FEC_C_SD.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "8a964488febf94f07264804bc028a82734027790a757ecd7b60310e787d30fd1"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/CARD_TCT.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "e13eddfc619de03cb4a2a39cd40fdcf1e1ea9d34b0c789d00f74763305dc965a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-007",
+      "query": "PUMP激光器偏流过限。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "bfe98d8f9fcca065",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/PUMP_CCT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "066485a8aec1713a8a7c2b0aae59720d09c6dda24e0cf4dd17e8e9d0ef9644bc"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-008",
+      "query": "现场报障描述为“PUMP激光器偏流过限”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "bfe98d8f9fcca065",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/PUMP_CCT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "066485a8aec1713a8a7c2b0aae59720d09c6dda24e0cf4dd17e8e9d0ef9644bc"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-009",
+      "query": "信噪比过低。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "26de866274bdd185",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/OSNR_LOW.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "85c1c77107869e6b292c39029296cdb75af8d3efe367ee50104eb5f99b77d31a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-010",
+      "query": "现场报障描述为“信噪比过低”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "26de866274bdd185",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/OSNR_LOW.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "85c1c77107869e6b292c39029296cdb75af8d3efe367ee50104eb5f99b77d31a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-011",
+      "query": "业务中断告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "bbd017ad9debb835",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/SRV_INT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "44e4c6aba2f45d7aeb7cbec59b117f16794cc5332afe3b891eab80f62b1d4719"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-012",
+      "query": "现场报障描述为“业务中断告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "bbd017ad9debb835",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/SRV_INT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "44e4c6aba2f45d7aeb7cbec59b117f16794cc5332afe3b891eab80f62b1d4719"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-013",
+      "query": "DCC中断。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "bd87ca6eb17ca342",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/DCCABORT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "4b58e1f7dce6988db0f4bdf078f02b283dbf52801fe22513497bed2175234db2"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-014",
+      "query": "现场报障描述为“DCC中断”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "bd87ca6eb17ca342",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/DCCABORT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "4b58e1f7dce6988db0f4bdf078f02b283dbf52801fe22513497bed2175234db2"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-015",
+      "query": "激光器发送失效。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "df4b37a702eceabb",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/LASER_TF.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "f0ab1b55c7c08ee3297a4078df5b3fcd0e101ef71bee01bbe4b50639d35b106f"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-016",
+      "query": "现场报障描述为“激光器发送失效”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "df4b37a702eceabb",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/LASER_TF.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "f0ab1b55c7c08ee3297a4078df5b3fcd0e101ef71bee01bbe4b50639d35b106f"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-017",
+      "query": "STM4容量不足。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "d612af00435b054e",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/STM4_CAPACITY_LOW.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "f1e6519bc19fc2aef6bde6bccdf03a2e38752dff1ce1438c87e2e82c866acbc8"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-018",
+      "query": "现场报障描述为“STM4容量不足”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "d612af00435b054e",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/STM4_CAPACITY_LOW.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "f1e6519bc19fc2aef6bde6bccdf03a2e38752dff1ce1438c87e2e82c866acbc8"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-019",
+      "query": "平坦度过限。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/FLAT_EXC.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "48293f273a54875693a5852722f7885bf07f6db179dfece6b4b69bcb0cfc1f2f"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/FEC_C_SD.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "8a964488febf94f07264804bc028a82734027790a757ecd7b60310e787d30fd1"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-020",
+      "query": "现场报障描述为“平坦度过限”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/FLAT_EXC.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "48293f273a54875693a5852722f7885bf07f6db179dfece6b4b69bcb0cfc1f2f"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/FEC_C_SD.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "8a964488febf94f07264804bc028a82734027790a757ecd7b60310e787d30fd1"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-021",
+      "query": "时间源丢失告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "d23a4cfd1775efef",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/BMC_LOS.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "4a9e79c252c348a2ba21bcf41aa1a13c89431977f9b87f7ab160ab1235ebb559"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-022",
+      "query": "现场报障描述为“时间源丢失告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "d23a4cfd1775efef",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/BMC_LOS.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "4a9e79c252c348a2ba21bcf41aa1a13c89431977f9b87f7ab160ab1235ebb559"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-023",
+      "query": "泵浦反射光功率。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "23684db98bef13c5",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/PUMP_R_OPM.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "8169ffa135332b7b210d09752668eff0a6c8965d274062fc79060e5a168f1557"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-024",
+      "query": "巡检发现“泵浦反射光功率”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "23684db98bef13c5",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/PUMP_R_OPM.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "8169ffa135332b7b210d09752668eff0a6c8965d274062fc79060e5a168f1557"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-025",
+      "query": "ALIGNMENT（帧对齐差错）包统计。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "f4f9d3f89096446b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/ALIGNMENT.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "cb9606e2b8dfeaf37d34a346328367b2d71b26cb47c3715548ba10301a9ffcb3"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-026",
+      "query": "巡检发现“ALIGNMENT（帧对齐差错）包统计”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "f4f9d3f89096446b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/ALIGNMENT.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "cb9606e2b8dfeaf37d34a346328367b2d71b26cb47c3715548ba10301a9ffcb3"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-027",
+      "query": "接收CRC错的数据包数。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "8ed5680c08566d2d",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/RX_CRCERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "2da76836d3fe139216bec4f766eb301570a9ca553a8d405b8f8446c87d334c96"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/PACKET_SD.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "f7cf237fd79e383caeb485731e8a518885ca3e052487428b5192d502046d86a5"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-028",
+      "query": "巡检发现“接收CRC错的数据包数”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "8ed5680c08566d2d",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/RX_CRCERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "2da76836d3fe139216bec4f766eb301570a9ca553a8d405b8f8446c87d334c96"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/PACKET_SD.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "f7cf237fd79e383caeb485731e8a518885ca3e052487428b5192d502046d86a5"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-029",
+      "query": "光信道误码计数。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "4d0eed2e8bbe1ce2",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/OSC_CV.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "5f0895c93850a4f73ee76e5ff37e71514b3f546ace221e0eb7ddb2cf62461bf0"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/OSC_LOF.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "ea5acbc98e9b72585c1cf591c241f700cd407fa191ecc73d5bad88cef2268b4a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-030",
+      "query": "巡检发现“光信道误码计数”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "4d0eed2e8bbe1ce2",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/OSC_CV.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "5f0895c93850a4f73ee76e5ff37e71514b3f546ace221e0eb7ddb2cf62461bf0"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/OSC_LOF.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "ea5acbc98e9b72585c1cf591c241f700cd407fa191ecc73d5bad88cef2268b4a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-031",
+      "query": "再生段不可用秒。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "3e6656f89c8a4e40",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/UAS_RS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "6bdfa0e60c2898f625f1ebe5bd329d6e72468e8f503199c542b94d6c1877e823"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/RS_SD.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤（支路盘Client口产生RS_SD）",
+            "h6:处理步骤（线路盘产生RS_SD）"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "06f92c8b270a75e80d273cbe52ce6d92a668707c36ec5303e18123513b0f5804"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-032",
+      "query": "巡检发现“再生段不可用秒”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "3e6656f89c8a4e40",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/UAS_RS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "6bdfa0e60c2898f625f1ebe5bd329d6e72468e8f503199c542b94d6c1877e823"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/RS_SD.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤（支路盘Client口产生RS_SD）",
+            "h6:处理步骤（线路盘产生RS_SD）"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "06f92c8b270a75e80d273cbe52ce6d92a668707c36ec5303e18123513b0f5804"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-033",
+      "query": "机盘温度。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/BOARD_TEMP.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "f3db3a4a967939ade4dd23872b7bf36b45a9a673531154ff85daf69252abb87c"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/TEMP_HIGH.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "8b5a26776f68806179caf29685e83cde0be531ee1169c0f3d4b3891fc6846ea4"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/TEMP_LOW.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "7ead847b5e6a50a391570f12315019e622cabce7785daf6489a294977d3edeb5"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-034",
+      "query": "巡检发现“机盘温度”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/BOARD_TEMP.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "f3db3a4a967939ade4dd23872b7bf36b45a9a673531154ff85daf69252abb87c"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/TEMP_HIGH.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "8b5a26776f68806179caf29685e83cde0be531ee1169c0f3d4b3891fc6846ea4"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/TEMP_LOW.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "7ead847b5e6a50a391570f12315019e622cabce7785daf6489a294977d3edeb5"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-035",
+      "query": "PMBEI误码秒比。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "3ecf749218354cc7",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/PM_BEI_ESR.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "3651e234faac99ceef2b8a844a774459da628498ed9bdee0af2106f14d848268"
+        },
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/PM_BEI_ES.md",
+          "grade": 1,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "04560bd0fda99a10155573de4d4c04c00d39f35075c3171027ecc3ec15f6d287"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/PM_BEI_SD.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "6120876474b94134340b7c0b978ce2a39ea6e44afd4fc2972fa0c10c27d70e31"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-036",
+      "query": "巡检发现“PMBEI误码秒比”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "3ecf749218354cc7",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/PM_BEI_ESR.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "3651e234faac99ceef2b8a844a774459da628498ed9bdee0af2106f14d848268"
+        },
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/PM_BEI_ES.md",
+          "grade": 1,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "04560bd0fda99a10155573de4d4c04c00d39f35075c3171027ecc3ec15f6d287"
+        },
+        {
+          "source_path": "OTN告警性能知识库/02-告警处理/PM_BEI_SD.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "6120876474b94134340b7c0b978ce2a39ea6e44afd4fc2972fa0c10c27d70e31"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-037",
+      "query": "输入光功率。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "6a63d25f1234ebef",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/IOP_IOPM.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "4241873cbc6bc92d6989daaa72de12449e918f7a81a0964db71a3117417a9d6a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-038",
+      "query": "巡检发现“输入光功率”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "6a63d25f1234ebef",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/IOP_IOPM.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "4241873cbc6bc92d6989daaa72de12449e918f7a81a0964db71a3117417a9d6a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-039",
+      "query": "CRC校验错包统计。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/CRC_ERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "5a8e389f8abe813ac697ed7a9d63e3dbfac33d4b23fc065b125d76270feb0fba"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-040",
+      "query": "巡检发现“CRC校验错包统计”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/03-性能处理/CRC_ERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "5a8e389f8abe813ac697ed7a9d63e3dbfac33d4b23fc065b125d76270feb0fba"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-041",
+      "query": "业务类型告警指纹速查涉及哪些判断条件、处理分支和跨步骤引用？",
+      "query_type": "long_flow",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "2c579c6ae2d81502",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/01-告警信号流/业务类型告警指纹速查.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:业务类型告警指纹速查",
+            "h1:一、OTN 业务（旧图页5）"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "d2b7fe4894c1d745f51ce68e80b631252e0c49d792f2d08e2aad9982ff421a38"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-042",
+      "query": "请保留业务类型告警指纹速查的流程条件与限制，给出完整主题依据。",
+      "query_type": "long_flow",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "2c579c6ae2d81502",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/01-告警信号流/业务类型告警指纹速查.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:业务类型告警指纹速查",
+            "h1:一、OTN 业务（旧图页5）"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "d2b7fe4894c1d745f51ce68e80b631252e0c49d792f2d08e2aad9982ff421a38"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-043",
+      "query": "E-OTN开销简介涉及哪些判断条件、处理分支和跨步骤引用？",
+      "query_type": "long_flow",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "61baa584034a3234",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/04-附录/E-OTN开销简介.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:附录E OTN开销简介"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "84521e6d4fa36ea122fd3af635cb763dddfae2f1c05a448feffbd54e6a5533f9"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-044",
+      "query": "请保留E-OTN开销简介的流程条件与限制，给出完整主题依据。",
+      "query_type": "long_flow",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": null,
+      "group_id": "61baa584034a3234",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "OTN告警性能知识库/04-附录/E-OTN开销简介.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:附录E OTN开销简介"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "84521e6d4fa36ea122fd3af635cb763dddfae2f1c05a448feffbd54e6a5533f9"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-045",
+      "query": "低阶通道误码率越限告警。可能原因和检查步骤是什么？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "2e8f61aac8e45b4d",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/LP_EXC.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "4ea7a747105298003180e00c667d1c764e3f9796621e95f084330d7cf781e271"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/MS_EXC.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "b97d6a10b93573eed484eb9ff1a71f0ece0c903cb105fee46f202b7c0e58157e"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/MS_SD.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "6a50ff612f664479f0d178e8bb45ffdcf4cdb593d524ceaf02417ef4fb049667"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-046",
+      "query": "现场报障描述为“低阶通道误码率越限告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": "FonsWeaver 780",
+      "group_id": "2e8f61aac8e45b4d",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/LP_EXC.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "4ea7a747105298003180e00c667d1c764e3f9796621e95f084330d7cf781e271"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/MS_EXC.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "b97d6a10b93573eed484eb9ff1a71f0ece0c903cb105fee46f202b7c0e58157e"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/MS_SD.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "6a50ff612f664479f0d178e8bb45ffdcf4cdb593d524ceaf02417ef4fb049667"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-047",
+      "query": "激光器工作温度超过了门限值，产生LASER_TCT告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "6e566ff4b82c7d10",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/LASER_TCT.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "1fcef78ef9b2031bd306de23361a13fa1804f82a378ccfe7ee2815ea19d6033b"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/FANALM.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "daeccc033d519f51255fed596a2376ff005f959538fa58c8ed86cb059021d11d"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-048",
+      "query": "现场报障描述为“激光器工作温度超过了门限值，产生LASER_TCT告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "6e566ff4b82c7d10",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/LASER_TCT.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "1fcef78ef9b2031bd306de23361a13fa1804f82a378ccfe7ee2815ea19d6033b"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/FANALM.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "daeccc033d519f51255fed596a2376ff005f959538fa58c8ed86cb059021d11d"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-049",
+      "query": "在本端与对端机盘FEC解码功能设置为“开”的情况下，线路误码率超过了网管配。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/FEC_C_SD.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "ea789c1f3964802db8a19b8db106d014d6356d23d666445cae566565f075b67a"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/IOP_LOW.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "e97d830e772d676a55389637c42787d9b7acd76408b6ab78261845d4a571f7e5"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/IOP_HIGH.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "6298e53f54a5f3c4cf490b623ca1fbcf4b4bfb4cf202c9e05ced407723bd9888"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-050",
+      "query": "现场报障描述为“在本端与对端机盘FEC解码功能设置为“开”的情况下，线路误码率超过了网管配”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/FEC_C_SD.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "ea789c1f3964802db8a19b8db106d014d6356d23d666445cae566565f075b67a"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/IOP_LOW.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "e97d830e772d676a55389637c42787d9b7acd76408b6ab78261845d4a571f7e5"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/IOP_HIGH.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "6298e53f54a5f3c4cf490b623ca1fbcf4b4bfb4cf202c9e05ced407723bd9888"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-051",
+      "query": "低阶通道严重误码秒越限。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": "FonsWeaver 780",
+      "group_id": "2d9946ced7b68dc8",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/LP_SES_LIMIT.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "aca5c32ebba546e3992f69aa5426f7f672e3e49b6d7690dbeb6f3e6110327737"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-052",
+      "query": "现场报障描述为“低阶通道严重误码秒越限”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "2d9946ced7b68dc8",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/LP_SES_LIMIT.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "aca5c32ebba546e3992f69aa5426f7f672e3e49b6d7690dbeb6f3e6110327737"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-053",
+      "query": "通过透明帧窗口下发了中断测试命令，或本端与对端间的DCC通信不正常时，产生。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "bd87ca6eb17ca342",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/DCCABORT.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "dab7219c0f28104b8890e631b53066363382dfd351b54b635dfc7b7700771746"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-054",
+      "query": "现场报障描述为“通过透明帧窗口下发了中断测试命令，或本端与对端间的DCC通信不正常时，产生”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "bd87ca6eb17ca342",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/DCCABORT.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "dab7219c0f28104b8890e631b53066363382dfd351b54b635dfc7b7700771746"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-055",
+      "query": "激光器发送失效告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "df4b37a702eceabb",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/LASER_TF.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "8dc459cb7750217bb2c7b3349faad8f6a0da6fdeeb95af9a9540e139da6ebfd0"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-056",
+      "query": "现场报障描述为“激光器发送失效告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "df4b37a702eceabb",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/LASER_TF.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "8dc459cb7750217bb2c7b3349faad8f6a0da6fdeeb95af9a9540e139da6ebfd0"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-057",
+      "query": "支路设备环回告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "06a3287e8622b371",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/LOOP_T.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "a90473a33166785ccc6e74fa738656ebe3c2f6fb7e22f5da4edc3950ea76c8a0"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-058",
+      "query": "现场报障描述为“支路设备环回告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "06a3287e8622b371",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/LOOP_T.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "a90473a33166785ccc6e74fa738656ebe3c2f6fb7e22f5da4edc3950ea76c8a0"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-059",
+      "query": "LCAS CTRL字段错误告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "601db56f08aaa8dd",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/LCAS_CTRL_ERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "186a70b92a8807df6605252fcdad27439c02d752253ebfcbad934bb3e134f81a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-060",
+      "query": "现场报障描述为“LCAS CTRL字段错误告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "601db56f08aaa8dd",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/LCAS_CTRL_ERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "186a70b92a8807df6605252fcdad27439c02d752253ebfcbad934bb3e134f81a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-061",
+      "query": "GFI1盘线路的收流量大于“端口性能统计门限配置”选项卡中的“收高门限设。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": "FonsWeaver 780",
+      "group_id": "4e2a64ea2e679500",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/R_LIMIT.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "f13f007c133b751bb998c2be3192aa5188ba7ba4322a449c627ba972d208cfb4"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-062",
+      "query": "现场报障描述为“GFI1盘线路的收流量大于“端口性能统计门限配置”选项卡中的“收高门限设”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "4e2a64ea2e679500",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/R_LIMIT.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "f13f007c133b751bb998c2be3192aa5188ba7ba4322a449c627ba972d208cfb4"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-063",
+      "query": "CRC校验错误告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/CRC_ERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "5c70de2780ea7a816148849376b7bd670bfd1798faf83e88273bd8b2df54b8a3"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-064",
+      "query": "现场报障描述为“CRC校验错误告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/CRC_ERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "5c70de2780ea7a816148849376b7bd670bfd1798faf83e88273bd8b2df54b8a3"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-065",
+      "query": "PDH物理接口告警指示信号。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "07faf0e638932b37",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/PPI_AIS.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "b80fb2874d878bcdfdae43dfbfb5542ea3788f0967fc1eca6857d8b52afdcefc"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-066",
+      "query": "现场报障描述为“PDH物理接口告警指示信号”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": "FonsWeaver 780",
+      "group_id": "07faf0e638932b37",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/PPI_AIS.md",
+          "grade": 3,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "b80fb2874d878bcdfdae43dfbfb5542ea3788f0967fc1eca6857d8b52afdcefc"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-067",
+      "query": "封装帧校验错。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/ERR_FR.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "e160036c23012faad32b2ee948ca6c16035d0088e6a59875ab4a9cab9bda45a7"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/CRC_ERR.md",
+          "grade": 1,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "5cd0d93cbf5a32f5f28e0d091843f854a10f10b7851387db4ec02cdce74ab745"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-068",
+      "query": "巡检发现“封装帧校验错”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/ERR_FR.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "e160036c23012faad32b2ee948ca6c16035d0088e6a59875ab4a9cab9bda45a7"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/CRC_ERR.md",
+          "grade": 1,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "5cd0d93cbf5a32f5f28e0d091843f854a10f10b7851387db4ec02cdce74ab745"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-069",
+      "query": "在以太网中，任何长度不是8比特整数倍的数据包都称为ALIGNMENT包。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "f4f9d3f89096446b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/ALIGNMENT.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "58b68b2903feac4e4697d99e7b0214bd81e0f0684eb9e1bba02040f712a910c9"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/ALN_ERR.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "7f01b0409532398415675c17dd109c1d09509e719a1bddb011c58a0da01fb0fe"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-070",
+      "query": "巡检发现“在以太网中，任何长度不是8比特整数倍的数据包都称为ALIGNMENT包”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "f4f9d3f89096446b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/ALIGNMENT.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "58b68b2903feac4e4697d99e7b0214bd81e0f0684eb9e1bba02040f712a910c9"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/ALN_ERR.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "7f01b0409532398415675c17dd109c1d09509e719a1bddb011c58a0da01fb0fe"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-071",
+      "query": "链路收到晚到的包数。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": "FonsWeaver 780",
+      "group_id": "4b56377bba04ba07",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/CONTEXT_LATE_PKTS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "0e74bbf01772ccb2c418d2fd4b5ef214d8c2c31ccd5eb700ffab8bbbb287aef5"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-072",
+      "query": "巡检发现“链路收到晚到的包数”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "4b56377bba04ba07",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/CONTEXT_LATE_PKTS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "0e74bbf01772ccb2c418d2fd4b5ef214d8c2c31ccd5eb700ffab8bbbb287aef5"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-073",
+      "query": "高阶通道远端误码秒。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "dd6db0d5adcbc303",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/FE_ES_HP.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "e8943f689a04b4cd4a23431cadc23b531d11ae2de0f422737f4791fadf8d538a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-074",
+      "query": "巡检发现“高阶通道远端误码秒”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "dd6db0d5adcbc303",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/FE_ES_HP.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "e8943f689a04b4cd4a23431cadc23b531d11ae2de0f422737f4791fadf8d538a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-075",
+      "query": "再生段不可用秒。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "3e6656f89c8a4e40",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/UAS_RS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "b7835d15a85233cf0c8312893ec29d08a1dfd64130a21f88122dd860965d1599"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/RS_EXC.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "3d6596aa2a6b1ad3c3e61ad1a100c72c8eb31eb1e2934844381824f53084a6ce"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-076",
+      "query": "巡检发现“再生段不可用秒”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": "FonsWeaver 780",
+      "group_id": "3e6656f89c8a4e40",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/UAS_RS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "b7835d15a85233cf0c8312893ec29d08a1dfd64130a21f88122dd860965d1599"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/RS_EXC.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "3d6596aa2a6b1ad3c3e61ad1a100c72c8eb31eb1e2934844381824f53084a6ce"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-077",
+      "query": "机盘温度。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/BOARD_TEMP.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "a0b0d84f413ed35e66d225de28201a76d258aa1cacd96938e6111caade8fa708"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/TEMP_TCT.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "bb7f681354e523309a3209e685e689c2f3ee49a63b0fba06f7a9174f7d41e22d"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/CARD_TCT.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "6f53b71b5b947b0f1fc5702f559b7930a4814aca57003bff456cb3196c656c90"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-078",
+      "query": "巡检发现“机盘温度”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/BOARD_TEMP.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "a0b0d84f413ed35e66d225de28201a76d258aa1cacd96938e6111caade8fa708"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/TEMP_TCT.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "bb7f681354e523309a3209e685e689c2f3ee49a63b0fba06f7a9174f7d41e22d"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/CARD_TCT.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "6f53b71b5b947b0f1fc5702f559b7930a4814aca57003bff456cb3196c656c90"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-079",
+      "query": "复用段远端严重误码秒。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "dbe160fbf559d158",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/FE_SES_MS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "7f08ad97cc3d8dd8d8c2da7622d7ddfa11f2c844d548f5bf5ee52c68645a0710"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-080",
+      "query": "巡检发现“复用段远端严重误码秒”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "dbe160fbf559d158",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/FE_SES_MS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "7f08ad97cc3d8dd8d8c2da7622d7ddfa11f2c844d548f5bf5ee52c68645a0710"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-081",
+      "query": "CRC校验错次数统计。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": "FonsWeaver 780",
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/CRC_ERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "5cd0d93cbf5a32f5f28e0d091843f854a10f10b7851387db4ec02cdce74ab745"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/IOP_HIGH.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "6298e53f54a5f3c4cf490b623ca1fbcf4b4bfb4cf202c9e05ced407723bd9888"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/IOP_LOW.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "e97d830e772d676a55389637c42787d9b7acd76408b6ab78261845d4a571f7e5"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-082",
+      "query": "巡检发现“CRC校验错次数统计”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/CRC_ERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "5cd0d93cbf5a32f5f28e0d091843f854a10f10b7851387db4ec02cdce74ab745"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/IOP_HIGH.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "6298e53f54a5f3c4cf490b623ca1fbcf4b4bfb4cf202c9e05ced407723bd9888"
+        },
+        {
+          "source_path": "FonsWeaver告警性能知识库/02-告警处理/IOP_LOW.md",
+          "grade": 1,
+          "required_sections": [
+            "h3:可能原因",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "e97d830e772d676a55389637c42787d9b7acd76408b6ab78261845d4a571f7e5"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-083",
+      "query": "DELAY_RESP报文发包计数。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "e6dc58ca7949753c",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/DELAY_RESP_TX.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "f69408133098c7781553e2b74447cf00e9fb2a13c2506aa0eb1bb6059d01a6f7"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-084",
+      "query": "巡检发现“DELAY_RESP报文发包计数”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "e6dc58ca7949753c",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/03-性能处理/DELAY_RESP_TX.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "f69408133098c7781553e2b74447cf00e9fb2a13c2506aa0eb1bb6059d01a6f7"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-085",
+      "query": "告警处理术语涉及哪些判断条件、处理分支和跨步骤引用？",
+      "query_type": "long_flow",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "1f193f2ca382b375",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/01-告警信号流/告警处理术语.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:告警处理术语"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "0fdd515cbe70f3af61cb77827319029e4119f04ea0ed6a61bd21ddf11bcee916"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-086",
+      "query": "请保留告警处理术语的流程条件与限制，给出完整主题依据。",
+      "query_type": "long_flow",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": "FonsWeaver 780",
+      "group_id": "1f193f2ca382b375",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/01-告警信号流/告警处理术语.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:告警处理术语"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "0fdd515cbe70f3af61cb77827319029e4119f04ea0ed6a61bd21ddf11bcee916"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-087",
+      "query": "B-保护倒换触发条件涉及哪些判断条件、处理分支和跨步骤引用？",
+      "query_type": "long_flow",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "f024adf4a290eeab",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/04-附录/B-保护倒换触发条件.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:附录B 下发保护倒换命令"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "89bdc4ce52ea46b95ca05e44cf12898a17da4e12440917509473096fc1ae03a5"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-088",
+      "query": "请保留B-保护倒换触发条件的流程条件与限制，给出完整主题依据。",
+      "query_type": "long_flow",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": null,
+      "group_id": "f024adf4a290eeab",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "FonsWeaver告警性能知识库/04-附录/B-保护倒换触发条件.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:附录B 下发保护倒换命令"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "89bdc4ce52ea46b95ca05e44cf12898a17da4e12440917509473096fc1ae03a5"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-089",
+      "query": "低阶通道误码率越限告警。可能原因和检查步骤是什么？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "2e8f61aac8e45b4d",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/LP_EXC.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "1c64c13068aa62518e83e6f10e4332e0bb13885c48d2743212cddec0d7ae06ec"
+        },
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/MS_EXC.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "4228bc6833764e875c1c1de527d977268b2322b60f6d52e18fa2046469811bdb"
+        },
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/MS_SD.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "9c5fed8285a8fdff3d3812b1356a720ced3589ea2f02d7c2fc331a114c5e8b26"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-090",
+      "query": "现场报障描述为“低阶通道误码率越限告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "2e8f61aac8e45b4d",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/LP_EXC.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "1c64c13068aa62518e83e6f10e4332e0bb13885c48d2743212cddec0d7ae06ec"
+        },
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/MS_EXC.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "4228bc6833764e875c1c1de527d977268b2322b60f6d52e18fa2046469811bdb"
+        },
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/MS_SD.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "9c5fed8285a8fdff3d3812b1356a720ced3589ea2f02d7c2fc331a114c5e8b26"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-091",
+      "query": "MTN开销CA应答超时告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": "CiTRANS600",
+      "group_id": "adbebc14b5125f29",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/MTN_CA_TIMEOUT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "bab88f53271271730b8a5b99cb1aef299290b1b40a60505f5dd983468b70e59f"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-092",
+      "query": "现场报障描述为“MTN开销CA应答超时告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "adbebc14b5125f29",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/MTN_CA_TIMEOUT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "bab88f53271271730b8a5b99cb1aef299290b1b40a60505f5dd983468b70e59f"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-093",
+      "query": "以太网环回信号超时告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "fb509fcfb5814806",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/ETHLB_LOS.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "6f83edf8e8d59107d10bc44bbf2d0c51e6677471d5f32998d39dd37ce2647245"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-094",
+      "query": "现场报障描述为“以太网环回信号超时告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "fb509fcfb5814806",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/ETHLB_LOS.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "6f83edf8e8d59107d10bc44bbf2d0c51e6677471d5f32998d39dd37ce2647245"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-095",
+      "query": "以太网不期望的维护实体组告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "b8f1b65878bde7d4",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/ETH_MMG.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "8cfa10c39eadabef08db08e397ab46ea30573a9d27e0201d30e1fe975b148e73"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-096",
+      "query": "现场报障描述为“以太网不期望的维护实体组告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": "CiTRANS600",
+      "group_id": "b8f1b65878bde7d4",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/ETH_MMG.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "8cfa10c39eadabef08db08e397ab46ea30573a9d27e0201d30e1fe975b148e73"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-097",
+      "query": "激光器温度过限告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "6e566ff4b82c7d10",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/LASER_TCT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "789ac70850aed114382d059bb0ec7cc0d0ebb58755223b4f09a0a57a9e77ac9a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-098",
+      "query": "现场报障描述为“激光器温度过限告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "6e566ff4b82c7d10",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/LASER_TCT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "789ac70850aed114382d059bb0ec7cc0d0ebb58755223b4f09a0a57a9e77ac9a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-099",
+      "query": "管理盘通信中断告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "ab8bb5b4ce7e0199",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/NECOMFAIL.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "316e79a5107ae55135e7831cb6a962eafb972a515c222f1e6f3462b0e8a9896e"
+        },
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/RLOS.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "cb79a5dc524c9429a162937d616bb793a286a3de347b674e162fa0a87852c121"
+        },
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/LINK_LOS.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "a28180d8cb5c3b12a669acf2d8c0014cfbbf4034914c35db7ac08fae595273b2"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-100",
+      "query": "现场报障描述为“管理盘通信中断告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "ab8bb5b4ce7e0199",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/NECOMFAIL.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "316e79a5107ae55135e7831cb6a962eafb972a515c222f1e6f3462b0e8a9896e"
+        },
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/RLOS.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "cb79a5dc524c9429a162937d616bb793a286a3de347b674e162fa0a87852c121"
+        },
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/LINK_LOS.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "a28180d8cb5c3b12a669acf2d8c0014cfbbf4034914c35db7ac08fae595273b2"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-101",
+      "query": "FEC线路信号劣化告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": "CiTRANS600",
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/FEC_C_SD.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "2f20e0fbec274dc64dc59cd6c00be44973bc0965dae31ea8de1854cf96eab471"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-102",
+      "query": "现场报障描述为“FEC线路信号劣化告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/FEC_C_SD.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "2f20e0fbec274dc64dc59cd6c00be44973bc0965dae31ea8de1854cf96eab471"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-103",
+      "query": "VPN FRR等待恢复告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "ebb8a8006385be82",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/VPNFRR_SWTR.md",
+          "grade": 3,
+          "required_sections": [
+            "h5:可能原因",
+            "h6:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "0edad1e064e85d6483c048d07b7efcd35b6b3db3e389d3a543d6a21aafeb311d"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-104",
+      "query": "现场报障描述为“VPN FRR等待恢复告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "ebb8a8006385be82",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/VPNFRR_SWTR.md",
+          "grade": 3,
+          "required_sections": [
+            "h5:可能原因",
+            "h6:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "0edad1e064e85d6483c048d07b7efcd35b6b3db3e389d3a543d6a21aafeb311d"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-105",
+      "query": "低阶通道严重误码秒越限告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "2d9946ced7b68dc8",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/LP_SES_LIMIT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "bb3acbec15142e63367c217a0dd51c2c8c3766bba04d3f61fb4dce6ece451abd"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-106",
+      "query": "现场报障描述为“低阶通道严重误码秒越限告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": "CiTRANS600",
+      "group_id": "2d9946ced7b68dc8",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/LP_SES_LIMIT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "bb3acbec15142e63367c217a0dd51c2c8c3766bba04d3f61fb4dce6ece451abd"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-107",
+      "query": "激光器发送失效告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "df4b37a702eceabb",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/LASER_TF.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "2b37e4379667a7847e269a1611f14b344987c62f188b6fb892e4bb326be3a18d"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-108",
+      "query": "现场报障描述为“激光器发送失效告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "df4b37a702eceabb",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/LASER_TF.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "2b37e4379667a7847e269a1611f14b344987c62f188b6fb892e4bb326be3a18d"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-109",
+      "query": "机盘功耗越限告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "b5f646558bc831c1",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/BOARD_PWR_EXC_THR.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "065dbfd2705e853114bc427032be461268d9b66295ebd07122946c9f3f2e9d03"
+        },
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/BOARD_POWER.md",
+          "grade": 1,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "cb0a05b1d6d820ac1eff93916ee6e03f664bdd7b34e009088fcd7f43b97940f1"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-110",
+      "query": "现场报障描述为“机盘功耗越限告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "b5f646558bc831c1",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/BOARD_PWR_EXC_THR.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "065dbfd2705e853114bc427032be461268d9b66295ebd07122946c9f3f2e9d03"
+        },
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/BOARD_POWER.md",
+          "grade": 1,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "cb0a05b1d6d820ac1eff93916ee6e03f664bdd7b34e009088fcd7f43b97940f1"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-111",
+      "query": "外部参考时间和PTP时间差值最大值。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "2f732d74c7da1095",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/OUTSIDE_PTP_OFFSET_MAX.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "e0a5def22ff22109b5eecb65ab227aad71bd8d1679b5d7a2fb89e4a592fce664"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-112",
+      "query": "巡检发现“外部参考时间和PTP时间差值最大值”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "2f732d74c7da1095",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/OUTSIDE_PTP_OFFSET_MAX.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "e0a5def22ff22109b5eecb65ab227aad71bd8d1679b5d7a2fb89e4a592fce664"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-113",
+      "query": "链路收到晚到的包数。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "4b56377bba04ba07",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/CONTEXT_LATE_PKTS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "a62523512db6d92d72ec7487f1465ef840e33c60f18ee88454a92933d256d39d"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-114",
+      "query": "巡检发现“链路收到晚到的包数”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "4b56377bba04ba07",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/CONTEXT_LATE_PKTS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "a62523512db6d92d72ec7487f1465ef840e33c60f18ee88454a92933d256d39d"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-115",
+      "query": "高阶通道远端误码秒。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "dd6db0d5adcbc303",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/FE_ES_HP.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "6d93df7b086c53f3d94c3f195a10debafe582b635dad65a5621516fbf142b78d"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-116",
+      "query": "巡检发现“高阶通道远端误码秒”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": "CiTRANS600",
+      "group_id": "dd6db0d5adcbc303",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/FE_ES_HP.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "6d93df7b086c53f3d94c3f195a10debafe582b635dad65a5621516fbf142b78d"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-117",
+      "query": "再生段不可用秒。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "3e6656f89c8a4e40",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/UAS_RS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "0921791b9fd2a82740fd8da0242464699e7774e165b4b9c991edf2205cc20f48"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-118",
+      "query": "巡检发现“再生段不可用秒”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "3e6656f89c8a4e40",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/UAS_RS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "0921791b9fd2a82740fd8da0242464699e7774e165b4b9c991edf2205cc20f48"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-119",
+      "query": "平均路径时延平均值。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "7da916a3898a7fef",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/PTP_MEAN_PATH_DELAY_MEAN.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "b64dd6bd10264975ee8229e903f19c6316b7b0f24ffe3d5154e888ef8bf9e597"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-120",
+      "query": "巡检发现“平均路径时延平均值”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "7da916a3898a7fef",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/PTP_MEAN_PATH_DELAY_MEAN.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "b64dd6bd10264975ee8229e903f19c6316b7b0f24ffe3d5154e888ef8bf9e597"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-121",
+      "query": "机盘温度。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": "CiTRANS600",
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/BOARD_TEMP.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "a4da15fd133d1c43c6e08f9b58456bb65b7364792a0e9df818c73ef0f67b0ccc"
+        },
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/TEMP_TCT.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "d6768f1bf57cffcd2b81921936923b451b4a99d0771428d149a8bd0f9781b0c9"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-122",
+      "query": "巡检发现“机盘温度”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/BOARD_TEMP.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "a4da15fd133d1c43c6e08f9b58456bb65b7364792a0e9df818c73ef0f67b0ccc"
+        },
+        {
+          "source_path": "CiTRANS600告警性能知识库/02-告警处理/TEMP_TCT.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "d6768f1bf57cffcd2b81921936923b451b4a99d0771428d149a8bd0f9781b0c9"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-123",
+      "query": "复用段远端严重误码秒。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "dbe160fbf559d158",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/FE_SES_MS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "917220e809b742a31a9d515131f0750709457846e80d3f6b01efd9a6e08eff74"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-124",
+      "query": "巡检发现“复用段远端严重误码秒”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "dbe160fbf559d158",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/FE_SES_MS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "917220e809b742a31a9d515131f0750709457846e80d3f6b01efd9a6e08eff74"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-125",
+      "query": "CRC校验错次数统计。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/CRC_ERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "5dbe9659466c7e5fd5c6fa750a55033e9e8e2d57b43666ceab457b757de0a730"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-126",
+      "query": "巡检发现“CRC校验错次数统计”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": "CiTRANS600",
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/CRC_ERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "5dbe9659466c7e5fd5c6fa750a55033e9e8e2d57b43666ceab457b757de0a730"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-127",
+      "query": "MPLS-TP虚通道接收CV包统计。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "8de69b43a4778d5c",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/VC_RX_CV.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "7d5f7ae9eaa4ff9f81c24f01eb8992cbc28761939d9c3555612de7838b358c8e"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-128",
+      "query": "巡检发现“MPLS-TP虚通道接收CV包统计”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "8de69b43a4778d5c",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/03-性能处理/VC_RX_CV.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "7d5f7ae9eaa4ff9f81c24f01eb8992cbc28761939d9c3555612de7838b358c8e"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-129",
+      "query": "B-MTN开销简介涉及哪些判断条件、处理分支和跨步骤引用？",
+      "query_type": "long_flow",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "be42ff23e050f3f9",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/04-附录/B-MTN开销简介.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:附录B MTN开销简介"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "7bcc6a215908c0273ef5eaacd5a4ad7fc5a5497ae7eb1dfa3f9480696eea8a9d"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-130",
+      "query": "请保留B-MTN开销简介的流程条件与限制，给出完整主题依据。",
+      "query_type": "long_flow",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "be42ff23e050f3f9",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/04-附录/B-MTN开销简介.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:附录B MTN开销简介"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "7bcc6a215908c0273ef5eaacd5a4ad7fc5a5497ae7eb1dfa3f9480696eea8a9d"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-131",
+      "query": "A-缩略语涉及哪些判断条件、处理分支和跨步骤引用？",
+      "query_type": "long_flow",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": "CiTRANS600",
+      "group_id": "ca5410873b45ab56",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/04-附录/A-缩略语.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:附录A 缩略语"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "5bf4bfeb3329361e4bb4a91a445fbc6fdac7b8d8969dcbaf79979c76028710bd"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-132",
+      "query": "请保留A-缩略语的流程条件与限制，给出完整主题依据。",
+      "query_type": "long_flow",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [
+        "CT"
+      ],
+      "device_hint": null,
+      "group_id": "ca5410873b45ab56",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANS600告警性能知识库/04-附录/A-缩略语.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:附录A 缩略语"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "5bf4bfeb3329361e4bb4a91a445fbc6fdac7b8d8969dcbaf79979c76028710bd"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-133",
+      "query": "低阶通道误码率越限告警。可能原因和检查步骤是什么？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "2e8f61aac8e45b4d",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/LP_EXC.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "3f9e331f7254fbbe8a7edb402f02fdf39c478ec0fb256ca22515fc9bc633c3de"
+        },
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/MS_EXC.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "e01f3177b75e58f80c3c39c372a07925dc02a30d8c411e9b8645b32044f76cff"
+        },
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/MS_SD.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "8e0e063f997ed868390b0fe183e3d66ce8918b1a830069bbb00807cb88e2d5eb"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-134",
+      "query": "现场报障描述为“低阶通道误码率越限告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "2e8f61aac8e45b4d",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/LP_EXC.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "3f9e331f7254fbbe8a7edb402f02fdf39c478ec0fb256ca22515fc9bc633c3de"
+        },
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/MS_EXC.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "e01f3177b75e58f80c3c39c372a07925dc02a30d8c411e9b8645b32044f76cff"
+        },
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/MS_SD.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "8e0e063f997ed868390b0fe183e3d66ce8918b1a830069bbb00807cb88e2d5eb"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-135",
+      "query": "以太网环回信号超时告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "fb509fcfb5814806",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/ETHLB_LOS.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "ac0379090bcd3fab3b23e2681375c122621ba3817d1ca96678501ad2b420768d"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-136",
+      "query": "现场报障描述为“以太网环回信号超时告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": "CiTRANS R800",
+      "group_id": "fb509fcfb5814806",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/ETHLB_LOS.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "ac0379090bcd3fab3b23e2681375c122621ba3817d1ca96678501ad2b420768d"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-137",
+      "query": "以太网不期望的维护实体组告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "b8f1b65878bde7d4",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/ETH_MMG.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "77644a042bd6a43f851c3d5e6714928c995218ee24291d4ff16516a45b0d7292"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-138",
+      "query": "现场报障描述为“以太网不期望的维护实体组告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "b8f1b65878bde7d4",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/ETH_MMG.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "77644a042bd6a43f851c3d5e6714928c995218ee24291d4ff16516a45b0d7292"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-139",
+      "query": "激光器温度过限告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "6e566ff4b82c7d10",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/LASER_TCT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "29e11500c828348c5c54fdcdc8b9d992f17e1ac30f68308119c0768514414c6c"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-140",
+      "query": "现场报障描述为“激光器温度过限告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "6e566ff4b82c7d10",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/LASER_TCT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "29e11500c828348c5c54fdcdc8b9d992f17e1ac30f68308119c0768514414c6c"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-141",
+      "query": "管理盘通信中断告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": "CiTRANS R800",
+      "group_id": "ab8bb5b4ce7e0199",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/NECOMFAIL.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "1c681ef74284e75b8166c37e3f3abc829aac49a7ae250b93ebbb60edad0d3b09"
+        },
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/RLOS.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "45f812259088a9217ff0b3b7de6813f9d72fe1a147c82f9439d5c99d503aff26"
+        },
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/LINK_LOS.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "ed1034eb14284d4d002d9d655c5aefd851a05ef86d24bd60f85392d62cea4401"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-142",
+      "query": "现场报障描述为“管理盘通信中断告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "ab8bb5b4ce7e0199",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/NECOMFAIL.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "1c681ef74284e75b8166c37e3f3abc829aac49a7ae250b93ebbb60edad0d3b09"
+        },
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/RLOS.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "45f812259088a9217ff0b3b7de6813f9d72fe1a147c82f9439d5c99d503aff26"
+        },
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/LINK_LOS.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "ed1034eb14284d4d002d9d655c5aefd851a05ef86d24bd60f85392d62cea4401"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-143",
+      "query": "VPN FRR等待恢复告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "ebb8a8006385be82",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/VPNFRR_SWTR.md",
+          "grade": 3,
+          "required_sections": [
+            "h5:可能原因",
+            "h6:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "38b9c7945a9c569bf8c622388dd9476c9b1ac8963bc9db522ce75c735eb6a865"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-144",
+      "query": "现场报障描述为“VPN FRR等待恢复告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "ebb8a8006385be82",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/VPNFRR_SWTR.md",
+          "grade": 3,
+          "required_sections": [
+            "h5:可能原因",
+            "h6:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "38b9c7945a9c569bf8c622388dd9476c9b1ac8963bc9db522ce75c735eb6a865"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-145",
+      "query": "低阶通道严重误码秒越限告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "2d9946ced7b68dc8",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/LP_SES_LIMIT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "7e8a43bffab715508fb62518c8f6e247b163c13fc80ca22cc25026c860bf1027"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-146",
+      "query": "现场报障描述为“低阶通道严重误码秒越限告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": "CiTRANS R800",
+      "group_id": "2d9946ced7b68dc8",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/LP_SES_LIMIT.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "7e8a43bffab715508fb62518c8f6e247b163c13fc80ca22cc25026c860bf1027"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-147",
+      "query": "激光器发送失效告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "df4b37a702eceabb",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/LASER_TF.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "f7dba60bab3d814abf67e57a6741d1882bece8208837854e09722192aa98f8d0"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-148",
+      "query": "现场报障描述为“激光器发送失效告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "df4b37a702eceabb",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/LASER_TF.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "f7dba60bab3d814abf67e57a6741d1882bece8208837854e09722192aa98f8d0"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-149",
+      "query": "支路设备环回告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "06a3287e8622b371",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/LOOP_T.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "fc6c5229b2073efe840dc6d5f8197b0e5acb8d84b987d1508650a70cacbf3e7a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-150",
+      "query": "现场报障描述为“支路设备环回告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "06a3287e8622b371",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/LOOP_T.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "fc6c5229b2073efe840dc6d5f8197b0e5acb8d84b987d1508650a70cacbf3e7a"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-151",
+      "query": "时间源丢失告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": "CiTRANS R800",
+      "group_id": "d23a4cfd1775efef",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/BMC_LOS.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "551f22e82468d92a30638fca1838b7babe83d7078294210d5515a6c98c3e37ba"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-152",
+      "query": "现场报障描述为“时间源丢失告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "d23a4cfd1775efef",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/BMC_LOS.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "551f22e82468d92a30638fca1838b7babe83d7078294210d5515a6c98c3e37ba"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-153",
+      "query": "CRC校验错误告警。可能原因和检查步骤是什么？",
+      "query_type": "ordinary_alarm",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/CRC_ERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "1ffb850b4082e80d466886855d896da5751b5923ebd5fa8686ddfc9fac55e4fe"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-154",
+      "query": "现场报障描述为“CRC校验错误告警”，应参考哪些定位资料，哪些信息还需核实？",
+      "query_type": "fuzzy_report",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/CRC_ERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "1ffb850b4082e80d466886855d896da5751b5923ebd5fa8686ddfc9fac55e4fe"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-155",
+      "query": "外部参考时间和PTP时间差值最大值。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "2f732d74c7da1095",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/OUTSIDE_PTP_OFFSET_MAX.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "de4888ff8c4f65e8042e801a9c5c37629b276e5ec8d874307d4412c068d68ad5"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-156",
+      "query": "巡检发现“外部参考时间和PTP时间差值最大值”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": "CiTRANS R800",
+      "group_id": "2f732d74c7da1095",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/OUTSIDE_PTP_OFFSET_MAX.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "de4888ff8c4f65e8042e801a9c5c37629b276e5ec8d874307d4412c068d68ad5"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-157",
+      "query": "ALIGNMENT包（帧对齐差错）统计。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "f4f9d3f89096446b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/ALIGNMENT.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "26caeed713781db881668bc2dc7846fc9a4d1e5c289066e849dbc27f09ea02de"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-158",
+      "query": "巡检发现“ALIGNMENT包（帧对齐差错）统计”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "f4f9d3f89096446b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/ALIGNMENT.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "26caeed713781db881668bc2dc7846fc9a4d1e5c289066e849dbc27f09ea02de"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-159",
+      "query": "链路收到晚到的包数。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "4b56377bba04ba07",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/CONTEXT_LATE_PKTS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "122d8a6321f0d60a4e32d5f0b7dc98f1289ab72a017765aed7e06f5bd5ba77d6"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-160",
+      "query": "巡检发现“链路收到晚到的包数”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "4b56377bba04ba07",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/CONTEXT_LATE_PKTS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "122d8a6321f0d60a4e32d5f0b7dc98f1289ab72a017765aed7e06f5bd5ba77d6"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-161",
+      "query": "高阶通道远端误码秒。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": "CiTRANS R800",
+      "group_id": "dd6db0d5adcbc303",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/FE_ES_HP.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "5e14345e74282aab7fc9f8854b518ba131a54dbc6fbb6fbb16989c2b37462d3b"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-162",
+      "query": "巡检发现“高阶通道远端误码秒”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "dd6db0d5adcbc303",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/FE_ES_HP.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "5e14345e74282aab7fc9f8854b518ba131a54dbc6fbb6fbb16989c2b37462d3b"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-163",
+      "query": "再生段不可用秒。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "3e6656f89c8a4e40",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/UAS_RS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "572513e550f2e27e2d9f4379d03e8d52f14776712aa14aab198acee6bcc88a8b"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-164",
+      "query": "巡检发现“再生段不可用秒”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "3e6656f89c8a4e40",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/UAS_RS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "572513e550f2e27e2d9f4379d03e8d52f14776712aa14aab198acee6bcc88a8b"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-165",
+      "query": "平均路径时延平均值。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "7da916a3898a7fef",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/PTP_MEAN_PATH_DELAY_MEAN.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "6d1e0d08b374c40b5b6b599220dabd181010ad699afb4ccfd07423b1bb9c3a98"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-166",
+      "query": "巡检发现“平均路径时延平均值”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "model_ambiguity",
+      "route": "unknown",
+      "library": null,
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "7da916a3898a7fef",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/PTP_MEAN_PATH_DELAY_MEAN.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "6d1e0d08b374c40b5b6b599220dabd181010ad699afb4ccfd07423b1bb9c3a98"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "SCOPE_REQUIRED"
+    },
+    {
+      "id": "retrieval-v2-167",
+      "query": "机盘温度。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/BOARD_TEMP.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "357dd3b62fe8c8939e44675df7395bc7c299f6310bf967f730227d09ca00b579"
+        },
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/TEMP_TCT.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "58a9b94a7a66bfc6ec9fa0dca8c85c97414560e7ed62be5ed70de5d6cc03f8f3"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-168",
+      "query": "巡检发现“机盘温度”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/BOARD_TEMP.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "357dd3b62fe8c8939e44675df7395bc7c299f6310bf967f730227d09ca00b579"
+        },
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/TEMP_TCT.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "58a9b94a7a66bfc6ec9fa0dca8c85c97414560e7ed62be5ed70de5d6cc03f8f3"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-169",
+      "query": "复用段远端严重误码秒。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "dbe160fbf559d158",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/FE_SES_MS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "521dc3bf08a6384e2db9b930537355776da0c71a640fe2dfbde78e52486e4c97"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-170",
+      "query": "巡检发现“复用段远端严重误码秒”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "dbe160fbf559d158",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/FE_SES_MS.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "521dc3bf08a6384e2db9b930537355776da0c71a640fe2dfbde78e52486e4c97"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-171",
+      "query": "CRC校验错次数统计。这个指标的含义、统计口径和关联告警是什么？",
+      "query_type": "performance",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": "CiTRANS R800",
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/CRC_ERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "4b3e6d9253f0ed46fe418ade23ebb15fd62456dfea13e01ec970c26081b39db0"
+        },
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/IOP_HIGH.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "ec0ca339aef018906b92c69de02aad1f6f7a7def74887b9f5db75eb25e768eda"
+        },
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/IOP_LOW.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "05c138d81a16d65da74c5cb5a89a9d11ea6eba7f4f85e873e4355fbbb31032f0"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-172",
+      "query": "巡检发现“CRC校验错次数统计”相关指标异常，需要参考哪些处理说明？",
+      "query_type": "synonym",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/03-性能处理/CRC_ERR.md",
+          "grade": 3,
+          "required_sections": [
+            "h1:含义",
+            "h4:处理步骤"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "4b3e6d9253f0ed46fe418ade23ebb15fd62456dfea13e01ec970c26081b39db0"
+        },
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/IOP_HIGH.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "ec0ca339aef018906b92c69de02aad1f6f7a7def74887b9f5db75eb25e768eda"
+        },
+        {
+          "source_path": "CiTRANSR800告警性能知识库/02-告警处理/IOP_LOW.md",
+          "grade": 1,
+          "required_sections": [
+            "h4:可能原因",
+            "h5:处理步骤"
+          ],
+          "basis": "explicit_related_link_unreviewed",
+          "source_sha256": "05c138d81a16d65da74c5cb5a89a9d11ea6eba7f4f85e873e4355fbbb31032f0"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-173",
+      "query": "A-缩略语涉及哪些判断条件、处理分支和跨步骤引用？",
+      "query_type": "long_flow",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "ca5410873b45ab56",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/04-附录/A-缩略语.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:附录A 缩略语"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "201cc7a6bd1e1ced8b647b55f17c3cba34223160601894450666ad91f9586edc"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-174",
+      "query": "请保留A-缩略语的流程条件与限制，给出完整主题依据。",
+      "query_type": "long_flow",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "ca5410873b45ab56",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/04-附录/A-缩略语.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:附录A 缩略语"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "201cc7a6bd1e1ced8b647b55f17c3cba34223160601894450666ad91f9586edc"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-175",
+      "query": "MPLS-TP分组告警信号流涉及哪些判断条件、处理分支和跨步骤引用？",
+      "query_type": "long_flow",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": null,
+      "group_id": "3917e0d941da5265",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/01-告警信号流/MPLS-TP分组告警信号流.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:MPLS-TP分组告警信号流"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "27d578ac3243537a7a4047162bf540b4011591ab89a3222e614995bce10898a3"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-176",
+      "query": "请保留MPLS-TP分组告警信号流的流程条件与限制，给出完整主题依据。",
+      "query_type": "long_flow",
+      "route": "predicted",
+      "library": null,
+      "expected_libraries": [
+        "R800"
+      ],
+      "device_hint": "CiTRANS R800",
+      "group_id": "3917e0d941da5265",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "CiTRANSR800告警性能知识库/01-告警信号流/MPLS-TP分组告警信号流.md",
+          "grade": 3,
+          "required_sections": [
+            "h0:MPLS-TP分组告警信号流"
+          ],
+          "basis": "source_definition_unreviewed",
+          "source_sha256": "27d578ac3243537a7a4047162bf540b4011591ab89a3222e614995bce10898a3"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-177",
+      "query": "ETH_MMG",
+      "query_type": "exact_route",
+      "route": "exact",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "b8f1b65878bde7d4",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "tools/sop_graph/SOP-ETH_MMG_UNL_UNM_UNP-以太网OAM配置失配告警处理.json",
+          "grade": 3,
+          "required_sections": [
+            "4-A"
+          ],
+          "basis": "exact_sop_route_unreviewed",
+          "source_sha256": "9392327f9a54be571cd6f90ef6f2b3e68508c9130d0c06d0dd04105f83198099"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-178",
+      "query": "LASER_TCT",
+      "query_type": "exact_route",
+      "route": "exact",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "6e566ff4b82c7d10",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "tools/sop_graph/SOP-LASER_TCT-激光器温度超门限告警处理.json",
+          "grade": 3,
+          "required_sections": [
+            "4-A",
+            "4-B"
+          ],
+          "basis": "exact_sop_route_unreviewed",
+          "source_sha256": "972427105b0a170f7859a38d2ce342ac53cfcc28910571a257775d5a2b9d1550"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-179",
+      "query": "FEC_C_SD",
+      "query_type": "exact_route",
+      "route": "exact",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "tools/sop_graph/SOP-FEC_C_SD-FEC纠前信号劣化.json",
+          "grade": 3,
+          "required_sections": [
+            "4-A",
+            "4-B"
+          ],
+          "basis": "exact_sop_route_unreviewed",
+          "source_sha256": "11302ed118c31b8410c2f48595c51cff059b70475adfca09dfe33770a7fefc11"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-180",
+      "query": "PUMP_CCT",
+      "query_type": "exact_route",
+      "route": "exact",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "bfe98d8f9fcca065",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "tools/sop_graph/SOP-PUMP_CCT-泵浦激光器偏流过限告警处理.json",
+          "grade": 3,
+          "required_sections": [
+            "4-A",
+            "4-B"
+          ],
+          "basis": "exact_sop_route_unreviewed",
+          "source_sha256": "5a672f258401a293a789901c9497570cac1e006858d2a5230b780f6f358cd1b5"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-181",
+      "query": "OSNR_LOW",
+      "query_type": "exact_route",
+      "route": "exact",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "26de866274bdd185",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "tools/sop_graph/SOP-OSNR_LOW-信噪比过低告警处理.json",
+          "grade": 3,
+          "required_sections": [
+            "4-1",
+            "4-2"
+          ],
+          "basis": "exact_sop_route_unreviewed",
+          "source_sha256": "c374bee85429dba1cb1f73b0539cda5fe01a540e0d2df9cb8db3334a4fba2670"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-182",
+      "query": "SRV_INT",
+      "query_type": "exact_route",
+      "route": "exact",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "bbd017ad9debb835",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "tools/sop_graph/SOP-SRV_INT_TE_DEGRADE-控制平面业务中断与链路降级告警处理.json",
+          "grade": 3,
+          "required_sections": [
+            "4-1",
+            "4-2"
+          ],
+          "basis": "exact_sop_route_unreviewed",
+          "source_sha256": "73465817343da68cd7667e1145a1b04d581ba9dc2a02c28826e6d25c8b696f48"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-183",
+      "query": "DCCABORT",
+      "query_type": "exact_route",
+      "route": "exact",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "bd87ca6eb17ca342",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "tools/sop_graph/SOP-DCC_MCC测试命令族-DCC_MCC中断直通关断告警处理.json",
+          "grade": 3,
+          "required_sections": [
+            "4-1",
+            "4-2"
+          ],
+          "basis": "exact_sop_route_unreviewed",
+          "source_sha256": "2e3bce2ec8c796d8653bb609ab0ef50f3507dd959aead5cf5ad5894aa1951200"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-184",
+      "query": "LASER_TF",
+      "query_type": "exact_route",
+      "route": "exact",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "df4b37a702eceabb",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "tools/sop_graph/SOP-LASER_TF-激光器发送失效.json",
+          "grade": 3,
+          "required_sections": [
+            "4-A",
+            "4-B"
+          ],
+          "basis": "exact_sop_route_unreviewed",
+          "source_sha256": "c089ecd18c0e4fbc18e080788cfc9b69e961861b5d3e08d9aa592e40d5af1877"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-185",
+      "query": "STM4_CAPACITY_LOW",
+      "query_type": "exact_route",
+      "route": "exact",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "d612af00435b054e",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "tools/sop_graph/SOP-STM_CAPACITY_LOW-STM容量不足告警处理.json",
+          "grade": 3,
+          "required_sections": [
+            "4-A",
+            "4-B"
+          ],
+          "basis": "exact_sop_route_unreviewed",
+          "source_sha256": "7599491b3ab484e1804920083d9f1a95862d0cfe1bc285ebd897798402bb6310"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-186",
+      "query": "FLAT_EXC",
+      "query_type": "exact_route",
+      "route": "exact",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "d84b787ebbfa532b",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "tools/sop_graph/SOP-FLAT_EXC-平坦度过限告警处理.json",
+          "grade": 3,
+          "required_sections": [
+            "4-A",
+            "4-B"
+          ],
+          "basis": "exact_sop_route_unreviewed",
+          "source_sha256": "e63e75684e8c058a5300903312a1a82e4be8af28140fd8bb3336095c2b526e6f"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-187",
+      "query": "BMC_LOS",
+      "query_type": "exact_route",
+      "route": "exact",
+      "library": "OTN",
+      "expected_libraries": [
+        "OTN"
+      ],
+      "device_hint": "FONST 3000 OTN",
+      "group_id": "d23a4cfd1775efef",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "tools/sop_graph/SOP-BMC_LOS-时间源丢失告警处理.json",
+          "grade": 3,
+          "required_sections": [
+            "4-A",
+            "4-B"
+          ],
+          "basis": "exact_sop_route_unreviewed",
+          "source_sha256": "67dc34b57f6ab3b8e4d57fa320948b96e08364ca19dccc21ffced1c9e047fa61"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-188",
+      "query": "LP_EXC",
+      "query_type": "exact_route",
+      "route": "exact",
+      "library": "FW",
+      "expected_libraries": [
+        "FW"
+      ],
+      "device_hint": "FonsWeaver 780",
+      "group_id": "2e8f61aac8e45b4d",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [
+        {
+          "source_path": "tools/sop_graph_fw/SOP-LP_EXC-低阶通道误码率越限.json",
+          "grade": 3,
+          "required_sections": [
+            "4-A",
+            "4-B"
+          ],
+          "basis": "exact_sop_route_unreviewed",
+          "source_sha256": "978a4a430f71f146213da16e7f984f069a384a4829cf09c55c41fbc535a53dfb"
+        }
+      ],
+      "answerable": true,
+      "expected_status": "OK"
+    },
+    {
+      "id": "retrieval-v2-189",
+      "query": "医院CT影像设备的射线剂量校准如何处理？",
+      "query_type": "no_answer",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [],
+      "device_hint": null,
+      "group_id": "64d2f0ddda411be0",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [],
+      "answerable": false,
+      "expected_status": "NO_MATCH"
+    },
+    {
+      "id": "retrieval-v2-190",
+      "query": "烘焙面包发酵温度与配方如何处理？",
+      "query_type": "no_answer",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [],
+      "device_hint": null,
+      "group_id": "9378fc7cc615510e",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [],
+      "answerable": false,
+      "expected_status": "NO_MATCH"
+    },
+    {
+      "id": "retrieval-v2-191",
+      "query": "人体血糖监测仪校准如何处理？",
+      "query_type": "no_answer",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [],
+      "device_hint": null,
+      "group_id": "9ec0a208c2a8751f",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [],
+      "answerable": false,
+      "expected_status": "NO_MATCH"
+    },
+    {
+      "id": "retrieval-v2-192",
+      "query": "卫星轨道机动燃料预算如何处理？",
+      "query_type": "no_answer",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [],
+      "device_hint": null,
+      "group_id": "d079faa0cefc566e",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [],
+      "answerable": false,
+      "expected_status": "NO_MATCH"
+    },
+    {
+      "id": "retrieval-v2-193",
+      "query": "钢琴琴弦张力校准如何处理？",
+      "query_type": "no_answer",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [],
+      "device_hint": null,
+      "group_id": "9b0a77a8ee08969f",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [],
+      "answerable": false,
+      "expected_status": "NO_MATCH"
+    },
+    {
+      "id": "retrieval-v2-194",
+      "query": "鱼类生态养殖配比如何处理？",
+      "query_type": "no_answer",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [],
+      "device_hint": null,
+      "group_id": "9c6b7274bd388d74",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [],
+      "answerable": false,
+      "expected_status": "NO_MATCH"
+    },
+    {
+      "id": "retrieval-v2-195",
+      "query": "汽车发动机点火正时如何处理？",
+      "query_type": "no_answer",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [],
+      "device_hint": null,
+      "group_id": "aee597a51d2d745d",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [],
+      "answerable": false,
+      "expected_status": "NO_MATCH"
+    },
+    {
+      "id": "retrieval-v2-196",
+      "query": "建筑混凝土配合比设计如何处理？",
+      "query_type": "no_answer",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [],
+      "device_hint": null,
+      "group_id": "e80f92a9f96ebb6f",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [],
+      "answerable": false,
+      "expected_status": "NO_MATCH"
+    },
+    {
+      "id": "retrieval-v2-197",
+      "query": "农业种子休眠处理如何处理？",
+      "query_type": "no_answer",
+      "route": "known",
+      "library": "OTN",
+      "expected_libraries": [],
+      "device_hint": null,
+      "group_id": "1091dbf3bcf1740f",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [],
+      "answerable": false,
+      "expected_status": "NO_MATCH"
+    },
+    {
+      "id": "retrieval-v2-198",
+      "query": "地质钻探岩芯年代测定如何处理？",
+      "query_type": "no_answer",
+      "route": "known",
+      "library": "FW",
+      "expected_libraries": [],
+      "device_hint": null,
+      "group_id": "5916f7756af312f8",
+      "split": "dev",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [],
+      "answerable": false,
+      "expected_status": "NO_MATCH"
+    },
+    {
+      "id": "retrieval-v2-199",
+      "query": "眼镜验光处方参数如何处理？",
+      "query_type": "no_answer",
+      "route": "known",
+      "library": "CT",
+      "expected_libraries": [],
+      "device_hint": null,
+      "group_id": "3af4b7236f20040c",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [],
+      "answerable": false,
+      "expected_status": "NO_MATCH"
+    },
+    {
+      "id": "retrieval-v2-200",
+      "query": "新能源汽车轮胎动平衡如何处理？",
+      "query_type": "no_answer",
+      "route": "known",
+      "library": "R800",
+      "expected_libraries": [],
+      "device_hint": null,
+      "group_id": "7703e71d00795718",
+      "split": "test",
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "relevant_sources": [],
+      "answerable": false,
+      "expected_status": "NO_MATCH"
+    }
+  ]
+}

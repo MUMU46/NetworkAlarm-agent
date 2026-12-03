@@ -1,79 +1,55 @@
-"""Stateful read-only NMS; hidden causes never appear in query results."""
+"""Data-driven read-only NMS. Runtime never reads evaluator answers or operator data."""
 
+import json
 from copy import deepcopy
+from datetime import UTC, datetime, timedelta
+from functools import lru_cache
+from pathlib import Path
 
-SCENARIOS = {
-    "fiber": {
-        "label": "光纤线路异常",
-        "rx": -48.0,
-        "peer_tx": 1.0,
-        "threshold": -30.0,
-        "laser": "ON",
-        "peer_alarms": [],
-    },
-    "module": {
-        "label": "光模块异常",
-        "rx": -48.0,
-        "peer_tx": -42.0,
-        "threshold": -30.0,
-        "laser": "ON",
-        "peer_alarms": ["LASER_TF"],
-    },
-    "config": {
-        "label": "门限配置异常",
-        "rx": -18.0,
-        "peer_tx": 1.0,
-        "threshold": -15.0,
-        "laser": "ON",
-        "peer_alarms": [],
-    },
-}
+from simulator.schema import Network, Scenario, apply_changes
+
+DATA = Path(__file__).parent / "data"
+
+
+@lru_cache
+def catalog():
+    entries = [
+        Scenario.model_validate(s).model_dump()
+        for s in json.loads((DATA / "scenarios.json").read_text())["scenarios"]
+    ]
+    if len({s["id"] for s in entries}) != len(entries):
+        raise ValueError("Duplicate scenario IDs")
+    return {s["id"]: s for s in entries}
 
 
 def scenarios():
-    return [{"id": k, "label": v["label"], "device_id": "RO002", "port": "P1"} for k, v in SCENARIOS.items()]
+    return [{"id": s["id"], "label": s["label"], **s["target"]} for s in catalog().values()]
 
 
 def seed(scenario):
-    p = SCENARIOS[scenario]
-    # No scenario name / gold cause in visible state.
+    entry = catalog()[scenario]
+    networks = json.loads((DATA / "topologies.json").read_text())["topologies"]
+    network = Network.model_validate(networks[entry["topology_id"]]).model_dump()
+    apply_changes(network, deepcopy(entry["overrides"]))
+    if scenario in {"fiber", "module", "config"}:
+        # Original v1 shape retained for legacy snapshots and deterministic fixtures.
+        for device in network["devices"].values():
+            port = device.pop("ports")["P1"]
+            device.pop("reachable")
+            device.update(
+                port="P1",
+                alarms=[a["code"] for a in port["alarms"]],
+                power=port["power"],
+                config=port["config"],
+            )
+        network["links"] = network["links"][:1]
+        network["devices"] = {k: v for k, v in network["devices"].items() if k in {"RO001", "RO002"}}
+        return {"version": "sim-v1", **network}
     return {
-        "version": "sim-v1",
-        "devices": {
-            "RO002": {
-                "model": "FONST 3000 OTN",
-                "managed": True,
-                "port": "P1",
-                "alarms": ["RLOS", "ILS"] if p["rx"] < -30 else ["RLOS"],
-                "power": {
-                    "rx_dbm": p["rx"],
-                    "tx_dbm": 1.0,
-                    "location": "device_port",
-                    "direction": "receive",
-                },
-                "config": {
-                    "loss_threshold_dbm": p["threshold"],
-                    "approved_threshold_dbm": -30.0,
-                    "laser": "ON",
-                },
-            },
-            "RO001": {
-                "model": "FONST 3000 OTN",
-                "managed": True,
-                "port": "P1",
-                "alarms": p["peer_alarms"],
-                "power": {
-                    "rx_dbm": -18.0,
-                    "tx_dbm": p["peer_tx"],
-                    "location": "device_port",
-                    "direction": "transmit",
-                },
-                "config": {"loss_threshold_dbm": -30.0, "approved_threshold_dbm": -30.0, "laser": p["laser"]},
-            },
-        },
-        "links": [
-            {"id": "L1", "a": "RO001", "b": "RO002", "a_port": "P1", "b_port": "P1", "length_km": 64.0}
-        ],
+        "version": "sim-v2",
+        **network,
+        "epoch": datetime.now(UTC).isoformat(),
+        "transitions": deepcopy(entry["transitions"]),
     }
 
 
@@ -81,29 +57,66 @@ class NetworkEnvironment:
     def __init__(self, state):
         self.state = deepcopy(state)
 
-    async def query(self, name, arguments):
-        device_id, port = arguments["device_id"], arguments["port"]
-        device = self.state["devices"].get(device_id)
-        if not device or device["port"] != port:
+    async def query(self, name, arguments, *, at_seconds=None):
+        state = deepcopy(self.state)
+        now = datetime.now(UTC)
+        epoch = datetime.fromisoformat(state["epoch"]) if state.get("epoch") else now
+        elapsed = (now - epoch).total_seconds() if at_seconds is None else at_seconds
+        for transition in sorted(state.get("transitions", []), key=lambda t: t["at_seconds"]):
+            if transition["at_seconds"] <= elapsed:
+                apply_changes(state, transition["changes"])
+        device_id, port_id = arguments["device_id"], arguments["port"]
+        device = state["devices"].get(device_id)
+        port = (
+            (device.get("ports", {}).get(port_id) or (device if device.get("port") == port_id else None))
+            if device
+            else None
+        )
+        if port is None:
             return {"status": "NO_DATA", "error": "Device or port not found"}
-        if not device["managed"]:
-            return {"status": "UNAVAILABLE", "error": "Device unmanaged"}
+        if not device["managed"] or not device.get("reachable", True):
+            return {"status": "UNAVAILABLE", "error": "Device unmanaged or unreachable"}
+        if name in port.get("unavailable", []):
+            return {"status": "UNAVAILABLE", "error": "Requested measurement unavailable"}
         if name == "query_alarms":
-            data = {"alarms": device["alarms"]}
+            alarms = port["alarms"]
+            data = {"alarms": [a if isinstance(a, str) else a["code"] for a in alarms]}
+            if any(isinstance(a, dict) for a in alarms):
+                data["alarm_records"] = [
+                    {
+                        "code": a["code"],
+                        "severity": a["severity"],
+                        "entity_id": device_id,
+                        "port": port_id,
+                        "occurred_at": (epoch - timedelta(seconds=a["age_seconds"])).isoformat(),
+                        "correlation_group": a.get("correlation_group"),
+                    }
+                    for a in alarms
+                ]
         elif name == "query_device_status":
-            data = {"model": device["model"], "managed": True, "port": port}
+            data = {"model": device["model"], "managed": True, "port": port_id}
         elif name == "query_optical_power":
-            data = device["power"]
+            if port.get("power") is None:
+                return {"status": "NO_DATA", "error": "No optical measurement"}
+            data = deepcopy(port["power"])
         elif name == "query_config":
-            data = device["config"]
+            data = deepcopy(port["config"])
+        elif name == "query_performance":
+            if not port.get("performance"):
+                return {"status": "NO_DATA", "error": "No performance measurement"}
+            data = {"metrics": deepcopy(port["performance"])}
         elif name == "query_topology":
-            data = {"links": [x for x in self.state["links"] if device_id in {x["a"], x["b"]}]}
+            data = {"links": [x for x in state["links"] if device_id in {x["a"], x["b"]}]}
         else:
             raise ValueError("Unknown read-only tool")
+        # Only sampled metrics are cached. Current alarms/config must not be
+        # assigned a timestamp predating their own alarm occurrence records.
+        if port.get("sample_age_seconds") and name in {"query_optical_power", "query_performance"}:
+            data["measurement_time"] = (epoch - timedelta(seconds=port["sample_age_seconds"])).isoformat()
         return {
             "status": "OK",
             "entity_id": device_id,
-            "port": port,
+            "port": port_id,
             "data": deepcopy(data),
-            "source": "simulator:sim-v1",
+            "source": "simulator:" + state["version"],
         }

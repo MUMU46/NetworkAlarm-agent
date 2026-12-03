@@ -5,7 +5,7 @@ from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = "phase2c-rag-v5"
+VERSION = "phase2d-data-v2"
 
 
 class Settings(BaseSettings):
@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     model_context_window: int = 0
     context_input_cap: int = 20000
     context_safety_margin: int = 1024
-    context_policy: str = "context-v2"
+    context_policy: str = "context-v3"
     tool_timeout_seconds: float = 8
     max_decisions: int = 25
     max_actions: int = 30
@@ -128,6 +128,12 @@ def version_manifest(config, knowledge_version):
 
     manifest = {
         "code": VERSION,
+        "simulator_data": digest(
+            [
+                (name, (ROOT / "simulator/data" / name).read_text())
+                for name in ("topologies.json", "scenarios.json")
+            ]
+        ),
         "knowledge": knowledge_version,
         "model": "fake:scripted-v1"
         if config.model_mode == "fake"

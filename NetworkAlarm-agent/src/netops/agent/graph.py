@@ -1,3 +1,4 @@
+import json
 import time
 from copy import deepcopy
 
@@ -39,6 +40,20 @@ def budget_termination(state, settings):
                 "budget": deepcopy(budget),
             }
     return None
+
+
+def observation_count(evidence):
+    """New row IDs for the same cached reading do not constitute progress."""
+    return len(
+        {
+            json.dumps(
+                [e["entity_id"], e["observation_type"], str(e.get("observed_at")), e["value"]],
+                sort_keys=True,
+                default=str,
+            )
+            for e in evidence
+        }
+    )
 
 
 def build_graph(model, knowledge, tools, repository, settings, checkpointer):
@@ -83,6 +98,9 @@ def build_graph(model, knowledge, tools, repository, settings, checkpointer):
             await repository.audit(state["run_id"], "context_composed", context["_context_diagnostics"])
             # Adapter owns bounded per-request timeout and transport retries.
             decision = await model.decide(context, run_id=state["run_id"])
+            from netops.agent.references import resolve_decision
+
+            decision = resolve_decision(decision, state["knowledge_refs"])
             wrapped = decision.action.model_dump().get("sop_ref")
             from netops.agent.planner import validate_text_navigation
 
@@ -102,10 +120,11 @@ def build_graph(model, knowledge, tools, repository, settings, checkpointer):
                 evidence,
                 visible_evidence_ids={e["id"] for e in context["evidence"]},
             )
+            progress_count = observation_count(evidence)
             repeated = [
                 h
                 for h in state.get("action_history", [])
-                if h["signature"] == signature(action) and h["evidence_count"] == len(state["evidence_ids"])
+                if h["signature"] == signature(action) and h["evidence_count"] == progress_count
             ]
             if len(repeated) >= 2:
                 budget["repeats"] += 1
@@ -128,7 +147,7 @@ def build_graph(model, knowledge, tools, repository, settings, checkpointer):
                 if action["kind"] == "ESCALATE"
                 else None,
                 "action_history": state.get("action_history", [])
-                + [{"signature": signature(action), "evidence_count": len(state["evidence_ids"])}],
+                + [{"signature": signature(action), "evidence_count": progress_count}],
             }
             await repository.audit(
                 state["run_id"],

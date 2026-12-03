@@ -272,6 +272,14 @@ class Repository:
                 return []
             source_type, source_ref = "tool", call["id"]
             value, observed = {**call["result"]["data"], "_query": call["arguments"]}, call["observed_at"]
+            # A stale sampled value is not refreshed merely by querying its cache.
+            if value.get("measurement_time"):
+                from netops.domain.evidence import utc
+
+                measured = utc(value["measurement_time"])
+                if measured is None:
+                    raise ValueError("Invalid tool measurement timestamp")
+                observed = measured
             entity, observation_type = call["arguments"]["device_id"], call["tool_name"]
         else:
             msg = await self.get(Message, ref["id"])

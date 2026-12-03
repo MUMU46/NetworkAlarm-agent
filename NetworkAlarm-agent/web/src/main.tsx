@@ -146,8 +146,8 @@ function App() {
           content,
           client_request_id: request.current.id,
           scenario,
-          device_id: "RO002",
-          port: "P1",
+          device_id: scenarios.find((s) => s.id === scenario)?.device_id ?? "RO002",
+          port: scenarios.find((s) => s.id === scenario)?.port ?? "P1",
         });
         choose(result.session_id);
       } else {
@@ -352,6 +352,12 @@ function App() {
                   <h2>{run.report.content.summary}</h2>
                   {run.report.content.termination && (
                     <p>结束原因：{run.report.content.termination.detail}</p>
+                  )}
+                  {!!run.report.content.program_indications?.length && (
+                    <details>
+                      <summary>程序数值比较（不代表根因）</summary>
+                      <pre>{JSON.stringify(run.report.content.program_indications, null, 2)}</pre>
+                    </details>
                   )}
                   {run.report.content.model_draft && (
                     <div>

@@ -11,6 +11,19 @@ from netops.tools.gateway import validate_tool
 def merge_plan(old, proposed, selected_step_id=None):
     if proposed is None:
         return deepcopy(old)
+    if isinstance(proposed, dict):
+        upsert = proposed["upsert"]
+        if any(p["status"] != "PENDING" for p in upsert):
+            raise ValueError("Plan delta status must be PENDING; execution status is program-owned")
+        removed = set(proposed["supersede"])
+        editable = {p["id"] for p in old if p["status"] not in {"DONE", "SUPERSEDED"}}
+        done = {p["id"] for p in old if p["status"] == "DONE"}
+        if removed - editable or {p["id"] for p in upsert} & done:
+            raise ValueError("Plan delta can only update unfinished steps; DONE IDs are immutable")
+        if selected_step_id in removed:
+            raise ValueError("Cannot supersede the selected step")
+        ids = {p["id"] for p in upsert}
+        proposed = [deepcopy(p) for p in old if p["id"] in editable - removed - ids] + upsert
     candidate = {p["id"]: p for p in proposed}
     if len(candidate) != len(proposed):
         raise ValueError("Duplicate plan step IDs")
@@ -66,6 +79,9 @@ def check_sop_ref(wrapped, knowledge, target):
 
 
 def accept_decision(state, decision, knowledge, evidence, visible_evidence_ids=None):
+    from netops.agent.references import resolve_decision
+
+    decision = resolve_decision(decision, state.get("knowledge_refs", []))
     proposal = decision.model_dump()
     action = proposal["action"]
     plan = merge_plan(state["plan"], proposal["plan_update"], action.get("step_id"))

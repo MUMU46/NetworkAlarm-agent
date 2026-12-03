@@ -44,6 +44,7 @@ export type Report = {
   content: {
     summary: string;
     model_draft?: string | null;
+    program_indications?: Record<string, unknown>[];
     model_repair_suggestions?: string[];
     termination?: { code: string; detail: string } | null;
     repair_plan: string[];

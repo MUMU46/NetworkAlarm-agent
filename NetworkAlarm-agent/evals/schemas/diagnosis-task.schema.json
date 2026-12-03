@@ -1,0 +1,165 @@
+{
+  "$defs": {
+    "RootCause": {
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "title": "Family",
+          "type": "string"
+        },
+        "entity_id": {
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "acceptable_terms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acceptable Terms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "family",
+        "entity_id",
+        "acceptable_terms"
+      ],
+      "title": "RootCause",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "review_status": {
+      "const": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "title": "Review Status",
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "test"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "group_id": {
+      "title": "Group Id",
+      "type": "string"
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "title": "Difficulty",
+      "type": "string"
+    },
+    "task_type": {
+      "title": "Task Type",
+      "type": "string"
+    },
+    "initial_report": {
+      "title": "Initial Report",
+      "type": "string"
+    },
+    "target": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Target",
+      "type": "object"
+    },
+    "hidden_root_causes": {
+      "items": {
+        "$ref": "#/$defs/RootCause"
+      },
+      "title": "Hidden Root Causes",
+      "type": "array"
+    },
+    "available_field_observations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Available Field Observations",
+      "type": "array"
+    },
+    "operator_profile": {
+      "title": "Operator Profile",
+      "type": "string"
+    },
+    "necessary_evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Necessary Evidence",
+      "type": "array"
+    },
+    "reasonable_paths": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Reasonable Paths",
+      "type": "array"
+    },
+    "expected_termination": {
+      "items": {
+        "enum": [
+          "SUSPECTED",
+          "INCONCLUSIVE",
+          "ESCALATED",
+          "WAITING_HUMAN"
+        ],
+        "type": "string"
+      },
+      "title": "Expected Termination",
+      "type": "array"
+    },
+    "knowledge_sources": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Knowledge Sources",
+      "type": "array"
+    },
+    "operator_policy": {
+      "enum": [
+        "available_only",
+        "unavailable"
+      ],
+      "title": "Operator Policy",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "scenario_id",
+    "review_status",
+    "split",
+    "group_id",
+    "difficulty",
+    "task_type",
+    "initial_report",
+    "target",
+    "hidden_root_causes",
+    "available_field_observations",
+    "operator_profile",
+    "necessary_evidence",
+    "reasonable_paths",
+    "expected_termination",
+    "knowledge_sources",
+    "operator_policy"
+  ],
+  "title": "DiagnosisTask",
+  "type": "object"
+}

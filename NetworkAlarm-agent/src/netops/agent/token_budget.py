@@ -8,7 +8,7 @@ separately. This is an estimate, never a provider-side token guarantee.
 import json
 import math
 
-POLICY = "context-v2"
+POLICY = "context-v3"
 
 
 class ContextBudgetExceeded(ValueError):
@@ -22,6 +22,8 @@ def dumps(value):
 
 
 def messages(prompt, schema, payload):
+    from netops.agent.references import wire_payload
+
     def compact(value):
         if isinstance(value, dict):
             # Descriptions duplicate the controlled system protocol; validation
@@ -33,7 +35,7 @@ def messages(prompt, schema, payload):
 
     return [
         {"role": "system", "content": prompt + "\nJSON schema:\n" + dumps(compact(schema))},
-        {"role": "user", "content": dumps(payload)},
+        {"role": "user", "content": dumps(wire_payload(payload))},
     ]
 
 

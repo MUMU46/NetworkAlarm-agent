@@ -1,225 +1,138 @@
-# 测试集与评估数据说明
+# 模拟网管、检索与诊断评估数据
 
-当前独立构建的数据文件是 **20 条知识检索候选集**，用于比较检索方法。它由开发者参照已有手册拟定，**尚未经过领域工程师审核，不是正式金标准，也不是模型训练数据**。另有三类模拟故障的诊断输入和现场反馈，保存在浏览器验收脚本中；两者分别评估知识检索与完整诊断流程。
+本期提供 **14 类、48 个模拟场景实例，200 条新版检索候选，60 个独立诊断任务**。所有新增根因、相关来源和合理路径都是开发侧模拟候选，尚未经过领域专家审核，不是正式金标准或训练数据。
 
-本说明按 2026-12-03 的实际文件和评估脚本编写，没有新增或改写测试样本。
+项目根目录：`/home/ubuntu/Mumu/告警故障处理系统/NetworkAlarm-agent`。知识根目录：`/home/ubuntu/Mumu/告警故障处理系统`。所有知识来源路径相对于知识根目录。
 
-## 1. 文件位置
+## 文件入口
 
-本机项目根目录：
+| 文件 | 内容 |
+|---|---|
+| [simulator/data/topologies.json](../simulator/data/topologies.json) | 4 设备、每设备 2 端口、3 条链路的基础拓扑 |
+| [simulator/data/scenarios.json](../simulator/data/scenarios.json) | 48 个可观测场景、覆盖变体、知识依据及有限时间变化；没有隐藏答案 |
+| [retrieval-candidates.json](retrieval-candidates.json) | 原 20 条检索候选，文件与历史结果保持不变 |
+| [retrieval-candidates-v2.json](retrieval-candidates-v2.json) | 新版 200 条检索候选，86 dev / 114 test |
+| [diagnosis-candidates.json](diagnosis-candidates.json) | 独立的 60 个诊断任务，42 dev / 18 test；含评估专用隐藏答案 |
+| [operator-observations.json](operator-observations.json) | 按场景保存可提供的现场观测，供测试 Operator 按请求选择 |
+| [datasets-v2-manifest.json](datasets-v2-manifest.json) | 已冻结数据文件 SHA256，包含原 20 条数据的指纹 |
+| [schemas/](schemas/) | Network、Scenario、RetrievalSample、DiagnosisTask 的 JSON Schema |
+| [src/netops/evaluation.py](../src/netops/evaluation.py) | 候选集类型校验、分组隔离校验和离线指标 |
+| [历史 20 条说明](README-v1.md) | 扩充前的历史介绍；当时的指标名称不代表当前评分定义 |
 
-```text
-/home/ubuntu/Mumu/告警故障处理系统/NetworkAlarm-agent
+`artifacts/` 内的实验结果为本机运行产物，受 Git 忽略。完整实现与实测结果见 [阶段交付记录](../docs/phase2d-simulator-evaluation-delivery.md)。
+
+## 模拟数据如何进入 Agent
+
+```mermaid
+flowchart LR
+  T[基础拓扑＋可观测场景] --> S[Incident 独立 JSONB 快照]
+  S --> G[只读 ToolGateway]
+  G --> E[原始工具结果与 Evidence]
+  E --> A[Agent]
+  P[PendingObservation] --> O[测试 Operator]
+  F[现场观测文件] --> O
+  O --> U[仅所请求的反馈消息]
+  U --> A
+  H[隐藏根因与评估要求] --> V[离线评估器]
+  A --> V
 ```
 
-| 内容 | 相对项目根目录的路径 |
+Runtime 只读取前两个模拟数据文件，不读取诊断答案或现场观测文件。快照不包含场景 ID、标签、类别、知识依据或隐藏根因；图 State 与模型输入不接收这些答案。评估文件也不在知识索引白名单内。
+
+场景覆盖光纤中断、衰耗、连接器污染、本端模块、对端模块、激光器关闭、门限、性能、关联告警、设备环境、不可达、未知、冲突和间歇变化。每类 3 个基础实例共 42 个，再加 6 个独立端口上的多故障实例，共 48 个。旧 `fiber/module/config` 保留原 v1 快照形状，其余使用多端口 v2；旧 Incident 不重新播种。
+
+工具保留原五种，增加同样只读、同样设备/端口参数的 `query_performance`。v2 告警返回告警码列表和结构化记录（级别、对象、端口、发生时间及关联组）；性能返回指标、单位和统计窗口。设备不存在、不可达、测量不可用和已查无告警分别表达。模拟数值是实验设定，不作为厂家通用阈值。
+
+部分变体提供过期缓存，或在快照 epoch 后 15/30 秒发生确定性变化。缓存测量时间不随查询刷新；新工具行 ID 不等于新观测。快照和时间表持久化，重启不重置。当前仍不是物理仿真引擎：没有随机告警流、写设备、维修操作或自动物理传播。
+
+## 新版检索候选格式
+
+每条包含：
+
+| 字段 | 含义 |
 |---|---|
-| 本说明 | `evals/README.md` |
-| 检索候选集原始 JSON | `evals/retrieval-candidates.json` |
-| BM25 / Dense / Hybrid / Rerank 评估脚本 | `scripts/evaluate_retrieval.py` |
-| 整篇与 Parent-Child 的受控 BM25 对照脚本 | `scripts/evaluate_structure.py` |
-| 已运行的检索评估结果及逐条排名 | `artifacts/rag/retrieval-evaluation-v2.json` |
-| 已运行的结构对照结果及逐条排名 | `artifacts/rag/structure-evaluation.json` |
-| 三类模拟报障、现场反馈及真实浏览器验收逻辑 | `scripts/real_model_acceptance.py` |
-| 供工具查询的模拟告警、设备、功率、配置与拓扑 | `simulator/environment.py` |
-| 工具注册、参数校验、结果复用与执行入口 | `src/netops/tools/gateway.py` |
-| 最终普通报障的三条真实模型轨迹 | `artifacts/real-model-20261203T062345190682Z/` |
-| 最终附加知识问题组的三条真实模型轨迹 | `artifacts/real-model-20261203T063008568324Z/` |
-| 账户恢复后全部实验汇总 | `artifacts/rag/account-restored-revalidation.json` |
-| 真实模型复验介绍与失败分析 | `docs/phase2c-real-model-revalidation.md` |
+| `id/query/query_type` | 稳定样本 ID、实际查询、查询类型 |
+| `route` | `known` 已知库、`predicted` 根据设备提示走原注册表、`unknown` 需先消歧、`exact` 精确 SOP 路由 |
+| `library/device_hint` | 提供给被测路由的输入；未知库不偷用评估答案 |
+| `expected_libraries` | 评分所用的适用库，不传入检索器用于选择答案 |
+| `relevant_sources` | 多相关来源，包含路径、1～3 级相关性、必要章节、依据及源文件 SHA256 |
+| `group_id/split/review_status` | 联合分组、dev/test 和待人工审核状态 |
+| `answerable/expected_status` | 应否有答案，以及 OK / NO_MATCH / SCOPE_REQUIRED |
 
-原始知识根目录为 `/home/ubuntu/Mumu/告警故障处理系统`。样本中的 `gold_sources` 相对于知识根目录，不是相对于 `evals/`。实际运行由 `KNOWLEDGE_ROOT` 配置解析。`artifacts/` 是本机运行产物目录，受 Git 忽略；数据集和本说明属于项目源码文件。
+本期按四库分层选择 88 个主要来源，每来源两种查询，共 176 条；另有 12 条精确路由、12 条无答案问题。类型计数：普通告警 40、模糊报障 40、同义/改写 32、性能 32、型号未明 16、长流程 16、精确 12、无答案 12。46 条标注多个相关来源；次要来源主要由原文显式引用产生，仍需专家判定其相关性。
 
-## 2. 数据长什么样
+示例可直接查看 `retrieval-candidates-v2.json` 中 `relevant_sources`：每个相关来源都单独保存 `grade`、`required_sections`、`basis`、`source_sha256`，不再用一个目标文件冒充穷尽标注。精确路由的目标是实际 SOP JSON；它们不进入混合索引。
 
-以下为原文件中的两条样本节选；原文件共 20 条：
+文档、告警/性能家族与重复查询建立连通分组后统一划分 dev/test。显式引用可能把多个家族合并到同组；同一来源、同一家族或相同查询不会跨集合。候选查询由源文档定义改写，包含手册用语，不能当作独立采集的真实用户报障。
 
-```json
-{
-  "status": "DRAFT_REQUIRES_DOMAIN_HUMAN_REVIEW",
-  "created": "2026-12-03",
-  "notes": "开发者根据源文档拟定，单一目标来源，尚未穷尽同义相关文档；禁止作为正式准确率。测试查询不含告警码。",
-  "queries": [
-    {
-      "id": "OTN-RLOS",
-      "library": "OTN",
-      "query": "接口收不到光，哪些原因和影响需要逐项排查？",
-      "gold_sources": [
-        "OTN告警性能知识库/02-告警处理/RLOS.md"
-      ],
-      "split": "test"
-    },
-    {
-      "id": "OTN-D-线路故障排查",
-      "library": "OTN",
-      "query": "整条链路业务中断和多波通道误码的排查流程有何不同？",
-      "gold_sources": [
-        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
-      ],
-      "split": "test",
-      "long_flow": true
-    }
-  ]
-}
-```
+### 评分定义
 
-第一条期望检索到 OTN 库的 `RLOS.md`；第二条期望检索到包含完整排查流程的附录 D。数据只标记“应找哪篇来源”，没有写入标准诊断答案、维修动作或标准回复。
+- **Hit@K**：至少命中一个相关来源的问题比例。
+- **Parent Recall@K**：每题命中的相关来源数量 / 该题标注的全部相关来源数量，再对有相关来源的问题平均。
+- **MRR@20**：首个相关来源排名倒数的平均值。
+- **nDCG@K**：按相关性等级计算，增益为 `2^grade-1`。
+- **章节覆盖**：命中 Parent 实际可提供的必要章节比例，不等于模型已经读取、理解或使用这些章节。
+- **错误型号/库召回率**：目前只能以库不适用作为代理；同库内精确型号标签不全，不能据 0 值声称全部型号适用性正确。
+- **无答案准确率**：无答案样本是否原生返回 NO_MATCH 且没有返回父块；没有用标签调分数阈值制造通过。
 
-### 字段含义
+语义方法比较仅汇总 known/predicted；unknown 和 exact 分开报告。predicted 当前是原注册表的确定性设备别名解析，不是另一个 LLM。unknown 直接 SCOPE_REQUIRED，不猜库；exact 走原 KnowledgeService 的 SOP 路由，不调用 GPU。
 
-| 字段 | 含义与实际用途 |
+四种语义方法均用每路 60 个原始候选、融合后最多 20 Child、每父最多 2 Child、返回最多 20 Parent；Hybrid 的两条召回路各有 60 个候选。整篇与 Child 的受控 BM25 对照另以完整候选排序、去重后 20 个 Parent 比较，只记录排序延迟，不与完整检索延迟混为同一实验。
+
+## 独立诊断候选格式
+
+`diagnosis-candidates.json` 的每个任务包含初始报障、场景 ID、目标、隐藏根因、现场观测 ID、必要证据类型、非唯一合理路径、预期终止、难度、任务类型、分组和审核状态。
+
+隐藏根因保存在 `hidden_root_causes`，仅离线评分器读取。Runtime 收到的只有 `initial_report`、`target` 和模拟场景选择；Operator 收到的只有 PendingObservation 和允许提供的现场观测，不接收根因或合理路径。
+
+60 个任务由 42 个基础变体及 18 个挑战组成。挑战含 6 个误导报障、6 个现场不可测、6 个多故障；基础变体另覆盖未知、冲突、过期与状态变化。按家族分组，42 dev / 18 test。预期终止允许 SUSPECTED、INCONCLUSIVE、ESCALATED 和 WAITING_HUMAN，未要求全部给出疑似根因。
+
+`reasonable_paths.exclusive_path=false`，不限定固定行动顺序；必要工具/现场证据是开发侧待审核要求。当前离线根因匹配仍是保守词项代理，不能正确判断全部否定词、归因或额外无依据主张。最终领域正确性仍需人工逐条审核。
+
+## Operator 与可靠性评估
+
+[simulator/operator.py](../simulator/operator.py) 根据请求字段、正向指令、对象、端口、ODF 位置及方向，从场景数据中选取现场观测。未请求的对端功率、连接器、OTDR 不提前提供；可选 OTDR 不因出现“测试起点”就泄漏断点。不存在的波长等字段保持未知，不补数值。它只服务测试，前端仍由真实用户提交现场反馈。
+
+原浏览器脚本默认使用该 Operator；`--legacy-feedback` 仅复现旧固定字符串。工程测试、模型 FINALIZE 的诊断草案、程序算术比较和系统终止分别记录。真实模式不再调用旧固定 -30/-5 dBm 规则生成根因；这些规则仅保留给明确标注的 Fake 兼容测试。
+
+真实模型开发组预先固定为 `diag-config`、`diag-module`、`diag-environment`；每 Run 最多 12 次调用/决策/行动，整个开发实验最多 36 次 HTTP，现场反馈尝试最多 3 次。Operator 字段匹配修正后，使用剩余预算恢复原 Run，未重置计数或新建重复样本。当前 **36 次调用、245097 Token、零 FINALIZE**，三个最终报告均 INCONCLUSIVE；固定 18 条诊断 test 未执行。
+
+这些是有限预算和未审核候选下的失败/未完成记录，不是正式诊断准确率。开发门禁要求所有样例满足代理检查且至少两个实际 FINALIZE；全部等待不会被称为协议稳定。
+
+## 查看结果与复现
+
+已有结果：
+
+| 路径 | 内容 |
 |---|---|
-| `status` | 整体审核状态；当前为待领域人工审核，评估报告保留该状态 |
-| `created` | 候选集创建日期 |
-| `notes` | 标注来源和使用限制 |
-| `queries` | 待评估样本数组 |
-| `id` | 样本唯一标识，用于关联结果；可以含告警码，但不作为检索输入 |
-| `library` | 检索适用知识库；脚本将其直接传入元数据过滤，未测试从未知设备自动判断知识库 |
-| `query` | 实际发送给检索器的自然语言问题，当前查询文本不直接包含目标告警码 |
-| `gold_sources` | 开发者拟定的候选相关来源列表；当前每条仅一个来源，仍待专家确认 |
-| `split` | 当前全部为 `test`；评估脚本遍历全部 `queries`，尚未实现按此字段筛选 |
-| `long_flow` | 部分附录/信号流的长流程样本标记；缺省视为未标记，当前脚本不根据此字段改变评分 |
-
-检索调用仅使用 `query` 和 `library`。`id`、`gold_sources` 和 `long_flow` 不用于生成检索查询，不向诊断 Agent 注入标准答案。
-
-## 3. 覆盖范围
-
-| 知识库代码 | 对应目录 | 样本数 |
-|---|---|---:|
-| `OTN` | `OTN告警性能知识库` | 8 |
-| `FW` | `FonsWeaver告警性能知识库` | 5 |
-| `CT` | `CiTRANS600告警性能知识库` | 3 |
-| `R800` | `CiTRANSR800告警性能知识库` | 4 |
-| 合计 | 四个设备库 | 20 |
-
-内容分布为告警 MD 12 条、附录 MD 5 条、信号流 MD 3 条，其中 8 条带 `long_flow=true`。20 个样本使用 **8 种不同查询文本**；重复问题用于检查同一症状在不同设备库下的适用性过滤，不能当作 20 个相互独立的问题。
-
-| 查询主题 | 涉及库 | 样本数 |
-|---|---|---:|
-| 接口收不到光 | OTN、FW、CT、R800 | 4 |
-| 对端发送激光器失效 | OTN、FW、CT、R800 | 4 |
-| 机框风扇异常 | OTN、FW、R800 | 3 |
-| 设备温度超过上限 | OTN | 1 |
-| 保护倒换触发条件 | OTN、FW | 2 |
-| 自动激光器关断及恢复条件 | OTN、FW | 2 |
-| 线路中断与多波通道误码流程 | OTN | 1 |
-| 分组告警传播、检测周期与使能条件 | OTN、CT、R800 | 3 |
-
-本次文件检查确认：20 个样本 ID 无重复，全部候选来源文件存在。
-
-当前候选集没有性能 MD 样本、无答案查询、未知设备库、带噪声/歧义报障或对抗性查询。SOP MD / SOP JSON 不在混合检索评估目标内；它们的精确访问、结构导航与引用校验由工程测试覆盖。
-
-## 4. 如何评估与查看结果
-
-`evaluate_retrieval.py` 对同一批样本分别执行 BM25、Dense、BM25 + Dense + RRF、Hybrid + Rerank，并保存整篇 Parent 的 BM25 对照。`evaluate_structure.py` 另做相同库、元数据、分词，并统一取 20 个去重 Parent 的受控结构比较。
-
-当前评分以返回 Parent 的 `source_path` 是否匹配 `gold_sources` 为依据：
-
-- `parent_recall_at_5/20`：前 K 个返回来源中是否命中至少一个候选来源，再对问题平均。当前单目标标注下相当于命中率；若以后标多个相关来源，该实现仍是“至少命中一个”，不是所有相关来源的完整 Recall。
-- `mrr_at_20`：第一个命中候选来源的排名倒数，未命中计 0，再对问题平均。
-- `wrong_library_rate`：返回父块中设备库不匹配的比例，不能代替同库内具体型号的全面适用性评价。
-- `returned_parent_exact_integrity`：父块正文与清洗后的源文件全文一致；它不是流程技术正确性或条件分支正确理解的人工评分。
-- 延迟与 GPU 指标：分别记录检索耗时、冷暖加载和推理显存等运行信息。
-
-结果文件的 `ablations` / `metrics` 存汇总，`traces` 按方法保存逐题 ID、候选来源、实际返回来源、耗时等；检索报告另有父子命中及版本化引用、`gpu_inference` 和限制说明。可以用样本 `id` 对照 JSON 数据逐项复核。
-
-复跑命令如下，本次只编写说明，未重新启动评估或调用模型：
+| `artifacts/phase2d/data-validation.json` | Schema、来源、分组、根因隔离与数据指纹审计 |
+| `artifacts/phase2d/retrieval-dev.json` | 86 条开发查询的四种方法、路由分组及逐题排名 |
+| `artifacts/phase2d/retrieval-test.json` | 114 条测试查询的同口径结果 |
+| `artifacts/phase2d/structure-all.json` / `structure-by-split.json` | 受控结构对照及分集合汇总 |
+| `artifacts/phase2d/diagnosis-verification.json` | 三个真实 Run、预算、上下文与实际用量核对 |
+| `artifacts/diagnosis-20261203T084133411846Z/` | 初次开发实验，保留 Operator 初版缺陷与未完成快照 |
+| `artifacts/diagnosis-resume-20261203T084903817799Z/` | 修正 Operator 后继续原两个 Run 的结果，原记录不覆盖 |
 
 ```bash
 cd /home/ubuntu/Mumu/告警故障处理系统/NetworkAlarm-agent
+# 可重复生成相同内容；不同内容会拒绝覆盖，后续数据变更应发布新版本。
+conda run --no-capture-output -n netops-agent python scripts/build_candidate_data.py
+conda run --no-capture-output -n netops-agent python scripts/validate_candidate_data.py
+scripts/test.sh -q
 
-# 需要现有 PostgreSQL、READY 索引和正确的本地模型/GPU 配置。
-# 使用新的报告名，保留既有实测文件；这些检索脚本不调用 DeepSeek。
+# 只做本地检索，不调用 DeepSeek；报告路径须未存在。
 conda run --no-capture-output -n netops-agent python scripts/evaluate_retrieval.py \
-  --dataset evals/retrieval-candidates.json \
-  --report artifacts/rag/retrieval-evaluation-review.json
-
+  --split dev --report artifacts/phase2d/retrieval-dev-new.json
 conda run --no-capture-output -n netops-agent python scripts/evaluate_structure.py \
-  --dataset evals/retrieval-candidates.json \
-  --report artifacts/rag/structure-evaluation-review.json
+  --split test --report artifacts/phase2d/structure-test-new.json
+
+# 以下会创建新的真实付费实验。先确认本项目服务停下，评估器占用原单 Worker 锁。
+scripts/stop.sh
+conda run --no-capture-output -n netops-agent python scripts/evaluate_diagnosis.py \
+  --phase dev --call-budget 36
+scripts/start.sh
 ```
 
-## 5. 供工具查询的模拟网管数据
+原会话评估恢复使用 `--resume-report <原summary.json>`，会核对原预算、版本、数据指纹与当前 Run 调用计数；不会新建 Incident 或重置预算。最初未记录独立现场数据指纹的报告还须提供 `--fixture-manifest <当时data-validation.json>`。已推进的旧报告不能再次当作恢复起点。
 
-**已有模拟网管数据，且真实模型模式也通过工具查询这些数据。** 数据定义在 `simulator/environment.py` 的 `SCENARIOS` 和 `seed(scenario)`，不是上面的检索候选集，也不是人工 ODF 反馈。当前没有单独维护的模拟告警 JSON/CSV 文件。
-
-新建 Incident 时，Runtime 根据场景生成一份独立快照，保存到 PostgreSQL 的 `simulator_instances.state`（JSONB），以 `incident_id` 关联。工具执行时，ToolGateway 从该 Incident 的快照创建 `NetworkEnvironment` 并查询，结果保存到 `tool_calls`，之后由 observe 节点转换为证据。因此服务重启后仍读取原故障的快照，不会重新随机生成场景。
-
-### 可查询对象与工具
-
-当前模拟两个设备 `RO002/P1`、`RO001/P1`，型号均为 `FONST 3000 OTN`、受管状态为 true；链路 `L1` 连接两端 P1，全长 64 km。
-
-| 工具 | 可返回的模拟数据 |
-|---|---|
-| `query_alarms` | 设备当前告警码列表，如 `RLOS`、`ILS`、`LASER_TF` 或空列表 |
-| `query_device_status` | 设备型号、受管状态及端口 |
-| `query_optical_power` | 设备端口 RX/TX 光功率，单位 dBm，以及 `device_port` 测量位置和方向 |
-| `query_config` | 当前收无光门限、批准参考门限、激光器 ON 配置 |
-| `query_topology` | 链路 ID、两端设备/端口映射及链路长度 |
-
-两端批准参考门限均为 -30 dBm，激光器配置均为 ON；RO002 发送功率固定 1 dBm，RO001 接收功率固定 -18 dBm。随场景变化的数据如下：
-
-| 场景 | RO002 告警 | RO002 RX | RO002 当前门限 | RO001 TX | RO001 告警 |
-|---|---|---:|---:|---:|---|
-| `fiber` | RLOS、ILS | -48 dBm | -30 dBm | 1 dBm | 无告警 |
-| `module` | RLOS、ILS | -48 dBm | -30 dBm | -42 dBm | LASER_TF |
-| `config` | RLOS | -18 dBm | -15 dBm | 1 dBm | 无告警 |
-
-例如在 `module` 场景执行：
-
-```json
-{
-  "tool_name": "query_alarms",
-  "arguments": {"device_id": "RO001", "port": "P1"}
-}
-```
-
-模拟器返回：
-
-```json
-{
-  "status": "OK",
-  "entity_id": "RO001",
-  "port": "P1",
-  "data": {"alarms": ["LASER_TF"]},
-  "source": "simulator:sim-v1"
-}
-```
-
-设备/端口不存在时返回 `NO_DATA`；快照中设备不受管时返回 `UNAVAILABLE`；已知受管设备没有告警时是 `OK` 加空列表，三者区分处理。ToolGateway 另外执行工具白名单、参数、拓扑授权、超时及幂等/有效证据复用检查。
-
-场景选择是测试人员设定模拟环境的入口，场景名和预设根因不出现在工具查询结果中。真实模型必须通过工具获得观测；界面提前选择场景不代表用户已经提供根因。
-
-### 当前模拟数据的范围
-
-这是三组有限的固定快照，正常运行时不会自动产生告警流、性能曲线或维修后状态变化；未接真实网管，没有修改设备或执行维修的工具。告警数据目前只有告警码列表，不是带发生/清除时间、级别、流水号的完整告警事件库。执行/证据采集时间由网关与持久化流程记录，不能当作原始告警发生时间。
-
-ODF 实测、连接器检查、OTDR 结果仍由下一节的人工反馈提供；设备端口工具不会返回或冒充这些现场测量。
-
-## 6. 三类诊断测试输入与轨迹
-
-完整诊断流程使用的模拟数据在 `scripts/real_model_acceptance.py`，没有另一个人工标注诊断数据集 JSON。三例初始报障均为：
-
-> RO002/P1 出现 RLOS 告警，部分业务中断，请查询关联设备并协助排查。
-
-现场反馈由脚本的 `FEEDBACK` 提供，提交时附带明确标注的模拟测量时间：
-
-| 模拟场景 | 本侧 ODF 收光 | 对站 ODF 发光 | 额外观测 |
-|---|---:|---:|---|
-| `fiber` | -48 dBm | 1 dBm | 连接器正常；OTDR 从 RO001 向 RO002，在 63.5 km 处异常终止，链路全长 64 km |
-| `module` | -48 dBm | -42 dBm | 连接器正常 |
-| `config` | -18 dBm | 1 dBm | 连接器正常 |
-
-场景选择仅控制模拟网管数据；场景标识和预设根因不注入模型上下文。模型需要根据实际工具返回和用户反馈决策，不能将该表视为真实现场测量。
-
-脚本另支持附加知识问题、不完整反馈和首例服务重启验证。三轮可用反馈后，如果模型仍需要测试未提供的观测，保留等待状态并将该次完整流程验收记为未通过，不编造现场值。真实模型流程通过也不代表领域诊断准确率通过。
-
-每个真实运行目录包含 `fiber.json`、`module.json`、`config.json`、`summary.json` 及实际生成的等待/报告截图。单例 JSON 保留报障/反馈消息、事件、工具与知识访问、最终 Run 视图、模型 usage、失败原因和待人工评审状态。已有失败轨迹没有删去或改为成功。
-
-`artifacts/engineering-phase2a/` 中同名三例属于确定性 HTTP Stub 工程轨迹，明确标记 `DETERMINISTIC_HTTP_STUB_NOT_REAL_LLM`，不能与真实提供商实验混合统计。
-
-## 7. 人工审核时应补什么
-
-领域工程师后续需要确认每题适用设备库、查询语义和候选来源，补充其他同义相关来源，并对长流程的必要条件、跳步、关键数值、否定词和跨步骤引用给出审核依据。还需增加当前缺失的性能、无答案和歧义样本，并划分独立开发/验收集。
-
-目前没有独立盲测集，候选来源未穷尽，开发调试已经使用过这些问题。现有数值均为开发侧暂定结果，不能作为正式检索准确率、诊断准确率或生产效果承诺。
+只有开发门禁通过，`--phase test --dev-report <通过门禁的summary.json>` 才允许进入固定测试集。默认总预算 36 次不能跑完 18 条测试，剩余项目会明确记为未运行；不要把部分执行当作全套通过。现阶段没有执行这一步。

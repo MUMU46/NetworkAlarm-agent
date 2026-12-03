@@ -93,6 +93,36 @@ def extract_feedback(content, target, *, pending=None, peer=None, observed_at=No
                     role, entity, inferred = "local", target["device_id"], True
                 elif TX.search(segment) and "peer_tx_dbm" in expected:
                     role, entity, inferred = "peer", (peer or {}).get("device_id"), True
+            # Bounded categorical field observations for the expanded simulator.
+            # Preserve explicit objects and source spans; never infer a device from a cause.
+            for field, kind, pattern in [
+                ("fan_status", "fan_inspection", r"风扇(?:检查)?[^，；。]{0,8}(停转|故障|正常)"),
+                ("module_self_test", "module_inspection", r"模块自检[^，；。]{0,10}(失败|正常)"),
+            ]:
+                qualitative = re.search(pattern, segment)
+                if qualitative:
+                    status = (
+                        "OBSERVED"
+                        if entity and not uncertain_prefix and not UNCERTAIN.search(segment)
+                        else "UNKNOWN"
+                    )
+                    values["observations"].append(
+                        {
+                            "entity_id": entity,
+                            "port": port,
+                            "location": "cabinet" if field == "fan_status" else "device_port",
+                            "observation_type": kind,
+                            "value": qualitative[1] if status == "OBSERVED" else None,
+                            "unit": None,
+                            "status": status,
+                            "source_quote": segment,
+                            "source_span": [start, start + len(segment)],
+                            "observed_at": observed_at,
+                            "source": "user_message",
+                        }
+                    )
+                    if status == "OBSERVED" and entity == target["device_id"]:
+                        values[field] = qualitative[1]
             for match in NUMBER_UNIT.finditer(segment):
                 number = float(
                     re.sub(r"\s", "", match["number"]).replace("−", "-").replace("－", "-").replace("负", "-")
@@ -191,5 +221,34 @@ def feedback_has_requested_observation(value, expected_fields):
         and value.get("connector_checked") is None
     ):
         return False
-    known = {"local_rx_dbm", "peer_tx_dbm", "connector_checked", "otdr_break_km"}
-    return all(value.get(field) is not None for field in expected_fields if field in known)
+    known = {
+        "local_rx_dbm",
+        "peer_tx_dbm",
+        "connector_checked",
+        "otdr_break_km",
+        "fan_status",
+        "module_self_test",
+    }
+    for field in expected_fields:
+        if re.search(r"可选|optional", field, re.I):
+            continue
+        key = field.lower()
+        if key not in known:
+            key = (
+                "local_rx_dbm"
+                if re.search(r"local.*rx|ro002.*rx", key)
+                else "peer_tx_dbm"
+                if re.search(r"peer.*tx|ro00[13].*tx", key)
+                else "connector_checked"
+                if "connector" in key
+                else "fan_status"
+                if "fan" in key
+                else "module_self_test"
+                if "module" in key and "test" in key
+                else "observed_at"
+                if re.search(r"measurement_time|observed_at", key)
+                else None
+            )
+        if key is None or value.get(key) is None:
+            return False
+    return True

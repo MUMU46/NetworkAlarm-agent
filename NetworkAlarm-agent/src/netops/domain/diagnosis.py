@@ -1,4 +1,4 @@
-"""Conservative evidence rules for the initial optical domain; no scenario IDs."""
+"""Arithmetic, explicit model reports, and isolated legacy Fake-demo hints."""
 
 from datetime import UTC, datetime
 
@@ -33,6 +33,9 @@ def numeric_comparisons(evidence):
 
 
 def fresh(evidence):
+    if evidence.get("observed_at") is not None:
+        return freshness(evidence) == "FRESH"
+    # Legacy deterministic fixtures lack measurement timestamps. Production rows do not.
     if evidence.get("source_type") == "human" and evidence.get("value", {}).get("time_status") == "UNKNOWN":
         return False
     value = evidence["valid_until"]
@@ -46,7 +49,7 @@ def parse_field_feedback(content, target, **context):
 
 
 def findings(evidence, target):
-    """Numerical indications, always SUSPECTED until approved confirmation rules exist."""
+    """Legacy Fake-demo hints ONLY. Fixed -30/-5 cutoffs are not production rules."""
     # Unknown-time human reports can suggest a hypothesis, never a current fact
     # or CONFIRMED result. They remain explicitly time-unknown in context/report.
     valid = [
@@ -121,20 +124,37 @@ def findings(evidence, target):
 
 
 def build_report(state, evidence, knowledge, reason=None):
-    indications = findings(evidence, state["target"])
+    demo = state["model_mode"] == "fake"
+    indications = findings(evidence, state["target"]) if demo else []
     model_draft = (state.get("action") or {}).get("conclusion_draft")
-    # Never promote confidence or free text into a formal confirmed root cause.
+    finalized = (state.get("action") or {}).get("kind") == "FINALIZE"
+    termination = state.get("termination") or {}
+    outcome = (
+        ("SUSPECTED" if indications else "INCONCLUSIVE")
+        if demo
+        else (
+            "ESCALATED"
+            if termination.get("code") == "MODEL_ESCALATION"
+            else "SUSPECTED"
+            if finalized and model_draft
+            else "INCONCLUSIVE"
+        )
+    )
+    # Program arithmetic never substitutes a model answer or confirms a cause.
     return {
-        "outcome": "SUSPECTED" if indications else "INCONCLUSIVE",
+        "outcome": outcome,
+        "assessment_source": "FAKE_DEMO_RULES" if demo else "MODEL_DRAFT_UNREVIEWED",
+        "program_indications": numeric_comparisons(evidence),
         "model_mode": state["model_mode"],
         "summary": "; ".join(i["cause"] for i in indications)
         or reason
+        or model_draft
         or "现有证据不足，需补充观测或升级人工处理。",
         "model_draft": model_draft,
         "model_repair_suggestions": (state.get("action") or {}).get("repair_plan", []),
         "termination": state.get("termination"),
         "numeric_comparisons": numeric_comparisons(evidence),
-        "root_causes": indications,
+        "root_causes": indications if demo else [],
         "hypotheses": state["hypotheses"],
         "evidence": evidence,
         "knowledge_refs": state["knowledge_refs"],
@@ -150,7 +170,8 @@ def build_report(state, evidence, knowledge, reason=None):
         )
         or ["复查告警、双端光功率与业务性能，持续观察是否复发。"],
         "limitations": [
-            "证据规则尚未经过领域审核，结论最高为 SUSPECTED。",
+            "模型草案与程序数值比较分别展示；真实模式不使用固定功率阈值生成根因，未进行确认。",
+            "旧 Fake 演示的固定阈值提示仅用于兼容工程测试，不是领域金标准。",
             "现场测量时间未提供时保留 UNKNOWN；证据有效期按接收时间计算，不能证明测量发生于此时。",
             "网管端口功率不能替代 ODF 实测；未验证实际恢复，Incident 不标记 RESOLVED。",
         ],

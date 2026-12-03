@@ -64,7 +64,7 @@ async def compose_context(state, repository, knowledge, settings=None, now=None)
     now = now or datetime.now(UTC)
     started = time.monotonic()
     evidence = await repository.evidence(state["run_id"], state["evidence_ids"])
-    relevant = {state["target"]["device_id"]}
+    relevant = {pair[0] for pair in allowed_targets(state["target"], evidence, now)}
     for e in evidence:
         if (
             e["observation_type"] == "query_topology"
@@ -267,7 +267,7 @@ async def compose_context(state, repository, knowledge, settings=None, now=None)
             h["sop_refs"] = [{"sop_id": r["sop_id"], "library": r["library"]} for r in h["sop_refs"]]
     for item in context["sops"]:
         item["graph"] = compact_sop(item["graph"])
-    # The five current tools share exactly one parameter contract. Keep it once
+    # The current read-only tools share exactly one parameter contract. Keep it once
     # with explicit JSON pointers; every allowed tool remains discoverable.
     shared_arguments = context["tools"][0]["arguments"]
     if all(t["arguments"] == shared_arguments for t in context["tools"]):

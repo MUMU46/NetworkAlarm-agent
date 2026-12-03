@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "RelevantSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_path": {
+          "title": "Source Path",
+          "type": "string"
+        },
+        "grade": {
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Grade",
+          "type": "integer"
+        },
+        "required_sections": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Sections",
+          "type": "array"
+        },
+        "basis": {
+          "title": "Basis",
+          "type": "string"
+        },
+        "source_sha256": {
+          "title": "Source Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_path",
+        "grade",
+        "basis",
+        "source_sha256"
+      ],
+      "title": "RelevantSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "query": {
+      "title": "Query",
+      "type": "string"
+    },
+    "query_type": {
+      "title": "Query Type",
+      "type": "string"
+    },
+    "route": {
+      "enum": [
+        "known",
+        "predicted",
+        "unknown",
+        "exact"
+      ],
+      "title": "Route",
+      "type": "string"
+    },
+    "library": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Library"
+    },
+    "expected_libraries": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Expected Libraries",
+      "type": "array"
+    },
+    "device_hint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Device Hint"
+    },
+    "group_id": {
+      "title": "Group Id",
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "test"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "review_status": {
+      "const": "CANDIDATE_UNREVIEWED",
+      "title": "Review Status",
+      "type": "string"
+    },
+    "relevant_sources": {
+      "items": {
+        "$ref": "#/$defs/RelevantSource"
+      },
+      "title": "Relevant Sources",
+      "type": "array"
+    },
+    "answerable": {
+      "title": "Answerable",
+      "type": "boolean"
+    },
+    "expected_status": {
+      "enum": [
+        "OK",
+        "NO_MATCH",
+        "SCOPE_REQUIRED"
+      ],
+      "title": "Expected Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "query",
+    "query_type",
+    "route",
+    "library",
+    "expected_libraries",
+    "device_hint",
+    "group_id",
+    "split",
+    "review_status",
+    "relevant_sources",
+    "answerable",
+    "expected_status"
+  ],
+  "title": "RetrievalSample",
+  "type": "object"
+}

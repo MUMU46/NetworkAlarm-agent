@@ -27,3 +27,5 @@
 实施与实测记录：[Context 阶段](../phase2b-context-delivery.md)、[GPU RAG 阶段](../phase2c-rag-delivery.md)。工程通过与真实模型质量验收分开记录。
 
 最新部署与真实模型状态：[账户恢复后的复验](../phase2c-real-model-revalidation.md)。
+
+后续模拟器、候选数据与真实诊断可靠性实测：[阶段 2D](../phase2d-simulator-evaluation-delivery.md)、[评估数据说明](../../evals/README.md)。

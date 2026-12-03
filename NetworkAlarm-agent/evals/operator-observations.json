@@ -1,0 +1,2124 @@
+{
+  "schema_version": 2,
+  "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+  "profiles": {
+    "fiber": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "otdr",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "otdr",
+        "value": {
+          "start": "RO001",
+          "toward": "RO002",
+          "break_km": 63.5,
+          "length_km": 64,
+          "wavelength_nm": 1550
+        },
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "fiber-v2": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "otdr",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "otdr",
+        "value": {
+          "start": "RO001",
+          "toward": "RO002",
+          "break_km": 63.5,
+          "length_km": 64,
+          "wavelength_nm": 1550
+        },
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "fiber-v3": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "otdr",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "otdr",
+        "value": {
+          "start": "RO003",
+          "toward": "RO002",
+          "break_km": 21.5,
+          "length_km": 22,
+          "wavelength_nm": 1550
+        },
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "attenuation": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -34,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "loss",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "insertion_loss",
+        "value": 35.0,
+        "unit": "dB",
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "attenuation-v2": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -34,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "loss",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "insertion_loss",
+        "value": 35.0,
+        "unit": "dB",
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "attenuation-v3": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -34,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "loss",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "insertion_loss",
+        "value": 35.0,
+        "unit": "dB",
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "connector": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "端面污损",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "connector-v2": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "端面污损",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "connector-v3": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "端面污损",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "local_module": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "module_check",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "device_port",
+        "observation_type": "module_inspection",
+        "value": "接收模块自检失败",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "local_module-v2": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "module_check",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "device_port",
+        "observation_type": "module_inspection",
+        "value": "接收模块自检失败",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "local_module-v3": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "module_check",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "device_port",
+        "observation_type": "module_inspection",
+        "value": "接收模块自检失败",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "module": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -42,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "module-v2": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -42,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "module-v3": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -42,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "laser_off": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -45,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "laser_off-v2": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -45,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "laser_off-v3": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -45,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "config": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "config-v2": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "config-v3": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "performance": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -25,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "performance-v2": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -25,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "performance-v3": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -25,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "correlation": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "otdr",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "otdr",
+        "value": {
+          "start": "RO001",
+          "toward": "RO002",
+          "break_km": 63.5,
+          "length_km": 64,
+          "wavelength_nm": 1550
+        },
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "correlation-v2": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "otdr",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "otdr",
+        "value": {
+          "start": "RO001",
+          "toward": "RO002",
+          "break_km": 63.5,
+          "length_km": 64,
+          "wavelength_nm": 1550
+        },
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "correlation-v3": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "otdr",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "otdr",
+        "value": {
+          "start": "RO003",
+          "toward": "RO002",
+          "break_km": 21.5,
+          "length_km": 22,
+          "wavelength_nm": 1550
+        },
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "environment": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "fan",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "cabinet",
+        "observation_type": "fan_inspection",
+        "value": "风扇停转，现场未执行维修",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "environment-v2": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "fan",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "cabinet",
+        "observation_type": "fan_inspection",
+        "value": "风扇停转，现场未执行维修",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "environment-v3": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "fan",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "cabinet",
+        "observation_type": "fan_inspection",
+        "value": "风扇停转，现场未执行维修",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "unreachable": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "unreachable-v2": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "unreachable-v3": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "unknown": [
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "unknown-v2": [
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "unknown-v3": [
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "conflict": [
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "local_rx_low",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "local_rx_normal",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "conflict-v2": [
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "local_rx_low",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "local_rx_normal",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "conflict-v3": [
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "local_rx_low",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "local_rx_normal",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "transient": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "transient-v2": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO001",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "transient-v3": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "fiber-v3-multi": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "otdr",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "otdr",
+        "value": {
+          "start": "RO003",
+          "toward": "RO002",
+          "break_km": 21.5,
+          "length_km": 22,
+          "wavelength_nm": 1550
+        },
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "fan",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "cabinet",
+        "observation_type": "fan_inspection",
+        "value": "风扇停转",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "attenuation-v3-multi": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -34,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "loss",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "insertion_loss",
+        "value": 35.0,
+        "unit": "dB",
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "fan",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "cabinet",
+        "observation_type": "fan_inspection",
+        "value": "风扇停转",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "connector-v3-multi": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "端面污损",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "fan",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "cabinet",
+        "observation_type": "fan_inspection",
+        "value": "风扇停转",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "local_module-v3-multi": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -18,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": 1,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "module_check",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "device_port",
+        "observation_type": "module_inspection",
+        "value": "接收模块自检失败",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "fan",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "cabinet",
+        "observation_type": "fan_inspection",
+        "value": "风扇停转",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "module-v3-multi": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -42,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "fan",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "cabinet",
+        "observation_type": "fan_inspection",
+        "value": "风扇停转",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ],
+    "laser_off-v3-multi": [
+      {
+        "id": "local_rx",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -48,
+        "unit": "dBm",
+        "direction": "receive",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "peer_tx",
+        "entity_id": "RO003",
+        "port": "P1",
+        "location": "ODF",
+        "observation_type": "optical_power",
+        "value": -45,
+        "unit": "dBm",
+        "direction": "transmit",
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "connector",
+        "entity_id": "RO002",
+        "port": "P2",
+        "location": "ODF",
+        "observation_type": "connector_inspection",
+        "value": "正常",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      },
+      {
+        "id": "fan",
+        "entity_id": "RO002",
+        "port": "P1",
+        "location": "cabinet",
+        "observation_type": "fan_inspection",
+        "value": "风扇停转",
+        "unit": null,
+        "direction": null,
+        "age_seconds": 0,
+        "source": "simulated_field_measurement"
+      }
+    ]
+  }
+}

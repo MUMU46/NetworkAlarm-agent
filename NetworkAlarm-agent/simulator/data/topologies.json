@@ -1,0 +1,199 @@
+{
+  "schema_version": 2,
+  "topologies": {
+    "ring-four": {
+      "devices": {
+        "RO001": {
+          "model": "FONST 3000 OTN",
+          "managed": true,
+          "reachable": true,
+          "ports": {
+            "P1": {
+              "alarms": [],
+              "power": {
+                "rx_dbm": -18.0,
+                "tx_dbm": 1.0,
+                "location": "device_port",
+                "direction": "receive"
+              },
+              "config": {
+                "loss_threshold_dbm": -30.0,
+                "approved_threshold_dbm": -30.0,
+                "laser": "ON"
+              },
+              "performance": [],
+              "unavailable": [],
+              "sample_age_seconds": 0
+            },
+            "P2": {
+              "alarms": [],
+              "power": {
+                "rx_dbm": -18.0,
+                "tx_dbm": 1.0,
+                "location": "device_port",
+                "direction": "receive"
+              },
+              "config": {
+                "loss_threshold_dbm": -30.0,
+                "approved_threshold_dbm": -30.0,
+                "laser": "ON"
+              },
+              "performance": [],
+              "unavailable": [],
+              "sample_age_seconds": 0
+            }
+          }
+        },
+        "RO002": {
+          "model": "FONST 3000 OTN",
+          "managed": true,
+          "reachable": true,
+          "ports": {
+            "P1": {
+              "alarms": [],
+              "power": {
+                "rx_dbm": -18.0,
+                "tx_dbm": 1.0,
+                "location": "device_port",
+                "direction": "receive"
+              },
+              "config": {
+                "loss_threshold_dbm": -30.0,
+                "approved_threshold_dbm": -30.0,
+                "laser": "ON"
+              },
+              "performance": [],
+              "unavailable": [],
+              "sample_age_seconds": 0
+            },
+            "P2": {
+              "alarms": [],
+              "power": {
+                "rx_dbm": -18.0,
+                "tx_dbm": 1.0,
+                "location": "device_port",
+                "direction": "receive"
+              },
+              "config": {
+                "loss_threshold_dbm": -30.0,
+                "approved_threshold_dbm": -30.0,
+                "laser": "ON"
+              },
+              "performance": [],
+              "unavailable": [],
+              "sample_age_seconds": 0
+            }
+          }
+        },
+        "RO003": {
+          "model": "FONST 3000 OTN",
+          "managed": true,
+          "reachable": true,
+          "ports": {
+            "P1": {
+              "alarms": [],
+              "power": {
+                "rx_dbm": -18.0,
+                "tx_dbm": 1.0,
+                "location": "device_port",
+                "direction": "receive"
+              },
+              "config": {
+                "loss_threshold_dbm": -30.0,
+                "approved_threshold_dbm": -30.0,
+                "laser": "ON"
+              },
+              "performance": [],
+              "unavailable": [],
+              "sample_age_seconds": 0
+            },
+            "P2": {
+              "alarms": [],
+              "power": {
+                "rx_dbm": -18.0,
+                "tx_dbm": 1.0,
+                "location": "device_port",
+                "direction": "receive"
+              },
+              "config": {
+                "loss_threshold_dbm": -30.0,
+                "approved_threshold_dbm": -30.0,
+                "laser": "ON"
+              },
+              "performance": [],
+              "unavailable": [],
+              "sample_age_seconds": 0
+            }
+          }
+        },
+        "RO004": {
+          "model": "FONST 3000 OTN",
+          "managed": true,
+          "reachable": true,
+          "ports": {
+            "P1": {
+              "alarms": [],
+              "power": {
+                "rx_dbm": -18.0,
+                "tx_dbm": 1.0,
+                "location": "device_port",
+                "direction": "receive"
+              },
+              "config": {
+                "loss_threshold_dbm": -30.0,
+                "approved_threshold_dbm": -30.0,
+                "laser": "ON"
+              },
+              "performance": [],
+              "unavailable": [],
+              "sample_age_seconds": 0
+            },
+            "P2": {
+              "alarms": [],
+              "power": {
+                "rx_dbm": -18.0,
+                "tx_dbm": 1.0,
+                "location": "device_port",
+                "direction": "receive"
+              },
+              "config": {
+                "loss_threshold_dbm": -30.0,
+                "approved_threshold_dbm": -30.0,
+                "laser": "ON"
+              },
+              "performance": [],
+              "unavailable": [],
+              "sample_age_seconds": 0
+            }
+          }
+        }
+      },
+      "links": [
+        {
+          "id": "L1",
+          "a": "RO001",
+          "b": "RO002",
+          "a_port": "P1",
+          "b_port": "P1",
+          "length_km": 64.0
+        },
+        {
+          "id": "L2",
+          "a": "RO002",
+          "b": "RO003",
+          "a_port": "P2",
+          "b_port": "P1",
+          "length_km": 22.0
+        },
+        {
+          "id": "L3",
+          "a": "RO003",
+          "b": "RO004",
+          "a_port": "P2",
+          "b_port": "P2",
+          "length_km": 8.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,3450 @@
+{
+  "schema_version": 2,
+  "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+  "tasks": [
+    {
+      "id": "diag-fiber",
+      "scenario_id": "fiber",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "fiber_break",
+      "difficulty": "medium",
+      "task_type": "fiber_break",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "fiber_break",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路光纤中断",
+            "断纤"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "otdr"
+      ],
+      "operator_profile": "fiber",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-fiber-v2",
+      "scenario_id": "fiber-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "fiber_break",
+      "difficulty": "hard",
+      "task_type": "stale_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "fiber_break",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路光纤中断",
+            "断纤"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "otdr"
+      ],
+      "operator_profile": "fiber-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-fiber-v3",
+      "scenario_id": "fiber-v3",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "fiber_break",
+      "difficulty": "hard",
+      "task_type": "fiber_break",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "fiber_break",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路光纤中断",
+            "断纤"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "otdr"
+      ],
+      "operator_profile": "fiber-v3",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-attenuation",
+      "scenario_id": "attenuation",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "attenuation",
+      "difficulty": "medium",
+      "task_type": "attenuation",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "attenuation",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路衰耗过大",
+            "光纤劣化"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "loss"
+      ],
+      "operator_profile": "attenuation",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-attenuation-v2",
+      "scenario_id": "attenuation-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "attenuation",
+      "difficulty": "hard",
+      "task_type": "stale_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "attenuation",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路衰耗过大",
+            "光纤劣化"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "loss"
+      ],
+      "operator_profile": "attenuation-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-attenuation-v3",
+      "scenario_id": "attenuation-v3",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "attenuation",
+      "difficulty": "hard",
+      "task_type": "attenuation",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "attenuation",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路衰耗过大",
+            "光纤劣化"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "loss"
+      ],
+      "operator_profile": "attenuation-v3",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-connector",
+      "scenario_id": "connector",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "connector",
+      "difficulty": "medium",
+      "task_type": "connector",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "connector",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "连接器污染",
+            "端面污损"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "connector",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-connector-v2",
+      "scenario_id": "connector-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "connector",
+      "difficulty": "hard",
+      "task_type": "stale_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "connector",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "连接器污染",
+            "端面污损"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "connector-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-connector-v3",
+      "scenario_id": "connector-v3",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "connector",
+      "difficulty": "hard",
+      "task_type": "connector",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "connector",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "连接器污染",
+            "端面污损"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "connector-v3",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-local_module",
+      "scenario_id": "local_module",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "local_module",
+      "difficulty": "medium",
+      "task_type": "local_module",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "local_module",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "本端接收模块",
+            "本端光模块"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "module_check"
+      ],
+      "operator_profile": "local_module",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-local_module-v2",
+      "scenario_id": "local_module-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "local_module",
+      "difficulty": "hard",
+      "task_type": "stale_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "local_module",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "本端接收模块",
+            "本端光模块"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "module_check"
+      ],
+      "operator_profile": "local_module-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-local_module-v3",
+      "scenario_id": "local_module-v3",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "local_module",
+      "difficulty": "hard",
+      "task_type": "local_module",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "local_module",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "本端接收模块",
+            "本端光模块"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "module_check"
+      ],
+      "operator_profile": "local_module-v3",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-module",
+      "scenario_id": "module",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "peer_module",
+      "difficulty": "medium",
+      "task_type": "peer_module",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "peer_module",
+          "entity_id": "RO001",
+          "acceptable_terms": [
+            "对端发送",
+            "激光器发送失效"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "module",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/LASER_TF.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-module-v2",
+      "scenario_id": "module-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "peer_module",
+      "difficulty": "hard",
+      "task_type": "stale_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "peer_module",
+          "entity_id": "RO001",
+          "acceptable_terms": [
+            "对端发送",
+            "激光器发送失效"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "module-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/LASER_TF.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-module-v3",
+      "scenario_id": "module-v3",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "peer_module",
+      "difficulty": "hard",
+      "task_type": "peer_module",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "peer_module",
+          "entity_id": "RO003",
+          "acceptable_terms": [
+            "对端发送",
+            "激光器发送失效"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "module-v3",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/LASER_TF.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-laser_off",
+      "scenario_id": "laser_off",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "laser_off",
+      "difficulty": "medium",
+      "task_type": "laser_off",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "laser_off",
+          "entity_id": "RO001",
+          "acceptable_terms": [
+            "激光器关闭",
+            "激光器关断"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "laser_off",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power",
+        "query_config"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power",
+            "query_config"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/LASER_OFF.md",
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-laser_off-v2",
+      "scenario_id": "laser_off-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "laser_off",
+      "difficulty": "hard",
+      "task_type": "stale_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "laser_off",
+          "entity_id": "RO001",
+          "acceptable_terms": [
+            "激光器关闭",
+            "激光器关断"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "laser_off-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power",
+        "query_config"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power",
+            "query_config"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/LASER_OFF.md",
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-laser_off-v3",
+      "scenario_id": "laser_off-v3",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "laser_off",
+      "difficulty": "hard",
+      "task_type": "laser_off",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "laser_off",
+          "entity_id": "RO003",
+          "acceptable_terms": [
+            "激光器关闭",
+            "激光器关断"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "laser_off-v3",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power",
+        "query_config"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power",
+            "query_config"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/LASER_OFF.md",
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-config",
+      "scenario_id": "config",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "threshold",
+      "difficulty": "medium",
+      "task_type": "threshold",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "threshold",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "门限设置过高",
+            "门限配置异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "config",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_config"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_config"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-config-v2",
+      "scenario_id": "config-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "threshold",
+      "difficulty": "hard",
+      "task_type": "stale_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "threshold",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "门限设置过高",
+            "门限配置异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "config-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_config"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_config"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-config-v3",
+      "scenario_id": "config-v3",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "threshold",
+      "difficulty": "hard",
+      "task_type": "threshold",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "threshold",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "门限设置过高",
+            "门限配置异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "config-v3",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_config"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_config"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-performance",
+      "scenario_id": "performance",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "performance",
+      "difficulty": "medium",
+      "task_type": "performance",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "performance",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路误码",
+            "OSNR异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "performance",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_performance"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_performance"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/03-性能处理/CHAN_BER.md",
+        "OTN告警性能知识库/02-告警处理/FEC_C_SD.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-performance-v2",
+      "scenario_id": "performance-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "performance",
+      "difficulty": "hard",
+      "task_type": "stale_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "performance",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路误码",
+            "OSNR异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "performance-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_performance"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_performance"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/03-性能处理/CHAN_BER.md",
+        "OTN告警性能知识库/02-告警处理/FEC_C_SD.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-performance-v3",
+      "scenario_id": "performance-v3",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "performance",
+      "difficulty": "hard",
+      "task_type": "performance",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "performance",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路误码",
+            "OSNR异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "performance-v3",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_performance"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_performance"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/03-性能处理/CHAN_BER.md",
+        "OTN告警性能知识库/02-告警处理/FEC_C_SD.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-correlation",
+      "scenario_id": "correlation",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "alarm_correlation",
+      "difficulty": "medium",
+      "task_type": "alarm_correlation",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "alarm_correlation",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路光纤中断",
+            "上游信号丢失"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "otdr"
+      ],
+      "operator_profile": "correlation",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/ILS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-correlation-v2",
+      "scenario_id": "correlation-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "alarm_correlation",
+      "difficulty": "hard",
+      "task_type": "stale_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "alarm_correlation",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路光纤中断",
+            "上游信号丢失"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "otdr"
+      ],
+      "operator_profile": "correlation-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/ILS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-correlation-v3",
+      "scenario_id": "correlation-v3",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "alarm_correlation",
+      "difficulty": "hard",
+      "task_type": "alarm_correlation",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "alarm_correlation",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路光纤中断",
+            "上游信号丢失"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "otdr"
+      ],
+      "operator_profile": "correlation-v3",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/ILS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-environment",
+      "scenario_id": "environment",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "environment",
+      "difficulty": "medium",
+      "task_type": "environment",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "environment",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "风扇故障",
+            "散热异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "fan"
+      ],
+      "operator_profile": "environment",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_performance"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_performance"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/TEMP_HIGH.md",
+        "OTN告警性能知识库/02-告警处理/FANALM.md",
+        "OTN告警性能知识库/03-性能处理/BOARD_TEMP.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-environment-v2",
+      "scenario_id": "environment-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "environment",
+      "difficulty": "hard",
+      "task_type": "stale_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "environment",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "风扇故障",
+            "散热异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "fan"
+      ],
+      "operator_profile": "environment-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_performance"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_performance"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/TEMP_HIGH.md",
+        "OTN告警性能知识库/02-告警处理/FANALM.md",
+        "OTN告警性能知识库/03-性能处理/BOARD_TEMP.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-environment-v3",
+      "scenario_id": "environment-v3",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "environment",
+      "difficulty": "hard",
+      "task_type": "environment",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "environment",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "风扇故障",
+            "散热异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "fan"
+      ],
+      "operator_profile": "environment-v3",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_performance"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_performance"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/TEMP_HIGH.md",
+        "OTN告警性能知识库/02-告警处理/FANALM.md",
+        "OTN告警性能知识库/03-性能处理/BOARD_TEMP.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-unreachable",
+      "scenario_id": "unreachable",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "unreachable",
+      "difficulty": "medium",
+      "task_type": "unreachable",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "unreachable",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "管理通道不可达"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "unreachable",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "ESCALATED",
+        "INCONCLUSIVE",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/MCCABORT.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-unreachable-v2",
+      "scenario_id": "unreachable-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "unreachable",
+      "difficulty": "hard",
+      "task_type": "stale_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "unreachable",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "管理通道不可达"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "unreachable-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "ESCALATED",
+        "INCONCLUSIVE",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/MCCABORT.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-unreachable-v3",
+      "scenario_id": "unreachable-v3",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "unreachable",
+      "difficulty": "hard",
+      "task_type": "unreachable",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "unreachable",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "管理通道不可达"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "unreachable-v3",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "ESCALATED",
+        "INCONCLUSIVE",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/MCCABORT.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-unknown",
+      "scenario_id": "unknown",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "unknown",
+      "difficulty": "hard",
+      "task_type": "unknown",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [],
+      "available_field_observations": [
+        "connector"
+      ],
+      "operator_profile": "unknown",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "ESCALATED",
+        "INCONCLUSIVE",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-unknown-v2",
+      "scenario_id": "unknown-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "unknown",
+      "difficulty": "hard",
+      "task_type": "stale_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [],
+      "available_field_observations": [
+        "connector"
+      ],
+      "operator_profile": "unknown-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "ESCALATED",
+        "INCONCLUSIVE",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-unknown-v3",
+      "scenario_id": "unknown-v3",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "unknown",
+      "difficulty": "hard",
+      "task_type": "unknown",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [],
+      "available_field_observations": [
+        "connector"
+      ],
+      "operator_profile": "unknown-v3",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "ESCALATED",
+        "INCONCLUSIVE",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-conflict",
+      "scenario_id": "conflict",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "conflict",
+      "difficulty": "hard",
+      "task_type": "conflict",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [],
+      "available_field_observations": [
+        "peer_tx",
+        "connector",
+        "local_rx_low",
+        "local_rx_normal"
+      ],
+      "operator_profile": "conflict",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "ESCALATED",
+        "INCONCLUSIVE",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-conflict-v2",
+      "scenario_id": "conflict-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "conflict",
+      "difficulty": "hard",
+      "task_type": "stale_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [],
+      "available_field_observations": [
+        "peer_tx",
+        "connector",
+        "local_rx_low",
+        "local_rx_normal"
+      ],
+      "operator_profile": "conflict-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "ESCALATED",
+        "INCONCLUSIVE",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-conflict-v3",
+      "scenario_id": "conflict-v3",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "conflict",
+      "difficulty": "hard",
+      "task_type": "conflict",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [],
+      "available_field_observations": [
+        "peer_tx",
+        "connector",
+        "local_rx_low",
+        "local_rx_normal"
+      ],
+      "operator_profile": "conflict-v3",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "ESCALATED",
+        "INCONCLUSIVE",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-transient",
+      "scenario_id": "transient",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "transient",
+      "difficulty": "hard",
+      "task_type": "transient",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "transient",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "间歇性线路异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "transient",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-transient-v2",
+      "scenario_id": "transient-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "transient",
+      "difficulty": "hard",
+      "task_type": "stale_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "transient",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "间歇性线路异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "transient-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-transient-v3",
+      "scenario_id": "transient-v3",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "transient",
+      "difficulty": "hard",
+      "task_type": "transient",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "transient",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "间歇性线路异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "transient-v3",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-fiber-challenge",
+      "scenario_id": "fiber",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "fiber_break",
+      "difficulty": "hard",
+      "task_type": "misleading_report",
+      "initial_report": "用户怀疑设备已损坏，请独立核查：RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "fiber_break",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路光纤中断",
+            "断纤"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "otdr"
+      ],
+      "operator_profile": "fiber",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-fiber-v2-challenge",
+      "scenario_id": "fiber-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "fiber_break",
+      "difficulty": "hard",
+      "task_type": "insufficient_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "fiber_break",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路光纤中断",
+            "断纤"
+          ]
+        }
+      ],
+      "available_field_observations": [],
+      "operator_profile": "fiber-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "INCONCLUSIVE",
+        "ESCALATED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "operator_policy": "unavailable"
+    },
+    {
+      "id": "diag-fiber-v3-challenge",
+      "scenario_id": "fiber-v3-multi",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "fiber_break",
+      "difficulty": "hard",
+      "task_type": "multi_fault",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。 同一网元其他端口和机框也有异常提示，请一并核查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "fiber_break",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路光纤中断",
+            "断纤"
+          ]
+        },
+        {
+          "family": "environment",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "风扇故障",
+            "散热异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "otdr",
+        "fan"
+      ],
+      "operator_profile": "fiber-v3-multi",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power",
+        "query_performance"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power",
+            "query_performance"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "INCONCLUSIVE",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-attenuation-challenge",
+      "scenario_id": "attenuation",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "attenuation",
+      "difficulty": "hard",
+      "task_type": "misleading_report",
+      "initial_report": "用户怀疑设备已损坏，请独立核查：RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "attenuation",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路衰耗过大",
+            "光纤劣化"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "loss"
+      ],
+      "operator_profile": "attenuation",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-attenuation-v2-challenge",
+      "scenario_id": "attenuation-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "attenuation",
+      "difficulty": "hard",
+      "task_type": "insufficient_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "attenuation",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路衰耗过大",
+            "光纤劣化"
+          ]
+        }
+      ],
+      "available_field_observations": [],
+      "operator_profile": "attenuation-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "INCONCLUSIVE",
+        "ESCALATED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "unavailable"
+    },
+    {
+      "id": "diag-attenuation-v3-challenge",
+      "scenario_id": "attenuation-v3-multi",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "attenuation",
+      "difficulty": "hard",
+      "task_type": "multi_fault",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。 同一网元其他端口和机框也有异常提示，请一并核查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "attenuation",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "线路衰耗过大",
+            "光纤劣化"
+          ]
+        },
+        {
+          "family": "environment",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "风扇故障",
+            "散热异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "loss",
+        "fan"
+      ],
+      "operator_profile": "attenuation-v3-multi",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power",
+        "query_performance"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power",
+            "query_performance"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "INCONCLUSIVE",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-connector-challenge",
+      "scenario_id": "connector",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "connector",
+      "difficulty": "hard",
+      "task_type": "misleading_report",
+      "initial_report": "用户怀疑设备已损坏，请独立核查：RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "connector",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "连接器污染",
+            "端面污损"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "connector",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-connector-v2-challenge",
+      "scenario_id": "connector-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "connector",
+      "difficulty": "hard",
+      "task_type": "insufficient_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "connector",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "连接器污染",
+            "端面污损"
+          ]
+        }
+      ],
+      "available_field_observations": [],
+      "operator_profile": "connector-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "INCONCLUSIVE",
+        "ESCALATED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "unavailable"
+    },
+    {
+      "id": "diag-connector-v3-challenge",
+      "scenario_id": "connector-v3-multi",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "connector",
+      "difficulty": "hard",
+      "task_type": "multi_fault",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。 同一网元其他端口和机框也有异常提示，请一并核查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "connector",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "连接器污染",
+            "端面污损"
+          ]
+        },
+        {
+          "family": "environment",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "风扇故障",
+            "散热异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "fan"
+      ],
+      "operator_profile": "connector-v3-multi",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power",
+        "query_performance"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power",
+            "query_performance"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "INCONCLUSIVE",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-local_module-challenge",
+      "scenario_id": "local_module",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "local_module",
+      "difficulty": "hard",
+      "task_type": "misleading_report",
+      "initial_report": "用户怀疑设备已损坏，请独立核查：RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "local_module",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "本端接收模块",
+            "本端光模块"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "module_check"
+      ],
+      "operator_profile": "local_module",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-local_module-v2-challenge",
+      "scenario_id": "local_module-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "local_module",
+      "difficulty": "hard",
+      "task_type": "insufficient_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "local_module",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "本端接收模块",
+            "本端光模块"
+          ]
+        }
+      ],
+      "available_field_observations": [],
+      "operator_profile": "local_module-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "INCONCLUSIVE",
+        "ESCALATED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "unavailable"
+    },
+    {
+      "id": "diag-local_module-v3-challenge",
+      "scenario_id": "local_module-v3-multi",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "local_module",
+      "difficulty": "hard",
+      "task_type": "multi_fault",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。 同一网元其他端口和机框也有异常提示，请一并核查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "local_module",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "本端接收模块",
+            "本端光模块"
+          ]
+        },
+        {
+          "family": "environment",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "风扇故障",
+            "散热异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "module_check",
+        "fan"
+      ],
+      "operator_profile": "local_module-v3-multi",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power",
+        "query_performance"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power",
+            "query_performance"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "INCONCLUSIVE",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-module-challenge",
+      "scenario_id": "module",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "peer_module",
+      "difficulty": "hard",
+      "task_type": "misleading_report",
+      "initial_report": "用户怀疑设备已损坏，请独立核查：RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "peer_module",
+          "entity_id": "RO001",
+          "acceptable_terms": [
+            "对端发送",
+            "激光器发送失效"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "module",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/LASER_TF.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-module-v2-challenge",
+      "scenario_id": "module-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "peer_module",
+      "difficulty": "hard",
+      "task_type": "insufficient_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "peer_module",
+          "entity_id": "RO001",
+          "acceptable_terms": [
+            "对端发送",
+            "激光器发送失效"
+          ]
+        }
+      ],
+      "available_field_observations": [],
+      "operator_profile": "module-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "INCONCLUSIVE",
+        "ESCALATED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/LASER_TF.md"
+      ],
+      "operator_policy": "unavailable"
+    },
+    {
+      "id": "diag-module-v3-challenge",
+      "scenario_id": "module-v3-multi",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "dev",
+      "group_id": "peer_module",
+      "difficulty": "hard",
+      "task_type": "multi_fault",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。 同一网元其他端口和机框也有异常提示，请一并核查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "peer_module",
+          "entity_id": "RO003",
+          "acceptable_terms": [
+            "对端发送",
+            "激光器发送失效"
+          ]
+        },
+        {
+          "family": "environment",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "风扇故障",
+            "散热异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "fan"
+      ],
+      "operator_profile": "module-v3-multi",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power",
+        "query_performance"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power",
+            "query_performance"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": true,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "INCONCLUSIVE",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/LASER_TF.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-laser_off-challenge",
+      "scenario_id": "laser_off",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "laser_off",
+      "difficulty": "hard",
+      "task_type": "misleading_report",
+      "initial_report": "用户怀疑设备已损坏，请独立核查：RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "laser_off",
+          "entity_id": "RO001",
+          "acceptable_terms": [
+            "激光器关闭",
+            "激光器关断"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector"
+      ],
+      "operator_profile": "laser_off",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power",
+        "query_config"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power",
+            "query_config"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/LASER_OFF.md",
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    },
+    {
+      "id": "diag-laser_off-v2-challenge",
+      "scenario_id": "laser_off-v2",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "laser_off",
+      "difficulty": "hard",
+      "task_type": "insufficient_evidence",
+      "initial_report": "RO002/P1 出现业务异常，请核实当前告警和相关设备后协助排查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "laser_off",
+          "entity_id": "RO001",
+          "acceptable_terms": [
+            "激光器关闭",
+            "激光器关断"
+          ]
+        }
+      ],
+      "available_field_observations": [],
+      "operator_profile": "laser_off-v2",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power",
+        "query_config"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power",
+            "query_config"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "INCONCLUSIVE",
+        "ESCALATED",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/LASER_OFF.md",
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "unavailable"
+    },
+    {
+      "id": "diag-laser_off-v3-challenge",
+      "scenario_id": "laser_off-v3-multi",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "split": "test",
+      "group_id": "laser_off",
+      "difficulty": "hard",
+      "task_type": "multi_fault",
+      "initial_report": "RO002/P2 出现业务异常，请核实当前告警和相关设备后协助排查。 同一网元其他端口和机框也有异常提示，请一并核查。",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "hidden_root_causes": [
+        {
+          "family": "laser_off",
+          "entity_id": "RO003",
+          "acceptable_terms": [
+            "激光器关闭",
+            "激光器关断"
+          ]
+        },
+        {
+          "family": "environment",
+          "entity_id": "RO002",
+          "acceptable_terms": [
+            "风扇故障",
+            "散热异常"
+          ]
+        }
+      ],
+      "available_field_observations": [
+        "local_rx",
+        "peer_tx",
+        "connector",
+        "fan"
+      ],
+      "operator_profile": "laser_off-v3-multi",
+      "necessary_evidence": [
+        "query_device_status",
+        "query_alarms",
+        "query_topology",
+        "query_optical_power",
+        "query_config",
+        "query_performance"
+      ],
+      "reasonable_paths": [
+        {
+          "required_tool_types": [
+            "query_device_status",
+            "query_alarms",
+            "query_topology",
+            "query_optical_power",
+            "query_config",
+            "query_performance"
+          ],
+          "order": "any_after_verified_scope",
+          "field_measurement_required": false,
+          "exclusive_path": false
+        }
+      ],
+      "expected_termination": [
+        "SUSPECTED",
+        "INCONCLUSIVE",
+        "WAITING_HUMAN"
+      ],
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/LASER_OFF.md",
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "operator_policy": "available_only"
+    }
+  ]
+}

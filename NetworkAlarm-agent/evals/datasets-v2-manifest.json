@@ -1,0 +1,11 @@
+{
+  "status": "FROZEN_UNREVIEWED_CANDIDATES",
+  "sha256": {
+    "evals/retrieval-candidates.json": "227db432615294a20f75736b135ecf396db63a8b3c6db07920e175884b5e8b6b",
+    "evals/retrieval-candidates-v2.json": "4c8819a89d6d7aaf8e32b842eca037b587d2e310ba47bfac0cc4bb54f13ba101",
+    "evals/diagnosis-candidates.json": "220ba5cfbc63cacdae541182d1cfc4b71d0a4ae7b6d49636e419cb40d80c525e",
+    "evals/operator-observations.json": "f8bbe29f12cb7094031ba65ff4561339604582c8b8413d3e2d7fffb638c031aa",
+    "simulator/data/scenarios.json": "7dc4a2c95dad2b3e184f02b3e17c1ed7caf7313dc003156f49daa75a7faf527d",
+    "simulator/data/topologies.json": "0654e7df074d19501a61f6c9f8bf0bc65fc202272685159306a10471f7465420"
+  }
+}

@@ -1,5 +1,7 @@
 # 账户恢复后的真实模型复验 · 2026-12-03
 
+后续模拟数据与诊断可靠性工作见 [下一阶段交付](phase2d-simulator-evaluation-delivery.md)。本页保留当时的配置、费用和失败记录；旧固定规则报告机制已在下一阶段明确隔离到 Fake。
+
 账户恢复后，DeepSeek `deepseek-flash` 实际请求已恢复 HTTP 200。原 HTTP 402 阻塞已解除。下文区分工程机制、普通报障流程、带额外知识问题的 RAG 联动和领域质量；业务 Run 的 `SUCCEEDED` 只表示已保存报告，不代表模型诊断验收通过。所有失败轨迹保留，不用程序领域规则的 SUSPECTED 报告替代模型 FINALIZE。
 
 ## 本轮实际修正

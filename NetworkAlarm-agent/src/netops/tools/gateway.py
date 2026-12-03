@@ -19,6 +19,7 @@ TOOL_DESCRIPTIONS = {
     "query_optical_power": "查询设备端口光功率（不能代替现场 ODF 实测）",
     "query_topology": "查询关联链路、对端及端口映射",
     "query_config": "只读查询光功率门限与激光器配置",
+    "query_performance": "只读查询性能指标、单位和统计窗口；无数据不能推断正常",
 }
 
 

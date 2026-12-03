@@ -17,6 +17,8 @@ from playwright.async_api import async_playwright
 
 from netops.agent.model import OpenAIModel
 from netops.config import ROOT, settings
+from simulator.environment import catalog
+from simulator.operator import load_profile, respond
 
 FEEDBACK = {
     "fiber": "本侧ODF收光实测 -48 dBm，对站ODF发光实测 1 dBm，连接器检查正常；OTDR从RO001向RO002方向在63.5公里处异常终止，链路总长64公里。",
@@ -146,8 +148,10 @@ async def main(args):
                             "我只看了网管功率，还未到现场测量ODF，目前无法确认现场读数。"
                             if partial
                             else FEEDBACK[scenario]
+                            if args.legacy_feedback
+                            else respond(view["pending_observation"], load_profile(scenario))["content"]
                         )
-                        if not partial:
+                        if not partial and args.legacy_feedback:
                             feedback_text += "；模拟现场测量时间 " + datetime.now(UTC).isoformat(
                                 timespec="seconds"
                             )
@@ -221,7 +225,12 @@ async def main(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scenario", choices=["all", *FEEDBACK], default="all")
+    parser.add_argument("--scenario", choices=["all", *catalog()], default="all")
+    parser.add_argument(
+        "--legacy-feedback",
+        action="store_true",
+        help="仅复现旧固定反馈协议；默认使用按请求返回的 Operator Simulator",
+    )
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--no-restart", action="store_true")
     parser.add_argument(

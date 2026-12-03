@@ -9,7 +9,7 @@ from sqlalchemy import text
 
 from netops.bootstrap import application
 from netops.runtime.service import Conflict, NotFound
-from simulator.environment import scenarios
+from simulator.environment import catalog, scenarios
 
 
 class NewIncident(BaseModel):
@@ -18,7 +18,14 @@ class NewIncident(BaseModel):
     client_request_id: str = Field(min_length=1, max_length=100)
     device_id: str = Field(default="RO002", pattern=r"^[\w.-]+$", max_length=80)
     port: str = Field(default="P1", pattern=r"^[\w./-]+$", max_length=40)
-    scenario: Literal["fiber", "module", "config"] = "fiber"
+    scenario: str = "fiber"
+
+    @field_validator("scenario")
+    @classmethod
+    def registered_scenario(cls, value):
+        if value not in catalog():
+            raise ValueError("Unknown simulator scenario")
+        return value
 
 
 class UserMessage(BaseModel):
@@ -75,7 +82,7 @@ async def health(request: Request):
         "model_name": services.settings.model_name
         if services.settings.model_mode == "openai"
         else "scripted-v1",
-        "simulator": "sim-v1",
+        "simulator": "sim-v2 (legacy sim-v1 snapshots supported)",
         "knowledge_version": services.knowledge.version,
         "retrieval_mode": services.settings.rag_mode,
         "index_version": services.settings.rag_index_version,

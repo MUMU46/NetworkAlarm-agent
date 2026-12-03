@@ -1,16 +1,17 @@
-"""Controlled lexical structure comparison at the same distinct Parent budget."""
+"""Controlled BM25 comparison: same scope, metadata and 20 distinct Parent budget."""
 
 import argparse
 import asyncio
 import json
 import time
-from pathlib import Path
+from collections import defaultdict
 from types import SimpleNamespace
 
-from evaluate_retrieval import metrics
+from evaluate_retrieval import load_samples, metrics, save_report, scope, trace
 from sqlalchemy import select
 
 from netops.config import Settings
+from netops.knowledge.ingestion import clean
 from netops.knowledge.retrieval import LexicalIndex
 from netops.knowledge.service import KnowledgeService
 from netops.storage.database import database
@@ -21,26 +22,29 @@ async def main(args):
     cfg = Settings()
     engine, sessions = database(cfg.dsn)
     kb = KnowledgeService(cfg.kb_root, cfg, sessions)
-    data = json.loads(Path(args.dataset).read_text())
-    traces = {"child_views": [], "whole_parent": []}
+    raw, samples = load_samples(args.dataset, args.split)
+    samples = [s for s in samples if s["route"] in {"known", "predicted"}]
+    output = defaultdict(list)
     try:
         await kb.retrieval.version()
         indexes = {}
-        async with sessions() as s:
-            for lib in {q["library"] for q in data["queries"]}:
+        parents = {}
+        async with sessions() as session:
+            for library in {scope(s, kb) for s in samples} - {None}:
                 rows = list(
                     (
-                        await s.scalars(
+                        await session.scalars(
                             select(KnowledgeUnit)
                             .where(
                                 KnowledgeUnit.index_version == cfg.rag_index_version,
-                                KnowledgeUnit.library == lib,
+                                KnowledgeUnit.library == library,
                             )
                             .order_by(KnowledgeUnit.unit_id)
                         )
                     ).all()
                 )
-                indexes[lib] = {
+                parents.update({r.unit_id: r for r in rows if r.record_kind in {"parent", "both"}})
+                indexes[library] = {
                     "child_views": LexicalIndex([r for r in rows if r.record_kind in {"child", "both"}]),
                     "whole_parent": LexicalIndex(
                         [
@@ -55,47 +59,52 @@ async def main(args):
                         ]
                     ),
                 }
-        for q in data["queries"]:
-            for kind in traces:
-                idx = indexes[q["library"]][kind]
-                lookup = {r.unit_id: r for r in idx.rows}
+        for sample in samples:
+            for mode, index in indexes[scope(sample, kb)].items():
                 start = time.monotonic()
-                ranked = idx.search(q["query"], len(idx.rows))
+                lookup = {r.unit_id: r for r in index.rows}
+                ranked = index.search(sample["query"], len(index.rows))
                 seen = set()
-                sources = []
+                selected = []
                 for uid, _ in ranked:
                     row = lookup[uid]
-                    if row.parent_id not in seen:
-                        seen.add(row.parent_id)
-                        sources.append(row.source_path)
-                    if len(sources) == 20:
+                    if row.parent_id in seen:
+                        continue
+                    seen.add(row.parent_id)
+                    selected.append(parents[row.parent_id])
+                    if len(selected) == 20:
                         break
-                traces[kind].append(
+                elapsed = (time.monotonic() - start) * 1000
+                result = [
                     {
-                        "id": q["id"],
-                        "gold": q["gold_sources"],
-                        "sources": sources,
-                        "wrong_library": 0,
-                        "integrity": True,
-                        "latency_ms": (time.monotonic() - start) * 1000,
+                        "ref": {"source_path": r.source_path, "library": r.library},
+                        "text": r.body_text,
+                        "integrity": r.body_text
+                        == clean((kb.root / r.source_path).read_text(encoding="utf-8-sig")),
                     }
-                )
+                    for r in selected
+                ]
+                output[mode].append(trace(sample, result, "OK" if result else "NO_MATCH", elapsed, kb))
         report = {
-            "status": data["status"],
+            "dataset": args.dataset,
+            "dataset_status": raw["status"],
+            "split": args.split,
             "index_version": cfg.rag_index_version,
-            "comparison": "同库、相同元数据、相同分词；完整 BM25 候选排序后去重取20个Parent，无Rerank子候选预算；仅排序延迟",
-            "metrics": {kind: metrics(items) for kind, items in traces.items()},
-            "traces": traces,
+            "comparison": "Same scope/metadata/tokenizer; rank all candidates and deduplicate to 20 distinct Parents. Ranking latency only; not the bounded Hybrid pipeline.",
+            "metrics": {mode: metrics(rows) for mode, rows in output.items()},
+            "traces": output,
         }
-        Path(args.report).write_text(json.dumps(report, ensure_ascii=False, indent=2))
         print(json.dumps(report["metrics"], ensure_ascii=False))
+        save_report(args.report, report)
     finally:
-        kb.retrieval.models.close()
+        if kb.retrieval:
+            kb.retrieval.models.close()
         await engine.dispose()
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--dataset", default="evals/retrieval-candidates.json")
-    parser.add_argument("--report", default="artifacts/rag/structure-evaluation.json")
-    asyncio.run(main(parser.parse_args()))
+    p = argparse.ArgumentParser()
+    p.add_argument("--dataset", default="evals/retrieval-candidates-v2.json")
+    p.add_argument("--split", choices=["dev", "test", "all"], default="dev")
+    p.add_argument("--report")
+    asyncio.run(main(p.parse_args()))

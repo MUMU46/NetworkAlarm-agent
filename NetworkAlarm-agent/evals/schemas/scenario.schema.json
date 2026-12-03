@@ -1,0 +1,110 @@
+{
+  "$defs": {
+    "Change": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value"
+        }
+      },
+      "required": [
+        "path",
+        "value"
+      ],
+      "title": "Change",
+      "type": "object"
+    },
+    "Transition": {
+      "additionalProperties": false,
+      "properties": {
+        "at_seconds": {
+          "minimum": 0,
+          "title": "At Seconds",
+          "type": "integer"
+        },
+        "changes": {
+          "items": {
+            "$ref": "#/$defs/Change"
+          },
+          "title": "Changes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "at_seconds",
+        "changes"
+      ],
+      "title": "Transition",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "label": {
+      "title": "Label",
+      "type": "string"
+    },
+    "category": {
+      "title": "Category",
+      "type": "string"
+    },
+    "review_status": {
+      "const": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "title": "Review Status",
+      "type": "string"
+    },
+    "knowledge_sources": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Knowledge Sources",
+      "type": "array"
+    },
+    "topology_id": {
+      "title": "Topology Id",
+      "type": "string"
+    },
+    "target": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Target",
+      "type": "object"
+    },
+    "overrides": {
+      "items": {
+        "$ref": "#/$defs/Change"
+      },
+      "title": "Overrides",
+      "type": "array"
+    },
+    "transitions": {
+      "items": {
+        "$ref": "#/$defs/Transition"
+      },
+      "title": "Transitions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "label",
+    "category",
+    "review_status",
+    "knowledge_sources",
+    "topology_id",
+    "target",
+    "overrides"
+  ],
+  "title": "Scenario",
+  "type": "object"
+}

@@ -2,13 +2,14 @@
 
 from datetime import UTC, datetime
 
-POLICY = "evidence-v1"
+POLICY = "evidence-v2"
 TOOL_TTLS = {
     "query_alarms": 120,
     "query_optical_power": 120,
     "query_device_status": 120,
     "query_config": 600,
     "query_topology": 900,
+    "query_performance": 120,
     "field_observation": 1800,
 }
 
@@ -87,13 +88,21 @@ def reusable(e, name, arguments, now=None):
 
 def allowed_targets(target, evidence, now=None):
     allowed = {(target["device_id"], target["port"])}
-    for e in evidence:
-        if e["observation_type"] != "query_topology" or freshness(e, now) != "FRESH":
-            continue
-        if e["entity_id"] != target["device_id"]:
-            continue
-        for link in e["value"].get("links", []):
-            a, b = (link["a"], link["a_port"]), (link["b"], link["b_port"])
-            if (target["device_id"], target["port"]) in {a, b}:
-                allowed.update((a, b))
+    # Expand only through fresh topology actually queried at an already authorized
+    # endpoint. Other ports need explicit mappings returned by that verified device.
+    changed = True
+    while changed:
+        before = len(allowed)
+        for e in evidence:
+            if e["observation_type"] != "query_topology" or freshness(e, now) != "FRESH":
+                continue
+            q = e["value"].get("_query", {})
+            endpoint = (e["entity_id"], q.get("port", target["port"]))
+            if endpoint not in allowed:
+                continue
+            for link in e["value"].get("links", []):
+                a, b = (link["a"], link["a_port"]), (link["b"], link["b_port"])
+                if e["entity_id"] in {a[0], b[0]}:
+                    allowed.update((a, b))
+        changed = before != len(allowed)
     return allowed

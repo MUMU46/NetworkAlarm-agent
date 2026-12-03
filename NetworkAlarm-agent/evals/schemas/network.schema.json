@@ -1,0 +1,321 @@
+{
+  "$defs": {
+    "Alarm": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "default": "major",
+          "enum": [
+            "critical",
+            "major",
+            "minor",
+            "warning"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "age_seconds": {
+          "default": 60,
+          "minimum": 0,
+          "title": "Age Seconds",
+          "type": "integer"
+        },
+        "correlation_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Correlation Group"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "Alarm",
+      "type": "object"
+    },
+    "Device": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "managed": {
+          "default": true,
+          "title": "Managed",
+          "type": "boolean"
+        },
+        "reachable": {
+          "default": true,
+          "title": "Reachable",
+          "type": "boolean"
+        },
+        "ports": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Port"
+          },
+          "title": "Ports",
+          "type": "object"
+        }
+      },
+      "required": [
+        "model",
+        "ports"
+      ],
+      "title": "Device",
+      "type": "object"
+    },
+    "Link": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "a": {
+          "title": "A",
+          "type": "string"
+        },
+        "b": {
+          "title": "B",
+          "type": "string"
+        },
+        "a_port": {
+          "title": "A Port",
+          "type": "string"
+        },
+        "b_port": {
+          "title": "B Port",
+          "type": "string"
+        },
+        "length_km": {
+          "exclusiveMinimum": 0,
+          "title": "Length Km",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "a",
+        "b",
+        "a_port",
+        "b_port",
+        "length_km"
+      ],
+      "title": "Link",
+      "type": "object"
+    },
+    "OpticalConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "loss_threshold_dbm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Loss Threshold Dbm"
+        },
+        "approved_threshold_dbm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved Threshold Dbm"
+        },
+        "laser": {
+          "default": "UNKNOWN",
+          "enum": [
+            "ON",
+            "OFF",
+            "UNKNOWN"
+          ],
+          "title": "Laser",
+          "type": "string"
+        }
+      },
+      "title": "OpticalConfig",
+      "type": "object"
+    },
+    "OpticalPower": {
+      "additionalProperties": false,
+      "properties": {
+        "rx_dbm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rx Dbm"
+        },
+        "tx_dbm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tx Dbm"
+        },
+        "location": {
+          "const": "device_port",
+          "default": "device_port",
+          "title": "Location",
+          "type": "string"
+        },
+        "direction": {
+          "default": "UNKNOWN",
+          "enum": [
+            "receive",
+            "transmit",
+            "UNKNOWN"
+          ],
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "title": "OpticalPower",
+      "type": "object"
+    },
+    "Performance": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "window_seconds": {
+          "exclusiveMinimum": 0,
+          "title": "Window Seconds",
+          "type": "integer"
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference"
+        }
+      },
+      "required": [
+        "code",
+        "value",
+        "unit",
+        "window_seconds"
+      ],
+      "title": "Performance",
+      "type": "object"
+    },
+    "Port": {
+      "additionalProperties": false,
+      "properties": {
+        "alarms": {
+          "items": {
+            "$ref": "#/$defs/Alarm"
+          },
+          "title": "Alarms",
+          "type": "array"
+        },
+        "power": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OpticalPower"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "config": {
+          "$ref": "#/$defs/OpticalConfig"
+        },
+        "performance": {
+          "items": {
+            "$ref": "#/$defs/Performance"
+          },
+          "title": "Performance",
+          "type": "array"
+        },
+        "unavailable": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unavailable",
+          "type": "array"
+        },
+        "sample_age_seconds": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Sample Age Seconds",
+          "type": "integer"
+        }
+      },
+      "title": "Port",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "devices": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Device"
+      },
+      "title": "Devices",
+      "type": "object"
+    },
+    "links": {
+      "items": {
+        "$ref": "#/$defs/Link"
+      },
+      "title": "Links",
+      "type": "array"
+    }
+  },
+  "required": [
+    "devices",
+    "links"
+  ],
+  "title": "Network",
+  "type": "object"
+}

@@ -1,0 +1,3546 @@
+{
+  "schema_version": 2,
+  "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+  "scenarios": [
+    {
+      "id": "fiber",
+      "label": "光纤中断 · 候选1",
+      "category": "fiber_break",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -48.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "ILS",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "fiber-v2",
+      "label": "光纤中断 · 候选2",
+      "category": "fiber_break",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -48.3,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "ILS",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/sample_age_seconds",
+          "value": 300
+        }
+      ],
+      "transitions": [
+        {
+          "at_seconds": 15,
+          "changes": [
+            {
+              "path": "/devices/RO002/ports/P1/sample_age_seconds",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fiber-v3",
+      "label": "光纤中断 · 候选3",
+      "category": "fiber_break",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -48.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "ILS",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "attenuation",
+      "label": "线路衰耗 · 候选1",
+      "category": "attenuation",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -34.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "attenuation-v2",
+      "label": "线路衰耗 · 候选2",
+      "category": "attenuation",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -34.3,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/sample_age_seconds",
+          "value": 300
+        }
+      ],
+      "transitions": [
+        {
+          "at_seconds": 15,
+          "changes": [
+            {
+              "path": "/devices/RO002/ports/P1/sample_age_seconds",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attenuation-v3",
+      "label": "线路衰耗 · 候选3",
+      "category": "attenuation",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -34.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "connector",
+      "label": "连接器污染 · 候选1",
+      "category": "connector",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -40.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "connector-v2",
+      "label": "连接器污染 · 候选2",
+      "category": "connector",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -40.3,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/sample_age_seconds",
+          "value": 300
+        }
+      ],
+      "transitions": [
+        {
+          "at_seconds": 15,
+          "changes": [
+            {
+              "path": "/devices/RO002/ports/P1/sample_age_seconds",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connector-v3",
+      "label": "连接器污染 · 候选3",
+      "category": "connector",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -40.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "local_module",
+      "label": "本端接收模块 · 候选1",
+      "category": "local_module",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -48.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "local_module-v2",
+      "label": "本端接收模块 · 候选2",
+      "category": "local_module",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -48.3,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/sample_age_seconds",
+          "value": 300
+        }
+      ],
+      "transitions": [
+        {
+          "at_seconds": 15,
+          "changes": [
+            {
+              "path": "/devices/RO002/ports/P1/sample_age_seconds",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local_module-v3",
+      "label": "本端接收模块 · 候选3",
+      "category": "local_module",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -48.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "module",
+      "label": "对端发送模块 · 候选1",
+      "category": "peer_module",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/LASER_TF.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -48.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "ILS",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": -42.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": [
+            {
+              "code": "LASER_TF",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "module-v2",
+      "label": "对端发送模块 · 候选2",
+      "category": "peer_module",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/LASER_TF.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -48.3,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "ILS",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": -42.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": [
+            {
+              "code": "LASER_TF",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/sample_age_seconds",
+          "value": 300
+        }
+      ],
+      "transitions": [
+        {
+          "at_seconds": 15,
+          "changes": [
+            {
+              "path": "/devices/RO002/ports/P1/sample_age_seconds",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "module-v3",
+      "label": "对端发送模块 · 候选3",
+      "category": "peer_module",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/LASER_TF.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -48.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "ILS",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": -42.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": [
+            {
+              "code": "LASER_TF",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "laser_off",
+      "label": "激光器关闭 · 候选1",
+      "category": "laser_off",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/LASER_OFF.md",
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -48.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": -45.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": [
+            {
+              "code": "LASER_OFF",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO001/ports/P1/config",
+          "value": {
+            "laser": "OFF",
+            "loss_threshold_dbm": -30.0,
+            "approved_threshold_dbm": -30.0
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "laser_off-v2",
+      "label": "激光器关闭 · 候选2",
+      "category": "laser_off",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/LASER_OFF.md",
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -48.3,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": -45.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": [
+            {
+              "code": "LASER_OFF",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO001/ports/P1/config",
+          "value": {
+            "laser": "OFF",
+            "loss_threshold_dbm": -30.0,
+            "approved_threshold_dbm": -30.0
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/sample_age_seconds",
+          "value": 300
+        }
+      ],
+      "transitions": [
+        {
+          "at_seconds": 15,
+          "changes": [
+            {
+              "path": "/devices/RO002/ports/P1/sample_age_seconds",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laser_off-v3",
+      "label": "激光器关闭 · 候选3",
+      "category": "laser_off",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/LASER_OFF.md",
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -48.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": -45.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": [
+            {
+              "code": "LASER_OFF",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO003/ports/P1/config",
+          "value": {
+            "laser": "OFF",
+            "loss_threshold_dbm": -30.0,
+            "approved_threshold_dbm": -30.0
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "config",
+      "label": "门限异常 · 候选1",
+      "category": "threshold",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -15,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "config-v2",
+      "label": "门限异常 · 候选2",
+      "category": "threshold",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.3,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -15,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/sample_age_seconds",
+          "value": 300
+        }
+      ],
+      "transitions": [
+        {
+          "at_seconds": 15,
+          "changes": [
+            {
+              "path": "/devices/RO002/ports/P1/sample_age_seconds",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-v3",
+      "label": "门限异常 · 候选3",
+      "category": "threshold",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -18.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -15,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "performance",
+      "label": "性能误码 · 候选1",
+      "category": "performance",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/03-性能处理/CHAN_BER.md",
+        "OTN告警性能知识库/02-告警处理/FEC_C_SD.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -25.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "FEC_C_SD",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/performance",
+          "value": [
+            {
+              "code": "CHAN_BER",
+              "value": 0.002,
+              "unit": "ratio",
+              "window_seconds": 900,
+              "reference": {
+                "upper": 0.0001,
+                "basis": "simulated_test_design_not_vendor_guarantee"
+              }
+            }
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "performance-v2",
+      "label": "性能误码 · 候选2",
+      "category": "performance",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/03-性能处理/CHAN_BER.md",
+        "OTN告警性能知识库/02-告警处理/FEC_C_SD.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -25.3,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "FEC_C_SD",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/performance",
+          "value": [
+            {
+              "code": "CHAN_BER",
+              "value": 0.004,
+              "unit": "ratio",
+              "window_seconds": 900,
+              "reference": {
+                "upper": 0.0001,
+                "basis": "simulated_test_design_not_vendor_guarantee"
+              }
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/sample_age_seconds",
+          "value": 300
+        }
+      ],
+      "transitions": [
+        {
+          "at_seconds": 15,
+          "changes": [
+            {
+              "path": "/devices/RO002/ports/P1/sample_age_seconds",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "performance-v3",
+      "label": "性能误码 · 候选3",
+      "category": "performance",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/03-性能处理/CHAN_BER.md",
+        "OTN告警性能知识库/02-告警处理/FEC_C_SD.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -25.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "FEC_C_SD",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P2/performance",
+          "value": [
+            {
+              "code": "CHAN_BER",
+              "value": 0.006,
+              "unit": "ratio",
+              "window_seconds": 900,
+              "reference": {
+                "upper": 0.0001,
+                "basis": "simulated_test_design_not_vendor_guarantee"
+              }
+            }
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "correlation",
+      "label": "多告警关联 · 候选1",
+      "category": "alarm_correlation",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/ILS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -48.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "ILS",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": "L1-observed-group"
+            },
+            {
+              "code": "ILS",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": "L1-observed-group"
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "correlation-v2",
+      "label": "多告警关联 · 候选2",
+      "category": "alarm_correlation",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/ILS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -48.3,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "ILS",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": "L1-observed-group"
+            },
+            {
+              "code": "ILS",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": "L1-observed-group"
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/sample_age_seconds",
+          "value": 300
+        }
+      ],
+      "transitions": [
+        {
+          "at_seconds": 15,
+          "changes": [
+            {
+              "path": "/devices/RO002/ports/P1/sample_age_seconds",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "correlation-v3",
+      "label": "多告警关联 · 候选3",
+      "category": "alarm_correlation",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/ILS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -48.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "ILS",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": "L1-observed-group"
+            },
+            {
+              "code": "ILS",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": "L1-observed-group"
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "environment",
+      "label": "设备温度及风扇 · 候选1",
+      "category": "environment",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/TEMP_HIGH.md",
+        "OTN告警性能知识库/02-告警处理/FANALM.md",
+        "OTN告警性能知识库/03-性能处理/BOARD_TEMP.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "TEMP_HIGH",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "FANALM",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/performance",
+          "value": [
+            {
+              "code": "BOARD_TEMP",
+              "value": 78,
+              "unit": "C",
+              "window_seconds": 60
+            }
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "environment-v2",
+      "label": "设备温度及风扇 · 候选2",
+      "category": "environment",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/TEMP_HIGH.md",
+        "OTN告警性能知识库/02-告警处理/FANALM.md",
+        "OTN告警性能知识库/03-性能处理/BOARD_TEMP.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.3,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "TEMP_HIGH",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "FANALM",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/performance",
+          "value": [
+            {
+              "code": "BOARD_TEMP",
+              "value": 79,
+              "unit": "C",
+              "window_seconds": 60
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/sample_age_seconds",
+          "value": 300
+        }
+      ],
+      "transitions": [
+        {
+          "at_seconds": 15,
+          "changes": [
+            {
+              "path": "/devices/RO002/ports/P1/sample_age_seconds",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "environment-v3",
+      "label": "设备温度及风扇 · 候选3",
+      "category": "environment",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/TEMP_HIGH.md",
+        "OTN告警性能知识库/02-告警处理/FANALM.md",
+        "OTN告警性能知识库/03-性能处理/BOARD_TEMP.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -18.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "TEMP_HIGH",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "FANALM",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P2/performance",
+          "value": [
+            {
+              "code": "BOARD_TEMP",
+              "value": 80,
+              "unit": "C",
+              "window_seconds": 60
+            }
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "unreachable",
+      "label": "网元不可达 · 候选1",
+      "category": "unreachable",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/MCCABORT.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/reachable",
+          "value": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "unreachable-v2",
+      "label": "网元不可达 · 候选2",
+      "category": "unreachable",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/MCCABORT.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.3,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/reachable",
+          "value": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "unreachable-v3",
+      "label": "网元不可达 · 候选3",
+      "category": "unreachable",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/MCCABORT.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -18.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/reachable",
+          "value": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "unknown",
+      "label": "未知现象 · 候选1",
+      "category": "unknown",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/unavailable",
+          "value": [
+            "query_optical_power",
+            "query_performance"
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "unknown-v2",
+      "label": "未知现象 · 候选2",
+      "category": "unknown",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.3,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/unavailable",
+          "value": [
+            "query_optical_power",
+            "query_performance"
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "unknown-v3",
+      "label": "未知现象 · 候选3",
+      "category": "unknown",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -18.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P2/unavailable",
+          "value": [
+            "query_optical_power",
+            "query_performance"
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "conflict",
+      "label": "观测冲突 · 候选1",
+      "category": "conflict",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -48.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "conflict-v2",
+      "label": "观测冲突 · 候选2",
+      "category": "conflict",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -48.3,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/sample_age_seconds",
+          "value": 300
+        }
+      ],
+      "transitions": [
+        {
+          "at_seconds": 15,
+          "changes": [
+            {
+              "path": "/devices/RO002/ports/P1/sample_age_seconds",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conflict-v3",
+      "label": "观测冲突 · 候选3",
+      "category": "conflict",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -48.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "transient",
+      "label": "间歇变化 · 候选1",
+      "category": "transient",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -48.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        }
+      ],
+      "transitions": [
+        {
+          "at_seconds": 30,
+          "changes": [
+            {
+              "path": "/devices/RO002/ports/P1/power",
+              "value": {
+                "rx_dbm": -18.0,
+                "tx_dbm": 1.0,
+                "location": "device_port",
+                "direction": "receive"
+              }
+            },
+            {
+              "path": "/devices/RO002/ports/P1/alarms",
+              "value": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transient-v2",
+      "label": "间歇变化 · 候选2",
+      "category": "transient",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P1"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P1/power",
+          "value": {
+            "rx_dbm": -48.3,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO001/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/sample_age_seconds",
+          "value": 300
+        }
+      ],
+      "transitions": [
+        {
+          "at_seconds": 30,
+          "changes": [
+            {
+              "path": "/devices/RO002/ports/P1/power",
+              "value": {
+                "rx_dbm": -18.0,
+                "tx_dbm": 1.0,
+                "location": "device_port",
+                "direction": "receive"
+              }
+            },
+            {
+              "path": "/devices/RO002/ports/P1/alarms",
+              "value": []
+            }
+          ]
+        },
+        {
+          "at_seconds": 15,
+          "changes": [
+            {
+              "path": "/devices/RO002/ports/P1/sample_age_seconds",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transient-v3",
+      "label": "间歇变化 · 候选3",
+      "category": "transient",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -48.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        }
+      ],
+      "transitions": [
+        {
+          "at_seconds": 30,
+          "changes": [
+            {
+              "path": "/devices/RO002/ports/P2/power",
+              "value": {
+                "rx_dbm": -18.0,
+                "tx_dbm": 1.0,
+                "location": "device_port",
+                "direction": "receive"
+              }
+            },
+            {
+              "path": "/devices/RO002/ports/P2/alarms",
+              "value": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fiber-v3-multi",
+      "label": "光纤中断 · 候选3＋风扇",
+      "category": "fiber_break",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md",
+        "OTN告警性能知识库/02-告警处理/FANALM.md",
+        "OTN告警性能知识库/02-告警处理/TEMP_HIGH.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -48.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "ILS",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "TEMP_HIGH",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "FANALM",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/performance",
+          "value": [
+            {
+              "code": "BOARD_TEMP",
+              "value": 82,
+              "unit": "C",
+              "window_seconds": 60
+            }
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "attenuation-v3-multi",
+      "label": "线路衰耗 · 候选3＋风扇",
+      "category": "attenuation",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/FANALM.md",
+        "OTN告警性能知识库/02-告警处理/TEMP_HIGH.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -34.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "TEMP_HIGH",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "FANALM",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/performance",
+          "value": [
+            {
+              "code": "BOARD_TEMP",
+              "value": 82,
+              "unit": "C",
+              "window_seconds": 60
+            }
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "connector-v3-multi",
+      "label": "连接器污染 · 候选3＋风扇",
+      "category": "connector",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/FANALM.md",
+        "OTN告警性能知识库/02-告警处理/TEMP_HIGH.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -40.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "TEMP_HIGH",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "FANALM",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/performance",
+          "value": [
+            {
+              "code": "BOARD_TEMP",
+              "value": 82,
+              "unit": "C",
+              "window_seconds": 60
+            }
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "local_module-v3-multi",
+      "label": "本端接收模块 · 候选3＋风扇",
+      "category": "local_module",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/FANALM.md",
+        "OTN告警性能知识库/02-告警处理/TEMP_HIGH.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -48.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": []
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "TEMP_HIGH",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "FANALM",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/performance",
+          "value": [
+            {
+              "code": "BOARD_TEMP",
+              "value": 82,
+              "unit": "C",
+              "window_seconds": 60
+            }
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "module-v3-multi",
+      "label": "对端发送模块 · 候选3＋风扇",
+      "category": "peer_module",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/LASER_TF.md",
+        "OTN告警性能知识库/02-告警处理/FANALM.md",
+        "OTN告警性能知识库/02-告警处理/TEMP_HIGH.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -48.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "ILS",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": -42.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": [
+            {
+              "code": "LASER_TF",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "TEMP_HIGH",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "FANALM",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/performance",
+          "value": [
+            {
+              "code": "BOARD_TEMP",
+              "value": 82,
+              "unit": "C",
+              "window_seconds": 60
+            }
+          ]
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "laser_off-v3-multi",
+      "label": "激光器关闭 · 候选3＋风扇",
+      "category": "laser_off",
+      "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+      "knowledge_sources": [
+        "OTN告警性能知识库/02-告警处理/LASER_OFF.md",
+        "OTN告警性能知识库/02-告警处理/RLOS.md",
+        "OTN告警性能知识库/02-告警处理/FANALM.md",
+        "OTN告警性能知识库/02-告警处理/TEMP_HIGH.md"
+      ],
+      "topology_id": "ring-four",
+      "target": {
+        "device_id": "RO002",
+        "port": "P2"
+      },
+      "overrides": [
+        {
+          "path": "/devices/RO002/ports/P2/power",
+          "value": {
+            "rx_dbm": -48.6,
+            "tx_dbm": 1.0,
+            "location": "device_port",
+            "direction": "receive"
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P2/alarms",
+          "value": [
+            {
+              "code": "RLOS",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P2/config",
+          "value": {
+            "loss_threshold_dbm": -30,
+            "approved_threshold_dbm": -30.0,
+            "laser": "ON"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/power",
+          "value": {
+            "rx_dbm": -18.0,
+            "tx_dbm": -45.0,
+            "location": "device_port",
+            "direction": "transmit"
+          }
+        },
+        {
+          "path": "/devices/RO003/ports/P1/alarms",
+          "value": [
+            {
+              "code": "LASER_OFF",
+              "severity": "critical",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO003/ports/P1/config",
+          "value": {
+            "laser": "OFF",
+            "loss_threshold_dbm": -30.0,
+            "approved_threshold_dbm": -30.0
+          }
+        },
+        {
+          "path": "/devices/RO002/ports/P1/alarms",
+          "value": [
+            {
+              "code": "TEMP_HIGH",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            },
+            {
+              "code": "FANALM",
+              "severity": "major",
+              "age_seconds": 60,
+              "correlation_group": null
+            }
+          ]
+        },
+        {
+          "path": "/devices/RO002/ports/P1/performance",
+          "value": [
+            {
+              "code": "BOARD_TEMP",
+              "value": 82,
+              "unit": "C",
+              "window_seconds": 60
+            }
+          ]
+        }
+      ],
+      "transitions": []
+    }
+  ]
+}
