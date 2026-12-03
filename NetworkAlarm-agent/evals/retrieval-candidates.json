@@ -1,0 +1,195 @@
+{
+  "status": "DRAFT_REQUIRES_DOMAIN_HUMAN_REVIEW",
+  "created": "2026-12-03",
+  "notes": "开发者根据源文档拟定，单一目标来源，尚未穷尽同义相关文档；禁止作为正式准确率。测试查询不含告警码。",
+  "queries": [
+    {
+      "id": "OTN-RLOS",
+      "library": "OTN",
+      "query": "接口收不到光，哪些原因和影响需要逐项排查？",
+      "gold_sources": [
+        "OTN告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "OTN-LASER_TF",
+      "library": "OTN",
+      "query": "对端发送激光器失效，接收端业务会受到什么影响？",
+      "gold_sources": [
+        "OTN告警性能知识库/02-告警处理/LASER_TF.md"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "OTN-FANALM",
+      "library": "OTN",
+      "query": "机框风扇异常，如何判断原因及业务影响？",
+      "gold_sources": [
+        "OTN告警性能知识库/02-告警处理/FANALM.md"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "OTN-TEMP_HIGH",
+      "library": "OTN",
+      "query": "设备温度超过上限有哪些可能原因？",
+      "gold_sources": [
+        "OTN告警性能知识库/02-告警处理/TEMP_HIGH.md"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "OTN-B-保护倒换触发条件",
+      "library": "OTN",
+      "query": "保护组哪些工作路径故障会触发倒换？条件和限制是什么？",
+      "gold_sources": [
+        "OTN告警性能知识库/04-附录/B-保护倒换触发条件.md"
+      ],
+      "split": "test",
+      "long_flow": true
+    },
+    {
+      "id": "OTN-A-ALS触发告警",
+      "library": "OTN",
+      "query": "自动激光器关断机制由哪些条件触发，需要注意哪些恢复条件？",
+      "gold_sources": [
+        "OTN告警性能知识库/04-附录/A-ALS触发告警.md"
+      ],
+      "split": "test",
+      "long_flow": true
+    },
+    {
+      "id": "OTN-D-线路故障排查",
+      "library": "OTN",
+      "query": "整条链路业务中断和多波通道误码的排查流程有何不同？",
+      "gold_sources": [
+        "OTN告警性能知识库/04-附录/D-线路故障排查.md"
+      ],
+      "split": "test",
+      "long_flow": true
+    },
+    {
+      "id": "OTN-MPLS-TP分组告警信号流",
+      "library": "OTN",
+      "query": "分组传输中连续性检测超时和反向缺陷如何传播？请保留检测周期和使能条件。",
+      "gold_sources": [
+        "OTN告警性能知识库/01-告警信号流/MPLS-TP分组告警信号流.md"
+      ],
+      "split": "test",
+      "long_flow": true
+    },
+    {
+      "id": "FW-RLOS",
+      "library": "FW",
+      "query": "接口收不到光，哪些原因和影响需要逐项排查？",
+      "gold_sources": [
+        "FonsWeaver告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "FW-LASER_TF",
+      "library": "FW",
+      "query": "对端发送激光器失效，接收端业务会受到什么影响？",
+      "gold_sources": [
+        "FonsWeaver告警性能知识库/02-告警处理/LASER_TF.md"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "FW-FANALM",
+      "library": "FW",
+      "query": "机框风扇异常，如何判断原因及业务影响？",
+      "gold_sources": [
+        "FonsWeaver告警性能知识库/02-告警处理/FANALM.md"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "FW-B-保护倒换触发条件",
+      "library": "FW",
+      "query": "保护组哪些工作路径故障会触发倒换？条件和限制是什么？",
+      "gold_sources": [
+        "FonsWeaver告警性能知识库/04-附录/B-保护倒换触发条件.md"
+      ],
+      "split": "test",
+      "long_flow": true
+    },
+    {
+      "id": "FW-A-ALS触发告警",
+      "library": "FW",
+      "query": "自动激光器关断机制由哪些条件触发，需要注意哪些恢复条件？",
+      "gold_sources": [
+        "FonsWeaver告警性能知识库/04-附录/A-ALS触发告警.md"
+      ],
+      "split": "test",
+      "long_flow": true
+    },
+    {
+      "id": "CT-RLOS",
+      "library": "CT",
+      "query": "接口收不到光，哪些原因和影响需要逐项排查？",
+      "gold_sources": [
+        "CiTRANS600告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "CT-LASER_TF",
+      "library": "CT",
+      "query": "对端发送激光器失效，接收端业务会受到什么影响？",
+      "gold_sources": [
+        "CiTRANS600告警性能知识库/02-告警处理/LASER_TF.md"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "CT-MPLS-TP分组告警信号流",
+      "library": "CT",
+      "query": "分组传输中连续性检测超时和反向缺陷如何传播？请保留检测周期和使能条件。",
+      "gold_sources": [
+        "CiTRANS600告警性能知识库/01-告警信号流/MPLS-TP分组告警信号流.md"
+      ],
+      "split": "test",
+      "long_flow": true
+    },
+    {
+      "id": "R800-RLOS",
+      "library": "R800",
+      "query": "接口收不到光，哪些原因和影响需要逐项排查？",
+      "gold_sources": [
+        "CiTRANSR800告警性能知识库/02-告警处理/RLOS.md"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "R800-LASER_TF",
+      "library": "R800",
+      "query": "对端发送激光器失效，接收端业务会受到什么影响？",
+      "gold_sources": [
+        "CiTRANSR800告警性能知识库/02-告警处理/LASER_TF.md"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "R800-FANALM",
+      "library": "R800",
+      "query": "机框风扇异常，如何判断原因及业务影响？",
+      "gold_sources": [
+        "CiTRANSR800告警性能知识库/02-告警处理/FANALM.md"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "R800-MPLS-TP分组告警信号流",
+      "library": "R800",
+      "query": "分组传输中连续性检测超时和反向缺陷如何传播？请保留检测周期和使能条件。",
+      "gold_sources": [
+        "CiTRANSR800告警性能知识库/01-告警信号流/MPLS-TP分组告警信号流.md"
+      ],
+      "split": "test",
+      "long_flow": true
+    }
+  ]
+}

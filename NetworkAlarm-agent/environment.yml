@@ -1,0 +1,7 @@
+name: netops-agent
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+# Conda manages Python/pip/system libraries only. Project packages: requirements.lock + pip -e . --no-deps.
