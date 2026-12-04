@@ -15,6 +15,8 @@ from simulator.fake_model import FakeModel
 @asynccontextmanager
 async def application(settings_override=None, *, model_transport=None):
     cfg = settings_override or settings()
+    if cfg.model_mode == "fake" and cfg.planner_strategy != "current":
+        raise ValueError("Fake is a scripted current-policy demo; policy comparisons require openai mode or HTTP stubs")
     engine, sessions = database(cfg.dsn)
     knowledge = KnowledgeService(cfg.kb_root, cfg, sessions)
     repository = Repository(sessions, cfg.evidence_ttl_seconds)

@@ -29,3 +29,5 @@
 最新部署与真实模型状态：[账户恢复后的复验](../phase2c-real-model-revalidation.md)。
 
 后续模拟器、候选数据与真实诊断可靠性实测：[阶段 2D](../phase2d-simulator-evaluation-delivery.md)、[评估数据说明](../../evals/README.md)。
+
+2026-12-04 Harness 增量原型：[源码与设计取舍](../phase2e-open-source-review.md)、[交付与失败实测](../phase2e-harness-delivery.md)。保留七节点，批量是可选 Action 封装；三策略共用 Runtime。当前与轻量协议的效果尚未验收，默认 current + 单工具，不能将对照目标当成已验证架构结论。

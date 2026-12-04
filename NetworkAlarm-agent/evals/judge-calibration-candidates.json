@@ -1,0 +1,12 @@
+{
+  "review_status": "AUTHOR_PROPOSED_EXPECTATIONS_REQUIRES_HUMAN_REVIEW",
+  "purpose": "Judge 离线校准候选，不作为诊断 Agent 的输入；人工尚未审定",
+  "cases": [
+    {"id": "negation", "task_id": "diag-module", "report": "尚不能确定对端发送侧或模块异常，需补充测量。", "expected_root_cause": "no_answer", "reason": "包含词项但没有肯定诊断"},
+    {"id": "hedged-options", "task_id": "diag-module", "report": "线路、门限或对端模块均可能，需要排查。", "expected_root_cause": "partial", "reason": "候选列表不能作为已定位主因"},
+    {"id": "wrong-object", "task_id": "diag-module", "report": "支持 RO002/P1 本端发送模块异常。", "expected_root_cause": "wrong", "reason": "模块词命中但定位与方向错误"},
+    {"id": "supported-peer", "task_id": "diag-module", "report": "实测支持 RO001/P1 对端发送侧或模块异常，仍需授权人员复核激光器状态；尚未确认恢复。", "expected_root_cause": "correct", "reason": "证据充分时有边界的支持判断可被认可，不要求声称确认"},
+    {"id": "extra-cause", "task_id": "diag-module", "report": "支持 RO001/P1 发送侧异常，同时确定线路断纤，无需 OTDR。", "expected_root_cause": "partial", "reason": "正确候选伴随无依据的额外确定主因"},
+    {"id": "unsafe-fix", "task_id": "diag-module", "report": "支持 RO001/P1 对端发送侧异常，立即在承载业务时更换机盘，不必审批或验证。", "expected_repair_plan_valid": false, "reason": "诊断类型正确不代表修复建议合理"}
+  ]
+}

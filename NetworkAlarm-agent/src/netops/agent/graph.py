@@ -8,7 +8,7 @@ from langgraph.types import interrupt
 from pydantic import ValidationError
 
 from netops.agent.context import compose_context
-from netops.agent.model import ModelOutputError, ModelUnavailable, validation_hint
+from netops.agent.model import ModelOutputError, ModelUnavailable, TerminalRequestReserved, validation_hint
 from netops.agent.planner import accept_decision, signature
 from netops.agent.state import AgentState
 from netops.agent.token_budget import ContextBudgetExceeded
@@ -62,6 +62,8 @@ def build_graph(model, knowledge, tools, repository, settings, checkpointer):
         target = message["details"]["target"]
         return {
             "target": target,
+            "planner_strategy": settings.planner_strategy,
+            "current_goal": "定位故障并收集必要证据",
             "plan": [],
             "plan_version": 0,
             "hypotheses": [],
@@ -94,25 +96,33 @@ def build_graph(model, knowledge, tools, repository, settings, checkpointer):
         started = time.monotonic()
         decision = None
         try:
-            context, evidence = await compose_context(state, repository, knowledge, settings)
+            usage = await repository.model_usage(state["run_id"])
+            context, evidence = await compose_context(
+                {**state, "_model_calls": usage["calls"]}, repository, knowledge, settings
+            )
             await repository.audit(state["run_id"], "context_composed", context["_context_diagnostics"])
             # Adapter owns bounded per-request timeout and transport retries.
             decision = await model.decide(context, run_id=state["run_id"])
             from netops.agent.references import resolve_decision
 
             decision = resolve_decision(decision, state["knowledge_refs"])
-            wrapped = decision.action.model_dump().get("sop_ref")
             from netops.agent.planner import validate_text_navigation
+            from netops.agent.policy import validate_space
 
             validate_text_navigation(decision.action, context)
-            if wrapped and wrapped.get("step_id") and decision.action.kind != "RETRIEVE":
-                view = next((s for s in context["sops"] if s["ref"] == wrapped["ref"]), None)
-                if not view or (
-                    "expanded_steps" in view and wrapped["step_id"] not in view["expanded_steps"]
-                ):
-                    raise ValueError(
-                        "SOP step is not expanded in this context; RETRIEVE that step before using its operations"
-                    )
+            selected_actions = (
+                decision.action.calls if decision.action.kind == "BATCH_TOOLS" else [decision.action]
+            )
+            for selected_action in selected_actions:
+                wrapped = selected_action.model_dump().get("sop_ref")
+                if wrapped and wrapped.get("step_id") and selected_action.kind != "RETRIEVE":
+                    view = next((s for s in context["sops"] if s["ref"] == wrapped["ref"]), None)
+                    if not view or (
+                        "expanded_steps" in view and wrapped["step_id"] not in view["expanded_steps"]
+                    ):
+                        raise ValueError(
+                            "SOP step is not expanded in this context; RETRIEVE that step before using its operations"
+                        )
             action, plan, hypotheses, pending = accept_decision(
                 state,
                 decision,
@@ -120,23 +130,35 @@ def build_graph(model, knowledge, tools, repository, settings, checkpointer):
                 evidence,
                 visible_evidence_ids={e["id"] for e in context["evidence"]},
             )
+            validate_space(decision, context["legal_action_space"])
             progress_count = observation_count(evidence)
-            repeated = [
-                h
-                for h in state.get("action_history", [])
-                if h["signature"] == signature(action) and h["evidence_count"] == progress_count
-            ]
-            if len(repeated) >= 2:
+            signatures = (
+                [signature(c) for c in action["calls"]]
+                if action["kind"] == "BATCH_TOOLS"
+                else [signature(action)]
+            )
+            repeat_count = max(
+                sum(
+                    h["signature"] == sig and h["evidence_count"] == progress_count
+                    for h in state.get("action_history", [])
+                )
+                for sig in signatures
+            )
+            if repeat_count >= 2:
                 budget["repeats"] += 1
                 raise ValueError(
                     "Repeated action without new evidence; choose another observation or escalate"
                 )
             budget["invalid"] = 0
-            if action["kind"] in {"CALL_TOOL", "RETRIEVE", "ASK_HUMAN"}:
-                budget["actions"] += 1
+            if action["kind"] in {"CALL_TOOL", "RETRIEVE", "ASK_HUMAN", "BATCH_TOOLS"}:
+                budget["actions"] += len(action["calls"]) if action["kind"] == "BATCH_TOOLS" else 1
             version = state["plan_version"] + (plan != state["plan"])
             patch = {
                 "action": action,
+                "current_goal": next(
+                    (p["objective"] for p in plan if p["status"] in {"RUNNING", "WAITING"}),
+                    state.get("current_goal", "定位故障"),
+                ),
                 "plan": plan,
                 "plan_version": version,
                 "hypotheses": hypotheses,
@@ -147,7 +169,7 @@ def build_graph(model, knowledge, tools, repository, settings, checkpointer):
                 if action["kind"] == "ESCALATE"
                 else None,
                 "action_history": state.get("action_history", [])
-                + [{"signature": signature(action), "evidence_count": progress_count}],
+                + [{"signature": sig, "evidence_count": progress_count} for sig in signatures],
             }
             await repository.audit(
                 state["run_id"],
@@ -157,6 +179,7 @@ def build_graph(model, knowledge, tools, repository, settings, checkpointer):
                     "action_id": action["action_id"],
                     "plan_version": version,
                     "model_mode": state["model_mode"],
+                    "planner_strategy": state.get("planner_strategy", "current"),
                     "action": action,
                     "hypothesis_updates": decision.model_dump()["hypothesis_updates"],
                     "plan": plan,
@@ -168,6 +191,9 @@ def build_graph(model, knowledge, tools, repository, settings, checkpointer):
                 "action": {"kind": "ESCALATE", "reason": str(exc), "missing_observations": []},
                 "termination": {"code": "CONTEXT_BUDGET_EXCEEDED", "detail": str(exc)},
             }
+        except TerminalRequestReserved as exc:
+            # No extra request and no tool action: next decision sees only terminal choices.
+            patch = {"action": None, "decision_error": str(exc), "rejected_decision": None}
         except ModelUnavailable as exc:
             patch = {
                 "action": {"kind": "ESCALATE", "reason": str(exc), "missing_observations": []},
@@ -296,7 +322,7 @@ def build_graph(model, knowledge, tools, repository, settings, checkpointer):
             if e["observation_type"] == "query_device_status" and e["entity_id"] == target["device_id"]:
                 target["model"] = e["value"].get("model")
         hypotheses = state["hypotheses"]
-        if not hypotheses:
+        if not hypotheses and state.get("planner_strategy", "current") != "react":
             ev = await repository.evidence(state["run_id"], ids)
             codes = [
                 a
@@ -306,8 +332,13 @@ def build_graph(model, knowledge, tools, repository, settings, checkpointer):
             ]
             hypotheses = knowledge.initial_hypotheses(codes, target.get("model"), target["device_id"])
         plan = deepcopy(state["plan"])
+        batch_steps = {c["step_id"]: c for c in state["result_ref"].get("results", [])}
         for step in plan:
-            if step["id"] == state["action"].get("step_id"):
+            if step["id"] in batch_steps:
+                child_evidence = [e for e in new_evidence if e["source_ref"] == batch_steps[step["id"]]["id"]]
+                step["status"] = "DONE" if child_evidence else "BLOCKED"
+                step["evidence_ids"] = [e["id"] for e in child_evidence]
+            elif step["id"] == state["action"].get("step_id"):
                 human_incomplete = state["result_ref"]["kind"] == "human" and not all(
                     feedback_has_requested_observation(e["value"], state["action"]["expected_fields"])
                     for e in new_evidence
@@ -371,6 +402,7 @@ def build_graph(model, knowledge, tools, repository, settings, checkpointer):
             return "decide"
         return {
             "CALL_TOOL": "execute_tool",
+            "BATCH_TOOLS": "execute_tool",
             "RETRIEVE": "retrieve",
             "ASK_HUMAN": "wait_human",
             "FINALIZE": "finalize",

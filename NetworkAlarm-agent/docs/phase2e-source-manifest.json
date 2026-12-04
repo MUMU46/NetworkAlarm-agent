@@ -1,0 +1,156 @@
+{
+  "review_date": "2026-12-04",
+  "method": "git ls-remote HEAD + raw pinned source; read locally; design reference, no copied implementation",
+  "sources": [
+    {
+      "repository": "HolmesGPT/holmesgpt",
+      "commit": "b213f8741f4eee52b5f1a25ef93ab160931c560c",
+      "files": [
+        {
+          "path": "holmes/core/tool_calling_llm.py",
+          "bytes": 77083,
+          "sha256": "bdd4ac4b5cdb36cc443ad4d66160fadf9b8530df3c586d737dc37295acf18a79",
+          "url": "https://github.com/HolmesGPT/holmesgpt/blob/b213f8741f4eee52b5f1a25ef93ab160931c560c/holmes/core/tool_calling_llm.py"
+        },
+        {
+          "path": "holmes/core/safeguards.py",
+          "bytes": 1875,
+          "sha256": "de018e6693a56ca94da9d094b1845fc790b1ef1dce5f58bab4092e576fe8873b",
+          "url": "https://github.com/HolmesGPT/holmesgpt/blob/b213f8741f4eee52b5f1a25ef93ab160931c560c/holmes/core/safeguards.py"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 10208,
+          "sha256": "4e8d756a1bc4796e15973df082cf72b91f5e61fec4ec68d6799104670c108d08",
+          "url": "https://github.com/HolmesGPT/holmesgpt/blob/b213f8741f4eee52b5f1a25ef93ab160931c560c/LICENSE"
+        }
+      ],
+      "license": "Apache-2.0"
+    },
+    {
+      "repository": "SqueezeAILab/LLMCompiler",
+      "commit": "a00c9d35507507da70e8c637eee64efc8c1857ae",
+      "files": [
+        {
+          "path": "src/llm_compiler/task_fetching_unit.py",
+          "bytes": 5966,
+          "sha256": "b4d11813149564d327b021006b725d21abe0a63557deb3314328852d461e094f",
+          "url": "https://github.com/SqueezeAILab/LLMCompiler/blob/a00c9d35507507da70e8c637eee64efc8c1857ae/src/llm_compiler/task_fetching_unit.py"
+        },
+        {
+          "path": "src/llm_compiler/planner.py",
+          "bytes": 10417,
+          "sha256": "d597890d8a6aee9fc7576400bd443eb2090201632ac2f64dcef349057aed9e05",
+          "url": "https://github.com/SqueezeAILab/LLMCompiler/blob/a00c9d35507507da70e8c637eee64efc8c1857ae/src/llm_compiler/planner.py"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1067,
+          "sha256": "b5c278d9274ab2b639b2e82eb9132e41bae0c3602d65e299359dcccc29773719",
+          "url": "https://github.com/SqueezeAILab/LLMCompiler/blob/a00c9d35507507da70e8c637eee64efc8c1857ae/LICENSE"
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "repository": "pydantic/pydantic-ai",
+      "commit": "aca91ff2c1d4e9cb87acbcb84810c7de396186e3",
+      "files": [
+        {
+          "path": "docs/output.md",
+          "bytes": 92229,
+          "sha256": "3763aed008f19d87ee41f065395690df334a18d275985505cce523d030486763",
+          "url": "https://github.com/pydantic/pydantic-ai/blob/aca91ff2c1d4e9cb87acbcb84810c7de396186e3/docs/output.md"
+        },
+        {
+          "path": "docs/deferred-tools.md",
+          "bytes": 37180,
+          "sha256": "3d9f1516962dd8607438b5c7b871acd58b3178288b3a81d38bda2dfc63d4a8d4",
+          "url": "https://github.com/pydantic/pydantic-ai/blob/aca91ff2c1d4e9cb87acbcb84810c7de396186e3/docs/deferred-tools.md"
+        },
+        {
+          "path": "pydantic_ai_slim/pydantic_ai/usage.py",
+          "bytes": 35188,
+          "sha256": "92e28d4ff4763eb9a08beabf6e6fdff38b7869602a3ff637a438e23566916363",
+          "url": "https://github.com/pydantic/pydantic-ai/blob/aca91ff2c1d4e9cb87acbcb84810c7de396186e3/pydantic_ai_slim/pydantic_ai/usage.py"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1100,
+          "sha256": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+          "url": "https://github.com/pydantic/pydantic-ai/blob/aca91ff2c1d4e9cb87acbcb84810c7de396186e3/LICENSE"
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "repository": "cisco-ai-platform/netheal-ai-agent-benchmark",
+      "commit": "815dba180bc1f700a978013ce62837f2021285ca",
+      "files": [
+        {
+          "path": "netheal/environment/actions.py",
+          "bytes": 15643,
+          "sha256": "638856c383f51cb9b7d7cca7695d135e25cc4fda86bab004d82dc44ebb358d65",
+          "url": "https://github.com/cisco-ai-platform/netheal-ai-agent-benchmark/blob/815dba180bc1f700a978013ce62837f2021285ca/netheal/environment/actions.py"
+        },
+        {
+          "path": "netheal/environment/rewards.py",
+          "bytes": 8076,
+          "sha256": "47748d7ac82b7feba6368888e4c66fa07f413513a0a4d9a9874bd75ebbb9ec20",
+          "url": "https://github.com/cisco-ai-platform/netheal-ai-agent-benchmark/blob/815dba180bc1f700a978013ce62837f2021285ca/netheal/environment/rewards.py"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "url": "https://github.com/cisco-ai-platform/netheal-ai-agent-benchmark/blob/815dba180bc1f700a978013ce62837f2021285ca/LICENSE"
+        }
+      ],
+      "license": "Apache-2.0"
+    },
+    {
+      "repository": "langchain-ai/react-agent",
+      "commit": "1aed783f714f37ede61c78101438775e2203a191",
+      "files": [
+        {
+          "path": "src/react_agent/graph.py",
+          "bytes": 3760,
+          "sha256": "170b09af8180ed64d6a935ac945e4e617d0c12a4f2d64b33c27f5c2765ebc00b",
+          "url": "https://github.com/langchain-ai/react-agent/blob/1aed783f714f37ede61c78101438775e2203a191/src/react_agent/graph.py"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1066,
+          "sha256": "a01dcffdc1291b4043f2a81d249a9f3e45c9036f2308c9cdfeefe18371371e80",
+          "url": "https://github.com/langchain-ai/react-agent/blob/1aed783f714f37ede61c78101438775e2203a191/LICENSE"
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "repository": "Arvo-AI/aurora-lab",
+      "commit": "1c3379a595ab096d002b0e831dba2a43fac99925",
+      "files": [
+        {
+          "path": "runner/run.py",
+          "bytes": 14427,
+          "sha256": "a4e420d92d7d0d78680498a950880758b482f666e077b06e39be740798d51ed7",
+          "url": "https://github.com/Arvo-AI/aurora-lab/blob/1c3379a595ab096d002b0e831dba2a43fac99925/runner/run.py"
+        },
+        {
+          "path": "runner/grade.py",
+          "bytes": 10032,
+          "sha256": "4177a13277a92626b3155fd060b1d0f61c2f6342970668268b11087b5d77b078",
+          "url": "https://github.com/Arvo-AI/aurora-lab/blob/1c3379a595ab096d002b0e831dba2a43fac99925/runner/grade.py"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 11348,
+          "sha256": "fc213670a158940be31a7c00cc43344713dbb46756b50e17b88b2ee758c3f22f",
+          "url": "https://github.com/Arvo-AI/aurora-lab/blob/1c3379a595ab096d002b0e831dba2a43fac99925/LICENSE"
+        }
+      ],
+      "license": "Apache-2.0"
+    }
+  ]
+}

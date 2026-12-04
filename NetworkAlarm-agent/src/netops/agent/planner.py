@@ -83,6 +83,33 @@ def accept_decision(state, decision, knowledge, evidence, visible_evidence_ids=N
 
     decision = resolve_decision(decision, state.get("knowledge_refs", []))
     proposal = decision.model_dump()
+    if decision.action.kind == "BATCH_TOOLS":
+        from netops.agent.actions import Decision
+
+        calls = proposal["action"]["calls"]
+        if len({c["step_id"] for c in calls}) != len(calls) or len({signature(c) for c in calls}) != len(
+            calls
+        ):
+            raise ValueError("Batch calls need distinct steps and distinct independent queries")
+        accepted = [
+            accept_decision(
+                state, Decision(**{**proposal, "action": c}), knowledge, evidence, visible_evidence_ids
+            )
+            for c in calls
+        ]
+        action_id = f"{state['run_id']}:{state['budget']['decisions'] + 1}"
+        plan = accepted[0][1]
+        for step in plan:
+            if step["id"] in {c["step_id"] for c in calls}:
+                step["status"] = "RUNNING"
+        action = {
+            "kind": "BATCH_TOOLS",
+            "action_id": action_id,
+            "calls": [
+                {**result[0], "action_id": f"{action_id}:tool:{i + 1}"} for i, result in enumerate(accepted)
+            ],
+        }
+        return action, plan, accepted[0][2], None
     action = proposal["action"]
     plan = merge_plan(state["plan"], proposal["plan_update"], action.get("step_id"))
     if action["kind"] == "RETRIEVE" and not action.get("step_id"):
@@ -237,6 +264,8 @@ def accept_decision(state, decision, knowledge, evidence, visible_evidence_ids=N
 
 
 def signature(action):
+    if action["kind"] == "BATCH_TOOLS":
+        return json.dumps({"kind": "BATCH_TOOLS", "queries": sorted(signature(c) for c in action["calls"])}, sort_keys=True)
     if action["kind"] == "CALL_TOOL":
         return json.dumps({k: action[k] for k in ("kind", "tool_name", "arguments")}, sort_keys=True)
     if action["kind"] == "RETRIEVE":

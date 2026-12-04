@@ -184,3 +184,32 @@ def test_model_schema_makes_runtime_owned_status_and_device_scope_explicit():
     assert schema["$defs"]["HypothesisUpdate"]["properties"]["supporting_evidence"]["maxItems"] == 0
     schema = decision_json_schema({"evidence": [{"id": "e1"}]})
     assert schema["$defs"]["HypothesisUpdate"]["properties"]["supporting_evidence"]["items"]["enum"] == ["e1"]
+
+
+async def test_transport_retry_cannot_spend_last_request_on_exploration():
+    from netops.agent.model import TerminalRequestReserved
+    from netops.agent.policy import action_space
+
+    config = cfg(max_model_calls=2, model_request_attempts=2)
+    state = {
+        "target": {"device_id": "RO002", "port": "P1"},
+        "plan": [],
+        "budget": {"decisions": 0, "actions": 0},
+    }
+    audit = Audit()
+    seen = []
+
+    def transport(request):
+        body = json.loads(request.content)
+        seen.append(json.loads(body["messages"][1]["content"]))
+        return httpx.Response(503) if len(seen) == 1 else httpx.Response(200, json=envelope(ESCALATE))
+
+    model = OpenAIModel(config, audit, transport=httpx.MockTransport(transport))
+    with pytest.raises(TerminalRequestReserved):
+        await model.decide({"legal_action_space": action_space(state, [], config)}, run_id="r")
+    assert len(seen) == 1
+    result = await model.decide(
+        {"legal_action_space": action_space(state, [], config, model_calls=1)}, run_id="r"
+    )
+    assert result.action.kind == "ESCALATE" and len(seen) == 2
+    assert seen[-1]["legal_action_space"]["final_only"]

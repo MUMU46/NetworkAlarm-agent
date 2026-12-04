@@ -136,3 +136,11 @@ scripts/start.sh
 原会话评估恢复使用 `--resume-report <原summary.json>`，会核对原预算、版本、数据指纹与当前 Run 调用计数；不会新建 Incident 或重置预算。最初未记录独立现场数据指纹的报告还须提供 `--fixture-manifest <当时data-validation.json>`。已推进的旧报告不能再次当作恢复起点。
 
 只有开发门禁通过，`--phase test --dev-report <通过门禁的summary.json>` 才允许进入固定测试集。默认总预算 36 次不能跑完 18 条测试，剩余项目会明确记为未运行；不要把部分执行当作全套通过。现阶段没有执行这一步。
+
+## Phase 2E：离线语义评分与决策策略原型
+
+`diagnosis-rubrics-dev.json` 是门限、对端模块、设备环境三个 dev 任务的必要发现/错误根因/修复候选；`judge-calibration-candidates.json` 含六条否定、推测、错误对象及不安全修复表达，都是待人工审核的候选。原 20/200 检索集及 60 诊断任务、划分和指纹不覆盖。
+
+`scripts/compare_planners.py --prototype` 仅运行首个 dev 场景的三策略、每个最多 12 HTTP，先保存日程，再创建独立 Incident/Session/快照；其余六组合显式未运行。失败后不自动扩大或反复抽样。`scripts/grade_diagnosis.py --input <summary.json> --call-budget 3` 是离线入口，复用已有 JSON Adapter，隐藏答案不会进入正式 Agent；程序检查原句、证据 ID、同端口数值关系，Judge 做语义评级，`human_verdict` 留空供真实人工复核。无已接受的模型终止草案直接 no_answer；接受的 ESCALATE 理由也可评分，不强制输出 SUSPECTED。
+
+实测及局限见 [Phase 2E 交付](../docs/phase2e-harness-delivery.md)：一例 ReAct 报告有算术方向错误，Judge 虽指出问题也自行算错，不能当金标准。本轮没有开展正式 test 或额外付费 Judge 校准。

@@ -148,8 +148,30 @@ class Repository:
             "cost_status": "NOT_PRICED",
         }
 
+    async def tool_outcomes(self, run_id):
+        # ToolCall is authoritative even when no measured Evidence was produced.
+        async with self.sessions() as s:
+            rows = (
+                await s.scalars(
+                    select(ToolCall)
+                    .where(ToolCall.run_id == run_id)
+                    .order_by(ToolCall.created_at, ToolCall.id)
+                )
+            ).all()
+        return [
+            {k: data(row)[k] for k in ("id", "tool_name", "arguments", "status", "error", "observed_at")}
+            for row in rows
+        ]
+
     async def last_result_summary(self, state):
         ref = state.get("result_ref")
+        if ref and ref["kind"] == "batch":
+            return {
+                "kind": "batch",
+                "results": [
+                    await self.last_result_summary({**state, "result_ref": child}) for child in ref["results"]
+                ],
+            }
         if not ref or ref["kind"] != "tool":
             return ref
         call = await self.get(ToolCall, ref["id"])
@@ -157,6 +179,7 @@ class Repository:
             raise ValueError("Tool result ownership mismatch")
         return {
             "kind": "tool",
+            "id": call["id"],
             "tool_name": call["tool_name"],
             "arguments": call["arguments"],
             "status": call["status"],
@@ -199,6 +222,12 @@ class Repository:
             "accepted_decisions": sum(r.kind == "decision" for r in rows),
             "rejected_decisions": sum(r.kind == "decision_rejected" for r in rows),
             "tool_calls": sum(r.kind == "tool_completed" for r in rows),
+            "logical_decisions": sum(
+                r.kind in {"decision", "decision_rejected", "model_unavailable"} for r in rows
+            ),
+            "tool_latency_ms": round(
+                sum(r.payload.get("latency_ms", 0) for r in rows if r.kind == "tool_timing"), 2
+            ),
             "recent_events": recent[-20:],
         }
 
@@ -262,6 +291,11 @@ class Repository:
 
     async def observe(self, state):
         ref = state["result_ref"]
+        if ref["kind"] == "batch":
+            observed = []
+            for child in ref["results"]:
+                observed.extend(await self.observe({**state, "result_ref": child}))
+            return observed
         if ref["kind"] == "knowledge":
             return []
         if ref["kind"] == "tool":

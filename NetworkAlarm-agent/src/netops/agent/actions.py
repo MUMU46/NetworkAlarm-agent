@@ -102,8 +102,13 @@ class EscalateAction(StrictModel):
     missing_observations: list[str]
 
 
+class BatchToolAction(StrictModel):
+    kind: Literal["BATCH_TOOLS"]
+    calls: list[ToolAction] = Field(min_length=1, max_length=3)
+
+
 Action = Annotated[
-    ToolAction | RetrieveAction | HumanAction | FinalizeAction | EscalateAction, Field(discriminator="kind")
+    ToolAction | BatchToolAction | RetrieveAction | HumanAction | FinalizeAction | EscalateAction, Field(discriminator="kind")
 ]
 
 

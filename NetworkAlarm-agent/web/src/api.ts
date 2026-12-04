@@ -84,6 +84,8 @@ export type Run = {
     usage_missing_calls: number;
   };
   execution?: {
+    logical_decisions?: number;
+    tool_latency_ms?: number;
     accepted_decisions: number;
     rejected_decisions: number;
     tool_calls: number;

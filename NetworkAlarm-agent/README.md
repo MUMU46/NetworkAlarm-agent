@@ -1,10 +1,12 @@
-# NetOps Agent · 模拟网管与诊断评估
+# NetOps Agent · 诊断 Harness 与模拟网管
 
 基于 v0.3 设计的网络故障诊断工作台：React + TypeScript + FastAPI + LangGraph StateGraph + PostgreSQL。诊断在独立 Worker 中执行；现场检查通过原会话反馈恢复同一个 Run。当前网管连接对象为本地有状态模拟器。
 
 **当前本机已启用真实 DeepSeek `deepseek-flash`；工具侧仍是模拟网管。** Fake 保留为明确的工程测试模式，默认模板仍可在无 Key 时演示。真实运行发现的问题、修复、轨迹与已实现功能清单见 [真实模型复核与功能验收](docs/phase2a-acceptance.md)。HTTP Stub 和 Fake 的测试结果不能代替真实模型效果。
 
-最新增量：[模拟网管与诊断可靠性交付](docs/phase2d-simulator-evaluation-delivery.md)、[数据格式与运行说明](evals/README.md)。当前为 14 类 / 48 场景、200 条新版检索候选、60 个诊断任务；160 项测试通过。真实开发组在 36 次调用上限内未完成 FINALIZE，固定诊断测试集未运行，阶段整体不判通过。以下 131 项及 3/3 流程数字为上一阶段历史记录。
+最新增量：[Phase 2E Harness 原型与真实对照](docs/phase2e-harness-delivery.md)、[六个开源项目源码研究与固定版本](docs/phase2e-open-source-review.md)。192 项工程测试及前端构建通过。三种决策策略、最多三个独立工具的顺序批次、合法行动空间、末轮终止、失败结果管理及离线 Judge 已实现。默认仍为 `PLANNER_STRATEGY=current`、`TOOL_BATCH_SIZE=1`，轻量与批量需显式启用。真实原型共 52 次诊断请求，未通过质量门禁；Judge 也出现算术错误，未完成人工校准，未扩大固定测试。
+
+上一阶段数据与工程记录：[模拟网管与诊断可靠性交付](docs/phase2d-simulator-evaluation-delivery.md)、[数据说明](evals/README.md)。14 类 / 48 场景、200 条新版检索候选、60 个诊断任务保留，原 160 项覆盖继续运行；以下 131 项及 3/3 流程数字为历史记录。
 
 初始工程交付记录保留于 [第二阶段 A 交付记录](docs/phase2a-delivery.md)；第一阶段结果保留于 [第一阶段交付记录](docs/phase1-delivery.md)。本期增量见 [Context 交付](docs/phase2b-context-delivery.md) 与 [GPU RAG 交付及验收限制](docs/phase2c-rag-delivery.md)。2026-12-03 账户恢复后已完成真实复验：131 项工程测试通过，最终 20K 配置下普通报障流程 3/3 通过，附加知识问题组 0/3 完成全部验收；模型报告仍有质量缺陷，阶段整体不判通过。完整结果、修复、204 次真实调用用量及全部失败记录见 [账户恢复后的复验](docs/phase2c-real-model-revalidation.md)。
 
@@ -22,6 +24,8 @@ MODEL_REQUEST_ATTEMPTS=2
 MODEL_MAX_TOKENS=4096
 MODEL_THINKING=false
 MAX_MODEL_CALLS=60
+PLANNER_STRATEGY=current
+TOOL_BATCH_SIZE=1
 ```
 
 `.env` 已被 Git 忽略，本机权限为 `0600`；不要把 Key 填入 `.env.example`、命令行、前端或交付文档。配置通过 Pydantic `SecretStr` 读取；请求与审计不保存 Authorization、原始模型输出或 reasoning。此版本使用非思考模式的 Chat Completions JSON Output，Schema 放在系统提示中，本地再由 Pydantic 严格校验；JSON 合法不代表 Decision 合法。没有实现第二套 Function Calling 框架。官方依据：[JSON Output](https://api-docs.deepseek.com/guides/json_mode/)、[Chat Completions 参数](https://api-docs.deepseek.com/api/create-chat-completion/)。

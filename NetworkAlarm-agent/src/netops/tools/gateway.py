@@ -1,4 +1,5 @@
 import asyncio
+import time
 from datetime import UTC, datetime
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -47,6 +48,13 @@ class ToolGateway:
 
     async def execute(self, state):
         action = state["action"]
+        if action.get("kind") == "BATCH_TOOLS":
+            # Each child commits independently; replay resumes missing children.
+            results = []
+            for call in action["calls"]:
+                result = await self.execute({**state, "action": call})
+                results.append({**result, "action_id": call["action_id"], "step_id": call["step_id"]})
+            return {"kind": "batch", "results": results}
         arguments = validate_tool(action["tool_name"], action["arguments"])
         cached = await self.repository.tool_result(state["run_id"], action["action_id"])
         if cached:
@@ -66,10 +74,16 @@ class ToolGateway:
                 )
                 return {"kind": "tool", "id": reuse["source_ref"]}
         environment = NetworkEnvironment(await self.repository.simulator_state(state["run_id"]))
+        started = time.monotonic()
         try:
             async with asyncio.timeout(self.timeout):
                 result = await environment.query(action["tool_name"], arguments)
         except TimeoutError:
             result = {"status": "TIMEOUT", "error": "Read-only tool timed out"}
         call = await self.repository.save_tool(state, result, datetime.now(UTC))
+        await self.repository.audit(
+            state["run_id"],
+            "tool_timing",
+            {"action_id": action["action_id"], "latency_ms": round((time.monotonic() - started) * 1000, 2)},
+        )
         return {"kind": "tool", "id": call["id"]}

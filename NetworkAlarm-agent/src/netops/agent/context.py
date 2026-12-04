@@ -51,10 +51,15 @@ def visible_payload(context):
 
 def cost(context):
     # Shared wire serialization: system, output protocol, tools and all data.
-    from netops.agent.model import SYSTEM_PROMPT, decision_json_schema
+    from netops.agent.model import decision_json_schema
+    from netops.agent.policy import system_prompt
 
     payload = visible_payload(context)
-    return estimate(messages(SYSTEM_PROMPT, decision_json_schema(payload), payload))
+    return estimate(
+        messages(
+            system_prompt(payload.get("planner_strategy", "current")), decision_json_schema(payload), payload
+        )
+    )
 
 
 async def compose_context(state, repository, knowledge, settings=None, now=None):
@@ -197,6 +202,31 @@ async def compose_context(state, repository, knowledge, settings=None, now=None)
             if part["content_hash"] != r["content_hash"]:
                 raise ValueError("Direct section source changed")
             context["knowledge_sections"].append(part)
+    from netops.agent.policy import action_space
+
+    strategy = state.get("planner_strategy", cfg.planner_strategy)
+    context["planner_strategy"] = strategy
+    outcomes = await repository.tool_outcomes(state["run_id"]) if hasattr(repository, "tool_outcomes") else []
+    outcomes = [o for o in outcomes if (o["arguments"]["device_id"], o["arguments"]["port"]) in target_pairs]
+    latest_outcomes = {
+        (o["tool_name"], o["arguments"]["device_id"], o["arguments"]["port"]): o for o in outcomes
+    }
+    context["unavailable_tool_results"] = [o for o in latest_outcomes.values() if o["status"] != "OK"]
+    context["legal_action_space"] = action_space(
+        state, evidence, cfg, state.get("_model_calls", 0), now, outcomes
+    )
+    context["current_goal"] = state.get("current_goal", context["goal"])
+    context["_program_plan"] = deepcopy(state["plan"])
+    if strategy != "current":
+        context.pop("plan")
+        context.pop("plan_version")
+        context.pop("executable_steps")
+        if strategy == "lightweight":
+            for hypothesis in context["hypotheses"]:
+                hypothesis.pop("status", None)
+        if strategy == "react":
+            context.pop("hypotheses")
+            context.pop("current_goal")
     # A rejected proposal is not factual memory. Preserve the precise error, not a repeated full plan.
     before = cost(context)
     levels = ["L0", "L1"]
@@ -220,7 +250,7 @@ async def compose_context(state, repository, knowledge, settings=None, now=None)
             "current_observation" if e["fresh"] else "historical_or_time_unknown; verify before current use"
         )
     context["numeric_comparisons"] = numeric_comparisons(selected)
-    for p in context["plan"]:
+    for p in context.get("plan", []):
         if p["status"] in {"DONE", "SUPERSEDED"}:
             for key in ("target_hypothesis_ids", "sop_ref", "objective", "dependencies"):
                 p.pop(key, None)
@@ -261,7 +291,7 @@ async def compose_context(state, repository, knowledge, settings=None, now=None)
                 "library": resolution["ref"]["library"],
             }
         context["last_result"] = last_result
-    for h in context["hypotheses"]:
+    for h in context.get("hypotheses", []):
         h.pop("prior", None)
         if h.get("sop_refs"):
             h["sop_refs"] = [{"sop_id": r["sop_id"], "library": r["library"]} for r in h["sop_refs"]]
@@ -274,6 +304,10 @@ async def compose_context(state, repository, knowledge, settings=None, now=None)
         context["tool_argument_schemas"] = {"QueryArguments": shared_arguments}
         for tool in context["tools"]:
             tool["arguments"] = {"$ref": "#/tool_argument_schemas/QueryArguments"}
+    if context["legal_action_space"]["final_only"]:
+        context["tools"] = []
+        context.pop("tool_argument_schemas", None)
+        context["executable_steps"] = []
     for key in (
         "last_error",
         "pending_observation",
@@ -318,7 +352,7 @@ async def compose_context(state, repository, knowledge, settings=None, now=None)
             if p["status"] in {"RUNNING", "WAITING", "BLOCKED"}
             for i in p.get("target_hypothesis_ids", [])
         }
-        for h in list(reversed(context["hypotheses"])):
+        for h in list(reversed(context.get("hypotheses", []))):
             if (
                 cost(context) > limit
                 and len(context["hypotheses"]) > 1

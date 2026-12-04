@@ -435,7 +435,7 @@ function App() {
                   }
                 >
                   <summary>
-                    执行记录 · 已接受决策 {run.execution.accepted_decisions} ·
+                    执行记录 · 逻辑决策 {run.budget.decisions ?? 0} · 已接受 {run.execution.accepted_decisions} ·
                     校验未通过 {run.execution.rejected_decisions} · 工具调用{" "}
                     {run.execution.tool_calls}
                   </summary>

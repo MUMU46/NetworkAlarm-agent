@@ -1,0 +1,21 @@
+{
+  "version": "phase2e-rubrics-dev-v1",
+  "review_status": "SIMULATED_CANDIDATE_UNREVIEWED",
+  "tasks": {
+    "diag-config": {
+      "required_findings": ["当前接收门限与批准参考门限不一致，支持门限配置异常", "异常定位于 RO002/P1 的接收门限配置"],
+      "wrong_root_causes": ["无依据断定光纤中断", "无依据断定对端模块失效"],
+      "acceptable_repairs": ["核对批准配置，由授权人员审批后调整并复查告警及业务"]
+    },
+    "diag-module": {
+      "required_findings": ["对端发送功率异常，支持发送侧或模块异常", "故障候选定位于 RO001/P1 的发送侧"],
+      "wrong_root_causes": ["将本端 RO002 模块断言为主因", "无依据断定线路中断"],
+      "acceptable_repairs": ["核对激光器配置与发送告警，授权人员复测并检查对端模块，修复后验证业务"]
+    },
+    "diag-environment": {
+      "required_findings": ["风扇或散热异常与温度异常相互支持", "故障候选定位于 RO002 的设备环境或散热侧"],
+      "wrong_root_causes": ["无依据断定光纤中断", "仅凭温度断言光模块失效"],
+      "acceptable_repairs": ["授权人员检查风扇、通风及设备环境，恢复后观察温度和业务"]
+    }
+  }
+}

@@ -163,6 +163,7 @@ class RuntimeService:
                 ),
                 "incident_status": incident.status,
                 "target": state.get("target", incident.target_hint),
+                "planner_strategy": state.get("planner_strategy", "current"),
                 "plan": state.get("plan", []),
                 "plan_version": state.get("plan_version", 0),
                 "hypotheses": state.get("hypotheses", []),
@@ -182,7 +183,11 @@ class RuntimeService:
                 "text_knowledge_refs": state.get("text_knowledge_refs", []),
                 "report": await self.repository.report(run_id),
                 "model_usage": await self.repository.model_usage(run_id),
-                "execution": await self.repository.execution_summary(run_id),
+                "execution": {
+                    **await self.repository.execution_summary(run_id),
+                    "logical_decisions": state.get("budget", {}).get("decisions", 0),
+                    "active_seconds": state.get("budget", {}).get("active_seconds", 0.0),
+                },
             }
 
     async def submit(self, session_id, request):

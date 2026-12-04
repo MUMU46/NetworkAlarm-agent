@@ -9,6 +9,8 @@ class AgentState(TypedDict, total=False):
     knowledge_version: str
     agent_version: str
     model_mode: str
+    planner_strategy: str
+    current_goal: str
     target: dict
     hypotheses: list[dict]
     plan: list[dict]

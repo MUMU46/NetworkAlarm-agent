@@ -40,6 +40,8 @@ class ObservationDrivenStub:
                 },
                 "plan_update": [{"id": "illegal", "objective": "bad", "action_type": "CALL_TOOL"}],
             }
+        elif context.get("legal_action_space", {}).get("final_only"):
+            decision = {"action": {"kind": "ESCALATE", "reason": "测试终止轮", "missing_observations": []}}
         else:
             decision = self.plan(context)
         return httpx.Response(
@@ -219,7 +221,7 @@ async def test_openai_mode_stub_different_paths_replan_and_same_run_resume(cfg, 
 
 async def test_invalid_action_feedback_corrected_before_tool_execution(cfg):
     cfg = cfg.model_copy(
-        update={"model_mode": "openai", "model_api_key": SecretStr("stub-key"), "max_decisions": 2}
+        update={"model_mode": "openai", "model_api_key": SecretStr("stub-key"), "max_decisions": 3}
     )
     stub = ObservationDrivenStub(invalid_first=True)
     async with application(cfg, model_transport=httpx.MockTransport(stub)) as app:
@@ -231,7 +233,8 @@ async def test_invalid_action_feedback_corrected_before_tool_execution(cfg):
         events = await app.runtime.events(ids["run_id"])
         tools = [e for e in events if e["kind"] == "tool_completed"]
         assert len(tools) == 1 and tools[0]["payload"]["tool_name"] == "query_device_status"
-        assert view["report"]["outcome"] == "INCONCLUSIVE"
+        assert view["report"]["outcome"] == "ESCALATED"
+        assert view["budget"]["decisions"] == 3
 
 
 async def test_invalid_json_is_corrected_only_within_harness_budget(cfg):
@@ -337,7 +340,7 @@ async def test_partial_provider_usage_is_explicitly_unknown(cfg):
 @pytest.mark.parametrize("failure", ["plan_status", "hypothesis_target"])
 async def test_observed_real_provider_contract_error_has_actionable_correction(cfg, failure):
     cfg = cfg.model_copy(
-        update={"model_mode": "openai", "model_api_key": SecretStr("stub-key"), "max_decisions": 2}
+        update={"model_mode": "openai", "model_api_key": SecretStr("stub-key"), "max_decisions": 3}
     )
     contexts = []
 
@@ -358,6 +361,8 @@ async def test_observed_real_provider_contract_error_has_actionable_correction(c
                 decision["plan_update"][0]["status"] = "RUNNING"
             else:
                 decision["hypothesis_updates"] = [{"id": "h", "cause": "待查", "target_entity": "RO002/P1"}]
+        if c.get("legal_action_space", {}).get("final_only"):
+            decision = {"action": {"kind": "ESCALATE", "reason": "测试终止轮", "missing_observations": []}}
         return httpx.Response(
             200, json={"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(decision)}}]}
         )
@@ -375,7 +380,8 @@ async def test_observed_real_provider_contract_error_has_actionable_correction(c
         )
         events = await app.runtime.events(ids["run_id"])
         assert next(e for e in events if e["kind"] == "decision_rejected")["payload"]["proposal"]
-        assert view["report"]["content"]["termination"]["code"] == "DECISION_BUDGET"
+        assert view["report"]["content"]["termination"]["code"] == "MODEL_ESCALATION"
+        assert view["budget"]["decisions"] == 3
 
 
 async def test_rejected_decisions_report_exact_stop_reason_and_no_fake_tool_calls(cfg):

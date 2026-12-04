@@ -5,7 +5,7 @@ from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = "phase2d-data-v2"
+VERSION = "phase2e-harness-v3"
 
 
 class Settings(BaseSettings):
@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     database_url: SecretStr = SecretStr("postgresql://netops:netops_dev_local@127.0.0.1:5432/netops")
     knowledge_root: Path = Path("..")
     model_mode: str = "fake"
+    planner_strategy: str = "current"
+    tool_batch_size: int = 1
     model_base_url: str = "https://api.deepseek.com"
     model_api_key: SecretStr = SecretStr("")
     model_name: str = "deepseek-flash"
@@ -46,6 +48,20 @@ class Settings(BaseSettings):
     rerank_max_length: int = 1024
     rag_top_k: int = 5
     rag_model_timeout_seconds: float = 120
+
+    @field_validator("tool_batch_size")
+    @classmethod
+    def valid_batch_size(cls, value):
+        if value not in {1, 2, 3}:
+            raise ValueError("TOOL_BATCH_SIZE must be 1, 2 or 3")
+        return value
+
+    @field_validator("planner_strategy")
+    @classmethod
+    def valid_strategy(cls, value):
+        if value not in {"current", "react", "lightweight"}:
+            raise ValueError("PLANNER_STRATEGY must be current, react or lightweight")
+        return value
 
     @field_validator("rag_mode")
     @classmethod
@@ -120,7 +136,7 @@ def version_manifest(config, knowledge_version):
     import json
 
     from netops.agent.actions import Decision
-    from netops.agent.model import SYSTEM_PROMPT
+    from netops.agent.policy import output_type, system_prompt
     from netops.tools.gateway import tool_schemas
 
     def digest(value):
@@ -128,6 +144,8 @@ def version_manifest(config, knowledge_version):
 
     manifest = {
         "code": VERSION,
+        "planner_strategy": config.planner_strategy,
+        "tool_batch_size": config.tool_batch_size,
         "simulator_data": digest(
             [
                 (name, (ROOT / "simulator/data" / name).read_text())
@@ -139,7 +157,13 @@ def version_manifest(config, knowledge_version):
         if config.model_mode == "fake"
         else f"openai-compatible:{config.model_base_url}:{config.model_name}",
         "model_name": config.model_name if config.model_mode == "openai" else "scripted-v1",
-        "prompt": digest([SYSTEM_PROMPT, Decision.model_json_schema()]),
+        "prompt": digest(
+            [
+                system_prompt(config.planner_strategy),
+                Decision.model_json_schema(),
+                output_type(config.planner_strategy).model_json_schema(),
+            ]
+        ),
         "tools": digest(tool_schemas()),
         "limits": {
             "decisions": config.max_decisions,

@@ -235,3 +235,7 @@ S1 最小纵向闭环：用假模型和有状态 Simulator，SOP 精确匹配、
 ## 11. Codex 开发约束
 
 按本文先实现最小 graph/state/actions/planner/executor/context/model，避免一次性生成通用 SDK。先验证锁定 LangGraph 版本的 interrupt、checkpointer、结构化输出 API；复用领域旧代码时做局部分析。不要创建空模块、重复状态机、额外模型调用或单实现抽象层。先完成可运行测试，再按 03 接入持久化执行。Runtime DB 字段及反馈协议见 03；本文尚未锁定证据/工具详细 schema、检索和 token 参数；禁止静默假设已实现生产级保障。若必须调整契约，记录理由和受影响的文档。
+
+## 2026-12-04 增量原型说明
+
+在原七节点、证据及知识校验之上增加 Current/ReAct/Lightweight 决策协议对照和可选 BATCH_TOOLS 顺序封装（最多三个独立只读子调用，仍进入 execute_tool/observe）。每项独立稳定 ID 与业务持久化，原官方 Checkpoint 与恢复契约不变。末轮只允许 FINALIZE/ESCALATE，不放宽原证据要求。默认 current + 单工具，轻量与批量未通过真实质量门禁。详细输出协议、依赖限制、预算、源码依据及实测见 [Phase 2E](../phase2e-harness-delivery.md)，此处不将原型预设为最终 Planner 方案。

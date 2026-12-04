@@ -19,7 +19,7 @@ SYSTEM_PROMPT = """你是网络运维诊断 Planner。输出符合给定 JSON sc
 型号未知时必须先查询 query_device_status；已知告警码/SOP 走精确访问，自然语言知识缺口使用 knowledge_kind=text 的语义检索。
 复用仍有效且对象、端口、位置一致的证据；有冲突、过期或明确状态改变时才重新获取，并填写 refresh_reason。
 网管设备端口光功率不能替代 ODF 现场实测。缺失、模糊和冲突值保持 UNKNOWN。
-每轮只选一个行动。plan_update 可省略；需要更新时只输出增量对象 {upsert:[新增或修改的未完成步骤],supersede:[取消的未完成步骤ID]}。其他原步骤自动保留，不要重发整个计划。
+每轮只选 legal_action_space.allowed_kinds 中一个行动；只有显式允许时才可选 BATCH_TOOLS（最多三个独立只读调用，calls 内每项为 CALL_TOOL 且各自声明步骤，不能依赖同批结果）。plan_update 可省略；需要更新时只输出增量对象 {upsert:[新增或修改的未完成步骤],supersede:[取消的未完成步骤ID]}。其他原步骤自动保留，不要重发整个计划。
 plan_update 中新步骤 status 只能为 PENDING，或省略 status 使用默认值。RUNNING/WAITING/DONE 由程序在执行后设置。
 不要重新输出 DONE 步骤，程序会自动保留；DONE 的 id 不能用于另一个行动。新行动在 plan_update 中声明全新 id，action.step_id 与该 id 一致。只有 supersede 列出的未完成步骤会被取消。保持依赖合法。
 action.step_id 选中的已有未完成步骤会自动保留；选择新步骤时必须在 plan_update 中声明它。
@@ -56,7 +56,7 @@ class ModelClient(Protocol):
     async def decide(self, context: dict, *, run_id: str | None = None) -> Decision: ...
 
 
-def decision_json_schema(context):
+def legacy_decision_json_schema(context):
     """Explain run-specific constraints at the model boundary; planner still validates."""
     schema = Decision.model_json_schema()
     from netops.agent.references import selector
@@ -150,8 +150,99 @@ def decision_json_schema(context):
     return schema
 
 
+def decision_json_schema(context):
+    from copy import deepcopy
+
+    from netops.agent.policy import output_type
+
+    base = legacy_decision_json_schema(context)
+    strategy = context.get("planner_strategy", "current")
+    schema = base if strategy == "current" else output_type(strategy).model_json_schema()
+    if strategy != "current":
+        for dest, src in (
+            ("NextTool", "ToolAction"),
+            ("NextHuman", "HumanAction"),
+            ("NextRetrieve", "RetrieveAction"),
+            ("SOPStepRef", "SOPStepRef"),
+            ("HypothesisUpdate", "HypothesisUpdate"),
+            ("FinalizeAction", "FinalizeAction"),
+        ):
+            if dest not in schema["$defs"]:
+                continue
+            for field in schema["$defs"][dest].get("properties", {}):
+                if field in base["$defs"][src].get("properties", {}):
+                    schema["$defs"][dest]["properties"][field] = deepcopy(
+                        base["$defs"][src]["properties"][field]
+                    )
+            if src == "RetrieveAction" and "allOf" in base["$defs"][src]:
+                schema["$defs"][dest]["allOf"] = base["$defs"][src]["allOf"]
+    space = context.get("legal_action_space")
+    if space:
+        action = schema["properties"]["action"]
+        mapping = action["discriminator"]["mapping"]
+        allowed = {k: v for k, v in mapping.items() if k in space["allowed_kinds"]}
+        action["oneOf"] = [{"$ref": ref} for ref in allowed.values()]
+        action["discriminator"]["mapping"] = allowed
+        if space["final_only"]:
+            schema.pop("examples", None)
+            action["oneOf"] = [{"$ref": "#/$defs/FinalizeAction"}, {"$ref": "#/$defs/EscalateAction"}]
+            action["discriminator"]["mapping"] = {
+                k: v for k, v in action["discriminator"]["mapping"].items() if k in {"FINALIZE", "ESCALATE"}
+            }
+        for name in ("BatchToolAction", "NextBatch"):
+            if name in schema["$defs"]:
+                schema["$defs"][name]["properties"]["calls"]["maxItems"] = space["max_batch_size"]
+        tool_name = "ToolAction" if strategy == "current" else "NextTool"
+        choices = [
+            c for c in space["tool_candidates"] if c["status"] not in {"REUSE_ONLY", "UNAVAILABLE_RECENT"}
+        ]
+        schema["$defs"][tool_name]["allOf"] = (
+            [
+                {
+                    "oneOf": [
+                        {
+                            "properties": {
+                                "tool_name": {"const": c["tool_name"]},
+                                "arguments": {"const": c["arguments"]},
+                            },
+                            "required": ["tool_name", "arguments"],
+                        }
+                        for c in choices
+                    ]
+                }
+            ]
+            if choices
+            else [{"not": {}}]
+        )
+    # Send only reachable definitions, especially no plan machinery for ReAct.
+    needed = set()
+
+    def visit(value):
+        if isinstance(value, dict):
+            ref = value.get("$ref", "")
+            if ref.startswith("#/$defs/"):
+                name = ref.split("/")[-1]
+                if name not in needed:
+                    needed.add(name)
+                    visit(schema["$defs"][name])
+            for key, item in value.items():
+                if key != "$defs":
+                    visit(item)
+        elif isinstance(value, list):
+            for item in value:
+                visit(item)
+
+    visit(schema)
+    schema["$defs"] = {k: v for k, v in schema["$defs"].items() if k in needed}
+    return schema
+
+
 class ModelOutputError(ValueError):
     """Safe validation feedback without response content, key or request headers."""
+
+
+class TerminalRequestReserved(ModelOutputError):
+    """Transport retry must leave the final request for a fresh terminal context."""
 
 
 class ModelUnavailable(ValueError):
@@ -162,6 +253,7 @@ def validation_hint(exc):
     if isinstance(exc, ValidationError):
         return "; ".join(
             f"{'.'.join(map(str, e['loc']))}: {e['type']}"
+            + (f" (max_length={e['ctx']['max_length']})" if "max_length" in e.get("ctx", {}) else "")
             for e in exc.errors(include_input=False, include_url=False)[:8]
         )
     return "Invalid JSON or response envelope"
@@ -176,15 +268,18 @@ class OpenAIModel:
         self.settings, self.repository, self.transport = settings, repository, transport
 
     async def decide(self, context, *, run_id=None):
-        context = {k: v for k, v in context.items() if not k.startswith("_")}
-        return await self.request_json(
-            Decision,
-            context,
-            SYSTEM_PROMPT,
+        from netops.agent.policy import normalize, output_type, system_prompt
+
+        strategy = context.get("planner_strategy", "current")
+        proposal = await self.request_json(
+            output_type(strategy),
+            {k: v for k, v in context.items() if not k.startswith("_")},
+            system_prompt(strategy),
             "decision",
             run_id=run_id,
             json_schema=decision_json_schema(context),
         )
+        return normalize(proposal, context)
 
     async def request_json(self, schema, payload, prompt, purpose, *, run_id=None, json_schema=None):
         cfg = self.settings
@@ -207,6 +302,15 @@ class OpenAIModel:
                     usage = await self.repository.model_usage(run_id)
                     if usage["calls"] >= cfg.max_model_calls:
                         raise ModelUnavailable("model_call_budget_exhausted")
+                    if (
+                        purpose == "decision"
+                        and usage["calls"] == cfg.max_model_calls - 1
+                        and payload.get("legal_action_space")
+                        and not payload["legal_action_space"]["final_only"]
+                    ):
+                        raise TerminalRequestReserved(
+                            "Final HTTP request reserved: recompose context for FINALIZE or ESCALATE"
+                        )
                 metrics = {
                     "call_id": str(uuid.uuid4()),
                     "purpose": purpose,
